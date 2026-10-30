@@ -43,7 +43,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [x] **M0 - T1** Repository, README e README-STATO · Firas (BID) · 3 h · entro 1/11 · fatto il 30/10
   - Cosa fare: Creare il repository privato su GitHub, fare il primo commit, invitare i colleghi e creare il project con una task per ogni riga di questa lista.
-- [ ] **M0 - T2** Dati originali intatti · Firas (BID) · 2 h · entro 1/11
+- [x] **M0 - T2** Dati originali intatti · Firas (BID) · 2 h · entro 1/11 · fatto il 30/10
   - Cosa fare: Mettere le impronte sha256 dei file del cliente e provare che nel repository sono identici agli originali ricevuti.
 - [ ] **M0 - T3** Regole di lavoro e pagina Git per il BAD · Firas (BID) · 3 h · entro 1/11
   - Cosa fare: Rileggere le regole di lavoro del team e scrivere una pagina di Git per chi del BAD non lo usa ogni giorno, provandola su un caso vero.
