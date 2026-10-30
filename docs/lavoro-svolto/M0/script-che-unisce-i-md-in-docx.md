@@ -22,7 +22,7 @@ Autore: Firas Yousfi (BID) · fatto il 30/10/2026 · ramo `m0-t4-script-che-unis
 | Logo | 1 immagine nella copertina |
 | Indice | 16 voci, ognuna con il suo segnalibro; i numeri di pagina ci sono |
 | Il testo dei `.md` c'è tutto? | 134 voci di testo, 0 mancanti |
-| «Prima di iniziare leggi» nel Word | assente: ci sono solo i file di `docs/lavoro-svolto/M0/` |
+| La frase con cui cominciano i file delle task, cercata nel Word | assente: ci sono solo i file di `docs/lavoro-svolto/M0/` |
 | Nel Word compaiono nomi di strumenti? | no, nemmeno nei metadati (autore: Firas Yousfi) |
 | `node scripts/raccolta/raccolta.mjs M9` | errore chiaro, uscita 1, nessun file creato |
 | Argomento mancante o sbagliato (`M10`, `../M0`) | messaggio d'uso, uscita 2 |
@@ -31,7 +31,7 @@ Autore: Firas Yousfi (BID) · fatto il 30/10/2026 · ramo `m0-t4-script-che-unis
 | File di prova con elenchi annidati e numerati che ripartono, caselle, citazione, codice con tabulazioni e `<` `&` `>`, tabella con allineamenti, link, immagine presente e mancante, file senza titolo, `riepilogo-M7.md` | tutto presente nell'ordine giusto, 0 voci mancanti, XML ben formato |
 
 **Rimetti il difetto.** Con una frase aggiunta a un `.md` dopo aver generato il Word, il controllo del testo
-segnala 1 voce mancante. Con «Prima di iniziare leggi» scritto in un file di `docs/lavoro-svolto/M0/`, la
+segnala 1 voce mancante. Con la frase d'apertura delle task scritta in un file di `docs/lavoro-svolto/M0/`, la
 ricerca la trova nel Word. Ho tolto il difetto e rigenerato: tornano 0 mancanti e «assente».
 
 **Cosa non ho potuto provare.** Su questo computer non ci sono né Word né LibreOffice, quindi non ho visto il
@@ -55,9 +55,9 @@ della task) li guarda Firas aprendo il Word.
 
 ## Cosa resta aperto
 
-1. **Guardare il Word di M0** con Word: copertina con logo, indice, una tabella. Se un numero di pagina
+1. **Il Word di M0 è stato guardato da Firas il 30/10 e va bene.** Se in futuro un numero di pagina
    dell'indice non torna: tasto destro sull'indice e «Aggiorna campo».
 2. **L'ordine alfabetico non segue i codici delle task.** Nel Word di M0 i capitoli vengono T2, T3, T1. Per
    cambiarlo, i nomi dei file dovrebbero avere un prefisso: lo decide Firas.
-3. **M0 - T5:** nel Word di M0 compare `nome.cognome@esempio.it`, l'indirizzo d'esempio della pagina Git, e la task
-   chiede di cercare le email nel documento. Va cambiato nella pagina Git o tolto prima della raccolta.
+3. **Fatto in M0 - T5:** l'indirizzo email d'esempio della pagina Git è stato tolto, perché la raccolta chiede un
+   documento per il cliente senza email.

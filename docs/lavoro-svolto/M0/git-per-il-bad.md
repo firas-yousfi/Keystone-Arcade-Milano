@@ -11,7 +11,7 @@ git config --global user.name "Nome Cognome"
 ```
 La tua email, quella del tuo account GitHub:
 ```
-git config --global user.email "nome.cognome@esempio.it"
+git config --global user.email "la-tua-email"
 ```
 Scarica il repository in una nuova cartella `Keystone-Arcade-Milano` (la prima volta ti chiede di accedere a GitHub; serve aver accettato l'invito):
 ```
