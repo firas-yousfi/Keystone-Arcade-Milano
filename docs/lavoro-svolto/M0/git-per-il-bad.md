@@ -1,0 +1,92 @@
+# Git per il BAD · come si consegna una task
+
+Una task è un ramo e una pull request. Qui ci sono solo i comandi per consegnarne una, da lanciare in un
+terminale aperto nella cartella del repository (Git Bash o PowerShell). Se Git non c'è sul tuo computer, dillo a Firas.
+
+## Una volta sola
+
+Il tuo nome nei commit, quello vero (così si vede chi ha fatto cosa):
+```
+git config --global user.name "Nome Cognome"
+```
+La tua email, quella del tuo account GitHub:
+```
+git config --global user.email "nome.cognome@esempio.it"
+```
+Scarica il repository in una nuova cartella `Keystone-Arcade-Milano` (la prima volta ti chiede di accedere a GitHub; serve aver accettato l'invito):
+```
+git clone https://github.com/firas-yousfi/Keystone-Arcade-Milano.git
+```
+
+## Ogni task
+
+Il nome del tuo ramo è scritto in cima al file della task, nella riga «Ramo» (`docs/task/Mn/`). Prima scarica da GitHub le novità:
+```
+git fetch origin
+```
+Crea il ramo da `origin/main` (la versione di GitHub) senza collegarlo a `main`: così un push non può finire su `main`:
+```
+git switch -c m1-t2-schede-dei-kpi --no-track origin/main
+```
+Spingilo subito, così gli altri vedono che la task è presa:
+```
+git push -u origin m1-t2-schede-dei-kpi
+```
+Lavora ai file. Il risultato va in `docs/lavoro-svolto/Mn/` e la casella della task si spunta in `docs/task/README-STATO.md`, con la data: tutto nella stessa pull request. Per vedere cosa hai cambiato (deve esserci solo il tuo lavoro):
+```
+git status
+```
+Metti nel commit tutto quello che hai cambiato (guarda prima «Cosa non si committa»):
+```
+git add .
+```
+Fai il commit: una riga sola, in italiano, che dice cosa cambia per chi usa il prodotto, non quale file hai toccato. Mai una riga `Co-Authored-By`:
+```
+git commit -m "La coda delle anomalie mostra il motivo di ogni riga in quarantena"
+```
+Controlla di essere sul tuo ramo: deve scrivere il nome della task, mai `main`:
+```
+git branch --show-current
+```
+Spingi. Dopo ogni commit si rifà:
+```
+git push
+```
+Quando Firas ha unito la pull request, per la task dopo ricominci da `git fetch origin`: non serve tornare su `main`.
+
+## Come si apre la pull request
+
+1. Dopo il push Git stampa un indirizzo `https://github.com/…/pull/new/…`: aprilo. Oppure, su GitHub, Pull requests → New pull request.
+2. Controlla che la base sia `main` e che il ramo sia il tuo.
+3. Titolo: il codice e il nome della task, come `M1 - T2 Schede dei KPI`.
+4. Testo: cosa cambia, come si prova, quali scelte hai fatto.
+5. Premi «Create pull request». L'unione in `main` la fa Firas: tu non la fai.
+
+## Se qualcosa va storto
+
+Questi comandi non cancellano lavoro. Per sapere dove sei e cosa hai cambiato basta `git status`. Su Windows può comparire l'avviso «LF will be replaced by CRLF»: non è un errore, si ignora.
+
+Hai messo un file nel commit per sbaglio (prima di `git commit`): lo toglie dalla lista, senza cancellarlo:
+```
+git restore --staged nome-del-file
+```
+Il messaggio dell'ultimo commit è sbagliato e non hai ancora spinto: cambia solo il messaggio:
+```
+git commit --amend -m "Il messaggio giusto"
+```
+Vuoi mettere da parte le modifiche per un momento (per riaverle: `git stash pop`):
+```
+git stash
+```
+Hai fatto un commit su `main` senza accorgertene e non hai spinto: crea un ramo da lì, il lavoro resta tuo, e chiedi a Firas come ripulire `main`:
+```
+git switch -c nome-del-ramo
+```
+Se Git rifiuta un push o dà un errore che non capisci, fermati e chiedi a Firas con il testo dell'errore. Non si lavora su `main` e non si forza mai un push.
+
+## Cosa non si committa
+
+- Lo zip della soluzione Power Platform: i comandi per la soluzione nascono in M3 - T11, non sono qui.
+- I file `~$…` (Office aperto) e `.DS_Store`.
+- Token e password, tuoi o di un servizio.
+- Dati personali (nomi, email, contatti) fuori da `dati/originali/`, e niente in `dati/originali/`: lì non si modifica niente.
