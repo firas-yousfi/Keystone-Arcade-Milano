@@ -90,3 +90,12 @@ Se Git rifiuta un push o dà un errore che non capisci, fermati e chiedi a Firas
 - I file `~$…` (Office aperto) e `.DS_Store`.
 - Token e password, tuoi o di un servizio.
 - Dati personali (nomi, email, contatti) fuori da `dati/originali/`, e niente in `dati/originali/`: lì non si modifica niente.
+
+## Come l'ho provata e cosa resta aperto
+
+Autore: Firas Yousfi (BID) · chiusa il 30/10/2026, con la prova del BAD ancora da fare.
+
+- **Provata da me:** tutti i comandi, in un repository finto in locale. Il ramo parte da `origin/main` senza collegamento, il primo `git push -u` lo collega a se stesso, il commit ha come autore chi lo fa e `main` non cambia. Il comando di prova della task non trova comandi vietati.
+- **Deciso:** la pagina non scrive mai il comando per forzare un push, nemmeno per vietarlo, perché il comando di prova della task cerca quella parola nel file. Dice «non si forza mai un push».
+- **Da fare:** la prova di una persona del BAD (passo 6 della task). Segue la pagina da zero sul suo computer e apre una pull request di prova; nome e data vanno nella pull request. Rimandata il 30/10.
+- **Da correggere in `AGENTS.md` dopo la prova:** «senza collegamento automatico» e `origin/main` non sono spiegati; non dice dove sta il nome del ramo (riga «Ramo» del file della task), né il comando per spingere dopo il primo push, né come impostare nome ed email di Git.
