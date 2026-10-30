@@ -47,8 +47,8 @@ piano cambia.
 
 ## Cosa resta aperto
 
-1. **Impostare il ruleset «Protezione di main»** (lo fa Firas dalle impostazioni) e, se il piano cambia,
-   controllare che GitHub lo applichi.
+1. **Il ruleset «Protezione di main» è impostato** (30/10, da Firas): attivo, sul ramo predefinito, con 3 regole.
+   Se il piano cambia, resta da controllare che GitHub lo applichi.
 2. **Assegnare le task di Babacar** (7) quando accetta l'invito: si rilancia lo script, le task già assegnate non
    cambiano. Andrea Asselle ha accettato dopo il controllo e le sue 14 task sono già assegnate.
 3. **Eliminare lo script, il suo `LEGGIMI` e il token** usato per le assegnazioni, quando tutti hanno accettato.

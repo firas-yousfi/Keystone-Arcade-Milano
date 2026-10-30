@@ -5,13 +5,15 @@ Deciso il 30/10/2026 da Firas Yousfi, durante M0 - T1. Stato: `[DECISO]`.
 ## La scelta
 
 `main` si protegge con un ruleset di GitHub, impostato da Firas nelle impostazioni del repository (Settings →
-Rules → Rulesets). Le regole di lavoro in `AGENTS.md` non cambiano. Il ruleset, chiamato «Protezione di main»,
-vale sul ramo predefinito e ha tre regole:
+Rules → Rulesets) il 30/10/2026. Le regole di lavoro in `AGENTS.md` non cambiano. Il ruleset, chiamato «Protezione
+di main», è attivo, vale sul ramo predefinito, non ha eccezioni (lista di bypass vuota) e ha queste regole:
 
 1. **Pull request obbligatoria**: niente si carica direttamente su `main`.
 2. **Approvazioni richieste: 0**. Per ora anche l'autore può confermare la propria pull request. Quando serviranno
    più conferme, sarà Firas ad aumentare il numero.
 3. **Cancellazione bloccata**: `main` non si elimina.
+4. **Force push bloccato**: la cronologia di `main` non si riscrive. GitHub la propone già spuntata e va d'accordo
+   con la regola «non si forza mai un push» della pagina di Git.
 
 Non si aggiunge «Restrict updates»: la pull request obbligatoria già impedisce i push diretti.
 

@@ -27,7 +27,7 @@ M0 è l'avvio di ARCADE Milano. Il team parte da M1 lunedì 2 novembre.
 
 ## Limiti noti
 
-- La protezione del ramo principale è decisa ma non ancora impostata, e con il piano gratuito GitHub non la applica su un repository privato.
+- La protezione del ramo principale è impostata su GitHub, ma con il piano gratuito GitHub non la applica su un repository privato. Per ora vale la regola scritta.
 
 ## Cosa resta
 
