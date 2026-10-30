@@ -41,7 +41,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 
 M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse entro domenica 1/11.
 
-- [ ] **M0 - T1** Repository, README e README-STATO · Firas (BID) · 3 h · entro 1/11
+- [x] **M0 - T1** Repository, README e README-STATO · Firas (BID) · 3 h · entro 1/11 · fatto il 30/10
   - Cosa fare: Creare il repository privato su GitHub, fare il primo commit, invitare i colleghi e creare il project con una task per ogni riga di questa lista.
 - [ ] **M0 - T2** Dati originali intatti · Firas (BID) · 2 h · entro 1/11
   - Cosa fare: Mettere le impronte sha256 dei file del cliente e provare che nel repository sono identici agli originali ricevuti.
