@@ -8,3 +8,9 @@ _fuori-repository/
 # Foto del team e logo: restano solo sul computer di Firas, non vanno su GitHub
 mockup/LOGO/
 mockup/TEAM/
+
+# Dipendenze dello script di raccolta: si rifanno con `npm install` in scripts/raccolta/
+node_modules/
+
+# Il Word per il cliente ha il logo dentro, che non va su GitHub: si rigenera con lo script di raccolta
+docs/lavoro-svolto/*/README-*.docx

@@ -1,0 +1,18 @@
+{
+  "name": "raccolta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unisce i file .md di una macrotask in un documento Word per il cliente",
+  "author": "Firas Yousfi",
+  "type": "module",
+  "scripts": {
+    "raccolta": "node raccolta.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "docx": "9.15.0",
+    "marked": "18.1.2"
+  }
+}
