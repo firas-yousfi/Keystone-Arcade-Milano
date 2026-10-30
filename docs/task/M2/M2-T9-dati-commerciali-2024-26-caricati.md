@@ -1,0 +1,98 @@
+# M2 - T9 · Dati commerciali 2024-26 caricati
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Comin |
+| **Squadra** | BAD |
+| **Ore** | 4 |
+| **Entro** | mercoledì 11/11 |
+| **Ramo** | `m2-t9-dati-commerciali-2024-26-caricati` |
+| **Dipende da** | M1 - T4, M2 - T2, M2 - T4, M2 - T8 |
+| **Sblocca** | M2 - T10, M2 - T11, M2 - T12, M2 - T16, M3 - T9, M6 - T4 |
+
+## Obiettivo
+
+Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
+
+## Contesto
+
+- Il BAD porta i dati commerciali nel modello condiviso (commessa p. 3). Il file `ARCADE_Commerciale.xlsx` ha sei fogli: `LEGGIMI` (solo una descrizione, non dati) e cinque di dati.
+- Le date nei fogli sono numeri seriali Excel (per esempio 45558 = 23/09/2024: giorni dal 30/12/1899).
+- I contratti 2024 non hanno `id_espositore`: l'aggancio è in M2 - T8. Nelle righe di contratto i codici sono `SPAZIO` e `MAGG`, nel listino `SPAZIO-P1/P2/P3` e `MAGG-ANGOLO/PENISOLA/ISOLA`: la regola di corrispondenza è in M1 - T1.
+- Il 2026 per ora ha solo listino e planimetria: i contratti 2026 non ci sono ancora (il primo si crea in M4 - T3).
+- Contratti già controllati e superati (analisi §9.2): nessuno stand venduto due volte per edizione; imponibile = listino × (1 − sconto); somma delle righe = imponibile di listino; area = metri quadri della planimetria; maggiorazione coerente con la posizione. Si rifanno dopo il caricamento.
+- Il metodo di caricamento deve essere uno script ripetibile (non clic a mano). Lo stesso linguaggio degli altri adattatori, deciso da Firas (vedi M2 - T6).
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Fogli | `dati/originali/ARCADE_Commerciale.xlsx`: `Espositori` (135 righe), `Planimetria` (130), `Listino_2026` (20), `Contratti` (198: 88 del 2024 e 110 del 2025), `Righe_contratto` (950) |
+| Aggancio 2024 | `caricamento/commerciale/aggancio_contratti_2024.csv` (M2 - T8) |
+| Tabelle e schema | `docs/lavoro-svolto/M2/tabelle-commerciali.md`, schema v1 (`db/migrazioni/`) |
+| Regole di qualità | `docs/lavoro-svolto/M1/regole-di-qualita.md`, righe `Q-COM-…` |
+
+## Cosa produrre
+
+- `caricamento/commerciale/`: script e `LEGGIMI.md`.
+- Tabelle del grezzo (una per foglio, copia fedele) e del commerciale pulito (`espositore`, `stand`, `voce_listino`, `contratto`, `riga_contratto`, `pagamento`).
+- Righe di pagamento anomale in quarantena con il motivo.
+- `docs/lavoro-svolto/M2/dati-commerciali-caricati.md`: cosa è stato caricato, conteggi per regola, controlli rifatti.
+
+## Passi
+
+1. Crea il ramo `m2-t9-dati-commerciali-2024-26-caricati` da `origin/main` e spingilo.
+2. Porta ogni foglio nel grezzo così com'è (un file di testo per foglio generato da uno script, oppure lettura diretta del foglio), con il numero di riga di origine. Il foglio `LEGGIMI` non si carica.
+3. Converti le date seriali in date. Controlla con un esempio: 45558 deve diventare 23/09/2024.
+4. Applica l'aggancio del 2024 (M2 - T8): `id_espositore` dei 88 contratti dal file di aggancio.
+5. Riscrivi i codici delle righe di contratto con quelli del listino (`SPAZIO` + padiglione, `MAGG` + posizione).
+6. Manda in quarantena, con il motivo in italiano, i pagamenti anomali: acconto senza data di pagamento con saldo pagato (C2024-0006, C2025-0093, C2025-0095, C2025-0141, C2025-0157, C2025-0171, C2025-0189, C2025-0197); saldo senza data di pagamento con acconto pagato (C2024-0019, C2024-0027, C2024-0085, C2025-0099, C2025-0102, C2025-0108, C2025-0144, C2025-0169); acconto pagato dopo il saldo (C2024-0078, C2025-0116).
+7. Rifai i controlli superati dell'analisi §9.2 sui dati caricati.
+8. Rendi lo script ripetibile e scrivi `docs/lavoro-svolto/M2/dati-commerciali-caricati.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Righe caricate: 135 espositori, 130 stand (115 attivi dal 2024 e 15 dal 2025), 20 voci di listino, 198 contratti (88 + 110), 950 righe di contratto.
+- Imponibile totale dopo lo sconto: 706.310,35 € (2024) e 821.730,60 € (2025).
+- Ogni contratto 2024 ha un `id_espositore`; ogni codice di riga è un codice del listino.
+- Le 8 + 8 + 2 righe di pagamento anomale sono in quarantena con il motivo.
+- I cinque controlli di analisi §9.2 danno zero eccezioni.
+- Lo script lanciato due volte dà gli stessi numeri.
+- Il file `docs/lavoro-svolto/M2/dati-commerciali-caricati.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (SQL sul database di sviluppo; i nomi esatti sono nel dizionario dati):
+
+```
+-- nomi come nel dizionario dati; valori attesi nei commenti
+SELECT edizione, count(*), round(sum(imponibile_eur), 2) FROM commerciale.contratto GROUP BY edizione;   -- 2024: 88, 706310.35; 2025: 110, 821730.60
+SELECT count(*) FROM quarantena.riga WHERE fonte LIKE 'commerciale%';
+```
+
+## Cosa NON fare
+
+- Non modificare l'xlsx originale né salvarlo con Excel.
+- Non cancellare i pagamenti anomali: vanno in quarantena con il motivo.
+- Non inventare le date di pagamento mancanti.
+- Non caricare contratti 2026: ancora non esistono.
+- Non scrivere nel documento nomi o email di referenti.
+
+## Dati
+
+Grezzo e pulito. Parti dal grezzo (i fogli come sono) e produci il commerciale pulito. Anomalie da gestire (analisi §9.3, regole `Q-COM-…`)
+
+| Fonte | Anomalia | Come si tratta |
+|---|---|---|
+| Commerciale | Date come numeri seriali Excel | Converti in date |
+| Commerciale | Codici `SPAZIO` e `MAGG` che non esistono nel listino | Mappa sui codici del listino |
+| Commerciale | Contratti 2024 senza `id_espositore` e `partita_iva`; 25 nomi tutti in maiuscolo | Aggancio di M2 - T8 |
+| Commerciale | 8 acconti e 8 saldi senza data di pagamento; 2 acconti pagati dopo il saldo | Quarantena con il motivo |
+| Commerciale | 25 saldi pagati dopo l'apertura | Si caricano; si segnano come ritardi (non sono errori di dato) |
+
+## Consegna
+
+- **Ramo:** `m2-t9-dati-commerciali-2024-26-caricati`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `I dati commerciali 2024 e 2025 sono nel database, con l'aggancio degli espositori e i pagamenti dubbi messi da parte`
+- **Pull request:** titolo `M2 - T9 Dati commerciali 2024-26 caricati`. Nel testo scrivi i conteggi caricati, le righe in quarantena e i controlli rifatti.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T9** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).

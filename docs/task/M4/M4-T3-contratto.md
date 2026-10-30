@@ -1,0 +1,74 @@
+# M4 - T3 · Contratto
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Asselle |
+| **Squadra** | BAD |
+| **Ore** | 3 |
+| **Entro** | giovedì 12/11 |
+| **Ramo** | `m4-t3-contratto` |
+| **Dipende da** | M3 - T9, M4 - T2 |
+| **Sblocca** | M4 - T4, M4 - T5, M6 - T4, M8 - T6 |
+
+## Obiettivo
+
+Costruire la schermata del contratto: firma con data e stato dello stand. Firmare il primo contratto 2026 per il SAL 2 del 13/11.
+
+## Contesto
+
+- Il contratto è la firma di un preventivo (analisi §8.2). Il preventivo non ha un'approvazione a sé; con sconto oltre il 5% deve essere approvato prima della firma (M5 - T1).
+- Chi chiude la vendita è un campo del contratto: lo scrive l'API dall'email dell'utente (analisi §4.1 n. 9).
+- Al SAL 2 (venerdì 13/11) serve «un contratto 2026 venduto»: questa task lo produce. L'API vera e il connector definitivo arrivano il 12/11 (M3 - T9, T10): organizza la prova per il 12/11.
+- Per il 2026 c'è solo il listino: lo stand da vendere è uno qualsiasi dei 130 (tutti liberi nel 2026).
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5): `firmaContratto` |
+| Preventivo | `docs/lavoro-svolto/M4/preventivo.md` (M4 - T2) |
+| Processo | `docs/lavoro-svolto/M1/processo-di-vendita.md` (M1 - T1) |
+
+## Cosa produrre
+
+- La schermata «Contratti» con elenco, dettaglio e pulsante «Firma».
+- Un contratto 2026 firmato per il SAL 2.
+- `docs/lavoro-svolto/M4/contratto.md`: come si firma, cosa succede allo stand, immagini.
+
+## Passi
+
+1. Crea il ramo `m4-t3-contratto` da `origin/main` e spingilo.
+2. Schermata dei contratti: elenco con stand, espositore, edizione, imponibile, stato (preventivo, in approvazione, firmato).
+3. Dettaglio con pulsante «Firma» visibile solo agli utenti che possono firmare (utente commerciale e amministratore).
+4. La firma chiama `firmaContratto`; dopo la firma lo stand risulta venduto nella planimetria e il contratto riporta data e chi ha chiuso la vendita.
+5. Prova con il preventivo di controllo di M4 - T2 e firmalo. Controlla che un secondo preventivo sullo stesso stand sia rifiutato.
+6. Scrivi `docs/lavoro-svolto/M4/contratto.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Esiste almeno un contratto 2026 firmato, con data e chiusore.
+- Dopo la firma lo stand risulta venduto nella planimetria del 2026.
+- Un utente senza il ruolo giusto non vede il pulsante «Firma» e l'API rifiuta la chiamata (403).
+- Il contratto firmato si vede nell'elenco e nel dettaglio.
+- Il file `docs/lavoro-svolto/M4/contratto.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** firma il preventivo di controllo; riapri la planimetria e controlla che lo stand sia venduto; prova con un utente senza ruolo.
+
+## Cosa NON fare
+
+- Non firmare contratti con dati personali veri.
+- Non permettere la firma di un preventivo in approvazione.
+- Non modificare un contratto già firmato dall'app.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m4-t3-contratto`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Un contratto 2026 si firma dall'app e lo stand risulta venduto`
+- **Pull request:** titolo `M4 - T3 Contratto`. Nel testo scrivi il contratto firmato per il SAL 2 (codice, non nomi) e come hai provato i ruoli.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M4 - T3** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).

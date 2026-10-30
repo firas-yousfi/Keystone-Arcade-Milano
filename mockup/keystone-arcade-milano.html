@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Keystone · ARCADE Milano, analisi, mockup e stato</title>
+<link rel="icon" href="LOGO/keystone-k.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Keystone · mockup per il SAL 1. Sala di controllo: una colonna larga, sezioni in sequenza.
+   L'arco in alto è l'unico elemento "forte": il modello dati è la chiave di volta tra BID e BAD. */
+:root{
+  --bg:#EFF2F5; --surface:#FFFFFF; --ink:#0B2048; --muted:#56636F; --line:#D6DCE2; --soft:#E6EAEE;
+  --accent:#D4511C; --accent-strong:#B8420F; --on-accent:#FFFFFF; --key:#00C9AF; --p1:#0D7B85; --p2:#B03E86; --p3:#5A4FCF;
+  --ok:#2E8B4E; --warn:#B87D05; --crit:#C3342D;
+  --f-disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E141A; --surface:#17202A; --ink:#E5EBF0; --muted:#98A5B1; --line:#2A3541; --soft:#1F2A35;
+  --accent:#F0733D; --accent-strong:#F0733D; --on-accent:#0E141A; --key:#00D0B6; --p1:#3DB2BC; --p2:#D873AF; --p3:#9B8EF2;
+  --ok:#4DB873; --warn:#E2AA33; --crit:#EC5B51}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding:0 max(16px,env(safe-area-inset-right)) 72px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,h4{font-family:var(--f-disp);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,30px);font-weight:750;font-stretch:108%}
+h3{font-size:17px;font-weight:700}
+h4{font-size:15px;font-weight:700}
+p{margin:0;max-width:70ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:52px;padding-top:24px}
+section{display:flex;flex-direction:column;gap:20px}
+.lead{font-size:17px;color:var(--muted);max-width:68ch}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* stati: ogni elemento dice se è deciso, proposto o in attesa */
+.chip{--cc:var(--muted);display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--f-body);padding:4px 9px 4px 8px;border-radius:999px;border:1px solid var(--cc);white-space:nowrap;background:var(--surface)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.c-ok{--cc:var(--ok)}.c-prop{--cc:var(--accent)}.c-wait{--cc:var(--warn)}.c-ass{--cc:var(--muted)}.c-no{--cc:var(--crit)}
+.team-tag{font:700 11px/1 var(--f-body);padding:4px 7px;border-radius:4px;letter-spacing:.02em}
+.t-bid{background:var(--ink);color:var(--surface)}
+.t-bad{border:1.5px solid var(--ink);color:var(--ink)}
+
+/* testata */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 22px var(--f-disp);font-stretch:112%;letter-spacing:-.01em}
+.brand svg{width:38px;height:38px}
+.hero-txt{display:flex;flex-direction:column;gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+.fact b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav.top{position:sticky;top:0;z-index:20;margin:0 calc(-1*max(16px,env(safe-area-inset-left)));padding:0 max(16px,env(safe-area-inset-left));
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top ul{max-width:1180px;margin:0 auto;padding:0;list-style:none;display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:thin}
+nav.top a{display:block;padding:12px 0;font-size:14px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+nav.top a:hover,nav.top a.on{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* tabelle e liste */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-body);color:var(--muted);background:transparent}
+td code,.step code,code{font-family:var(--f-mono);font-size:12.5px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>div{min-width:0;display:flex;flex-direction:column;gap:12px}
+.note{font-size:12.5px;color:var(--muted)}
+ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.reco{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+
+/* stato */
+.fasi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:f}
+.fasi li{position:relative;padding:14px 16px 14px 0;border-top:4px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.fasi li.fatta{border-top-color:var(--ok)}
+.fasi li.ora{border-top-color:var(--accent)}
+.fasi b{font:700 15px var(--f-disp)}
+.fasi span{font-size:13.5px;color:var(--muted)}
+.p0{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.p0 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.p0 li b{display:block}
+.p0 li span{font-size:13.5px;color:var(--muted)}
+
+/* squadra */
+.gruppo{display:flex;flex-direction:column;gap:14px}
+.gruppo>h3{display:flex;align-items:center;gap:10px}
+.persone{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.persona{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.persona.bid{border-top:4px solid var(--ink)}
+.persona.bad{border-top:4px solid var(--line)}
+.foto{aspect-ratio:1/1;background:var(--soft);display:grid;place-items:center;font:800 44px var(--f-disp);color:var(--muted);overflow:hidden;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:center 15%;background:#fff}
+.pb{padding:14px;display:flex;flex-direction:column;gap:8px}
+.pb .ruolo{font-size:13.5px;color:var(--muted)}
+.pb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb ul{margin:2px 0 0;padding-left:17px;font-size:13.5px;display:flex;flex-direction:column;gap:3px}
+
+/* flusso */
+.lanes{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.lane{display:grid;grid-template-columns:170px 1fr;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.lane-h{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.lane-h b{font:700 16px var(--f-disp);font-stretch:105%}
+.lane-h span{font-size:13px;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 11px;font-size:13.5px;max-width:230px;display:flex;flex-direction:column;gap:3px}
+.step small{font-size:11.5px;color:var(--muted)}
+.step.key{border-color:var(--accent)}
+.step.prop{border-style:dashed;border-color:var(--accent)}
+.arrow{align-self:center;color:var(--muted)}
+
+/* simulazione */
+.console{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.ctl label{font-weight:600}
+select,input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:0;padding:7px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.play{font:inherit;font-weight:600;font-size:14px;background:var(--accent-strong);color:var(--on-accent);border:0;border-radius:6px;padding:9px 16px;cursor:pointer;min-width:112px}
+.timeline{display:flex;align-items:center;gap:14px}
+.clock{font:800 34px var(--f-disp);font-stretch:90%;font-variant-numeric:tabular-nums;min-width:96px}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tile{background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile b{font:750 22px var(--f-disp);font-stretch:95%;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--muted)}
+.pads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pad{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:4px solid var(--pc)}
+.pad-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pad-top b{font:700 15px var(--f-disp)}
+.pill{font:600 11.5px var(--f-body);padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.s0{color:var(--ok)}.s1{color:var(--warn)}.s2{color:var(--crit)}
+.big{font:800 28px var(--f-disp);font-variant-numeric:tabular-nums}
+.big small{font:400 13px var(--f-body);color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pc)}
+.spark{width:100%;height:70px;display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.map{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mpad{display:flex;flex-direction:column;gap:5px}
+.mpad-h{font-size:12.5px;display:flex;gap:8px;align-items:baseline}
+.mpad-h b{font:500 12px var(--f-mono);color:var(--pc)}
+.row{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:19px;height:19px;border-radius:3px;border:1px solid transparent;padding:0;cursor:pointer;background:var(--soft)}
+.cell.h1{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.cell.h2{background:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+.cell.h3{background:color-mix(in srgb,var(--accent) 72%,var(--surface))}
+.cell.h4{background:var(--accent)}
+.cell.unsold{background:transparent;border:1px dashed var(--line)}
+.cell.nodata{background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 5px);border-color:var(--line)}
+.cell.sel{outline:2px solid var(--ink);outline-offset:1px}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);align-items:center}
+.legend2 .cell{cursor:default;width:13px;height:13px;vertical-align:middle;margin-right:4px;display:inline-block}
+.info{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.feed-list{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto;border-top:1px solid var(--line)}
+.feed-list li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.feed-list li time{font:500 12px var(--f-mono);color:var(--muted)}
+.feed-list li b{font-weight:600}
+.feed-list li.alert{color:var(--crit)}
+.feed-list li.warn{color:var(--warn)}
+.cls{display:flex;flex-direction:column;gap:10px}
+.cls-g{display:flex;flex-direction:column;gap:5px}
+.cls-g h4{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.rk{display:grid;grid-template-columns:20px 62px 1fr 44px;gap:8px;align-items:center;font-size:12.5px}
+.rk .bar{height:6px}
+.rk .bar i{background:var(--accent)}
+
+/* schermate */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:600;font-size:14px;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabp{display:flex;flex-direction:column;gap:16px}
+.tabp[hidden]{display:none}
+.bo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px}
+.bo-form{display:flex;flex-direction:column;gap:12px;font-size:14px}
+.bo-form label,.bo-form legend{font-weight:600;font-size:13px}
+.bo-form select{width:100%;margin-top:4px}
+.bo-form fieldset{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.bo-form fieldset label{font-weight:400;font-size:14px;display:flex;gap:8px;align-items:center}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.quote table td:last-child,.quote table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.quote .tot td{font-weight:700;border-top:2px solid var(--ink)}
+.banner{border-radius:6px;padding:10px 12px;font-size:13.5px;border:1px solid var(--bc);border-left-width:4px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.banner.ok{--bc:var(--ok)}.banner.wait{--bc:var(--accent)}
+.btn{font:inherit;font-weight:600;font-size:13px;background:var(--ink);color:var(--surface);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kp>div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kp b{font:750 24px var(--f-disp);font-variant-numeric:tabular-nums}
+.kp span{font-size:12.5px;color:var(--muted)}
+.hb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:150px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hb div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11.5px;color:var(--muted)}
+.hb i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.hb em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);font-size:11.5px}
+.hx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;font-size:11.5px;color:var(--muted);text-align:center}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:22px;justify-content:start}
+.phone{border:2px solid var(--ink);border-radius:26px;padding:14px 12px 16px;background:var(--surface);display:flex;flex-direction:column;gap:10px;min-height:400px}
+.phone h4{font-size:14px}
+.phone .nt{width:60px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.phone .chip{white-space:normal;line-height:1.25;align-self:flex-start}
+.tkt{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.tkt svg{width:120px;height:120px}
+.sc{border:1px solid var(--accent);border-radius:10px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.sc .pt{font:800 36px var(--f-disp);color:var(--accent)}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--soft)}
+.prog i.on{background:var(--accent)}
+.mini{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+.mini i{aspect-ratio:1;border-radius:2px;background:var(--soft)}
+.mini i.a{background:var(--p1)}.mini i.b{background:var(--p2)}.mini i.c{background:var(--p3)}.mini i.u{background:var(--accent);outline:2px solid var(--ink)}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bi .bx{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.hbar{display:grid;grid-template-columns:34px 1fr 78px;gap:8px;align-items:center;font-size:12.5px}
+.hbar .t{height:14px;background:var(--soft);border-radius:3px;overflow:hidden;position:relative}
+.hbar .t i{display:block;height:100%}
+.hbar .y24{background:var(--line)}
+.hbar .y25{background:var(--ink)}
+
+/* dati */
+.ricon{display:flex;flex-direction:column;gap:8px}
+.rline{display:grid;grid-template-columns:230px 1fr 90px;gap:10px;align-items:center;font-size:13.5px}
+.rline .t{height:18px;background:var(--soft);border-radius:3px;position:relative;overflow:visible}
+.rline .t i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.rline .t em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent)}
+.sporco{background:color-mix(in srgb,var(--crit) 10%,var(--surface));border-radius:3px;padding:0 4px}
+.dq tr.fatto td{color:var(--muted);text-decoration:line-through}
+.dq tr.fatto td:last-child{text-decoration:none}
+
+/* kpi, roadmap, proposte, domande */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.kpi .v{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.kpi .v b{font:800 26px var(--f-disp);font-variant-numeric:tabular-nums}
+.kpi .v small{display:block;font:400 12px var(--f-body);color:var(--muted)}
+.kpi p{font-size:13.5px;color:var(--muted)}
+.gantt{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.gin{min-width:860px;position:relative;padding:12px 14px 16px}
+.gweeks{display:grid;grid-template-columns:repeat(8,1fr);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px}
+.gmile{position:relative;height:92px;border-bottom:1px solid var(--line)}
+.mk{position:absolute;top:0;transform:translateX(-4px);font-size:11.5px;line-height:1.25;white-space:nowrap;padding-left:2px}
+.mk::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-bottom:2px;margin-left:-2px}
+.mk.r1{top:46px}
+.gl{position:absolute;top:0;height:100%;display:flex;align-items:center;font:600 12px var(--f-body);white-space:nowrap}
+.mk.red::before{background:var(--crit)}
+.mk b{display:block;font-weight:600}
+.grows{display:flex;flex-direction:column;gap:6px;padding-top:10px;position:relative}
+.gbar{position:relative;height:30px}
+.gbar button{position:absolute;top:0;height:100%;border-radius:4px;border:1.5px solid var(--ink);font:600 12px var(--f-body);text-align:left;padding:0 8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);background:var(--surface)}
+.gbar button.bid{background:var(--ink);color:var(--surface)}
+.gbar button.mix{background:#4B5A67;color:#fff;border-color:#4B5A67}
+.gbar button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+.oggi{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);opacity:.55}
+.gdet{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.props{display:flex;flex-direction:column;gap:10px}
+details.prop{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details.prop summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;list-style:none}
+details.prop summary::-webkit-details-marker{display:none}
+.ps{flex:1 1 300px;display:flex;flex-direction:column;gap:2px}
+.ps b{font:700 16px var(--f-disp)}
+.ps span{font-size:13.5px;color:var(--muted)}
+details.prop summary::after{content:"+";font:700 18px var(--f-disp);color:var(--muted)}
+details.prop[open] summary::after{content:"\2212"}
+.pbody{padding:0 16px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:13.5px}
+.pbody h4{font-size:13px;margin-bottom:4px}
+.pbody p{max-width:none;color:var(--ink)}
+ol.q{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column}
+ol.q li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.q li .chip,.p0 li .chip{align-self:start;justify-self:end}
+ol.q li .id{font:500 12px var(--f-mono);color:var(--muted);padding-top:3px}
+ol.q li span{display:block;font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+
+@media (max-width:980px){
+  .hero,.two,.grid2,.bo,.bi,.pbody{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pads,.kpis{grid-template-columns:minmax(0,1fr)}
+  .lane{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fasi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phones{grid-template-columns:repeat(auto-fit,minmax(210px,230px))}
+  .rline{grid-template-columns:1fr}
+}
+@media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.clock{font-size:26px;min-width:74px}.fasi{grid-template-columns:minmax(0,1fr)}ol.q li{grid-template-columns:30px minmax(0,1fr)}ol.q li .chip{grid-column:2}}
+@media print{nav.top{display:none}}
+/* ---- versione per i 20 minuti ---- */
+.logo{display:block;height:var(--lh,46px);width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:8px;padding:5px 12px;height:calc(var(--lh,46px) + 10px)}}
+.agenda{gap:8px}
+.scaletta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.scaletta li{grid-column:span var(--m);border-top:4px solid var(--ink);padding-top:6px;font-size:12px;line-height:1.3;color:var(--muted);min-width:0}
+.scaletta li b{display:block;color:var(--ink);font:600 13px var(--f-body)}
+.scaletta li.k{border-top-color:var(--key)}
+.persone{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.pb{padding:12px;gap:5px}
+.pb h3{font-size:15px}
+.sint{font-size:13px;color:var(--muted);max-width:none}
+.pila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pila>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;align-items:flex-start}
+.pila b{font:700 15px var(--f-disp)}
+.pila .mid{border:2px solid var(--key)}
+details.more{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+details.more>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px}
+details.more>div,details.more>table,details.more>ol{margin:0 14px 12px;width:calc(100% - 28px)}
+@media (max-width:980px){.scaletta{grid-template-columns:repeat(3,minmax(0,1fr))}.scaletta li{grid-column:auto}.pila{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- logo, K e barra in alto ---- */
+.navin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px}
+.navlogo{display:block;flex:none;padding:8px 0}
+nav.top .navin ul{flex:1;min-width:0;margin:0;max-width:none;gap:4px 16px;scrollbar-width:none}
+nav.top .navin a{font-size:13.5px}
+nav.top .navin ul::-webkit-scrollbar{display:none}
+.kfig{margin:0;justify-self:end}
+.kfig img{display:block;width:min(100%,290px);height:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kfig img{background:#fff;border-radius:18px;padding:26px}}
+@media (max-width:980px){.kfig{display:none}}
+ul.scelte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ul.scelte li{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--key);border-radius:6px;font-size:14.5px}
+ul.scelte li:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:980px){ul.scelte{grid-template-columns:minmax(0,1fr)}}
+.mk.fine{transform:translateX(calc(-100% + 6px));text-align:right}
+.mk.fine::before{margin-left:auto;margin-right:-2px}
+@media (min-width:981px){.gantt{overflow-x:hidden}.gin{min-width:0}}
+
+/* ---- domande: elenco numerato su due colonne ---- */
+ol.q.cols{display:block;columns:2;column-gap:32px}
+ol.q.cols>li{break-inside:avoid}
+ol.q li .id{font:600 13px var(--f-body);color:var(--ink);padding-top:2px}
+details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
+@media (max-width:980px){ol.q.cols{columns:1}}
+
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sezioni">
+  <div class="navin">
+    <a class="navlogo" href="#stato" aria-label="Keystone, torna all'inizio"><img class="logo" style="--lh:32px" src="LOGO/keystone-logo-ritagliato.png" alt="Keystone" width="138" height="32"></a>
+    <ul>
+      <li><a href="#stato">Stato</a></li>
+      <li><a href="#squadra">Squadra</a></li>
+      <li><a href="#scelte">Scelte</a></li>
+      <li><a href="#flusso">Flusso e API</a></li>
+      <li><a href="#simulazione">Giornata in fiera</a></li>
+      <li><a href="#schermate">Schermate</a></li>
+      <li><a href="#numeri">Numeri e dati</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#proposte">Proposte</a></li>
+      <li><a href="#domande">Domande</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-txt">
+    <h1>ARCADE Milano, dal preventivo al rinnovo in un posto solo</h1>
+    <p class="lead">Analisi, mockup e stato del progetto per Factory Studios. SAL 1, 30 ottobre 2026.</p>
+    <div class="legend" role="list" aria-label="Legenda degli stati">
+      <span class="chip c-ok" role="listitem">Confermato</span>
+      <span class="chip c-prop" role="listitem">Proposta al cliente</span>
+      <span class="chip c-wait" role="listitem">In attesa di risposta</span>
+      <span class="chip c-ass" role="listitem">Assunzione di lavoro</span>
+    </div>
+  </div>
+  <figure class="kfig" aria-hidden="true"><img src="LOGO/keystone-k.png" alt="" width="439" height="413"></figure>
+</header>
+
+<section class="agenda" aria-label="Scaletta dei 20 minuti">
+  <p class="note">In 20 minuti vediamo</p>
+  <ol class="scaletta">
+    <li style="--m:1"><b>Stato</b>1 min</li>
+    <li style="--m:1"><b>Team</b>1 min</li>
+    <li style="--m:2"><b>Scelte</b>2 min</li>
+    <li style="--m:2"><b>Flusso e API</b>2 min</li>
+    <li class="k" style="--m:4"><b>Una giornata in fiera</b>4 min</li>
+    <li style="--m:3"><b>Schermate</b>3 min</li>
+    <li style="--m:2"><b>Numeri e dati</b>2 min</li>
+    <li style="--m:2"><b>Roadmap</b>2 min</li>
+    <li style="--m:3"><b>Proposte e domande</b>3 min</li>
+  </ol>
+</section>
+
+<!-- ============ STATO ============ -->
+<section id="stato">
+  <h2>Dove siamo</h2>
+  <ol class="fasi">
+    <li class="fatta"><b>Analisi</b><span>Brief, commessa e sei file di dati letti per intero.</span></li>
+    <li class="fatta"><b>Decisioni del team</b><span>Ruoli, tecnologie e collegamento con il database.</span></li>
+    <li class="ora"><b>SAL 1, 30 ottobre</b><span>Schema e contratto API da congelare.</span></li>
+    <li><b>Sviluppo</b><span>Da lunedì 2 novembre. SAL 2 il 13/11, finale il 4/12.</span></li>
+  </ol>
+  <h3>Cosa chiudiamo oggi</h3>
+  <ul class="p0">
+    <li><div><b>Come contiamo visitatori e presenze</b><span>I vostri 54.600 del 2025 si riproducono solo con una definizione precisa.</span></div><span class="chip c-wait">Serve la vostra risposta</span></li>
+    <li><div><b>Cosa deve mostrare lo schermo dello staff</b><span>I varchi registrano solo ingressi: le persone dentro sono una stima, o servono le uscite.</span></div><span class="chip c-wait">Serve la vostra risposta</span></li>
+    <li><div><b>Come Power Apps arriva ai dati e dove ospitiamo l'API</b><span>Passa da un'API, non direttamente dal database.</span></div><span class="chip c-wait">Conferma del docente</span></li>
+  </ul>
+</section>
+
+<!-- ============ SQUADRA ============ -->
+<section id="squadra">
+  <h2>La squadra</h2>
+  <div class="gruppo">
+    <h3><span class="team-tag t-bid">BID</span> Piattaforma dati e web</h3>
+    <div class="persone" id="team-bid"></div>
+  </div>
+  <div class="gruppo">
+    <h3><span class="team-tag t-bad">BAD</span> Gestione commerciale e report</h3>
+    <div class="persone" id="team-bad"></div>
+  </div>
+</section>
+
+<!-- ============ SCELTE E TECNOLOGIE ============ -->
+<section id="scelte">
+  <h2>Scelte e tecnologie</h2>
+  <ul class="scelte">
+    <li>Un solo database PostgreSQL. Power BI legge le sue viste.</li>
+    <li>Power Apps, Power Automate e Power BI sono del BAD. Schema, caricamento, API, cruscotto e portale sono del BID.</li>
+    <li>Power Apps parla con un'API Spring Boot tramite un custom connector.</li>
+    <li>La pagina di scansione la costruisce il BID: la commessa la assegna al BAD e lo dichiariamo.</li>
+    <li>Approvazione dei preventivi a un solo passaggio.</li>
+    <li>Allo stand solo visite anonime: un contatto è una visita.</li>
+    <li>Il brief completo con gli endpoint non esiste: li definiamo noi.</li>
+  </ul>
+  <div class="pila">
+    <div><span class="team-tag t-bid">BID</span><b>Dati e web</b><span>PostgreSQL, Java e Spring Boot, interfacce web</span></div>
+    <div class="mid"><b>Il punto d'incontro</b><span>Modello dati, API REST, custom connector</span></div>
+    <div><span class="team-tag t-bad">BAD</span><b>Power Platform</b><span>Power Apps, Power Automate, Power BI</span></div>
+  </div>
+</section>
+
+<!-- ============ FLUSSO E API ============ -->
+<section id="flusso">
+  <h2>Il flusso dei dati e l'API del BID</h2>
+  <p class="lead">Tutto passa dalla stessa API, sia gli eventi veri sia quelli del simulatore. Così cruscotto, portale e Power BI leggono le stesse viste e i numeri tornano.</p>
+  <div class="lanes">
+    <div class="lane">
+      <div class="lane-h"><b>Prima: la vendita</b><span>Dal preventivo all'incasso</span></div>
+      <div class="steps">
+        <div class="step"><small>Power Apps · BAD 1</small>Preventivo con le righe</div><span class="arrow">→</span>
+        <div class="step key"><small>una chiamata all'API</small>Testata e righe in una transazione</div><span class="arrow">→</span>
+        <div class="step"><small>Power Apps · BAD 1</small>Contratto, acconto e saldo</div><span class="arrow">→</span>
+        <div class="step"><small>Power Automate · BAD 4</small>Solleciti e rinnovo</div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-h"><b>Durante: i varchi</b><span>Ogni lettura di tornello</span></div>
+      <div class="steps">
+        <div class="step"><small>tornello o simulatore</small>Lettura: codice, varco, ora</div><span class="arrow">→</span>
+        <div class="step key"><small>POST /api/ingressi</small>L'API salva la riga grezza</div><span class="arrow">→</span>
+        <div class="step"><small>BID 1 e BID 2</small>Rifiuti, rientri, presenze ogni 5 minuti</div><span class="arrow">→</span>
+        <div class="step"><small>BID 3 e BAD 4</small>Cruscotto staff e allerta di soglia</div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-h"><b>Durante: gli stand</b><span class="chip c-prop">Proposta al cliente</span></div>
+      <div class="steps">
+        <div class="step prop"><small>app del visitatore</small>Il visitatore scansiona il QR dello stand</div><span class="arrow">→</span>
+        <div class="step key"><small>POST /api/visite</small>Visita anonima per l'espositore</div><span class="arrow">→</span>
+        <div class="step"><small>BID 1</small>Un punto per stand e giorno, ora del server</div><span class="arrow">→</span>
+        <div class="step"><small>portale · BID 3</small>Ogni espositore vede solo il suo stand</div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-h"><b>Dopo: ufficio e direzione</b><span>Controllo e confronto</span></div>
+      <div class="steps">
+        <div class="step"><small>quarantena</small>Righe scartate, con il motivo</div><span class="arrow">→</span>
+        <div class="step"><small>Power Apps · BAD 1</small>Coda anomalie: si correggono o si escludono</div><span class="arrow">→</span>
+        <div class="step"><small>viste KPI · BID 2</small>Visitatori, picco, saturazione, ricavo</div><span class="arrow">→</span>
+        <div class="step"><small>Power BI · BAD 3</small>Confronto 2024, 2025 e 2026</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Dodici operazioni, nove nel connector. Se il cliente non approva il QR per stand, la pagina di scansione la usa il personale con il biglietto del visitatore: la chiamata e i dati sono gli stessi.</p>
+  <details class="more">
+    <summary>L'elenco delle operazioni dell'API</summary>
+    <table>
+      <thead><tr><th>Operazione</th><th>Chi la usa</th><th>Nel connector</th><th>Stato</th></tr></thead>
+      <tbody>
+        <tr><td>Leggere il listino</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Elenco stand con il loro stato</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Creare un preventivo con le righe (una transazione)</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Firmare un contratto</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Registrare un acconto o un saldo</td><td>Power Apps, flussi</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Chi sono io (il ruolo dell'utente)</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td><code>POST /api/ingressi</code></td><td>Varchi e simulatore</td><td>No</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td><code>GET /api/presenze?giorno=</code></td><td>Cruscotto staff, flusso di allerta</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td><code>POST /api/visite</code></td><td>Pagina di scansione</td><td>No</td><td><span class="chip c-ok">Confermato</span> <span class="chip c-wait">chi scansiona: in attesa</span></td></tr>
+        <tr><td><code>GET /api/espositori/me/visite</code></td><td>Portale espositori</td><td>No</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td><code>GET /api/classifica</code></td><td>Cruscotto staff, portale</td><td>No</td><td><span class="chip c-prop">Proposta al cliente</span></td></tr>
+        <tr><td><code>GET /api/anomalie</code> e <code>PATCH /api/anomalie/{id}</code></td><td>Coda anomalie in Power Apps</td><td>Sì (2)</td><td><span class="chip c-ok">Confermato</span></td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<!-- ============ SIMULAZIONE ============ -->
+<section id="simulazione">
+  <h2>Una giornata in fiera con questo flusso</h2>
+  <p class="lead">La simulazione rilegge i dati veri del 19, 20 e 21 dicembre 2025 come se arrivassero in diretta all'API. È il cruscotto dello staff, con le stesse regole che useremo per il 2026.</p>
+  <div class="console">
+    <div class="controls">
+      <div class="ctl"><label for="day">Giorno</label><select id="day"></select></div>
+      <div class="ctl"><label>Velocità</label><div class="seg" id="speed"><button type="button" data-v="700" aria-pressed="true">1×</button><button type="button" data-v="300" aria-pressed="false">2×</button><button type="button" data-v="90" aria-pressed="false">5×</button></div></div>
+      <div class="ctl"><label for="perm">Permanenza media <span class="chip c-ass">Assunzione</span></label><select id="perm"><option value="120">2 ore</option><option value="180">3 ore</option><option value="240" selected>4 ore</option><option value="300">5 ore</option></select></div>
+      <button type="button" class="play" id="play">Avvia</button>
+    </div>
+    <div class="timeline"><span class="clock" id="clock">09:00</span><input id="time" type="range" min="0" max="107" step="1" value="0" aria-label="Ora della giornata"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="pads" id="pads"></div>
+    <div class="grid2">
+      <div class="map">
+        <div class="pad-top"><h3>Stand: visite nell'ora in corso</h3><span class="note mono" id="hourLbl"></span></div>
+        <div id="map"></div>
+        <div class="legend2">
+          <span><i class="cell"></i>nessuna visita</span><span><i class="cell h1"></i>1-9</span><span><i class="cell h2"></i>10-24</span><span><i class="cell h3"></i>25-59</span><span><i class="cell h4"></i>60 e oltre</span>
+          <span><i class="cell nodata"></i>venduto, nessun dato</span><span><i class="cell unsold"></i>invenduto nel 2025</span>
+        </div>
+        <div class="info" id="info">Tocca uno stand per vedere le visite della giornata.</div>
+      </div>
+      <div class="cls-wrap">
+        <div class="pad-top"><h3>Classifica live per classe</h3><span class="chip c-prop">Proposta al cliente</span></div>
+        <div class="cls" id="cls"></div>
+        <p class="note">Vista staff. Un espositore vedrebbe solo la propria posizione, mai i numeri degli altri. Le classi dividono gli stand per metri quadri, così i più grandi non vincono sempre.</p>
+        <div class="pad-top" style="margin-top:8px"><h3>Cosa succede nel sistema</h3><span class="note">più recente in alto</span></div>
+        <ul class="feed-list" id="feed"></ul>
+      </div>
+    </div>
+    <p class="note">Capienze d'esempio (P1 15.000, P2 4.500, P3 2.300): quelle vere le chiediamo al cliente.</p>
+  </div>
+</section>
+
+<!-- ============ SCHERMATE ============ -->
+<section id="schermate">
+  <h2>Le schermate</h2>
+  <p class="lead">Tre viste di quello che costruiremo, con i dati del 2025 o d'esempio.</p>
+  <div class="tabs" role="tablist" aria-label="Schermate">
+    <button role="tab" id="tab-bo" aria-selected="true" aria-controls="p-bo">Back-office (Power Apps)</button>
+    <button role="tab" id="tab-po" aria-selected="false" aria-controls="p-po">Portale espositore</button>
+    <button role="tab" id="tab-ap" aria-selected="false" aria-controls="p-ap">App del visitatore</button>
+  </div>
+
+  <div class="tabp" id="p-bo" role="tabpanel" aria-labelledby="tab-bo">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip c-ok">Confermato</span><span class="note">Listino 2026 e regole del foglio commerciale. Lo sconto oltre il 5% con un solo approvatore è una proposta.</span></div>
+    <div class="bo">
+      <div class="bo-form">
+        <label>Stand<select id="qStand"></select></label>
+        <label>Allaccio elettrico<select id="qEl"><option value="0">Nessuno</option><option value="250">3 kW · 250 €</option><option value="420">6 kW · 420 €</option></select></label>
+        <fieldset><legend>Altri extra</legend>
+          <label><input type="checkbox" id="qFibra" value="600"> Fibra dedicata · 600 €</label>
+          <label><input type="checkbox" id="qArr" value="1"> Arredo base · 25 € al m²</label>
+          <label><input type="checkbox" id="qPass" value="40"> 2 pass aggiuntivi · 40 €</label>
+          <label><input type="checkbox" id="qPark" value="60"> Parcheggio carico e scarico · 60 €</label>
+        </fieldset>
+        <label>Sconto<select id="qSconto"><option value="0">Nessuno</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select></label>
+      </div>
+      <div class="quote" id="qOut"></div>
+    </div>
+  </div>
+
+  <div class="tabp" id="p-po" role="tabpanel" aria-labelledby="tab-po" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip c-ok">Confermato</span><span class="chip c-prop">Posizione in classifica: proposta</span><span class="note">Stand d'esempio con i dati reali del 2025.</span></div>
+    <div class="panel">
+      <div class="pad-top" style="margin-bottom:10px"><div><h3>Il tuo stand: P1-A12</h3><span class="note">48 m² · penisola · classe M</span></div><select id="pDay" aria-label="Giorno"></select></div>
+      <div class="kp" id="pKp"></div>
+      <h4 style="margin:16px 0 4px">Visite per ora</h4>
+      <div class="hb" id="pBars"></div>
+      <div class="hx" id="pHx"></div>
+    </div>
+    <p class="note">L'espositore vede solo il proprio stand. Della classifica gli mostriamo la posizione, mai i numeri degli altri stand.</p>
+  </div>
+
+  <div class="tabp" id="p-ap" role="tabpanel" aria-labelledby="tab-ap" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip c-prop">Proposta al cliente</span><span class="note">Per ora solo un mockup: non è nel minimo richiesto dalla commessa. Pagina web da telefono, senza licenze.</span></div>
+      <div class="phones" id="phones">
+        <div class="phone" aria-label="Il mio biglietto">
+          <span class="nt"></span><h4>Il mio biglietto</h4>
+          <div class="tkt"><svg viewBox="0 0 21 21" id="qr" shape-rendering="crispEdges" aria-label="QR d'esempio"></svg><b>Giornaliero intero</b><span class="note">Sabato 19 dicembre · 1 persona</span></div>
+          <button class="btn sec" type="button" disabled>Aggiungi al telefono</button>
+          <span class="note">QR d'esempio. Il biglietto si legge solo all'ingresso.</span>
+        </div>
+        <div class="phone" aria-label="Mappa">
+          <span class="nt"></span><h4>Mappa della fiera</h4>
+          <div class="mini" id="mini"></div>
+          <span class="note">Mappa schematica dai codici degli stand (P1-B10): la planimetria non ha coordinate.</span>
+          <span class="chip c-wait">Pianta grafica: la chiediamo al cliente</span>
+        </div>
+        <div class="phone" aria-label="Scansione">
+          <span class="nt"></span><h4>Hai visitato uno stand</h4>
+          <div class="sc"><span>Stand P1-B10</span><span class="pt">+1</span><span>punto</span></div>
+          <div class="prog" aria-label="3 stand su 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <span class="note">3 stand su 5 per il premio. Un punto per stand e per giorno.</span>
+          <span class="note">Lo stand riceve solo il conteggio delle visite.</span>
+        </div>
+      </div>
+    <div class="two">
+      <div>
+        <h3>Come funzionerebbe</h3>
+        <ul class="rules">
+          <li>Ogni stand espone un QR. Il visitatore lo scansiona con la fotocamera e guadagna un punto.</li>
+          <li>Il biglietto si scansiona solo all'ingresso.</li>
+          <li>Premi e gadget a soglie di punti, estrazione finale, premi degli sponsor.</li>
+          <li>Il codice dello stand cambia ogni giorno e l'ora è quella del server, per evitare scansioni da casa.</li>
+          <li>L'espositore ricava i passaggi dal numero di scansioni del suo QR. Va misurato anche il tasso di adozione dell'app.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="reco"><b>Cosa chiediamo</b><p>Siete d'accordo a tracciare le visite per account? Chi è il titolare del trattamento dei dati? Esiste una pianta grafica degli stand? Quanti punti per un premio?</p></div>
+      </div>
+    </div>
+  </div>
+
+  </section>
+
+<!-- ============ NUMERI E DATI ============ -->
+<section id="numeri">
+  <h2>I numeri e i dati</h2>
+  <p class="lead">Le definizioni degli indicatori sono nostre e ve le portiamo per conferma. I file originali non si toccano: la pulizia vive nel sistema.</p>
+  <div class="kpis">
+    <article class="kpi"><h3>Visitatori unici</h3><div class="v"><div><small>2024</small><b>41.434</b></div><div><small>2025</small><b>49.441</b></div></div><p>Persone entrate almeno una volta.</p><span class="chip c-prop">Proposta al cliente</span></article>
+    <article class="kpi"><h3>Presenze giornaliere</h3><div class="v"><div><small>2024</small><b>46.425</b></div><div><small>2025</small><b>55.498</b></div></div><p>Una per biglietto e per giorno, il Family vale 4.</p><span class="chip c-prop">Proposta al cliente</span></article>
+    <article class="kpi"><h3>Picco di presenza</h3><div class="v"><div><small>2025, stima a 4 ore</small><b>circa 20.000</b></div></div><p>Sabato 20/12, verso le 13:30.</p><span class="chip c-ass">Assunzione</span></article>
+    <article class="kpi"><h3>Saturazione</h3><div class="v"><div><small>2024</small><b>66,1%</b></div><div><small>2025</small><b>70,8%</b></div></div><p>Metri quadri venduti su quelli disponibili.</p><span class="chip c-prop">Proposta al cliente</span></article>
+    <article class="kpi"><h3>Ricavo per m²</h3><div class="v"><div><small>2024</small><b>194 €</b></div><div><small>2025</small><b>209 €</b></div></div><p>Senza le sponsorizzazioni.</p><span class="chip c-prop">Proposta al cliente</span></article>
+    <article class="kpi"><h3>Costo per contatto</h3><div class="v"><div><small>2025, esempio</small><b>18,43 €</b></div></div><p>Contatto = visita. Costo = contratto dello stand.</p><span class="chip c-ok">Confermato</span></article>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Come tornano i visitatori</h3>
+      <div class="ricon" id="rico"></div>
+      <p class="note">Nel brief le presenze 2025 sono 54.600. I visitatori unici del 2025 sono sotto i 50.000.</p>
+    </div>
+    <div>
+      <h3>Cosa c'è da pulire</h3>
+      <ul class="rules">
+        <li><b>Biglietteria:</b> <span class="sporco">tipi rinominati</span>, <span class="sporco">età vuota</span> (1.719 nel 2025), 64 modi di scrivere le province.</li>
+        <li><b>Tornelli:</b> due formati e fuso orario, 256 letture rifiutate, <span class="sporco">1.117 doppie letture</span>, solo ingressi.</li>
+        <li><b>Stand:</b> <span class="sporco">26 su 110 senza dati</span> e <span class="sporco">912 scansioni alle 08:00</span> su P1-A02.</li>
+        <li><b>Contratti 2024:</b> <span class="sporco">senza id e partita IVA</span> (88 su 88).</li>
+        <li><b>Pagamenti:</b> 8 acconti e 8 saldi senza data.</li>
+      </ul>
+      <details class="more">
+        <summary>La coda delle anomalie</summary>
+        <table class="dq">
+          <thead><tr><th>Fonte</th><th>Riga</th><th>Motivo</th><th>Proposta</th><th>Azione</th></tr></thead>
+          <tbody id="dq"></tbody>
+        </table>
+        <p class="note" style="margin:0 14px 12px">Le azioni cambiano lo stato nella coda, mai il file del cliente.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section id="roadmap">
+  <h2>La roadmap, da oggi alla consegna</h2>
+  <p class="lead">Dieci macrotask, ognuno con un traguardo verificabile. Clicca su una barra per vedere quando consideriamo il lavoro finito. Le date intermedie sono la nostra proposta.</p>
+  <div class="gantt"><div class="gin">
+    <div class="gweeks" id="gweeks"></div>
+    <div class="gmile" id="gmile"></div>
+    <div class="grows" id="grows"></div>
+  </div></div>
+  <div class="gdet" id="gdet" aria-live="polite"></div>
+  </section>
+
+<!-- ============ PROPOSTE ============ -->
+<section id="proposte">
+  <h2>Le proposte che vi facciamo</h2>
+  <p class="lead">Sono idee nostre, motivate con i dati. Non le costruiamo finché non ci dite di sì.</p>
+  <div class="props">
+    <details class="prop">
+      <summary><div class="ps"><b>QR per ogni stand e punti fedeltà</b><span>Visite certe per ogni stand, senza dipendere dal personale.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Nel 2025 il 24% degli stand venduti (26 su 110) non ha alcun dato, e le visite sono conteggi orari senza visitatori unici.</p></div>
+        <div><h4>Cosa serve</h4><p>Misuriamo il tasso di adozione dell'app. Codice che cambia ogni giorno e ora del server contro gli abusi.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Siete d'accordo a tracciare le visite per account? Quanti punti per un premio?</p></div>
+      </div>
+    </details>
+    <details class="prop">
+      <summary><div class="ps"><b>Premi, gadget e sorteggio finale</b><span>Più scansioni, e premi anche dagli sponsor.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Aumenta le scansioni e la qualità del dato. «Premi degli sponsor» può diventare un pacchetto nuovo a listino.</p></div>
+        <div><h4>Cosa serve</h4><p>Un concorso a premi ha regole proprie in Italia: le verifichiamo prima. Per i minori, premi senza dati personali.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Budget dei premi, chi li fornisce, chi gestisce l'estrazione.</p></div>
+      </div>
+    </details>
+    <details class="prop">
+      <summary><div class="ps"><b>Classifica live dei primi tre stand, con sconto</b><span>Per classe di dimensione. Agli espositori solo la posizione.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Spinge gli stand a farsi scansionare e aiuta lo staff a distribuire i visitatori: il P1 prende il 69,8% degli ingressi.</p></div>
+        <div><h4>Cosa serve</h4><p>Sui conteggi grezzi vincono i più grandi: nel 2025 i primi 10 stand sono tutti in P1, grandi in media 90 m² contro 31. Per questo la facciamo per classe.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Chi vede la classifica? Come si misura la «performance»? Quanto vale lo sconto?</p></div>
+      </div>
+    </details>
+    <details class="prop">
+      <summary><div class="ps"><b>Sconti per rinnovo e per più stand</b><span>Una regola al posto di sconti caso per caso.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Gli sconti oggi non hanno una regola: sono nel 46% dei contratti e pesano 76.693 €. I 18 espositori persi nel 2025 valevano 131.210 €. Il P2 ha 1.328 m² invenduti, circa 225.760 € a listino.</p></div>
+        <div><h4>Esempio da discutere</h4><p>Rinnovo 5%, 7,5% e 10% dal terzo anno. Più stand: 5% sul secondo, 10% dal terzo. Tetto 20%. Sono numeri nostri.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>La regola vera, chi approva sopra il 5% e se lo sconto vale anche su extra e sponsorizzazioni.</p></div>
+      </div>
+    </details>
+    <details class="prop">
+      <summary><div class="ps"><b>Una percentuale sugli stand che vanno meglio</b><span>Servono le vendite degli espositori: una prova nel 2027.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Allinea il compenso dell'organizzatore al valore che la fiera dà all'espositore.</p></div>
+        <div><h4>Cosa serve</h4><p>Le vendite degli espositori non sono in nessun file, e i contratti andrebbero cambiati. Si parte con le visite come indicatore.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Siete disposti a cambiare i contratti? Come si misurano le vendite?</p></div>
+      </div>
+    </details>
+    <details class="prop">
+      <summary><div class="ps"><b>Un'app unica per il visitatore</b><span>Per ora solo nel mockup: pagina web, senza licenze.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <div class="pbody">
+        <div><h4>Perché</h4><p>Mette in un posto iscrizione, biglietto, mappa, scansione dei QR e punti. Con circa 50.000 visitatori le licenze premium non sono sostenibili.</p></div>
+        <div><h4>Cosa serve</h4><p>La mappa è schematica. La data di nascita è autodichiarata: per i minori, account senza altri dati.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Esiste una pianta grafica? Chi è il titolare del trattamento dei dati?</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ DOMANDE ============ -->
+<section id="domande">
+  <h2>Cosa ci serve sapere</h2>
+  <h3>Al cliente</h3>
+  <ol class="q cols" id="qCli"></ol>
+  <details class="more docente">
+    <summary>Domande al docente</summary>
+    <ol class="q cols" id="qDoc"></ol>
+  </details>
+</section>
+
+<footer>
+  <img class="logo" style="--lh:42px" src="LOGO/keystone-logo-ritagliato.png" alt="Keystone" width="181" height="42">
+  <span>Firas Yousfi, Vincenzo Angellotti, Alessio Bonina, Andrea Asselle, Albert Spinu Buche, Andrea Comin, Babacar Sy</span>
+  <span>Bozza al 28 ottobre 2026. Dati 2024 e 2025 della commessa, sintetici.</span>
+</footer>
+
+</div>
+
+<script>
+const D = {"giorni":["2025-12-19","2025-12-20","2025-12-21"],"start":540,"slot":5,"n":108,"ingressi":[{"P1":[29,28,35,33,31,24,242,260,252,352,302,317,367,367,325,395,373,361,385,364,332,380,407,389,338,294,347,317,295,270,258,228,255,189,209,223,125,123,115,84,91,94,50,56,63,58,46,35,29,27,24,18,20,13,17,22,22,12,25,16,24,7,12,22,16,24,12,12,12,7,20,13,20,21,13,20,19,22,28,15,21,17,15,10,23,26,16,16,18,15,19,13,18,11,14,19,21,24,21,18,13,20,0,0,0,0,0,0],"P2":[2,8,12,8,9,16,71,50,89,77,77,79,60,80,85,106,102,95,149,94,94,113,106,109,91,108,98,82,85,84,75,73,79,55,51,52,40,31,35,14,27,22,12,15,27,18,16,11,8,14,6,6,3,6,7,2,5,5,2,3,1,7,5,4,4,8,7,4,6,7,3,7,9,6,7,6,4,8,4,4,5,5,6,7,4,2,8,3,2,4,3,6,7,2,5,4,5,7,3,6,7,4,0,0,0,0,0,0],"P3":[3,4,6,8,11,4,32,33,32,40,47,41,53,65,48,50,49,60,77,53,38,66,57,58,56,46,42,62,45,34,31,31,43,34,23,26,19,21,21,12,12,14,8,14,6,10,9,8,5,5,5,3,1,2,6,1,2,2,3,1,1,2,0,2,2,4,1,2,2,7,4,4,4,3,5,2,1,5,5,2,1,3,3,1,2,1,1,3,1,0,0,3,1,3,1,1,1,1,3,4,4,2,0,0,0,0,0,0]},{"P1":[0,0,0,0,0,0,317,314,325,431,432,468,455,487,487,564,502,492,578,556,506,522,455,453,452,460,389,427,365,316,283,314,309,231,261,228,196,188,163,118,122,138,84,92,74,64,55,71,42,38,34,22,24,33,18,29,31,24,17,25,18,36,19,25,18,23,24,25,38,28,25,20,20,25,26,24,30,20,24,22,24,25,31,23,29,18,18,23,26,18,26,23,20,23,26,17,24,26,18,26,28,17,0,0,0,0,0,0],"P2":[0,0,0,0,0,0,139,68,108,163,157,129,137,109,130,166,156,143,121,150,154,119,157,157,142,128,107,98,127,98,79,108,77,62,74,77,42,39,44,34,47,31,21,31,18,21,20,18,15,7,12,6,6,11,8,5,7,8,8,8,3,5,7,9,5,7,9,7,7,6,6,4,5,5,5,6,1,6,9,5,6,5,5,14,7,5,8,7,10,7,5,5,5,7,5,6,11,7,8,3,9,7,0,0,0,0,0,0],"P3":[0,0,0,0,0,0,85,60,23,56,54,82,86,79,64,87,102,51,63,72,80,57,89,61,50,49,80,59,51,58,37,56,35,44,34,45,21,23,24,10,22,16,17,8,12,7,5,7,2,3,4,2,3,4,2,2,4,4,8,4,2,1,3,2,4,4,1,5,5,7,1,4,5,3,1,5,3,7,0,5,5,1,3,1,5,2,5,4,8,5,3,0,4,2,4,6,3,6,3,5,5,5,0,0,0,0,0,0]},{"P1":[0,0,0,0,0,0,263,264,256,317,335,357,380,354,351,468,404,427,417,405,363,421,380,375,336,349,394,322,304,350,226,242,271,189,208,174,165,130,145,98,89,80,61,58,69,43,65,52,36,25,30,14,25,22,27,21,24,17,22,31,32,27,23,23,22,13,19,18,26,17,25,19,17,26,23,27,22,22,18,14,18,19,21,29,23,23,23,21,14,21,19,19,19,17,26,20,15,24,18,26,17,25,0,0,0,0,0,0],"P2":[0,0,0,0,0,0,78,75,109,104,84,130,124,95,123,169,110,122,122,106,109,96,114,112,83,101,106,91,97,70,96,65,65,62,67,56,34,30,36,30,24,38,27,29,20,20,14,20,8,8,11,1,9,9,0,7,8,4,4,2,6,8,8,4,4,7,5,7,9,7,4,6,7,5,7,4,7,6,5,6,4,10,2,7,11,7,3,5,6,5,5,1,4,5,5,5,11,9,6,4,5,6,0,0,0,0,0,0],"P3":[0,0,0,0,0,0,54,23,38,63,49,50,54,47,41,60,90,77,57,65,58,53,48,52,61,44,49,47,42,45,23,32,28,24,21,24,23,27,26,13,15,22,10,7,14,6,5,4,1,3,4,1,5,0,5,1,3,4,3,1,2,2,6,1,5,3,2,2,3,3,5,7,6,5,4,7,4,3,2,6,4,0,1,2,2,1,2,5,4,0,4,3,3,1,0,1,1,1,4,2,3,3,0,0,0,0,0,0]}],"ko":[[1,0,0,0,0,0,2,4,1,2,0,1,2,1,2,6,0,2,2,1,0,3,2,3,1,3,0,2,2,1,1,1,0,1,3,0,1,2,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0,0,0,2,3,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,2,1,1,0,1,1,2,0,2,0,2,3,5,4,5,3,4,3,4,0,5,1,3,2,4,1,2,3,4,3,2,3,2,1,0,0,2,1,2,1,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,2,2,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,2,1,4,0,1,5,5,2,3,3,3,2,1,2,5,1,4,3,2,2,3,4,2,1,3,2,1,0,1,2,4,0,0,2,1,1,0,0,2,0,1,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0]],"stand":[["P1-A01","P1",36,"linea",1,1,"M"],["P1-A02","P1",64,"linea",1,1,"L"],["P1-A03","P1",48,"penisola",1,1,"M"],["P1-A04","P1",144,"linea",1,0,"L"],["P1-A05","P1",96,"linea",1,1,"L"],["P1-A06","P1",36,"linea",1,0,"M"],["P1-A07","P1",144,"angolo",1,1,"L"],["P1-A08","P1",144,"linea",1,1,"L"],["P1-A09","P1",144,"angolo",1,1,"L"],["P1-A10","P1",96,"angolo",1,1,"L"],["P1-A11","P1",36,"penisola",1,1,"M"],["P1-A12","P1",48,"penisola",1,1,"M"],["P1-A13","P1",64,"linea",1,1,"L"],["P1-A14","P1",48,"isola",1,1,"M"],["P1-A15","P1",64,"linea",1,1,"L"],["P1-B01","P1",48,"linea",1,0,"M"],["P1-B02","P1",48,"angolo",1,0,"M"],["P1-B03","P1",36,"penisola",1,0,"M"],["P1-B04","P1",64,"linea",1,1,"L"],["P1-B05","P1",48,"linea",1,1,"M"],["P1-B06","P1",48,"penisola",1,1,"M"],["P1-B07","P1",64,"penisola",1,1,"L"],["P1-B08","P1",48,"angolo",1,0,"M"],["P1-B09","P1",64,"linea",1,1,"L"],["P1-B10","P1",64,"linea",1,1,"L"],["P1-B11","P1",48,"isola",1,1,"M"],["P1-B12","P1",36,"penisola",1,1,"M"],["P1-B13","P1",48,"linea",1,1,"M"],["P1-B14","P1",64,"penisola",1,1,"L"],["P1-B15","P1",36,"linea",1,1,"M"],["P1-C01","P1",18,"angolo",1,1,"M"],["P1-C02","P1",36,"penisola",1,0,"M"],["P1-C03","P1",36,"linea",1,1,"M"],["P1-C04","P1",36,"linea",1,1,"M"],["P1-C05","P1",36,"linea",1,0,"M"],["P1-C06","P1",24,"linea",1,1,"M"],["P1-C07","P1",36,"angolo",1,0,"M"],["P1-C08","P1",18,"angolo",1,1,"M"],["P1-C09","P1",18,"linea",1,1,"M"],["P1-C10","P1",18,"angolo",1,1,"M"],["P1-C11","P1",24,"linea",1,1,"M"],["P1-C12","P1",18,"penisola",1,0,"M"],["P1-C13","P1",36,"angolo",0,0,"M"],["P1-C14","P1",24,"linea",1,1,"M"],["P1-C15","P1",24,"linea",1,1,"M"],["P2-A01","P2",120,"linea",0,0,"L"],["P2-A02","P2",64,"linea",0,0,"L"],["P2-A03","P2",96,"penisola",0,0,"L"],["P2-A04","P2",120,"isola",0,0,"L"],["P2-A05","P2",120,"angolo",0,0,"L"],["P2-A06","P2",64,"angolo",0,0,"L"],["P2-A07","P2",48,"penisola",1,1,"M"],["P2-A08","P2",48,"linea",0,0,"M"],["P2-A09","P2",64,"penisola",1,0,"L"],["P2-A10","P2",120,"angolo",0,0,"L"],["P2-A11","P2",120,"angolo",0,0,"L"],["P2-A12","P2",120,"angolo",0,0,"L"],["P2-B01","P2",48,"penisola",0,0,"M"],["P2-B02","P2",24,"angolo",1,1,"M"],["P2-B03","P2",24,"angolo",1,1,"M"],["P2-B04","P2",48,"angolo",0,0,"M"],["P2-B05","P2",48,"linea",0,0,"M"],["P2-B06","P2",36,"linea",1,1,"M"],["P2-B07","P2",36,"linea",1,1,"M"],["P2-B08","P2",48,"penisola",0,0,"M"],["P2-B09","P2",36,"penisola",0,0,"M"],["P2-B10","P2",24,"angolo",1,0,"M"],["P2-B11","P2",24,"penisola",1,1,"M"],["P2-B12","P2",36,"penisola",1,1,"M"],["P2-B13","P2",48,"angolo",0,0,"M"],["P2-B14","P2",24,"linea",1,1,"M"],["P2-C01","P2",12,"linea",1,1,"S"],["P2-C02","P2",24,"angolo",0,0,"M"],["P2-C03","P2",24,"linea",1,1,"M"],["P2-C04","P2",12,"linea",1,1,"S"],["P2-C05","P2",18,"angolo",1,0,"M"],["P2-C06","P2",18,"linea",1,1,"M"],["P2-C07","P2",12,"angolo",1,1,"S"],["P2-C08","P2",12,"linea",1,0,"S"],["P2-C09","P2",18,"angolo",1,0,"M"],["P2-C10","P2",24,"angolo",1,1,"M"],["P2-C11","P2",12,"linea",0,0,"S"],["P2-C12","P2",24,"linea",0,0,"M"],["P2-C13","P2",24,"angolo",1,1,"M"],["P2-C14","P2",18,"angolo",1,1,"M"],["P3-A01","P3",16,"linea",1,1,"M"],["P3-A02","P3",16,"linea",1,0,"M"],["P3-A03","P3",12,"linea",1,1,"S"],["P3-A04","P3",16,"linea",1,1,"M"],["P3-A05","P3",12,"angolo",1,1,"S"],["P3-A06","P3",12,"linea",1,0,"S"],["P3-A07","P3",9,"linea",1,1,"S"],["P3-A08","P3",9,"linea",1,0,"S"],["P3-A09","P3",9,"linea",1,1,"S"],["P3-A10","P3",9,"linea",1,1,"S"],["P3-A11","P3",16,"linea",1,1,"M"],["P3-A12","P3",9,"angolo",1,1,"S"],["P3-A13","P3",12,"linea",1,1,"S"],["P3-A14","P3",9,"linea",1,1,"S"],["P3-A15","P3",12,"linea",1,0,"S"],["P3-B01","P3",9,"linea",1,1,"S"],["P3-B02","P3",16,"linea",1,0,"M"],["P3-B03","P3",9,"linea",1,1,"S"],["P3-B04","P3",12,"linea",1,1,"S"],["P3-B05","P3",9,"linea",1,1,"S"],["P3-B06","P3",12,"linea",1,1,"S"],["P3-B07","P3",12,"angolo",1,0,"S"],["P3-B08","P3",9,"linea",1,1,"S"],["P3-B09","P3",16,"linea",1,1,"M"],["P3-B10","P3",12,"linea",1,1,"S"],["P3-B11","P3",9,"linea",1,1,"S"],["P3-B12","P3",9,"linea",1,0,"S"],["P3-B13","P3",9,"linea",1,0,"S"],["P3-B14","P3",12,"linea",1,1,"S"],["P3-B15","P3",9,"linea",1,0,"S"],["P3-C01","P3",9,"linea",1,1,"S"],["P3-C02","P3",9,"angolo",1,1,"S"],["P3-C03","P3",4,"angolo",1,1,"S"],["P3-C04","P3",4,"linea",1,1,"S"],["P3-C05","P3",6,"linea",1,1,"S"],["P3-C06","P3",6,"angolo",1,0,"S"],["P3-C07","P3",4,"linea",1,0,"S"],["P3-C08","P3",6,"linea",1,1,"S"],["P3-C09","P3",6,"linea",1,1,"S"],["P3-C10","P3",9,"angolo",1,1,"S"],["P3-C11","P3",9,"linea",1,1,"S"],["P3-C12","P3",6,"linea",1,1,"S"],["P3-C13","P3",6,"linea",1,1,"S"],["P3-C14","P3",4,"linea",1,1,"S"],["P3-C15","P3",9,"linea",1,1,"S"]],"scans":{"P1-C01":[3,4,8,8,17,10,5,4,1,0,7,7,7,21,12,7,6,4,1,0,4,6,14,9,19,16,3,4,1,0],"P3-B06":[3,5,0,5,9,11,2,1,0,0,7,6,14,20,14,16,7,0,1,1,3,0,11,13,13,9,5,4,2,0],"P1-A12":[14,14,44,49,53,48,27,13,4,2,26,28,49,90,88,57,44,15,12,3,19,35,56,58,40,58,31,18,7,3],"P1-A02":[7,7,18,24,25,13,12,6,2,0,11,17,7,43,36,23,19,12,5,2,9,14,21,0,38,23,13,11,4,1],"P3-A07":[2,6,7,8,7,6,3,3,1,0,4,8,11,15,18,10,6,4,1,0,5,7,10,13,11,8,9,4,2,0],"P3-B10":[2,5,4,12,9,4,1,2,1,0,4,6,10,6,11,8,8,3,2,0,2,5,8,13,11,11,7,3,0,0],"P1-B06":[9,17,24,16,20,34,13,10,3,1,11,33,42,52,0,46,27,19,8,3,17,23,21,46,47,22,25,12,6,2],"P1-C09":[3,5,10,7,13,6,6,2,1,0,5,9,15,7,17,13,9,6,2,0,4,8,12,24,16,9,6,5,1,0],"P1-B04":[11,17,48,44,43,21,18,10,7,1,20,44,34,71,62,28,21,20,9,2,9,10,52,72,37,47,0,15,6,2],"P3-B04":[3,5,8,7,7,11,5,3,1,0,5,9,8,23,10,12,11,0,2,0,4,8,15,8,10,9,5,4,2,0],"P3-C03":[2,3,6,6,6,0,3,2,0,0,3,7,8,14,12,6,9,4,1,0,4,7,0,8,11,6,4,2,0,0],"P1-A08":[24,45,88,71,96,53,42,36,11,5,0,62,65,0,88,72,91,43,16,7,19,67,74,103,141,92,65,38,13,5],"P3-B01":[3,3,7,10,10,9,3,2,1,0,7,10,12,17,13,12,6,7,2,0,4,9,0,18,13,13,10,3,1,0],"P1-A05":[9,32,41,0,49,27,24,15,5,1,22,35,69,46,53,96,42,18,15,4,18,33,64,67,57,68,25,16,11,2],"P1-A15":[7,12,14,10,39,27,15,9,3,1,13,22,28,51,52,16,20,12,5,1,6,22,36,47,39,34,16,14,3,1],"P2-B03":[6,8,14,24,16,16,11,2,2,1,0,12,27,33,24,21,14,8,3,1,8,18,18,25,28,21,12,4,3,1],"P3-C04":[1,3,5,9,0,3,2,2,0,0,2,6,7,9,6,9,5,4,1,0,2,5,8,8,8,7,5,2,1,0],"P3-B08":[1,7,7,11,11,0,3,2,1,0,4,0,15,15,22,15,12,4,1,1,3,8,8,11,16,14,8,3,1,0],"P2-B14":[2,6,8,9,11,8,6,2,2,0,5,12,21,12,29,20,11,6,2,0,6,9,19,23,15,10,6,5,1,0],"P3-C05":[2,4,6,9,0,6,3,2,0,0,4,10,12,11,9,8,6,0,1,0,4,5,6,8,3,7,6,3,0,0],"P1-B07":[9,24,30,49,42,25,20,11,0,1,19,38,46,41,66,56,28,21,6,1,17,0,38,23,30,41,27,14,6,2],"P1-A11":[13,18,21,45,31,28,20,0,1,1,14,38,54,49,33,41,29,16,7,3,20,22,34,52,78,27,0,7,5,2],"P3-C08":[3,5,7,7,7,8,2,1,1,0,2,5,9,8,12,16,4,1,1,0,3,5,7,5,11,7,4,3,2,0],"P3-A04":[2,0,10,7,11,9,6,4,0,0,6,7,19,17,21,15,0,7,3,1,5,9,9,14,14,7,9,5,2,0],"P1-B15":[7,6,11,24,23,14,10,4,2,0,12,15,24,35,25,17,13,12,4,1,0,13,20,14,25,15,12,6,3,1],"P1-A07":[26,48,24,66,44,87,43,28,11,3,33,70,136,47,156,106,61,42,18,7,0,48,61,68,69,79,59,34,15,7],"P2-B11":[3,8,7,12,16,11,6,4,1,0,4,8,13,28,20,13,12,6,2,0,4,7,16,14,14,14,6,5,2,0],"P1-B09":[13,21,70,46,46,43,28,12,6,2,13,50,46,84,79,88,56,36,9,3,22,36,56,84,71,62,27,19,11,3],"P3-A14":[3,4,8,6,7,5,3,1,1,0,5,5,12,18,13,14,0,3,2,0,2,4,3,7,14,7,7,3,2,0],"P3-A09":[2,5,6,5,8,7,5,2,1,0,5,7,12,11,10,10,7,5,1,0,4,6,13,7,17,8,5,4,2,0],"P2-C01":[1,3,5,7,7,6,5,2,1,0,2,9,14,16,13,9,9,4,1,0,2,4,10,9,10,5,5,4,0,0],"P1-B05":[0,11,21,17,44,19,21,9,5,2,12,26,22,36,0,27,17,16,5,3,12,24,36,47,22,51,29,14,4,2],"P1-A03":[12,26,39,37,48,30,26,10,5,3,21,48,53,36,73,73,17,27,9,2,19,35,40,68,77,48,39,18,6,2],"P1-C10":[3,5,12,16,17,12,6,2,1,0,7,14,19,21,24,9,13,4,3,1,4,11,13,23,14,17,13,5,3,1],"P1-B10":[10,35,46,21,38,44,21,12,4,2,17,42,79,114,93,72,47,29,13,3,18,43,39,67,57,51,39,24,10,2],"P3-B09":[3,11,10,20,13,13,11,6,1,0,8,19,22,17,29,22,7,7,4,1,6,14,14,13,22,10,9,10,2,0],"P3-C09":[3,5,6,13,0,8,4,2,0,0,4,10,0,14,15,13,7,4,1,0,4,7,9,13,15,13,7,4,2,0],"P3-B05":[3,7,9,7,11,7,7,2,1,0,2,9,17,13,20,12,6,5,2,0,2,9,7,10,13,9,8,3,0,0],"P1-B11":[12,17,36,36,36,30,20,12,3,0,26,31,34,44,47,37,35,13,8,2,10,13,15,40,63,57,25,11,6,2],"P3-A13":[2,4,5,10,7,5,4,2,1,0,0,0,9,10,15,13,6,5,1,0,0,5,8,10,6,9,9,4,1,0],"P2-C04":[4,7,4,12,0,3,6,3,1,0,5,15,12,13,18,13,8,6,2,1,2,9,16,14,15,8,9,5,1,0],"P3-B14":[3,6,12,8,8,12,8,0,1,0,6,9,14,17,16,17,9,4,2,0,4,10,7,10,17,9,6,4,2,0],"P1-A10":[21,30,0,61,31,62,26,17,5,0,26,50,85,53,81,22,29,25,10,4,30,39,58,69,114,44,44,35,10,3],"P2-B02":[4,4,20,20,21,18,6,4,2,1,9,13,27,35,26,15,18,13,5,1,5,10,18,31,16,23,12,9,2,1],"P2-C07":[5,5,10,16,12,9,9,2,1,0,6,12,13,14,13,18,9,8,2,1,5,6,14,16,12,16,11,4,1,0],"P3-A10":[2,3,5,8,6,5,5,1,0,0,4,6,8,19,9,13,8,1,0,0,3,9,9,11,7,9,5,3,2,0],"P1-B12":[5,6,11,16,16,7,9,0,1,0,6,7,17,22,17,18,16,3,2,1,5,12,21,11,17,5,7,4,1,0],"P3-B03":[2,4,10,10,9,11,4,3,1,0,0,7,13,18,9,11,12,4,0,1,4,7,7,15,9,6,6,4,1,0],"P3-A11":[4,8,10,11,9,11,4,3,1,0,2,12,9,32,24,13,13,5,3,1,7,12,11,21,25,17,6,6,1,0],"P3-A12":[2,4,8,8,4,7,4,1,1,0,3,7,10,12,0,7,8,1,1,0,3,7,7,6,7,10,4,2,1,0],"P2-C06":[5,11,0,17,10,10,4,4,2,0,3,12,21,32,34,20,12,11,3,1,7,12,23,21,18,12,9,9,3,1],"P1-A13":[14,41,62,53,55,51,25,16,7,1,18,48,80,125,83,46,50,27,11,3,28,35,50,43,43,50,41,23,5,3],"P1-C11":[2,4,10,9,11,5,3,2,1,0,7,7,8,15,19,17,8,5,1,0,3,5,4,10,16,9,6,3,1,0],"P1-B13":[5,14,20,0,12,17,7,7,2,1,5,19,30,36,54,32,0,11,7,2,13,17,33,23,25,26,17,10,4,1],"P1-C08":[3,8,11,17,14,15,7,4,1,1,8,11,14,31,16,20,7,6,2,0,4,14,13,18,9,22,9,4,3,1],"P1-C15":[3,7,6,11,12,7,5,3,1,0,5,13,16,26,19,17,11,4,2,0,4,7,13,17,18,16,6,6,2,0],"P2-B06":[6,12,16,14,19,14,13,4,1,1,9,22,27,42,0,30,18,15,5,1,6,14,23,32,35,16,14,7,3,1],"P1-C14":[5,5,10,10,14,7,6,2,1,0,5,11,11,22,12,12,11,4,0,1,6,7,14,17,12,10,10,3,3,1],"P2-C13":[3,6,10,17,15,0,9,4,2,0,7,11,15,25,22,27,17,9,3,0,4,10,25,11,29,13,10,5,2,1],"P3-C14":[2,2,7,9,4,0,4,0,1,0,3,5,8,14,13,7,4,3,1,0,2,7,6,11,9,9,5,1,0,0],"P2-C10":[6,13,15,9,15,12,6,5,1,0,6,19,21,35,35,35,20,4,3,2,6,12,18,19,27,25,9,7,4,1],"P1-B14":[20,30,42,69,46,41,22,17,5,2,24,34,89,99,100,88,41,32,11,3,34,19,50,68,76,41,30,24,9,3],"P1-C06":[4,2,7,8,13,8,7,4,1,0,4,11,15,21,18,17,11,8,3,0,5,6,9,19,21,13,9,5,1,0],"P3-C12":[2,4,4,6,8,3,5,2,1,0,3,9,9,15,13,4,7,2,0,0,1,6,8,10,8,8,4,2,0,0],"P3-C13":[2,4,6,6,5,3,3,2,1,0,2,7,13,11,18,7,3,2,1,0,3,7,9,9,9,5,6,4,1,0],"P1-A01":[3,10,17,26,23,20,14,12,3,1,15,15,34,38,29,28,15,16,5,0,11,11,24,33,35,35,10,9,3,1],"P3-C01":[2,4,5,9,5,7,4,2,0,0,5,9,7,10,9,12,10,4,2,0,3,7,10,13,9,3,4,3,1,0],"P3-C02":[2,7,8,7,7,8,6,2,1,0,4,4,8,18,0,13,7,3,2,0,3,3,9,15,11,12,5,4,1,0],"P2-C14":[1,7,5,10,11,7,2,3,1,0,5,10,13,25,8,15,10,5,2,0,3,7,11,15,6,11,5,5,1,0],"P2-B07":[4,6,9,15,10,9,6,4,1,1,4,16,26,21,13,20,10,6,3,1,7,12,8,19,20,17,8,6,2,0],"P2-C03":[3,7,0,14,12,7,3,3,1,0,5,8,16,17,17,19,14,7,2,0,0,8,16,16,0,10,9,4,1,0],"P1-C03":[9,10,10,19,6,14,11,4,3,0,13,12,18,27,31,27,19,11,3,1,7,11,26,25,25,22,10,4,0,0],"P1-A09":[41,50,85,75,93,77,52,23,15,6,57,106,167,169,177,93,85,29,15,9,22,79,85,132,122,149,52,46,21,9],"P3-B11":[1,4,4,9,7,8,5,1,0,0,3,4,13,18,8,0,6,3,2,0,3,6,10,10,10,9,4,2,1,0],"P1-C04":[8,13,17,29,22,14,13,5,0,1,12,15,33,33,27,26,21,9,3,1,8,17,27,31,50,34,14,9,4,0],"P3-C10":[0,5,8,12,5,5,6,2,1,0,4,6,5,8,12,8,5,2,2,0,2,5,9,15,9,8,10,3,1,0],"P3-C15":[3,3,7,5,12,6,3,3,1,0,6,9,13,16,19,11,6,3,2,0,4,9,12,7,11,8,6,4,2,0],"P3-A05":[2,3,8,7,6,9,2,2,1,0,5,6,11,16,18,15,7,0,2,0,2,5,8,11,8,7,4,4,1,0],"P3-C11":[2,5,10,11,9,8,5,2,1,0,6,0,10,21,21,14,0,2,2,0,4,7,8,18,16,9,4,3,1,0],"P3-A03":[3,2,6,6,9,6,4,2,0,0,3,3,14,13,18,15,9,3,2,0,1,6,10,12,9,13,5,3,1,0],"P1-A14":[9,17,45,33,39,32,32,13,6,1,19,35,29,42,68,78,38,23,12,3,17,48,27,62,49,62,27,15,7,2],"P2-A07":[7,20,14,33,40,31,17,6,5,1,12,34,30,34,40,40,22,19,5,2,8,19,39,29,35,39,15,15,4,1],"P3-A01":[3,7,7,11,15,11,9,2,1,1,8,11,10,16,14,0,13,6,3,1,5,7,0,23,13,18,15,6,2,1],"P2-B12":[7,11,15,13,18,11,10,4,2,0,10,14,25,33,38,31,13,9,5,1,5,12,19,32,20,20,11,10,4,0]},"quarantena":{"stand":"P1-A02","data":"2025-12-19","ora":"08:00","n":912},"esempi":[{"code":"P1-A01","pad":"P1","mq":36,"pos":"linea"},{"code":"P1-A07","pad":"P1","mq":144,"pos":"angolo"},{"code":"P2-A03","pad":"P2","mq":96,"pos":"penisola"},{"code":"P2-A01","pad":"P2","mq":120,"pos":"linea"},{"code":"P3-A05","pad":"P3","mq":12,"pos":"angolo"}],"totIng":[16356,21672,17470]};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const it = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.round(m % 60)).padStart(2, '0');
+const PAD = [
+  { k: 'P1', nome: 'Console & PC', c: 'var(--p1)', cap: 15000 },
+  { k: 'P2', nome: 'Esports & Community', c: 'var(--p2)', cap: 4500 },
+  { k: 'P3', nome: 'Indie, Retro & Cosplay', c: 'var(--p3)', cap: 2300 },
+];
+
+/* ---------- squadra e foto ---------- */
+const PERSONE = [
+  { nome: 'Firas Yousfi', team: 'bid', ruolo: 'BID 3 · API e web', carica: 'Team lead', foto: 'Firas Yousfi.jpeg', sint: 'API, cruscotto staff, portale espositori e pagina di scansione.' },
+  { nome: 'Vincenzo Angellotti', team: 'bid', ruolo: 'BID 1 · Data engineer', foto: 'Vincenzo Angellotti.jpg', sint: 'Caricamento dei dati, regole di qualità e simulatore.' },
+  { nome: 'Alessio Bonina', team: 'bid', ruolo: 'BID 2 · Database e KPI', foto: 'Alessio Bonina.jpg', sint: 'Schema PostgreSQL e viste dei KPI.' },
+  { nome: 'Andrea Asselle', team: 'bad', ruolo: 'BAD 1 · Power Apps', carica: 'Vice team lead', foto: 'Andrea Asselle.jpg', sint: 'Back-office: preventivi, contratti, acconti e rinnovi.' },
+  { nome: 'Andrea Comin', team: 'bad', ruolo: 'BAD 2 · Integrazione', foto: 'Andrea Comin.jpeg', sint: 'Ambiente, connector e dati commerciali.' },
+  { nome: 'Albert Spinu Buche', team: 'bad', ruolo: 'BAD 3 · Power BI', foto: 'Albert Spinu Buche.jpeg', sint: 'Report per la direzione.' },
+  { nome: 'Babacar Sy', team: 'bad', ruolo: 'BAD 4 · Power Automate', foto: 'Babacar Sy.jpeg', sint: 'Flussi: approvazioni, solleciti, rinnovo e allerta.' },
+];
+(function squadra() {
+  PERSONE.forEach((p) => {
+    const ini = p.nome.split(' ').map(w => w[0]).slice(0, 2).join('');
+    const el = document.createElement('article');
+    el.className = 'persona ' + p.team;
+    el.innerHTML = `<div class="foto"><span>${ini}</span></div>
+      <div class="pb"><h3>${p.nome}</h3><div class="ruolo">${p.ruolo}</div>
+      ${p.carica ? `<div class="chips"><span class="chip c-ok">${p.carica}</span></div>` : ''}
+      <p class="sint">${p.sint}</p></div>`;
+    $('#team-' + p.team).appendChild(el);
+    const box = $('.foto', el);
+    // Prima il file indicato, poi lo stesso nome con le altre estensioni: se la foto cambia formato, si ricollega da sola.
+    const base = p.foto.replace(/\.[^.]+$/, '');
+    const cand = [p.foto, ...['jpeg', 'jpg', 'png', 'webp'].map(e => `${base}.${e}`)].filter((c, j, a) => a.indexOf(c) === j).map(c => encodeURI('TEAM/' + c));
+    let k = 0; const img = new Image(); img.alt = 'Foto di ' + p.nome;
+    img.onload = () => { box.innerHTML = ''; box.appendChild(img); };
+    img.onerror = () => { k++; if (k < cand.length) img.src = cand[k]; };
+    img.src = cand[0];
+  });
+})();
+
+/* ---------- simulazione ---------- */
+const NOMI_G = ['Venerdì 19 dicembre 2025', 'Sabato 20 dicembre 2025', 'Domenica 21 dicembre 2025'];
+const S = { g: 0, i: 0, W: 240, vel: 700, timer: null, sel: null };
+const pre = D.ingressi.map(g => Object.fromEntries(PAD.map(p => { const a = [0]; g[p.k].forEach(v => a.push(a[a.length - 1] + v)); return [p.k, a]; })));
+const presenti = (g, k, i, W) => { const w = Math.round(W / D.slot); return pre[g][k][i + 1] - pre[g][k][Math.max(0, i + 1 - w)]; };
+const cumul = (g, k, i) => pre[g][k][i + 1];
+const standInfo = Object.fromEntries(D.stand.map(s => [s[0], s]));
+const ore = (g, c) => (D.scans[c] ? D.scans[c].slice(g * 10, g * 10 + 10) : null);
+const classeNome = { L: 'Da 64 m²', M: '16-48 m²', S: 'Fino a 12 m²' };
+
+(function inizio() {
+  $('#day').innerHTML = NOMI_G.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+  $('#pDay').innerHTML = '<option value="-1">Tutti e tre i giorni</option>' + NOMI_G.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+  $('#pads').innerHTML = PAD.map(p => `<div class="pad" style="--pc:${p.c}" id="pad-${p.k}"><div class="pad-top"><b>${p.k} · ${p.nome}</b><span class="pill s0" data-r="stato">regolare</span></div>
+    <div class="big num" data-r="pres">0 <small>presenti stimati</small></div><div class="bar"><i data-r="barra" style="width:0%"></i></div>
+    <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><polyline data-r="tot" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/><polyline data-r="ora" fill="none" stroke="${p.c}" stroke-width="2"/></svg>
+    <div class="note" data-r="sub"></div></div>`).join('');
+  $('#map').innerHTML = PAD.map(p => `<div class="mpad" style="--pc:${p.c}"><div class="mpad-h"><b>${p.k}</b><span>${p.nome}</span></div><div class="row" id="row-${p.k}"></div></div>`).join('');
+  PAD.forEach(p => {
+    const row = $('#row-' + p.k);
+    D.stand.filter(s => s[1] === p.k).forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cell'; b.dataset.c = s[0]; b.title = s[0]; b.setAttribute('aria-label', 'Stand ' + s[0]);
+      b.addEventListener('click', () => { S.sel = s[0]; aggiorna(); });
+      row.appendChild(b);
+    });
+  });
+  $$('#speed button').forEach(b => b.addEventListener('click', () => { $$('#speed button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); S.vel = +b.dataset.v; if (S.timer) { ferma(); parti(); } }));
+  $('#day').addEventListener('change', e => { S.g = +e.target.value; S.i = 0; $('#time').value = 0; aggiorna(); });
+  $('#perm').addEventListener('change', e => { S.W = +e.target.value; aggiorna(); });
+  $('#time').addEventListener('input', e => { S.i = +e.target.value; aggiorna(); });
+  $('#play').addEventListener('click', () => (S.timer ? ferma() : parti()));
+  aggiorna();
+})();
+function parti() {
+  if (S.i >= D.n - 1) { S.i = 0; }
+  $('#play').textContent = 'Pausa';
+  S.timer = setInterval(() => { if (S.i >= D.n - 1) { ferma(); return; } S.i++; $('#time').value = S.i; aggiorna(); }, S.vel);
+}
+function ferma() { clearInterval(S.timer); S.timer = null; $('#play').textContent = 'Avvia'; }
+
+function serie(g, k, fino) { const a = []; for (let i = 0; i <= fino; i++) a.push(presenti(g, k, i, S.W)); return a; }
+function aggiorna() {
+  const { g, i, W } = S, ora = D.start + i * D.slot, h = Math.floor(i * D.slot / 60);
+  $('#clock').textContent = hhmm(ora);
+  $('#hourLbl').textContent = hhmm(D.start + h * 60) + '-' + hhmm(D.start + h * 60 + 59);
+  // riepilogo
+  let ing = 0, pres = 0, picco = 0, piccoI = 0;
+  PAD.forEach(p => { ing += cumul(g, p.k, i); pres += presenti(g, p.k, i, W); });
+  for (let j = 0; j <= i; j++) { let t = 0; PAD.forEach(p => (t += presenti(g, p.k, j, W))); if (t > picco) { picco = t; piccoI = j; } }
+  const ko = D.ko[g].slice(0, i + 1).reduce((a, b) => a + b, 0);
+  let vis = 0, attivi = 0;
+  D.stand.forEach(s => { const o = ore(g, s[0]); if (o) { vis += o[h]; if (o[h] > 0) attivi++; } });
+  $('#tiles').innerHTML = [[it(ing), 'persone entrate'], [it(pres), 'presenti stimati'], [it(picco), 'picco finora' + (picco ? ' · ' + hhmm(D.start + piccoI * D.slot) : '')], [it(ko), 'letture rifiutate'], [it(vis), 'visite agli stand nell\'ora'], [it(attivi), 'stand con visite nell\'ora']]
+    .map(t => `<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+  // padiglioni
+  PAD.forEach(p => {
+    const el = $('#pad-' + p.k), pr = presenti(g, p.k, i, W), r = pr / p.cap;
+    const st = r >= .9 ? ['s2', 'soglia superata'] : r >= .7 ? ['s1', 'affollato'] : ['s0', 'regolare'];
+    const pill = $('[data-r=stato]', el); pill.className = 'pill ' + st[0]; pill.textContent = st[1];
+    $('[data-r=pres]', el).innerHTML = `${it(pr)} <small>presenti stimati</small>`;
+    $('[data-r=barra]', el).style.width = Math.min(100, r * 100) + '%';
+    $('[data-r=sub]', el).textContent = `${it(cumul(g, p.k, i))} ingressi finora · capienza d'esempio ${it(p.cap)}`;
+    const tutta = serie(g, p.k, D.n - 1), mx = Math.max(...tutta, 1), part = tutta.slice(0, i + 1);
+    const pts = (a) => a.map((v, j) => `${(j / (D.n - 1) * 300).toFixed(1)},${(66 - v / mx * 62).toFixed(1)}`).join(' ');
+    $('[data-r=tot]', el).setAttribute('points', pts(tutta)); $('[data-r=ora]', el).setAttribute('points', pts(part));
+  });
+  // mappa
+  $$('#map .cell').forEach(c => {
+    const s = standInfo[c.dataset.c], o = ore(g, s[0]);
+    c.className = 'cell';
+    if (!s[4]) c.classList.add('unsold'); else if (!s[5]) c.classList.add('nodata');
+    else { const v = o[h]; if (v >= 60) c.classList.add('h4'); else if (v >= 25) c.classList.add('h3'); else if (v >= 10) c.classList.add('h2'); else if (v >= 1) c.classList.add('h1'); }
+    if (S.sel === s[0]) c.classList.add('sel');
+  });
+  if (S.sel) {
+    const s = standInfo[S.sel], o = ore(g, S.sel);
+    $('#info').innerHTML = !s[4] ? `<b>${s[0]}</b> · ${s[2]} m² · ${s[3]}. Invenduto nel 2025.` : !o ? `<b>${s[0]}</b> · ${s[2]} m² · ${s[3]}. Venduto, ma nel 2025 non ha scansioni: «nessun dato», non zero.`
+      : `<b>${s[0]}</b> · ${s[2]} m² · ${s[3]} · classe ${s[6]}. Alle ${hhmm(D.start + h * 60)}: <b>${o[h]}</b> visite. Fino a ora nella giornata: <b>${o.slice(0, h + 1).reduce((a, b) => a + b, 0)}</b>.`;
+  }
+  // classifica per classe
+  const frac = ((i * D.slot) % 60) / 60;
+  $('#cls').innerHTML = ['L', 'M', 'S'].map(c => {
+    const lista = D.stand.filter(s => s[6] === c && s[5]).map(s => { const o = ore(g, s[0]); return { s: s[0], n: o.slice(0, h).reduce((a, b) => a + b, 0) + o[h] * frac }; }).sort((a, b) => b.n - a.n).slice(0, 3);
+    const mx = Math.max(lista[0] ? lista[0].n : 1, 1);
+    return `<div class="cls-g"><h4><span>Classe ${c}</span><span class="note">${classeNome[c]}</span></h4>${lista.map((x, j) => `<div class="rk"><b>${j + 1}º</b><span class="mono">${x.s}</span><div class="bar"><i style="width:${x.n / mx * 100}%"></i></div><span class="num">${it(x.n)}</span></div>`).join('')}</div>`;
+  }).join('');
+  // eventi
+  const ev = [];
+  if (g === 0 && D.quarantena) ev.push({ t: 0, cls: 'warn', h: '08:00', txt: `<b>Quarantena.</b> ${D.quarantena.n} scansioni su ${D.quarantena.stand} prima dell'apertura, 10 volte sopra il resto. Il dato originale non cambia.` });
+  const statoPrec = {};
+  for (let j = 0; j <= i; j++) {
+    const hh = hhmm(D.start + j * D.slot);
+    if ((j + 1) % 3 === 0) { const a = PAD.map(p => { let t = 0; for (let q = j - 2; q <= j; q++) t += D.ingressi[g][p.k][q]; return t; }); if (a.some(x => x > 0)) ev.push({ t: j, cls: '', h: hh, txt: `<b>Ingressi.</b> P1 +${it(a[0])}, P2 +${it(a[1])}, P3 +${it(a[2])} persone negli ultimi 15 minuti.` }); }
+    const kk = D.ko[g][j]; if (kk > 0 && j % 3 === 2) ev.push({ t: j, cls: 'warn', h: hh, txt: `<b>Regola.</b> ${it(D.ko[g].slice(j - 2, j + 1).reduce((a, b) => a + b, 0))} letture rifiutate: non sono ingressi, restano nel grezzo.` });
+    PAD.forEach(p => { const r = presenti(g, p.k, j, W) / p.cap; const s = r >= .9 ? 2 : r >= .7 ? 1 : 0; if (s === 2 && statoPrec[p.k] !== 2) ev.push({ t: j, cls: 'alert', h: hh, txt: `<b>Power Automate.</b> Avviso di soglia per ${p.k}: ${it(presenti(g, p.k, j, W))} presenti stimati (capienza d'esempio).` }); statoPrec[p.k] = s; });
+    if ((j * D.slot) % 60 === 0 && j > 0) { const hi = Math.floor(j * D.slot / 60) - 1; let v = 0; D.stand.forEach(s => { const o = ore(g, s[0]); if (o) v += o[hi]; }); ev.push({ t: j, cls: '', h: hh, txt: `<b>Stand.</b> ${it(v)} visite registrate nell'ora ${hhmm(D.start + hi * 60)}.` }); }
+  }
+  ev.sort((a, b) => b.t - a.t || 0);
+  $('#feed').innerHTML = ev.slice(0, 40).map(e => `<li class="${e.cls}"><time>${e.h}</time><span>${e.txt}</span></li>`).join('') || '<li><time></time><span>Premi Avvia: gli eventi compaiono qui.</span></li>';
+}
+
+/* ---------- schermate a schede ---------- */
+$$('.tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  $$('.tabp').forEach(p => (p.hidden = p.id !== b.getAttribute('aria-controls')));
+}));
+
+/* ---------- back-office: preventivo ---------- */
+(function preventivo() {
+  const prezzo = { P1: 190, P2: 170, P3: 125 }, magg = { linea: 0, angolo: .10, penisola: .15, isola: .25 };
+  const sel = $('#qStand');
+  sel.innerHTML = D.esempi.map(e => `<option value="${e.code}">${e.code} · ${e.mq} m² · ${e.pos}</option>`).join('');
+  let inviato = false;
+  const eur = (n) => (n < 0 ? '−' : '') + it(Math.abs(n)) + ' €';
+  function calcola() {
+    const e = D.esempi.find(x => x.code === sel.value);
+    const area = e.mq * prezzo[e.pad], mg = area * magg[e.pos];
+    const righe = [[`Area ${e.pad}: ${e.mq} m² × ${prezzo[e.pad]} €`, area]];
+    if (mg) righe.push([`Maggiorazione ${e.pos}: ${Math.round(magg[e.pos] * 100)}% sull'area`, mg]);
+    if (+$('#qEl').value) righe.push([`Allaccio elettrico ${$('#qEl').value === '250' ? '3' : '6'} kW`, +$('#qEl').value]);
+    if ($('#qFibra').checked) righe.push(['Fibra dedicata', 600]);
+    if ($('#qArr').checked) righe.push([`Arredo base: ${e.mq} m² × 25 €`, e.mq * 25]);
+    if ($('#qPass').checked) righe.push(['2 pass aggiuntivi', 40]);
+    if ($('#qPark').checked) righe.push(['Parcheggio carico e scarico', 60]);
+    const lordo = righe.reduce((s, r) => s + r[1], 0), pc = +$('#qSconto').value, sc = lordo * pc / 100, net = lordo - sc;
+    const serve = pc > 5;
+    $('#qOut').innerHTML = `<h3>Preventivo per ${e.code}</h3>
+      <div class="tbl"><table><thead><tr><th>Voce</th><th>Importo</th></tr></thead><tbody>
+      ${righe.map(r => `<tr><td>${r[0]}</td><td>${eur(r[1])}</td></tr>`).join('')}
+      <tr><td>Totale a listino</td><td>${eur(lordo)}</td></tr>
+      ${pc ? `<tr><td>Sconto ${pc}%</td><td>−${eur(sc)}</td></tr>` : ''}
+      <tr class="tot"><td>Imponibile</td><td>${eur(net)}</td></tr>
+      <tr><td>Acconto 30% <span class="chip c-wait">alla firma o dopo 15 giorni: in attesa</span></td><td>${eur(net * .3)}</td></tr>
+      <tr><td>Saldo entro il 18 novembre 2026 (30 giorni prima dell'apertura)</td><td>${eur(net * .7)}</td></tr>
+      </tbody></table></div>
+      ${serve ? `<div class="banner wait"><span><b>Sconto oltre il 5%: serve un'approvazione.</b> Un solo passaggio, un solo approvatore. <span class="chip c-prop">Proposta</span></span>${inviato ? '<span class="chip c-wait">In attesa dell\'approvatore</span>' : '<button class="btn" id="qInv" type="button">Invia all\'approvatore</button>'}</div>`
+        : `<div class="banner ok"><span><b>Nessuna approvazione.</b> Fino al 5% decide chi vende e il sistema registra chi.</span><span class="chip c-prop">Proposta</span></div>`}
+      <p class="note">Venditore: utente commerciale (campo registrato nel contratto). Il preventivo parte in una sola chiamata all'API: testata e righe in una transazione.</p>`;
+    const inv = $('#qInv'); if (inv) inv.addEventListener('click', () => { inviato = true; calcola(); });
+  }
+  ['change'].forEach(ev => $$('#p-bo select, #p-bo input').forEach(el => el.addEventListener(ev, () => { inviato = false; calcola(); })));
+  calcola();
+})();
+
+/* ---------- portale espositore ---------- */
+(function portale() {
+  const c = 'P1-A12', tutte = D.scans[c];
+  const rank = (() => { const l = D.stand.filter(s => s[6] === 'M' && s[5]).map(s => [s[0], D.scans[s[0]].reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]); return l.findIndex(x => x[0] === c) + 1; })();
+  function disegna() {
+    const g = +$('#pDay').value;
+    const v = g < 0 ? Array.from({ length: 10 }, (_, h) => tutte[h] + tutte[10 + h] + tutte[20 + h]) : tutte.slice(g * 10, g * 10 + 10);
+    const tot = v.reduce((a, b) => a + b, 0), mx = Math.max(...v, 1), best = v.indexOf(Math.max(...v));
+    $('#pKp').innerHTML = `<div><b>${it(tot)}</b><span>visite ${g < 0 ? 'nei tre giorni' : 'nella giornata'}</span></div><div><b>${hhmm(D.start + best * 60)}</b><span>ora più frequentata</span></div><div><b>${it(v[best])}</b><span>visite in quell'ora</span></div><div><b>${rank}º</b><span>nella classe M (proposta)</span></div>`;
+    $('#pBars').innerHTML = v.map(x => `<div><em>${x}</em><i style="height:${x / mx * 100}%"></i></div>`).join('');
+    $('#pHx').innerHTML = v.map((_, h) => `<span>${9 + h}</span>`).join('');
+  }
+  $('#pDay').addEventListener('change', disegna); disegna();
+})();
+
+/* ---------- app: QR d'esempio e mappa schematica ---------- */
+(function app() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let q = '';
+  const finder = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    let on;
+    if (finder(x, y)) { const lx = x % 14 > 6 ? x - 14 : x, ly = y > 13 ? y - 14 : y; on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4); }
+    else on = rnd() > .5;
+    if (on) q += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  $('#qr').innerHTML = `<g fill="currentColor">${q}</g>`;
+  const m = $('#mini'); let h = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) h += `<i class="${r < 2 ? 'a' : r < 4 ? 'b' : 'c'}${r === 1 && c === 4 ? ' u' : ''}"></i>`;
+  m.innerHTML = h.replace(/class="a u"/, 'class="u"');
+})();
+
+/* ---------- dati: riconciliazione e coda anomalie ---------- */
+(function dati() {
+  const f = [['Persone con biglietto', 51259], ['Persone entrate almeno una volta', 49441], ['Presenze giornaliere', 55498], ['Dichiarato nel brief', 54600]];
+  $('#rico').innerHTML = f.map((r, i) => `<div class="rline"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / 60000 * 100}%;${i === 3 ? 'background:var(--accent)' : ''}"></i></div><b class="num">${it(r[1])}</b></div>`).join('');
+  const righe = [
+    ['Visite stand', 'P1-A02 · 19/12 08:00 · 912', 'Prima dell\'apertura e 10 volte sopra il resto', 'Escludere', 'Escludi'],
+    ['Contratti', 'C2025-0093 · acconto', 'Senza data, ma il saldo è pagato', 'Chiedere la data', 'Segna da chiedere'],
+    ['Contratti 2024', 'C2024-0028 · «Idra Entertainments.»', 'Non si aggancia per nome. Candidato ESP011', 'Verificare a campione', 'Conferma aggancio'],
+    ['Tornelli', '35 codici assenti in biglietteria', 'Sono tutti letture rifiutate', 'Tenere nel grezzo', 'Segna come tentativi'],
+    ['Biglietteria', '1.719 biglietti senza fascia d\'età', 'Età non disponibile', 'Trattare come minore', 'Applica la regola'],
+  ];
+  $('#dq').innerHTML = righe.map((r, i) => `<tr id="dq${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><button class="btn sec" type="button" data-i="${i}">${r[4]}</button></td></tr>`).join('');
+  $$('#dq button').forEach(b => b.addEventListener('click', () => { const tr = $('#dq' + b.dataset.i); tr.classList.toggle('fatto'); b.textContent = tr.classList.contains('fatto') ? 'Annulla' : righe[b.dataset.i][4]; }));
+})();
+
+/* ---------- roadmap ---------- */
+(function roadmap() {
+  const d0 = new Date(2026, 9, 26), TOT = 55, giorni = (a) => Math.round((new Date(2026, a[0] - 1, a[1]) - d0) / 864e5);
+  const pct = (x) => (x / TOT * 100).toFixed(2) + '%';
+  $('#gweeks').innerHTML = ['26 ott', '2 nov', '9 nov', '16 nov', '23 nov', '30 nov', '7 dic', '14 dic'].map(w => `<span>${w}</span>`).join('');
+  const mk = [[[10, 28], 'Oggi', 0, ''], [[10, 30], 'SAL 1', 1, ''], [[11, 13], 'SAL 2', 0, ''], [[11, 15], 'Stop ambienti', 1, 'red'], [[11, 20], 'Stato scritto', 0, ''], [[11, 27], 'Stato e funzioni congelate', 1, ''], [[12, 4], 'Finale', 0, ''], [[12, 15], 'Sospensione ambienti', 1, 'red'], [[12, 18], 'Edizione 2026', 0, '']];
+  $('#gmile').innerHTML = mk.map(m => { const fine = (giorni(m[0]) + .5) / TOT > .8; return `<div class="mk r${m[2]} ${m[3]}${fine ? ' fine' : ''}" style="left:${pct(giorni(m[0]) + .5)}"><b>${m[1]}</b>${m[0][1]}/${m[0][0]}</div>`; }).join('');
+  const M = [
+    ['M0 · Avvio', 't', [10, 28], [10, 30], 'bid', 'Firas Yousfi e Andrea Asselle', 'Repository creato con struttura e README, analisi in docs, mockup pronto.'],
+    ['M1 · Analisi e processo', 't', [10, 28], [10, 30], 'mix', 'Andrea Asselle, Babacar Sy, Albert Spinu Buche, Alessio Bonina', 'Processo di vendita descritto con le regole del listino; schede dei KPI; matrice ruolo per dato; elenco delle operazioni dell\'API; presentazione del SAL 1.'],
+    ['M2 · Modello dati e caricamento', 't', [11, 2], [11, 11], 'bid', 'Vincenzo Angellotti, Alessio Bonina e Andrea Comin', 'Schema PostgreSQL con il 2024-26; adattatori dei varchi e delle vendite; commerciale caricato con l\'aggancio del 2024; viste dei KPI.'],
+    ['M3 · Integrazione', 't', [11, 2], [11, 11], 'mix', 'Firas Yousfi e Andrea Comin', 'API finta pubblicata; specifica OpenAPI 2.0 pronta; il connector crea un preventivo; soluzione esportata in Git a ogni lavoro finito.'],
+    ['M4 · Back-office Power Apps', 't', [11, 2], [11, 25], 'bad', 'Andrea Asselle', 'Listino e planimetria (6/11); preventivo e contratto (12/11); acconti (20/11); prelazione, rinnovo e coda anomalie (25/11).'],
+    ['M5 · Flussi Power Automate', 't', [11, 9], [11, 27], 'bad', 'Babacar Sy', 'Approvazione sconti (13/11); scadenze e solleciti (20/11); rinnovo e allerta soglia (27/11).'],
+    ['M6 · Power BI', 't', [10, 28], [11, 27], 'bad', 'Albert Spinu Buche', 'Schede KPI (30/10); report 2024-25 (13/11); report completo con il 2026 (27/11).'],
+    ['M7 · Web', 't', [11, 2], [11, 27], 'bid', 'Firas Yousfi', 'API della fiera e simulatore (13/11); cruscotto staff (20/11); portale espositori e pagina di scansione (27/11).'],
+    ['M8 · Test e demo', 't', [11, 23], [12, 4], 'mix', 'Tutti e sette', 'Numeri uguali ovunque; prova con tutti e sette; README con la nota sulle licenze; demo del 4 dicembre.'],
+    ['M9 · Dopo la consegna', 't', [12, 7], [12, 15], 'bad', 'Andrea Comin', 'Soluzione portata in un ambiente che non venga sospeso: dipende dalla risposta del docente.'],
+  ];
+  $('#grows').innerHTML = M.map((m, i) => {
+    const a = giorni(m[2]), b = giorni(m[3]) + 1, corta = b - a < 14, tarda = b / TOT > .8;
+    const bar = `<button type="button" class="${m[4]}" data-i="${i}" aria-pressed="false" aria-label="${m[0]}" style="left:${pct(a)};width:${pct(b - a)}">${corta ? m[0].split(' · ')[0] : m[0]}</button>`;
+    const lab = corta ? `<span class="gl" style="${tarda ? `right:calc(100% - ${pct(a)} + 8px)` : `left:calc(${pct(b)} + 8px)`}">${m[0].split(' · ')[1]}</span>` : '';
+    return `<div class="gbar">${bar}${lab}</div>`;
+  }).join('') + `<div class="oggi" style="left:${pct(2.5)}" title="28 ottobre"></div>`;
+  const det = (i) => { const m = M[i]; $('#gdet').innerHTML = `<h3>${m[0]}</h3><p><b>Quando:</b> dal ${m[2][1]}/${m[2][0]} al ${m[3][1]}/${m[3][0]}. <b>Chi:</b> ${m[5]}.</p><p><b>Fatto quando:</b> ${m[6]}</p><p class="note">Proposta del team: le stime orarie le rifacciamo con le persone assegnate.</p>`; $$('.gbar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false')); };
+  $$('.gbar button').forEach(b => b.addEventListener('click', () => det(+b.dataset.i)));
+  det(1);
+})();
+
+/* ---------- domande ---------- */
+(function domande() {
+  const chip = (p) => `<span class="chip ${p === 'P0' ? 'c-no' : p === 'P1' ? 'c-wait' : 'c-ass'}">${p === 'P0' ? 'Bloccante' : p === 'P1' ? 'Alta' : p === 'P2' ? 'Media' : 'Bassa'}</span>`;
+  const cli = [
+    ['P0', 'Come contate visitatori e presenze?', 'Nel brief le presenze 2025 sono 54.600. Noi contiamo 51.259 persone con biglietto, 49.441 entrate almeno una volta, 55.498 presenze giornaliere.'],
+    ['P0', 'Esistono le uscite? Qual è la capienza di ogni padiglione?', 'Senza uscite le persone dentro sono una stima con permanenza media (proponiamo 4 ore). Chi riceve l\'avviso di soglia?'],
+    ['P1', 'Confermate l\'edizione del 18-20 dicembre 2026?', 'Il brief dice dicembre, la descrizione della commessa «fine novembre». Servono anche gli orari.'],
+    ['P1', 'Costo per contatto: costo = contratto dello stand, contatto = visita?', 'Il nostro proposto. Con i contatti con email del 2025 non confrontabile.'],
+    ['P1', 'Ricavo per m² senza sponsorizzazioni, saturazione in m²?', 'Le sponsorizzazioni non dipendono dai metri quadri.'],
+    ['P1', 'Rinnovo e prelazione: per il 2026 o il 2027?', 'La prelazione a listino scade il 31 marzo 2026. Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?'],
+    ['P1', 'Qual è la regola degli sconti? Chi approva sopra il 5%?', 'Nel 51% dei contratti 2025 c\'è uno sconto fino al 20%. Vale anche su extra e sponsor?'],
+    ['P1', 'Acconto alla firma o dopo 15 giorni? Registrate gli importi?', 'Il listino dice alla firma, i contratti firma più 15 giorni. Otto saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?'],
+    ['P1', 'Il biglietto 2026 ha un QR leggibile dal telefono? Il Family ne ha uno per persona?', 'Serve alla pagina di scansione e all\'app.'],
+    ['P1', 'Siete d\'accordo con le proposte?', 'QR e punti, premi e sorteggio, classifica con sconto, sconti per rinnovo e più stand, percentuale sugli stand migliori, app visitatore.'],
+    ['P2', 'Esiste una pianta grafica degli stand?', 'La planimetria ha solo codici e metri quadri.'],
+    ['P2', 'I contratti 2024 hanno una chiave verso l\'anagrafica?', 'Mancano id espositore e partita IVA in tutti gli 88.'],
+    ['P2', 'Perché 26 stand e 230 e 256 letture non hanno dati regolari?', 'E la riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore?'],
+    ['P3', 'Riferimenti e-mail per lo stato settimanale', 'Dal 16 novembre.'],
+  ];
+  const doc = [
+    ['P0', 'Conferma del collegamento tra Power Apps e database', 'Power Apps → custom connector → API Spring Boot → PostgreSQL.'],
+    ['P0', 'Il brief completo non esiste: possiamo definire noi endpoint e criteri?', 'Lo dichiariamo al SAL 1.'],
+    ['P1', 'La pagina di scansione la costruisce il BID, non il BAD', 'La descrizione della commessa la assegna al BAD.'],
+    ['P1', 'Dove deve vivere la soluzione dopo il 15 dicembre?', 'Gli ambienti Developer non gestiti vengono sospesi.'],
+    ['P1', 'Dove ospitiamo l\'API in HTTPS?', 'Deve essere raggiungibile da internet.'],
+    ['P1', 'OpenAPI 3 contro 2.0 per il custom connector', 'Convertiamo la specifica o la scriviamo a mano?'],
+    ['P1', 'Minori: soglia dei 14 o dei 18 anni?', 'Registrazione con data di nascita e consenso dei genitori: parere del docente di Copyright.'],
+    ['P2', 'Sorteggio finale: ci sono regole da rispettare?', 'Concorsi a premio e minori.'],
+    ['P2', 'Licenza per chi guarda i report Power BI', 'Pro oppure capacità Fabric.'],
+  ];
+  // numerate di seguito: 1, 2, 3...
+  const rend = (l) => l.map((q, i) => `<li><span class="id">${i + 1}</span><div><b>${q[1]}</b><span>${q[2].replace(/`([^`]+)`/g, '<code>$1</code>')}</span></div>${chip(q[0])}</li>`).join('');
+  $('#qCli').innerHTML = rend(cli);
+  $('#qDoc').innerHTML = rend(doc);
+})();
+
+/* ---------- navigazione: voce attiva ---------- */
+(function nav() {
+  const link = $$('nav.top a'), sez = link.map(a => $(a.getAttribute('href')));
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) link.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  sez.forEach(s => s && io.observe(s));
+})();
+</script>
+</body>
+</html>

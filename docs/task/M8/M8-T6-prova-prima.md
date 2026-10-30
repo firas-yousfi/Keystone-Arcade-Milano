@@ -1,0 +1,74 @@
+# M8 - T6 · Prova «prima»
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Asselle |
+| **Squadra** | BAD |
+| **Ore** | 4 |
+| **Entro** | mercoledì 2/12 |
+| **Ramo** | `m8-t6-prova-prima` |
+| **Dipende da** | M4 - T3, M4 - T4, M4 - T5, M5 - T1, M5 - T2, M5 - T3 |
+| **Sblocca** | M8 - T9, M8 - T10 |
+
+## Obiettivo
+
+Provare la fase «prima» da capo a fondo con più persone: preventivo, approvazione, contratto, acconto, sollecito e rinnovo.
+
+## Contesto
+
+- Fase «prima»: vendita di uno stand, dal preventivo al contratto, fino all'incasso e al rinnovo (commessa p. 2; brief p. 6). Questa prova usa i criteri di accettazione della fase.
+- Si provano insieme: l'app (M4), i flussi (M5) e il connector con l'API vera (M3). Servono almeno tre persone: chi vende, chi approva, chi osserva.
+- Caso di controllo: stand `P1-A07` (144 m², angolo) con arredo base, allaccio 6 kW e sconto 10%: totale a listino 34.116,00 €, imponibile 30.704,40 €. Lo sconto oltre il 5% passa dall'approvazione.
+- I contratti di prova entrano nel database di sviluppo. Non esiste un'operazione che li cancelli: prima della demo del 4/12 si ripristina il database dagli script (migrazioni e adattatori) o si usano stand di prova dichiarati. Chiedi a Firas come farlo prima di iniziare.
+- I flussi scrivono solo a indirizzi del team durante le prove.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Criteri della fase | `docs/lavoro-svolto/M1/criteri-di-accettazione.md` (M1 - T6), scenario «prima» |
+| App, flussi, connector | `docs/lavoro-svolto/M4/` (T2–T5), `docs/lavoro-svolto/M5/` (T1–T3), `docs/lavoro-svolto/M3/connettore-prove.md` |
+| Processo | `docs/lavoro-svolto/M1/processo-di-vendita.md` |
+
+## Cosa produrre
+
+- `docs/lavoro-svolto/M8/prova-prima.md`: tabella `Passo | Chi | Atteso | Ottenuto | Esito` per l'intero scenario, con i problemi trovati e la data della prova.
+
+## Passi
+
+1. Crea il ramo `m8-t6-prova-prima` da `origin/main` e spingilo.
+2. Chiedi a Firas come si ripuliscono i dati di prova e prepara persone e utenti (venditore, approvatore, osservatore).
+3. Scenario: crea il preventivo di controllo; chiedi l'approvazione; l'approvatore approva con un commento; firma il contratto; registra l'acconto; simula una scadenza e controlla il sollecito; crea il preventivo di rinnovo.
+4. Prova anche gli errori: lo stesso stand una seconda volta (409), sconto 25% (422), firma senza approvazione.
+5. Per ogni passo scrivi atteso e ottenuto. Per ogni problema apri una nota in fondo con chi lo deve risolvere.
+6. Scrivi `docs/lavoro-svolto/M8/prova-prima.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+7. Commit, push e pull request.
+
+## Fatto quando
+
+- Il preventivo di controllo dà imponibile 30.704,40 €.
+- Approvazione, firma, acconto, sollecito e rinnovo funzionano con persone diverse.
+- Gli errori 409 e 422 e la firma senza approvazione sono rifiutati.
+- Ogni problema trovato ha una nota con chi lo risolve.
+- Il file `docs/lavoro-svolto/M8/prova-prima.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** esegui lo scenario con almeno tre persone e compila la tabella. La task è finita quando tutti i passi dello scenario passano o hanno una nota.
+
+## Cosa NON fare
+
+- Non usare dati personali veri o indirizzi veri.
+- Non lasciare contratti di prova nei dati della demo.
+- Non correggere il codice dentro questa task: segnala il problema a chi lo deve risolvere.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m8-t6-prova-prima`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `La fase «prima» è provata da capo a fondo con più persone, dal preventivo al rinnovo`
+- **Pull request:** titolo `M8 - T6 Prova «prima»`. Nel testo scrivi i passi provati, i problemi trovati e chi li risolve.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T6** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).

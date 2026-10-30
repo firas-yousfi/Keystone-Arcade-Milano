@@ -1,0 +1,78 @@
+# M4 - T4 · Acconti e saldi
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Asselle |
+| **Squadra** | BAD |
+| **Ore** | 5 |
+| **Entro** | venerdì 20/11 |
+| **Ramo** | `m4-t4-acconti-e-saldi` |
+| **Dipende da** | M1 - T10, M3 - T10, M4 - T3 |
+| **Sblocca** | M5 - T2, M8 - T6 |
+
+## Obiettivo
+
+Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scadenze e i ritardi. Le date mancanti diventano anomalie, non righe perse.
+
+## Contesto
+
+- Acconto del 30% (`COND-ACCONTO`) e saldo 30 giorni prima dell'apertura. Nei dati la scadenza dell'acconto è sempre firma + 15 giorni, nel listino «alla firma»: C8, in attesa.
+- Nei dati ci sono solo le date, non gli importi: se il cliente vuole registrare gli importi la schermata li chiede, altrimenti solo le date (C8).
+- Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono (analisi §8.2). Il flusso dei solleciti è M5 - T2.
+- Anomalie già note nei dati storici (finiscono in quarantena in M2 - T9): acconto senza data con saldo pagato (8), saldo senza data con acconto pagato (8; sono i veri importi aperti), acconto pagato dopo il saldo (2).
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5): `registraPagamento` (e la lettura delle scadenze: se manca, vedi M1 - T5) |
+| Regole sui pagamenti | `docs/lavoro-svolto/M1/processo-di-vendita.md` (M1 - T1); `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §8.2 |
+| Contratti | `docs/lavoro-svolto/M4/contratto.md` (M4 - T3) |
+
+## Cosa produrre
+
+- La schermata «Pagamenti»: per contratto, scadenze, stato (da pagare, pagato, in ritardo), registrazione di un pagamento.
+- `docs/lavoro-svolto/M4/acconti-e-saldi.md`: come si registra un pagamento, cosa si considera in ritardo, come si trattano le date mancanti.
+
+## Passi
+
+1. Crea il ramo `m4-t4-acconti-e-saldi` da `origin/main` e spingilo.
+2. Schermata: per ogni contratto firmato, acconto e saldo con scadenza, data di pagamento (se pagato) e importo (se il cliente lo vuole: C8).
+3. Il pulsante «Registra pagamento» chiama l'API. Un pagamento senza data non si registra: l'app lo segnala come anomalia e non lo perde.
+4. Mostra lo stato «in ritardo» quando la scadenza è passata e non c'è la data di pagamento.
+5. Se per mostrare le scadenze serve leggere i pagamenti e l'API non ha l'operazione, **fermati** e dillo a Firas e ad Andrea Comin: cambia il numero di operazioni del connector.
+6. Prova con il contratto 2026 firmato in M4 - T3: registra l'acconto e controlla lo stato.
+7. Scrivi `docs/lavoro-svolto/M4/acconti-e-saldi.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Per il contratto 2026 di prova l'acconto registrato compare come pagato con la data.
+- Un pagamento senza data è rifiutato con un messaggio chiaro.
+- Un pagamento oltre la scadenza risulta «in ritardo».
+- Il documento dice cosa succede con le date mancanti e cosa dipende da C8.
+- Il file `docs/lavoro-svolto/M4/acconti-e-saldi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** registra l'acconto del contratto di prova; prova a registrarne uno senza data; cambia la data di sistema o usa un contratto con scadenza passata e controlla lo stato «in ritardo».
+
+## Cosa NON fare
+
+- Non inventare una data di pagamento mancante.
+- Non decidere C8: scrivi nel documento la scelta provvisoria e il marcatore IN ATTESA.
+- Non modificare i pagamenti storici caricati dal cliente.
+
+## Dati
+
+Pulito. Lavori sui pagamenti caricati e su quelli nuovi. Anomalie da gestire (analisi §9.3): acconti senza data (8), saldi senza data (8), acconto dopo il saldo (2), saldi pagati dopo l'apertura (25)
+
+## Consegna
+
+- **Ramo:** `m4-t4-acconti-e-saldi`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `L'app registra acconti e saldi, mostra i ritardi e non perde i pagamenti senza data`
+- **Pull request:** titolo `M4 - T4 Acconti e saldi`. Nel testo scrivi come hai gestito le date mancanti e cosa dipende ancora da C8.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M4 - T4** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).

@@ -1,0 +1,75 @@
+# M8 - T5 · Prova di isolamento e minori
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Babacar Sy |
+| **Squadra** | BAD |
+| **Ore** | 4 |
+| **Entro** | lunedì 30/11 |
+| **Ramo** | `m8-t5-prova-di-isolamento-e-minori` |
+| **Dipende da** | M2 - T14, M7 - T3, M7 - T10 |
+| **Sblocca** | M8 - T9 |
+
+## Obiettivo
+
+Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei minori non escono: tentativi di vedere quello che non si deve, che devono tutti fallire.
+
+## Contesto
+
+- Requisiti minimi trasversali (commessa p. 2): gli espositori non devono vedere i dati dei concorrenti; i dati dei minori devono essere tutelati. Il cliente valuta questi due punti (commessa p. 4).
+- Le regole sono in M1 - T3, il database le applica (M2 - T14) e l'API e il portale le rispettano (M7). Qui si tenta di violarle.
+- Si lavora con utenti di prova, non con dati personali veri.
+- Se un tentativo **riesce** (cioè c'è una perdita di dati), è un blocco: avvisa Firas subito, non aspettare la fine della task.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Regole | `docs/lavoro-svolto/M1/matrice-ruolo-dato.md` (M1 - T3); `docs/lavoro-svolto/M2/accesso-espositore-e-minori.md` (M2 - T14) |
+| Accessi | `docs/lavoro-svolto/M7/login-ruoli-accessi.md` (M7 - T3) e `docs/lavoro-svolto/M7/portale-espositori.md` (M7 - T10) |
+| Criteri | `docs/lavoro-svolto/M1/criteri-di-accettazione.md` (M1 - T6) |
+
+## Cosa produrre
+
+- `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md`: tabella `Tentativo | Come | Atteso | Ottenuto | Esito`, almeno dieci tentativi.
+
+## Passi
+
+1. Crea il ramo `m8-t5-prova-di-isolamento-e-minori` da `origin/main` e spingilo.
+2. Prepara due espositori di prova (A e B) e un utente staff.
+3. Tentativi sull'API: A chiede le visite di B; A chiede la classifica con i conteggi; A prova una operazione dello staff; nessuna sessione; sessione scaduta.
+4. Tentativi sul portale: da una sessione di A apri a mano l'indirizzo di B; cambia un parametro nell'indirizzo; prova a scaricare dati di altri.
+5. Tentativi sul database: con il ruolo dell'espositore A leggi le visite di B e le tabelle; con il ruolo di sola lettura di Power BI prova a leggere le tabelle.
+6. Minori: cerca in ogni risposta dell'API e in ogni vista esposta le colonne `email`, nome o fascia d'età di singole persone; cerca `contatti_stand_2025` in qualsiasi risposta. Non devono esserci.
+7. Per ogni tentativo scrivi cosa ti aspettavi e cosa è successo. Se un tentativo riesce, avvisa Firas e fermati.
+8. Scrivi `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+9. Commit, push e pull request.
+
+## Fatto quando
+
+- Almeno dieci tentativi scritti con atteso e ottenuto.
+- Tutti i tentativi di vedere quello che non si deve falliscono (403, zero righe o errore).
+- Nessuna risposta o vista esposta contiene email, nomi o fasce d'età di singole persone.
+- Se un tentativo è riuscito, c'è la segnalazione a Firas e la correzione.
+- Il file `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** esegui i tentativi con gli utenti di prova e riempi la tabella. La task è finita quando tutti i tentativi di violazione falliscono.
+
+## Cosa NON fare
+
+- Non usare dati personali veri.
+- Non correggere la prova per farla passare: se riesce, è una perdita di dati da correggere.
+- Non tenere per te un tentativo riuscito.
+
+## Dati
+
+Pulito. Lavori con utenti e dati di prova. Anomalie da rispettare (analisi §9.3): contatti 2025 con 14 minori di 14-17 anni con email: non devono comparire
+
+## Consegna
+
+- **Ramo:** `m8-t5-prova-di-isolamento-e-minori`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `È provato che gli espositori non vedono i concorrenti e che i dati dei minori non escono`
+- **Pull request:** titolo `M8 - T5 Prova di isolamento e minori`. Nel testo scrivi la tabella dei tentativi e ogni segnalazione fatta a Firas.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T5** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).

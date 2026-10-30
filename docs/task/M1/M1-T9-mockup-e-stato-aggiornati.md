@@ -1,0 +1,85 @@
+# M1 - T9 · Mockup e stato aggiornati
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Firas Yousfi |
+| **Squadra** | BID |
+| **Ore** | 1 |
+| **Entro** | giovedì 5/11 |
+| **Ramo** | `m1-t9-mockup-e-stato-aggiornati` |
+| **Dipende da** | M1 - T7, M1 - T8 |
+| **Sblocca** | nessuna |
+
+## Obiettivo
+
+Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sezione sviluppo, numeri delle domande e valori decisi in M1 - T7.
+
+## Contesto
+
+- Il mockup sta in due file con gli stessi testi e dati: `mockup/keystone-arcade-milano.html` (pagina interattiva) e `mockup/keystone-arcade-milano.pptx` (PowerPoint di 25 slide, con immagini ferme al posto di simulazione, preventivo e portale). Ogni modifica va fatta in tutti e due.
+- Dicono ancora «SAL 1, 30 ottobre 2026» e «Bozza al 28 ottobre 2026». Il SAL 1 è venerdì 6/11.
+- Le domande al cliente dal n. 10 non corrispondono ai codici C dell'analisi (il 10 è C13, l'11 è C10, il 12 è C11, il 13 è C12). La domanda sui dati (n. 13) non chiede i tipi di biglietto né i codici SCUOLA e STUDENTI, che C12 chiede.
+- Il costo per contatto mostra 18,43 €. Dopo la scelta di M1 - T7 potrebbe diventare 18,90 €.
+- Le foto del team e il logo non sono nel repository: nella pagina HTML compaiono le iniziali e il logo manca, nel PowerPoint c'è la scritta KEYSTONE. Non aggiungerli.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Mockup, pagina HTML | `mockup/keystone-arcade-milano.html`: titolo e testi, sezione «Dove siamo», funzione `domande()` con gli array `cli` e `doc` in fondo al file, sezione «I numeri e i dati» |
+| Mockup, PowerPoint | `mockup/keystone-arcade-milano.pptx`: slide 1 (titolo), 3 «Dove siamo», 14 «I numeri e i dati» (costo per contatto), 22 e 23 «Cosa ci serve sapere» (domande al cliente), 25 (data della bozza). Il piè di pagina sta nello schema delle diapositive. I numeri delle slide sono quelli di oggi: se qualcuno le sposta, cerca il titolo |
+| Scelta sui KPI | `docs/decisioni/*definizioni-dei-kpi.md` (M1 - T7) |
+| Testo delle domande | `docs/lavoro-svolto/M1/scheda-sal1.md` (M1 - T8) e analisi §11 |
+
+## Cosa produrre
+
+- I file `mockup/keystone-arcade-milano.html` e `mockup/keystone-arcade-milano.pptx` modificati. Nessun file nuovo.
+- `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
+
+## Passi
+
+1. Crea il ramo `m1-t9-mockup-e-stato-aggiornati` da `origin/main` e spingilo.
+2. Pagina HTML, le date: `grep -n "ottobre" mockup/keystone-arcade-milano.html`. Cambia «30 ottobre» in «6 novembre» nel titolo e nei testi, e «Bozza al 28 ottobre 2026» con la data di oggi.
+3. PowerPoint, le date: Home → Sostituisci, cerca «ottobre». Cambia le stesse scritte nelle slide 1, 3 e 25. Il piè di pagina «Keystone · ARCADE Milano · SAL 1, 30 ottobre 2026» sta nello schema: Visualizza → Schema diapositiva, layout `BASE`, e la ricerca non lo trova.
+4. Controlla in tutti e due la parte «Dove siamo» e «Sviluppo»: da lunedì 2 novembre, SAL 2 il 13/11, finale il 4/12.
+5. Allinea le domande al cliente: nell'HTML riordina l'array `cli` nell'ordine C1–C14 oppure mostra il codice C accanto al numero; nel PowerPoint (slide 22 e 23) fai lo stesso. Usa il testo dell'analisi §11.1.
+6. Completa la domanda sui dati, in tutti e due, con la corrispondenza dei tipi di biglietto e i codici SCUOLA e STUDENTI (C12).
+7. Metti nel costo per contatto, in tutti e due, il valore scelto in M1 - T7.
+8. Apri l'HTML nel browser, scorri tutte le sezioni e guarda la console: nessun errore. Avvia il PowerPoint in presentazione (F5): nessun testo esce dal suo riquadro.
+9. Scrivi `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+10. Commit, push e pull request.
+
+## Fatto quando
+
+- Nei due file non compaiono «30 ottobre» né «28 ottobre», nemmeno nel piè di pagina del PowerPoint.
+- Le 14 domande al cliente hanno lo stesso ordine e gli stessi codici dell'analisi, nell'HTML e nel PowerPoint.
+- Il costo per contatto è quello deciso in M1 - T7, in tutti e due.
+- L'HTML si apre senza errori in console e le 25 slide si vedono per intero.
+- Il file `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** per la pagina HTML (Git Bash, dalla cartella del repository). Per il PowerPoint: Home → Sostituisci, cerca `ottobre` e controlla anche lo schema delle diapositive.
+
+```
+grep -c -E '30 ottobre|28 ottobre' mockup/keystone-arcade-milano.html   # deve dire 0
+```
+
+## Cosa NON fare
+
+- Non cambiare il design né la struttura, in nessuno dei due file.
+- Non toccare i dati della simulazione (`const D`) né i numeri dei grafici del PowerPoint.
+- Non aggiungere funzioni né slide nuove.
+- Non cambiare i valori dei KPI senza la decisione di M1 - T7.
+- Non mettere nei file foto del team né il logo: sono solo sul computer di Firas.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m1-t9-mockup-e-stato-aggiornati`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Il mockup riporta il SAL 1 del 6 novembre e le domande con gli stessi numeri dell'analisi`
+- **Pull request:** titolo `M1 - T9 Mockup e stato aggiornati`. Nel testo scrivi cosa hai cambiato nel mockup, nell'HTML e nel PowerPoint, e come lo hai controllato.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T9** …` e aggiungi in fondo alla riga `· fatto il 5/11` (la data vera).

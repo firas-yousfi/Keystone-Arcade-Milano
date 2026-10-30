@@ -1,0 +1,73 @@
+# M8 - T7 · Prova «durante»
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 4 |
+| **Entro** | mercoledì 2/12 |
+| **Ramo** | `m8-t7-prova-durante` |
+| **Dipende da** | M5 - T4, M7 - T5, M7 - T6, M7 - T9, M7 - T10 |
+| **Sblocca** | M8 - T9, M8 - T10 |
+
+## Obiettivo
+
+Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite agli stand e portale.
+
+## Contesto
+
+- Fase «durante»: affluenza nei padiglioni e visite agli stand in tempo reale (commessa p. 2). La demo del 4/12 precede l'edizione (18–20/12): si usa il simulatore sui dati del 2025.
+- Un'ora di giornata a 5× dura circa 12 minuti: scegli un intervallo (per esempio 12:00–14:00 del 20/12/2025, circa 24 minuti).
+- L'allerta (flusso M5 - T4) si accende solo per la prova e si spegne dopo, per non consumare esecuzioni (limite 750 al mese).
+- Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 20.000; picco di ingressi orari 7.693 alle 10; stand `P1-A12` 1.005 visite.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Criteri della fase | `docs/lavoro-svolto/M1/criteri-di-accettazione.md` (M1 - T6), scenario «durante» |
+| Strumenti | `docs/lavoro-svolto/M7/simulatore.md`, `docs/lavoro-svolto/M7/cruscotto-staff.md`, `docs/lavoro-svolto/M5/allerta-soglia.md`, `docs/lavoro-svolto/M7/pagina-di-scansione.md`, `docs/lavoro-svolto/M7/portale-espositori.md` |
+
+## Cosa produrre
+
+- `docs/lavoro-svolto/M8/prova-durante.md`: tabella `Passo | Atteso | Ottenuto | Esito`, con l'intervallo simulato, il tempo impiegato e i problemi.
+
+## Passi
+
+1. Crea il ramo `m8-t7-prova-durante` da `origin/main` e spingilo.
+2. Accendi il flusso dell'allerta con una soglia bassa (provvisoria) e il simulatore sul 20/12/2025, da 12:00 a 14:00 a 5×.
+3. Guarda il cruscotto: le presenze crescono, il picco si ferma intorno alle 13:30, le percentuali cambiano colore alle soglie.
+4. Controlla che arrivi un avviso per padiglione e non uno a ogni controllo.
+5. Da due telefoni scansiona il QR di `P1-A12`: la visita è registrata con l'ora del server.
+6. Entra come espositore di `P1-A12`: il portale mostra la visita nuova.
+7. Scrivi `docs/lavoro-svolto/M8/prova-durante.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+8. Spegni il flusso e cancella gli eventi del simulatore. Commit, push e pull request.
+
+## Fatto quando
+
+- Con il simulatore, le presenze stimate a 13:30 sono circa 20.000.
+- L'allerta arriva una volta per padiglione.
+- Una visita registrata da telefono compare nel portale di `P1-A12` con l'ora del server.
+- Il flusso è spento e gli eventi del simulatore sono cancellati a fine prova.
+- Il file `docs/lavoro-svolto/M8/prova-durante.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** esegui i passi con il simulatore acceso e compila la tabella.
+
+## Cosa NON fare
+
+- Non lasciare acceso il flusso dell'allerta.
+- Non lasciare eventi del simulatore nei dati della demo.
+- Non correggere il codice dentro questa task: segnala il problema.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m8-t7-prova-durante`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `La fase «durante» è provata con il simulatore: presenze, allerta, visite e portale`
+- **Pull request:** titolo `M8 - T7 Prova «durante»`. Nel testo scrivi i passi provati, il tempo impiegato e i problemi trovati.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T7** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).

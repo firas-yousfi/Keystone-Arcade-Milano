@@ -1,0 +1,80 @@
+# M7 - T5 · Simulatore
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 7 |
+| **Entro** | venerdì 20/11 |
+| **Ramo** | `m7-t5-simulatore` |
+| **Dipende da** | M2 - T7, M7 - T4 |
+| **Sblocca** | M8 - T7 |
+
+## Obiettivo
+
+Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se arrivassero in diretta, a velocità 1×, 2× e 5×.
+
+## Contesto
+
+- La demo del 4/12 precede l'edizione (18–20/12): serve un simulatore (analisi §1). Rilegge i dati veri del 2025 e li manda a `POST /api/ingressi`, così cruscotto, portale e Power BI mostrano numeri veri.
+- Gli eventi del simulatore hanno `origine = simulatore`: si distinguono dai veri e si possono cancellare.
+- Si lancia da riga di comando, nello stesso linguaggio degli adattatori (deciso da Firas). Qualunque libreria si installa solo dentro il progetto.
+- Una giornata dura dalle 09:00 alle 18:00: a 1× sono 9 ore, a 5× circa 108 minuti. Per le prove serve poter partire da un'ora e fermarsi a un'altra.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Dati da rileggere | `pulito.ingresso` 2025 (M2 - T7) o i tornelli 2025 in `dati/originali/tornelli_2025.csv` |
+| API | `POST /api/ingressi` (M7 - T4) |
+| Ora e giorni | 19, 20 e 21 dicembre 2025, ora italiana |
+
+## Cosa produrre
+
+- `caricamento/simulatore/`: lo strumento da riga di comando e `LEGGIMI.md`.
+- `docs/lavoro-svolto/M7/simulatore.md`: opzioni (giorno, velocità, da e a che ora, azzeramento), esempi, come si cancellano gli eventi simulati.
+
+## Passi
+
+1. Crea il ramo `m7-t5-simulatore` da `origin/main` e spingilo.
+2. Opzioni: giorno (19, 20, 21/12/2025), velocità (1, 2, 5), ora di partenza e ora di arrivo, indirizzo e chiave dell'API (dall'ambiente).
+3. Invia le letture in ordine di tempo, scalate sulla velocità, a blocchi (non una chiamata per lettura) con `origine = simulatore` e un identificatore stabile per evento, così un rilancio non conta due volte.
+4. Aggiungi il comando per cancellare gli eventi del simulatore.
+5. Prova: simula 13:00–13:30 del 20/12/2025 a 5× e poi tutto il giorno; confronta le presenze con la vista.
+6. Scrivi `docs/lavoro-svolto/M7/simulatore.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Un'ora di giornata a 5× dura circa 12 minuti.
+- Dopo il giorno intero del 20/12/2025 le presenze stimate a 13:30 (4 ore) coincidono con la vista (circa 20.000) e il picco di ingressi orari è 7.693.
+- Rilanciando lo stesso intervallo i numeri non cambiano.
+- Il comando di cancellazione toglie solo gli eventi del simulatore.
+- Il file `docs/lavoro-svolto/M7/simulatore.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (Git Bash, dalla cartella del repository):
+
+```
+# comandi esatti nel LEGGIMI.md di caricamento/simulatore/
+# simula 13:00-13:30 del 20/12/2025 a 5x, poi controlla le presenze:
+curl -s -H 'X-Api-Key: <chiave>' -H 'X-Utente-Email: <utente>' 'http://localhost:8080/api/presenze?giorno=2025-12-20'
+```
+
+## Cosa NON fare
+
+- Non inviare gli eventi come se fossero veri: `origine = simulatore` sempre.
+- Non installare strumenti fuori dal progetto.
+- Non mandare una chiamata per lettura.
+- Non puntare all'API di produzione per le prove senza dirlo.
+
+## Dati
+
+Pulito. Rilegge gli ingressi già puliti (o il grezzo con le stesse regole). Anomalie rispettate: rifiuti, doppie letture, UTC già trattati in M2 - T7
+
+## Consegna
+
+- **Ramo:** `m7-t5-simulatore`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Il simulatore rilegge le giornate del 2025 e le manda all'API come in diretta, a 1×, 2× e 5×`
+- **Pull request:** titolo `M7 - T5 Simulatore`. Nel testo scrivi come hai provato il rilancio e il confronto con la vista.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T5** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).

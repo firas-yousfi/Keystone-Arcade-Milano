@@ -1,0 +1,76 @@
+# M7 - T10 · Portale espositori
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Firas Yousfi |
+| **Squadra** | BID |
+| **Ore** | 8 |
+| **Entro** | venerdì 27/11 |
+| **Ramo** | `m7-t10-portale-espositori` |
+| **Dipende da** | M1 - T3, M7 - T3, M7 - T7 |
+| **Sblocca** | M8 - T4, M8 - T5, M8 - T7, M8 - T8 |
+
+## Obiettivo
+
+Costruire il portale degli espositori: login, visite per ora del proprio stand, riepilogo. Nessun dato dei concorrenti.
+
+## Contesto
+
+- Gli espositori «vedono le visite al proprio stand su una pagina semplice» (brief p. 7) e vogliono sapere quanta gente è passata dal loro stand (brief p. 5). Senza quel numero è più difficile convincerli a rinnovare.
+- Requisito: gli espositori non vedono i dati dei concorrenti (commessa p. 2). Del confronto con gli altri vedono solo la posizione in classifica, se il cliente approva la proposta P3 (M7 - T12), mai i conteggi.
+- Le visite 2025 sono conteggi orari. Gli stand venduti senza dati (26 su 110) mostrano «nessun dato», mai zero.
+- Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
+- Esempio per le prove (dati 2025): `P1-A12` (48 m², penisola): 1.005 visite (268 il 19/12, 412 il 20/12, 325 il 21/12), ora di punta sabato 20/12 alle 12:00 con 90 visite. Il mockup ha una vista d'esempio (sezione «Le schermate», «Portale espositore»).
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Dati | `GET /api/espositori/me/visite` (M7 - T7) |
+| Accessi | `docs/lavoro-svolto/M7/login-ruoli-accessi.md` (M7 - T3) |
+| Regole | `docs/lavoro-svolto/M1/matrice-ruolo-dato.md` (M1 - T3) |
+| Grafica di partenza | `mockup/keystone-arcade-milano.html`, sezione «Le schermate», «Portale espositore» |
+
+## Cosa produrre
+
+- Le pagine del portale nell'applicazione `api/arcade/`: login, visite per ora e giorno del proprio stand, riepilogo.
+- `docs/lavoro-svolto/M7/portale-espositori.md`: cosa vede l'espositore, cosa non vede, immagini.
+
+## Passi
+
+1. Crea il ramo `m7-t10-portale-espositori` da `origin/main` e spingilo.
+2. Pagina di login (come deciso in M7 - T1) e pagina principale con il nome dello stand, metri quadri e posizione.
+3. Grafico delle visite per ora, con un selettore del giorno, e il riepilogo: totale, giorno di punta, ora di punta.
+4. Per gli stand senza dati mostra «nessun dato».
+5. Controlla che nessuna chiamata della pagina possa chiedere un altro stand.
+6. Prova con due espositori: A non vede niente di B nemmeno cambiando l'indirizzo nel browser.
+7. Scrivi `docs/lavoro-svolto/M7/portale-espositori.md` con le immagini. Commit, push e pull request.
+
+## Fatto quando
+
+- L'utente di `P1-A12` vede 268, 412 e 325 visite nei tre giorni, totale 1.005, ora di punta sabato alle 12:00.
+- L'utente di uno stand senza dati vede «nessun dato».
+- L'espositore A, cambiando l'indirizzo nel browser, non vede lo stand di B (403 o niente).
+- Nessun numero degli altri stand compare in nessuna pagina.
+- Il file `docs/lavoro-svolto/M7/portale-espositori.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** entra come espositore di `P1-A12` e confronta i numeri; poi, da quella sessione, prova ad aprire a mano l'indirizzo di un altro stand.
+
+## Cosa NON fare
+
+- Non mostrare conteggi di altri stand, nemmeno aggregati.
+- Non mostrare zero dove manca il dato.
+- Non usare dati personali veri negli utenti di prova.
+
+## Dati
+
+Pulito. Mostra visite pulite. Anomalie da rispettare (analisi §9.3): riga da 912 scansioni in quarantena; 26 stand senza dati
+
+## Consegna
+
+- **Ramo:** `m7-t10-portale-espositori`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Ogni espositore vede le visite del suo stand per ora e il riepilogo, e niente degli altri`
+- **Pull request:** titolo `M7 - T10 Portale espositori`. Nel testo scrivi come hai provato l'isolamento e i valori di `P1-A12`.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T10** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).

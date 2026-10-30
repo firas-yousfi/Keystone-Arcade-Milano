@@ -1,0 +1,10 @@
+# File spazzatura di sistema e di Office: non sono dati
+.DS_Store
+~$*
+
+# Cartella di appoggio fuori dal repository
+_fuori-repository/
+
+# Foto del team e logo: restano solo sul computer di Firas, non vanno su GitHub
+mockup/LOGO/
+mockup/TEAM/

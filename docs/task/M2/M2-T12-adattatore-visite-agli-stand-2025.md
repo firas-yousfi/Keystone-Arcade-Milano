@@ -1,0 +1,99 @@
+# M2 - T12 · Adattatore visite agli stand 2025
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 3 |
+| **Entro** | mercoledì 18/11 |
+| **Ramo** | `m2-t12-adattatore-visite-agli-stand-2025` |
+| **Dipende da** | M1 - T4, M2 - T4, M2 - T9, M2 - T10 |
+| **Sblocca** | M2 - T13, M2 - T14, M2 - T16, M6 - T3, M7 - T7 |
+
+## Obiettivo
+
+Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena: la riga con 912 scansioni alle 08:00 in quarantena, gli stand senza dati segnati «nessun dato» e mai zero.
+
+## Contesto
+
+- Il file ha 2.451 righe di conteggi orari (`codice_stand,data,ora,scansioni`) per 84 stand, nei giorni 19, 20 e 21 dicembre 2025, dalle 09:00 alle 18:00: 30 fasce per stand, quindi 2.520 attese e 69 mancanti.
+- Una sola riga è anomala: 912 scansioni alle 08:00 del 19/12/2025 sullo stand `P1-A02` (prima dell'apertura e circa 10 volte sopra il resto). Il totale del file è 36.213 scansioni, 35.301 senza quella riga.
+- 26 stand venduti nel 2025 su 110 non hanno nessun dato (10 in P1, 5 in P2, 11 in P3). Nessun dato non vuol dire zero visite (analisi §9.4).
+- Dal 2026 le visite saranno una riga per scansione, con visite uniche: i due insiemi non sono confrontabili senza una regola (analisi §9.5). Il modello deve distinguere la granularità.
+- Il linguaggio degli adattatori (Java, che è lo stack del BID, oppure SQL puro eseguito con `psql`) lo sceglie Firas una volta sola, per tutti gli adattatori: se non è ancora scritto in `docs/decisioni/`, preparalo con le due opzioni e fermati (`AGENTS.md`: «decide Firas»).
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C12** (nell'elenco al cliente del mockup: n. 13): «Dati. Perché 230 e 256 letture sono rifiutate? Perché 26 stand non hanno dati? La riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore? Confermate la corrispondenza dei tipi di biglietto (analisi §9.3)? A che servono i codici SCUOLA e STUDENTI?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Visite | `dati/originali/visite_stand_2025.csv`: `codice_stand`, `data`, `ora`, `scansioni` |
+| Stand e contratti 2025 | `commerciale.stand`, `commerciale.contratto` (M2 - T9) |
+| Regole da applicare | `docs/lavoro-svolto/M1/regole-di-qualita.md`, righe `Q-VIS-…` |
+| Schema | `db/migrazioni/` (schema v1) |
+
+## Cosa produrre
+
+- `caricamento/visite/`: script e `LEGGIMI.md`.
+- `grezzo.visite_stand_2025` (copia fedele), `pulito.visita_stand` con la colonna di granularità (`ora` per il 2025) e la riga da 912 in quarantena.
+- Una vista degli stand venduti senza dati (`nessun dato`).
+- `docs/lavoro-svolto/M2/adattatore-visite.md`: cosa fa, conteggi per regola, come si rilancia.
+
+## Passi
+
+1. Crea il ramo `m2-t12-adattatore-visite-agli-stand-2025` da `origin/main` e spingilo.
+2. Carica il file nel grezzo così com'è, con numero di riga.
+3. Regola «fuori orario»: una scansione prima delle 09:00 va in quarantena (copre la riga da 912). Regola «valore anomalo»: un valore circa 10 volte sopra la media dello stand va in quarantena con il motivo; scrivi la soglia nel `LEGGIMI.md`.
+4. Le 69 fasce mancanti: restano «nessun dato» per quella fascia (ASSUNZIONE), non si inventano zeri. Scrivilo nel documento.
+5. Crea la vista degli stand venduti nel 2025 senza dati: 26, con padiglione.
+6. Scrivi nel pulito la granularità `ora`, così che le scansioni del 2026 possano convivere.
+7. Rendi lo script ripetibile. Scrivi `docs/lavoro-svolto/M2/adattatore-visite.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Righe nel grezzo: 2.451, 84 stand, totale 36.213 scansioni.
+- La riga da 912 (`P1-A02`, 19/12/2025, 08:00) è in quarantena con il motivo; nel pulito il totale è 35.301.
+- Gli stand venduti senza dati sono 26: 10 in P1, 5 in P2, 11 in P3. Nessuno ha uno zero al posto di «nessun dato».
+- Le fasce mancanti sono 69 (84 × 30 − 2.451).
+- Due lanci dello script danno gli stessi numeri.
+- Il file `docs/lavoro-svolto/M2/adattatore-visite.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (SQL sul database di sviluppo; i nomi esatti sono nel dizionario dati):
+
+```
+-- nomi come nel dizionario dati; valori attesi nei commenti
+SELECT count(*), sum(scansioni) FROM grezzo.visite_stand_2025;   -- 2451 e 36213
+SELECT sum(scansioni) FROM pulito.visita_stand;   -- 35301
+SELECT padiglione, count(*) FROM kpi.stand_senza_dati GROUP BY 1;   -- P1 10, P2 5, P3 11
+```
+
+## Cosa NON fare
+
+- Non modificare il CSV originale.
+- Non scrivere zero dove manca il dato.
+- Non buttare la riga da 912: va in quarantena con il motivo.
+- Non usare i contatti 2025 per sostituire le visite.
+- Non scegliere il linguaggio da solo.
+
+## Dati
+
+Grezzo e pulito. Parti dal grezzo (copia fedele del file) e produci pulito e quarantena. Anomalie da gestire (analisi §9.3, regole `Q-VIS-…`)
+
+| Fonte | Anomalia | Come si tratta |
+|---|---|---|
+| Visite | 912 scansioni alle 08:00 del 19/12/2025 su `P1-A02` | Quarantena (fuori orario e circa 10 volte sopra la media) |
+| Visite | 69 fasce orarie mancanti su 2.520 | «Nessun dato» per quella fascia, non zero (ASSUNZIONE) |
+| Visite | 26 stand venduti nel 2025 senza scansioni | «Nessun dato», mai zero |
+| Visite | Conteggi orari nel 2025, una riga per scansione dal 2026 | Colonna di granularità |
+
+## Consegna
+
+- **Ramo:** `m2-t12-adattatore-visite-agli-stand-2025`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Le visite agli stand 2025 entrano nel database; gli stand senza dati sono «nessun dato», mai zero`
+- **Pull request:** titolo `M2 - T12 Adattatore visite agli stand 2025`. Nel testo scrivi i conteggi, la soglia per i valori anomali che hai scelto e le fasce mancanti.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T12** …` e aggiungi in fondo alla riga `· fatto il 18/11` (la data vera).

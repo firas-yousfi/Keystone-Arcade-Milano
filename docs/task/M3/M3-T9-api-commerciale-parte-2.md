@@ -1,0 +1,101 @@
+# M3 - T9 · API commerciale, parte 2
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Firas Yousfi |
+| **Squadra** | BID |
+| **Ore** | 8 |
+| **Entro** | giovedì 12/11 |
+| **Ramo** | `m3-t9-api-commerciale-parte-2` |
+| **Dipende da** | M1 - T1, M1 - T10, M2 - T9, M3 - T8 |
+| **Sblocca** | M3 - T10, M4 - T3, M5 - T1 |
+
+## Obiettivo
+
+Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo. Il server calcola gli importi e rifiuta quello che non va.
+
+## Contesto
+
+- Con la strada A il preventivo intero (testata e righe) arriva in **una chiamata** e l'API lo salva in un'unica transazione: tutto o niente (analisi §5.3, decisioni §5).
+- Regole del listino 2026 (M1 - T1): area = `mq` × prezzo del padiglione (190, 170, 125 €/m²); maggiorazione sul solo costo dell'area (angolo 10%, penisola 15%, isola 25%); extra e sponsorizzazioni come da listino con le loro disponibilità; imponibile = totale a listino × (1 − sconto).
+- Sconti (analisi §8.1, PROPOSTA): fino al 5% nessuna approvazione; oltre il 5% e fino al 20% un approvatore; oltre il 20% non ammesso. L'API non accetta mai lo sconto oltre il 20% (422).
+- Pagamenti: acconto 30% dell'imponibile (ASSUNZIONE), scadenza da decidere (C8: alla firma o firma + 15 giorni); saldo 30 giorni prima dell'apertura. Gli importi si registrano se il cliente li vuole (C8, in attesa).
+- Controlli nell'API (decisioni §5): stand già venduto, limite di sconto, scrittura tutto o niente, registro delle modifiche. Se serve una tabella in più per il registro, migrazione nuova con il sì di Firas (schema congelato).
+- L'esito dell'approvazione di un preventivo con sconto oltre il 5% lo scrive il flusso M5 - T1: serve un'operazione per registrarlo. Se M1 - T5 non l'ha prevista, aggiungila e dillo ad Andrea Comin (il connector passa a 10 operazioni).
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C7** (nell'elenco al cliente del mockup: n. 7): «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Contratto | `api/specifica/arcade-openapi-2.0.json` (1.0.0) e `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5) |
+| Regole di vendita | `docs/lavoro-svolto/M1/processo-di-vendita.md` (M1 - T1) |
+| Schema e dati | `db/migrazioni/`; `commerciale.*` caricato (M2 - T9) |
+| Esito del SAL 1 | `docs/decisioni/*esito-sal1.md` (M1 - T10): risposte a C7 e C8 |
+| Parte 1 | `api/arcade/` (M3 - T8) |
+
+## Cosa produrre
+
+- Nel progetto `api/arcade/`: `POST /api/preventivi`, `POST /api/contratti/{id}/firma`, `POST /api/contratti/{id}/pagamenti`, conformi al contratto.
+- Test automatici, compresi i casi di errore e la transazione.
+- Aggiornamento di `api/arcade/LEGGIMI.md`.
+- `docs/lavoro-svolto/M3/api-commerciale-parte-2.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
+
+## Passi
+
+1. Crea il ramo `m3-t9-api-commerciale-parte-2` da `origin/main` e spingilo.
+2. Preventivo: il server calcola area, maggiorazione, extra, sponsorizzazioni, totale a listino e imponibile dai dati del database, **senza fidarsi dei totali** che arrivano dal client. Testata e righe in una transazione: se una riga fallisce non si salva niente.
+3. Errori: stand già venduto nell'edizione 409; sconto oltre il 20% 422; sponsorizzazione oltre la disponibilità 409; ruolo non ammesso 403.
+4. Sconto oltre il 5%: il preventivo nasce in stato «in approvazione» e non si può firmare finché non è approvato (l'approvatore lo decide C7: in attesa).
+5. Firma: registra la data e chi ha chiuso la vendita (l'utente dell'email), mette lo stand come venduto nell'edizione. Solo utente commerciale e amministratore.
+6. Pagamenti: acconto e saldo con scadenza calcolata e, se richiesto, importo e data.
+7. Scrivi i test, compreso quello della transazione (una riga sbagliata → niente nel database). Rimetti il difetto: togli la transazione e controlla che il test lo segnali.
+8. Scrivi `docs/lavoro-svolto/M3/api-commerciale-parte-2.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+9. Aggiorna il `LEGGIMI.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- `./mvnw test` passa.
+- Preventivo di prova su `P1-A07` (144 m², angolo) con arredo base e allaccio 6 kW e sconto 10%: totale a listino 34.116,00 € (27.360 area + 2.736 maggiorazione + 3.600 arredo + 420 allaccio) e imponibile 30.704,40 €. Acconto 30% dell'imponibile (ASSUNZIONE): 9.211,32 €.
+- Un secondo preventivo sullo stesso stand e la stessa edizione dopo la firma dà 409.
+- Uno sconto del 25% dà 422.
+- Con una riga non valida non resta niente nel database (transazione).
+- La firma registra chi ha chiuso la vendita.
+- Il file `docs/lavoro-svolto/M3/api-commerciale-parte-2.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (Git Bash, dalla cartella del repository):
+
+```
+cd api/arcade && ./mvnw test
+# poi la chiamata di prova del preventivo su P1-A07 (corpo come in operazioni-api.md): l'imponibile deve essere 30704.40
+```
+
+## Cosa NON fare
+
+- Non fidarti dei totali inviati dall'app: li calcola il server.
+- Non salvare testata e righe in chiamate separate.
+- Non accettare sconti oltre il 20%.
+- Non cambiare lo schema o il contratto senza il sì di Firas (è anche l'autore: scrivilo comunque nella decisione).
+- Non decidere al posto del cliente le domande C7 e C8: restano in attesa.
+
+## Dati
+
+Pulito. Leggi e scrivi sul commerciale pulito. Anomalie da rispettare: acconti e saldi senza data (8 e 8) e pagamenti fuori ordine (2) sono in quarantena e non si ricreano da qui
+
+| Fonte | Anomalia | Come si tratta |
+|---|---|---|
+| Commerciale | Codici `SPAZIO` e `MAGG` senza suffisso nei dati storici | Per i contratti nuovi l'API usa i codici del listino |
+| Commerciale | Acconto: scadenza firma + 15 giorni nei dati storici, «alla firma» nel listino | Scadenza parametrica; la scelta dipende da C8 |
+
+## Consegna
+
+- **Ramo:** `m3-t9-api-commerciale-parte-2`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `L'API crea un preventivo completo in una sola operazione, firma il contratto e registra acconto e saldo`
+- **Pull request:** titolo `M3 - T9 API commerciale, parte 2`. Nel testo scrivi i casi di errore provati, le scelte su sconto e pagamenti e cosa dipende ancora dal cliente (C7, C8).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T9** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).

@@ -1,0 +1,84 @@
+# M5 - T1 · Approvazione sconti
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Babacar Sy |
+| **Squadra** | BAD |
+| **Ore** | 6 |
+| **Entro** | venerdì 13/11 |
+| **Ramo** | `m5-t1-approvazione-sconti` |
+| **Dipende da** | M1 - T10, M3 - T9, M3 - T10 |
+| **Sblocca** | M8 - T6 |
+
+## Obiettivo
+
+Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione, dal 5% al 20% un solo approvatore con commento, oltre il 20% non ammesso. L'esito torna all'API.
+
+## Contesto
+
+- L'approvazione dei preventivi non è il cuore della richiesta (parere del docente): si semplifica a un solo passaggio (analisi §4.1 n. 11, §8.1). I numeri: il 77% dei contratti ha uno sconto fino al 5% e solo il 12,1% (24 su 198) arriva al 15–20%; sopra il 5% sono circa 23 contratti all'anno: nulla vicino al limite di 750 esecuzioni al mese.
+- Schema proposto (PROPOSTA AL CLIENTE, C7): fino al 5% decide chi vende e il sistema registra chi; oltre il 5% e fino al 20% un solo approvatore approva o rifiuta con un commento; oltre il 20% non ammesso (l'API lo rifiuta con 422 e il flusso non parte).
+- Chi sia l'approvatore (responsabile commerciale o direzione) non è deciso (C7): l'approvatore è un parametro del flusso, non scritto nel flusso.
+- L'esito (approvato o rifiutato, con il commento) deve tornare all'API perché il preventivo possa essere firmato: serve un'operazione per registrarlo. Se M1 - T5 non l'ha prevista, la aggiunge Firas e il connector passa a 10 operazioni: **fermati** e avvisa Firas e Andrea Comin.
+- I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
+- Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C7** (nell'elenco al cliente del mockup: n. 7): «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Regola e numeri | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §8.1 |
+| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5) e la specifica 1.0.0 (`api/specifica/arcade-openapi-2.0.json`) |
+| Connector provato | `docs/lavoro-svolto/M3/connettore-prove.md` (M3 - T10) |
+| Risposta del cliente | `docs/decisioni/*esito-sal1.md` (M1 - T10): C7 |
+
+## Cosa produrre
+
+- Il flusso «Approvazione sconti» nella soluzione ARCADE.
+- `docs/lavoro-svolto/M5/approvazione-sconti.md`: diagramma del flusso, parametri (approvatore), come si avvia dall'app, esiti e messaggi, numero di esecuzioni attese al mese.
+
+## Passi
+
+1. Crea il ramo `m5-t1-approvazione-sconti` da `origin/main` e spingilo.
+2. Controlla sulla documentazione ufficiale di Power Automate le azioni che usi (approvazioni, posta, ricorrenza) e scrivi quali sono standard e quali premium.
+3. Disegna il flusso sulla carta: avvio dall'app (pulsante «Chiedi approvazione» sul preventivo con sconto oltre il 5%), lettura del preventivo dal connector, avvio dell'approvazione con un solo approvatore e commento, scrittura dell'esito nell'API.
+4. Costruisci il flusso con l'approvatore come parametro e un messaggio in italiano con stand, espositore, sconto e totale.
+5. Gestisci i tre casi: sconto 5% (il flusso non serve), sconto 10% (approvazione), sconto 25% (l'API rifiuta già alla creazione).
+6. Prova i tre casi con preventivi d'esempio e con l'approvatore impostato su una persona del team. Scrivi nel documento il risultato di ognuno.
+7. Calcola le esecuzioni attese al mese (circa 23 preventivi oltre il 5% all'anno più le prove) e scrivile.
+8. Scrivi `docs/lavoro-svolto/M5/approvazione-sconti.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Sconto 10%: l'approvatore riceve la richiesta con commento, approva o rifiuta e l'esito si vede sul preventivo.
+- Sconto 25%: il preventivo è rifiutato dall'API e il flusso non parte.
+- Sconto 5%: nessuna approvazione richiesta.
+- L'approvatore è un parametro, non scritto nel flusso.
+- Il documento stima le esecuzioni al mese (molto sotto 750) e dice cosa dipende da C7.
+- Il file `docs/lavoro-svolto/M5/approvazione-sconti.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** crea tre preventivi di prova con sconto 5%, 10% e 25% e controlla gli esiti nell'app; l'approvatore è una persona del team.
+
+## Cosa NON fare
+
+- Non scrivere nel flusso il nome dell'approvatore.
+- Non permettere sconti oltre il 20%.
+- Non inviare richieste a persone fuori dal team durante le prove.
+- Non decidere C7: segna IN ATTESA.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m5-t1-approvazione-sconti`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Gli sconti oltre il 5% passano da un solo approvatore con commento e l'esito torna al preventivo`
+- **Pull request:** titolo `M5 - T1 Approvazione sconti`. Nel testo scrivi i tre casi provati, le esecuzioni stimate al mese e cosa dipende ancora da C7.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T1** …` e aggiungi in fondo alla riga `· fatto il 13/11` (la data vera).

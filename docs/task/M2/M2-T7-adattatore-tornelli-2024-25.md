@@ -1,0 +1,103 @@
+# M2 - T7 · Adattatore tornelli 2024-25
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 7 |
+| **Entro** | mercoledì 11/11 |
+| **Ramo** | `m2-t7-adattatore-tornelli-2024-25` |
+| **Dipende da** | M1 - T4, M2 - T4, M2 - T6 |
+| **Sblocca** | M2 - T10, M2 - T11, M2 - T16, M7 - T4, M7 - T5 |
+
+## Obiettivo
+
+Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due formati, e produrre pulito e quarantena: rifiuti, doppie letture, rientri e codici assenti trattati con regole scritte.
+
+## Contesto
+
+- Due formati. 2024: `data;ora;varco;codice;esito` (ora locale, esito `1`/`0`, varchi «P1 Nord»), 46.824 righe. 2025: `timestamp_utc,ticket_code,gate_id,result` (ora UTC, `OK`/`KO`, varchi «P1-Nord»), 55.992 righe. Quattro varchi per anno: P1 Nord, P1 Sud, P2 Ovest, P3 Est.
+- Il file 2025 è in UTC: con un'ora in più si riproducono le aperture delle 09:00 e delle 09:30. Per l'ora italiana usa il fuso `Europe/Rome` del database, non un «+1» fisso.
+- Letture rifiutate: 230 (2024) e 256 (2025) e non sono ingressi. Accettate: 46.594 e 55.736. I codici assenti in biglietteria sono 35 per anno e sono tutti rifiutati (tentativi respinti).
+- Doppie letture dello stesso codice e varco entro circa 6 secondi: 924 e 1.117. I biglietti individuali passano una volta al giorno; i Family generano 3–5 letture distanziate (analisi §9.3).
+- Regole di trattamento proposte (analisi §9.4, ASSUNZIONI): le letture rifiutate si salvano e non sono ingressi; stesso biglietto e stesso giorno: la prima lettura è l'ingresso e le altre sono rientri; un abbonamento conta una presenza al giorno e un solo visitatore nell'edizione; il Family vale 4 persone alla prima lettura; codice assente o biglietto giornaliero nel giorno sbagliato: quarantena.
+- I controlli passati sui dati: nessun ingresso accettato in un giorno diverso dal giorno valido; i Business Day entrano solo il venerdì mattina. La regola per il giorno sbagliato va scritta comunque.
+- Il linguaggio degli adattatori (Java, che è lo stack del BID, oppure SQL puro eseguito con `psql`) lo sceglie Firas una volta sola, per tutti gli adattatori: se non è ancora scritto in `docs/decisioni/`, preparalo con le due opzioni e fermati (`AGENTS.md`: «decide Firas»).
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C12** (nell'elenco al cliente del mockup: n. 13): «Dati. Perché 230 e 256 letture sono rifiutate? Perché 26 stand non hanno dati? La riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore? Confermate la corrispondenza dei tipi di biglietto (analisi §9.3)? A che servono i codici SCUOLA e STUDENTI?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Passaggi ai varchi | `dati/originali/tornelli_2024.csv` e `tornelli_2025.csv` |
+| Biglietti (per controllare i codici) | `pulito.biglietto` prodotto da M2 - T6 |
+| Regole da applicare | `docs/lavoro-svolto/M1/regole-di-qualita.md`, righe `Q-TOR-…` (M1 - T4) |
+| Schema | `db/migrazioni/` (schema v1) e `docs/lavoro-svolto/M2/dizionario-dati.md` |
+
+## Cosa produrre
+
+- `caricamento/tornelli/`: script e `LEGGIMI.md`.
+- Tabelle `grezzo.tornelli_2024` e `grezzo.tornelli_2025` (copie fedeli), `pulito.ingresso` (un formato solo, `accettato`, ingresso o rientro, padiglione del varco) e righe in quarantena.
+- Contatori per regola (righe viste, corrette, in quarantena) per il rapporto di M2 - T16.
+- `docs/lavoro-svolto/M2/adattatore-tornelli.md`: cosa fa, conteggi per regola, come si rilancia.
+
+## Passi
+
+1. Crea il ramo `m2-t7-adattatore-tornelli-2024-25` da `origin/main` e spingilo.
+2. Carica i due file nel grezzo così come sono, ognuno nella sua tabella, con nome del file e numero di riga.
+3. Porta i due formati in uno: istante in ora italiana (dal fuso `Europe/Rome`), esito `accettato` sì/no, varco normalizzato (`P1-Nord`, `P1-Sud`, `P2-Ovest`, `P3-Est`) e padiglione.
+4. Applica le regole `Q-TOR-…`: letture rifiutate (salvate, non ingressi); codici assenti in biglietteria (quarantena); doppie letture entro una finestra di 10 secondi sullo stesso codice e varco (parametro, scrivilo nel `LEGGIMI.md`); prima lettura accettata per biglietto e giorno = ingresso, le altre = rientri; biglietto giornaliero nel giorno sbagliato (quarantena).
+5. Rendi lo script ripetibile: due lanci, stesso risultato.
+6. Rimetti il difetto: su una **copia** di un file (fuori da `dati/originali/`) aggiungi una lettura accettata con un codice che non esiste: deve finire in quarantena.
+7. Controlla i totali con i valori attesi (nel «Fatto quando»). Scrivi `docs/lavoro-svolto/M2/adattatore-tornelli.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Righe nel grezzo: 46.824 (2024) e 55.992 (2025). Accettate 46.594 e 55.736; rifiutate 230 e 256.
+- Persone entrate almeno una volta (somma di `Persone` dei biglietti con almeno un ingresso accettato): 41.434 (2024) e 49.441 (2025).
+- Presenze giornaliere (una per biglietto e giorno, Family = 4): 46.425 e 55.498.
+- Codici assenti in biglietteria: 35 per anno, tutti rifiutati.
+- Per ogni anno: righe grezze = ingressi + rientri + rifiutate + quarantena, senza righe perse.
+- Due lanci danno gli stessi numeri; con il codice inventato la quarantena cresce di uno.
+- Il file `docs/lavoro-svolto/M2/adattatore-tornelli.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (SQL sul database di sviluppo; i nomi esatti sono nel dizionario dati):
+
+```
+-- nomi come nel dizionario dati; valori attesi nei commenti
+SELECT edizione, count(*) FROM grezzo.tornelli_2024;   -- 46824
+SELECT count(*) FILTER (WHERE accettato) AS accettate, count(*) FILTER (WHERE NOT accettato) AS rifiutate FROM pulito.ingresso WHERE edizione = 2025;   -- 55736 e 256 (più eventuali righe in quarantena)
+```
+
+## Cosa NON fare
+
+- Non modificare i CSV originali.
+- Non buttare le letture rifiutate: si salvano.
+- Non sommare un «+1» fisso all'ora: usa il fuso del database.
+- Non contare tre volte un abbonamento da 3 giorni per «ore × 3»: si contano i giorni in cui il biglietto è davvero entrato.
+- Non calcolare i KPI qui: sono viste (M2 - T11).
+
+## Dati
+
+Grezzo e pulito. Parti dal grezzo (copia fedele dei due file) e produci pulito e quarantena. Anomalie da gestire (analisi §9.3, regole `Q-TOR-…`)
+
+| Fonte | Anomalia | Come si tratta |
+|---|---|---|
+| Tornelli | Due formati; il 2025 è in UTC | Un solo formato, ora italiana dal fuso `Europe/Rome` |
+| Tornelli | Letture rifiutate: 230 e 256 | Salvate, non sono ingressi |
+| Tornelli | Codici assenti in biglietteria: 35 per anno, tutti rifiutati | Quarantena con il motivo |
+| Tornelli | Doppie letture entro circa 6 secondi: 924 e 1.117 | Una sola lettura entro la finestra (10 secondi, parametro) |
+| Tornelli | Più letture dello stesso biglietto nello stesso giorno (i Family 3–5) | Prima lettura accettata = ingresso, le altre = rientri |
+| Tornelli | Solo ingressi, nessuna uscita | Nessun trattamento: la presenza è una stima (M2 - T13) |
+
+## Consegna
+
+- **Ramo:** `m2-t7-adattatore-tornelli-2024-25`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `I passaggi ai varchi 2024 e 2025 entrano nel database in un solo formato, con rifiuti e codici sconosciuti messi da parte`
+- **Pull request:** titolo `M2 - T7 Adattatore tornelli 2024-25`. Nel testo scrivi i conteggi per regola e come hai scelto la finestra delle doppie letture.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T7** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).

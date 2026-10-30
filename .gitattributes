@@ -1,0 +1,4 @@
+# I file del cliente non si toccano: Git non deve cambiare i fine riga (CRLF/LF) né altro.
+# Senza questa riga, su Windows un CSV con fine riga CRLF verrebbe salvato diverso dall'originale
+# e le impronte in dati/originali/SHA256SUMS.txt non tornerebbero in un clone su un altro computer.
+dati/originali/** -text

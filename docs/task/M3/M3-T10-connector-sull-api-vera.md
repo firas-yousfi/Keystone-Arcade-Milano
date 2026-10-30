@@ -1,0 +1,76 @@
+# M3 - T10 · Connector sull'API vera
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Comin |
+| **Squadra** | BAD |
+| **Ore** | 3 |
+| **Entro** | giovedì 12/11 |
+| **Ramo** | `m3-t10-connector-sull-api-vera` |
+| **Dipende da** | M3 - T7, M3 - T9 |
+| **Sblocca** | M4 - T4, M4 - T5, M5 - T1, M5 - T2, M5 - T3 |
+
+## Obiettivo
+
+Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
+
+## Contesto
+
+- Il connector è stato provato contro l'API finta (M3 - T7). L'API vera è nella versione commerciale di M3 - T8 e T9.
+- L'indirizzo dell'API vera dipende da dove è ospitata (M3 - T1). Dopo il cambio di indirizzo la connessione va rifatta.
+- Il preventivo è l'operazione che serve al SAL 2 del 13/11: un contratto 2026 venduto.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Connector | `power-platform/connettore/` e l'ambiente Developer (M3 - T7) |
+| API vera | `api/arcade/` e il suo indirizzo (M3 - T8, T9) |
+| Prove della parte 2 | valori attesi di M3 - T9 (preventivo su `P1-A07`) |
+
+## Cosa produrre
+
+- Il connector che punta all'API vera.
+- `docs/lavoro-svolto/M3/connettore-prove.md` aggiornato: le nove operazioni provate sull'API vera, con il preventivo end-to-end.
+
+## Passi
+
+1. Crea il ramo `m3-t10-connector-sull-api-vera` da `origin/main` e spingilo.
+2. Cambia l'indirizzo del connector con quello dell'API vera e rifai la connessione con la chiave di sviluppo.
+3. Riprova le nove operazioni. Per il preventivo: stand `P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €.
+4. Prova gli errori: stesso stand due volte (409), sconto 25% (422), utente senza ruolo (403).
+5. Aggiorna `docs/lavoro-svolto/M3/connettore-prove.md` e riesporta i file in `power-platform/connettore/`. Commit, push e pull request.
+
+## Fatto quando
+
+- Le nove operazioni rispondono dall'API vera.
+- Il preventivo su `P1-A07` dà imponibile 30.704,40 € dal connector.
+- Gli errori 409, 422 e 403 sono riprodotti dal connector.
+- Nessuna chiave nei file esportati.
+- Il file `docs/lavoro-svolto/M3/connettore-prove.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (Git Bash, dalla cartella del repository):
+
+```
+grep -c -E '^\| ' docs/lavoro-svolto/M3/connettore-prove.md   # una riga per operazione più intestazione
+git diff --stat power-platform/connettore   # i file esportati riflettono il nuovo indirizzo
+```
+
+## Cosa NON fare
+
+- Non lasciare l'indirizzo dell'API finta nel connector.
+- Non mettere la chiave nei file esportati.
+- Non cambiare la specifica da qui.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m3-t10-connector-sull-api-vera`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Il connector parla con l'API vera e crea un preventivo da capo a fondo`
+- **Pull request:** titolo `M3 - T10 Connector sull'API vera`. Nel testo scrivi l'indirizzo scelto (non la chiave), le prove e gli errori riprodotti.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T10** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).

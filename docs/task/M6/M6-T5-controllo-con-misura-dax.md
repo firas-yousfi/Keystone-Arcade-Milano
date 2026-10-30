@@ -1,0 +1,72 @@
+# M6 - T5 · Controllo con misura DAX
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Albert Spinu Buche |
+| **Squadra** | BAD |
+| **Ore** | 4 |
+| **Entro** | mercoledì 2/12 |
+| **Ramo** | `m6-t5-controllo-con-misura-dax` |
+| **Dipende da** | M2 - T11, M2 - T13, M6 - T2 |
+| **Sblocca** | nessuna |
+
+## Obiettivo
+
+Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e costo per contatto e controllare che coincidano con le viste SQL.
+
+## Contesto
+
+- Il ricalcolo con una misura DAX è un controllo facoltativo, solo per visitatori, ricavo per m² e costo per contatto (decisioni §2 n. 13): serve a mostrare che i numeri tornano fra viste e report (commessa p. 2).
+- Se le viste espongono solo totali, il ricalcolo non è indipendente (si ricalcola un totale con sé stesso). Per un controllo vero servono righe di dettaglio: se non ci sono, scrivilo e chiedi ad Alessio una vista di dettaglio (migrazione nuova con il sì di Firas); altrimenti salta la task.
+- La task è facoltativa: se il tempo non c'è, non si fa e si scrive nel riepilogo.
+- Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Report | `power-bi/arcade-direzione.pbix` (M6 - T2, T3) |
+| Viste | `docs/lavoro-svolto/M2/viste-kpi.md` (M2 - T11 e T13) |
+| Valori | 41.434 e 49.441 visitatori unici; 194 € e 209 € di ricavo per m²; costo per contatto di M1 - T7 |
+
+## Cosa produrre
+
+- Le misure DAX di controllo nel file `.pbix`, in una pagina «Controllo».
+- `docs/lavoro-svolto/M6/controllo-dax.md`: cosa hai ricalcolato, da quali dati, il confronto con le viste.
+
+## Passi
+
+1. Crea il ramo `m6-t5-controllo-con-misura-dax` da `origin/main` e spingilo.
+2. Controlla che le viste abbiano righe di dettaglio sufficienti per un ricalcolo vero. Se no, scrivilo e chiedi la vista di dettaglio ad Alessio, oppure ferma la task.
+3. Scrivi le misure DAX per i tre indicatori a partire dalle righe di dettaglio.
+4. Metti nella pagina «Controllo» il valore della misura, il valore della vista e la differenza.
+5. Rimetti il difetto: cambia un filtro nella misura e controlla che la differenza si veda.
+6. Scrivi `docs/lavoro-svolto/M6/controllo-dax.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Per ognuno dei tre indicatori la differenza fra misura e vista è zero.
+- Con un filtro cambiato nella misura, la differenza compare.
+- Il documento dice da quali dati sono ricalcolati.
+- Il file `docs/lavoro-svolto/M6/controllo-dax.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** nella pagina «Controllo» le tre differenze sono zero; cambia un filtro e controlla che la differenza si veda.
+
+## Cosa NON fare
+
+- Non ricalcolare un totale con sé stesso e chiamarlo controllo.
+- Non cambiare le viste da qui.
+- Non fare la task se il tempo non c'è: è facoltativa.
+
+## Dati
+
+Pulito. Lavori sulle viste, che leggono il pulito
+
+## Consegna
+
+- **Ramo:** `m6-t5-controllo-con-misura-dax`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `I numeri di Power BI sono ricalcolati con una misura indipendente e coincidono con le viste SQL`
+- **Pull request:** titolo `M6 - T5 Controllo con misura DAX`. Nel testo scrivi da quali righe hai ricalcolato e il confronto per indicatore.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M6 - T5** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).

@@ -1,0 +1,81 @@
+# M5 - T3 · Campagna di rinnovo
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Babacar Sy |
+| **Squadra** | BAD |
+| **Ore** | 5 |
+| **Entro** | venerdì 27/11 |
+| **Ramo** | `m5-t3-campagna-di-rinnovo` |
+| **Dipende da** | M1 - T10, M3 - T10, M4 - T5 |
+| **Sblocca** | M8 - T6, M8 - T8 |
+
+## Obiettivo
+
+Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con la prelazione stabilite dalla risposta del cliente (C6).
+
+## Contesto
+
+- La prelazione a listino scade il 31/03/2026 ed è già passata. Il flusso di rinnovo può riguardare il 2026 o il 2027 (C6, in attesa fino al SAL 1; analisi §8.3).
+- Nei contratti 2025 `rinnovo = 1` significa «ha già esposto nel 2024» (70 su 110).
+- I destinatari sono i referenti dell'anagrafica (`referente`, `email_referente`): dati personali, anche se i nomi sono inventati. Durante le prove si scrive solo a indirizzi del team.
+- Per leggere gli espositori rinnovabili serve un'operazione nel connector. Se M1 - T5 non l'ha prevista, **fermati** e avvisa Firas e Andrea Comin.
+- I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
+- Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
+
+**Domande collegate** (testo intero, dall'analisi §11):
+
+- **C6** (nell'elenco al cliente del mockup: n. 6): «Rinnovo e prelazione. Riguarda il 2026 o il 2027? La prelazione vale ancora? Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?»
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Risposta del cliente | `docs/decisioni/*esito-sal1.md` (M1 - T10): C6 |
+| Schermata dei rinnovi | `docs/lavoro-svolto/M4/prelazione-e-rinnovo.md` (M4 - T5) |
+| Anagrafica | `dati/originali/ARCADE_Commerciale.xlsx`, foglio `Espositori`: `id_espositore`, `ragione_sociale`, `referente`, `email_referente` |
+| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5) |
+
+## Cosa produrre
+
+- Il flusso «Campagna di rinnovo» nella soluzione ARCADE.
+- `docs/lavoro-svolto/M5/campagna-di-rinnovo.md`: a chi scrive, quando, il testo dell'invito in italiano, come si ferma, numero di esecuzioni.
+
+## Passi
+
+1. Crea il ramo `m5-t3-campagna-di-rinnovo` da `origin/main` e spingilo.
+2. Leggi C6 in `docs/decisioni/*esito-sal1.md`. Se manca, costruisci il flusso con l'edizione e la prelazione come parametri e segna IN ATTESA.
+3. Controlla sulla documentazione ufficiale di Power Automate le azioni che usi (approvazioni, posta, ricorrenza) e scrivi quali sono standard e quali premium.
+4. Scrivi il testo dell'invito in italiano: edizione, stato della prelazione, stand attuale, come rispondere.
+5. Costruisci il flusso: un'esecuzione manuale (non automatica) che prende gli espositori rinnovabili e invia l'invito. Un flusso lanciato per errore non deve scrivere a tutti: serve una conferma.
+6. Prova con due indirizzi del team al posto di quelli dell'anagrafica.
+7. Scrivi `docs/lavoro-svolto/M5/campagna-di-rinnovo.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Con la conferma il flusso invia l'invito a due indirizzi di prova; senza conferma non invia niente.
+- Il testo dell'invito è in italiano e riporta edizione e stato della prelazione.
+- Nessun messaggio è partito verso indirizzi dell'anagrafica.
+- Il documento dice cosa dipende da C6.
+- Il file `docs/lavoro-svolto/M5/campagna-di-rinnovo.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** lancia il flusso con due indirizzi del team: senza conferma non parte niente, con conferma arrivano due inviti.
+
+## Cosa NON fare
+
+- Non scrivere agli indirizzi dell'anagrafica durante le prove.
+- Non avviare il flusso in automatico.
+- Non decidere C6: segna IN ATTESA se manca la risposta.
+
+## Dati
+
+Pulito. Il flusso legge l'anagrafica pulita. I referenti sono dati personali: usati solo nel flusso, mai copiati in documenti
+
+## Consegna
+
+- **Ramo:** `m5-t3-campagna-di-rinnovo`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Gli espositori rinnovabili ricevono un invito a rinnovare, dopo una conferma`
+- **Pull request:** titolo `M5 - T3 Campagna di rinnovo`. Nel testo scrivi come hai provato il flusso senza scrivere agli indirizzi veri e cosa dipende da C6.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T3** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).

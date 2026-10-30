@@ -1,0 +1,90 @@
+# M7 - T4 · API fiera: ingressi e presenze
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 6 |
+| **Entro** | martedì 17/11 |
+| **Ramo** | `m7-t4-api-fiera-ingressi-e-presenze` |
+| **Dipende da** | M2 - T5, M2 - T7, M2 - T13, M3 - T8 |
+| **Sblocca** | M5 - T4, M7 - T5, M7 - T6 |
+
+## Obiettivo
+
+Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GET /api/presenze?giorno=` con la stima delle persone presenti.
+
+## Contesto
+
+- I varchi (o il simulatore) mandano ogni lettura all'API, che salva la riga grezza e applica le stesse regole degli adattatori: rifiuti, doppie letture, rientri, codici assenti (M2 - T7). Un solo insieme di regole, non due.
+- Ogni lettura ha: codice del biglietto, varco, istante (ISO 8601 con fuso), esito, un identificatore dell'evento (per non contare due volte la stessa lettura se viene rinviata) e l'origine (varco reale o simulatore). Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
+- `GET /api/presenze?giorno=` restituisce per padiglione le persone presenti stimate, il picco del giorno e il confronto con le soglie. È usata da cruscotto (M7 - T6) e allerta (M5 - T4); è nel connector.
+- **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11), ma questa task è entro 17/11. Se la vista non c'è ancora, **fermati** e avvisa Firas: il piano mette una task prima di quella da cui dipende.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Contratto | `api/specifica/arcade-openapi-2.0.json` e `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5) |
+| Regole sui tornelli | `docs/lavoro-svolto/M2/adattatore-tornelli.md` (M2 - T7) |
+| Presenze stimate | `docs/lavoro-svolto/M2/viste-kpi.md` e la vista `kpi.presenze_stimate` (M2 - T13) |
+| Decisione | `docs/decisioni/*presenze-permanenza-capienze.md` (M2 - T5) |
+
+## Cosa produrre
+
+- Nel progetto `api/arcade/`: le due operazioni, conformi al contratto, con le regole condivise con l'adattatore dei tornelli.
+- Test automatici.
+- `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md`: corpo delle richieste, risposte, regole, esempi.
+
+## Passi
+
+1. Crea il ramo `m7-t4-api-fiera-ingressi-e-presenze` da `origin/main` e spingilo.
+2. Controlla che la vista delle presenze stimate (M2 - T13) esista. Se no, fermati e avvisa Firas.
+3. `POST /api/ingressi`: accetta una lettura o un blocco di letture (per esempio fino a 1.000), salva la riga grezza e applica le regole. Una lettura con lo stesso identificatore di evento non si conta due volte. Risposte chiare per le righe scartate.
+4. `GET /api/presenze?giorno=`: restituisce le presenze stimate per padiglione, il picco e il confronto con la soglia, leggendo la vista.
+5. Prova con il caso del 20/12/2025: mandate le letture del giorno, le presenze stimate alle 13:30 (4 ore) sono circa 20.000 e il picco di ingressi orari è 7.693.
+6. Scrivi i test (compresa la lettura rinviata due volte e il codice sconosciuto). Rimetti il difetto: togli il controllo dell'identificatore e verifica che il test fallisca.
+7. Scrivi `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md`. Commit, push e pull request.
+
+## Fatto quando
+
+- Una lettura inviata due volte con lo stesso identificatore conta una volta.
+- Un blocco di 1.000 letture è accettato e le righe scartate sono indicate con il motivo.
+- Dopo le letture del 20/12/2025: presenze stimate a 13:30 circa 20.000 (4 ore) e picco di ingressi orari 7.693.
+- Le regole sono quelle dell'adattatore dei tornelli (un solo codice per le regole).
+- `./mvnw test` passa.
+- Il file `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (Git Bash, dalla cartella del repository):
+
+```
+cd api/arcade && ./mvnw test
+# poi, con le letture del 20/12/2025 (via simulatore o script di prova):
+curl -s -H 'X-Api-Key: <chiave>' -H 'X-Utente-Email: <utente>' 'http://localhost:8080/api/presenze?giorno=2025-12-20'
+```
+
+## Cosa NON fare
+
+- Non duplicare le regole degli adattatori: un solo codice.
+- Non fissare la permanenza nel codice: è un parametro.
+- Non contare due volte una lettura rinviata.
+- Non cambiare il contratto.
+
+## Dati
+
+Grezzo e pulito. L'API salva la lettura grezza e produce il pulito con le regole di M2 - T7. Anomalie da gestire (analisi §9.3): letture rifiutate, doppie letture, codici assenti, rientri
+
+| Fonte | Anomalia | Come si tratta |
+|---|---|---|
+| Tornelli | Doppie letture e rientri | Come in M2 - T7 |
+| Tornelli | Codici assenti in biglietteria | Quarantena con il motivo |
+| Tornelli | Fuso orario: le letture arrivano con il fuso | Si salva l'istante e si legge in ora italiana |
+
+## Consegna
+
+- **Ramo:** `m7-t4-api-fiera-ingressi-e-presenze`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `I varchi mandano le letture all'API e lo staff vede le presenze stimate per padiglione`
+- **Pull request:** titolo `M7 - T4 API fiera: ingressi e presenze`. Nel testo scrivi come hai gestito le letture rinviate, i valori del 20/12/2025 e la segnalazione sul calendario.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T4** …` e aggiungi in fondo alla riga `· fatto il 17/11` (la data vera).

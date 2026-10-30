@@ -1,0 +1,81 @@
+# M3 - T6 · API finta in HTTPS
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Vincenzo Angellotti |
+| **Squadra** | BID |
+| **Ore** | 3 |
+| **Entro** | venerdì 6/11 |
+| **Ramo** | `m3-t6-api-finta-in-https` |
+| **Dipende da** | M3 - T1, M3 - T4 |
+| **Sblocca** | M3 - T7 |
+
+## Obiettivo
+
+Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
+
+## Contesto
+
+- Il connector si testa contro un'API finta che nasce dalla specifica (decisioni §5, «aiuti gratuiti»): così Andrea Comin non aspetta il codice vero (M3 - T8).
+- Prism (Stoplight) fa il mock server da specifiche OpenAPI 2.0 e 3.x: `prism mock -d <specifica>` genera risposte dinamiche dagli schemi; `-p` sceglie la porta, `-h` l'indirizzo (documentazione di Prism, verificata il 30/10).
+- L'API finta serve solo per sviluppo: non contiene dati veri.
+- Dove si ospita è deciso in M3 - T1. Se serve installare qualcosa sul computer, chiedi a Firas.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Specifica | `api/specifica/arcade-openapi-2.0.json` (bozza di M3 - T4) |
+| Dove ospitarla | `docs/decisioni/*hosting-dell-api-e-del-database.md` (M3 - T1) |
+| Documentazione | pagine ufficiali di Prism (`mock`, modalità dinamica) |
+
+## Cosa produrre
+
+- `api/finta/`: `package.json` con Prism come dipendenza **del progetto**, uno script di avvio e `LEGGIMI.md` (come si avvia, dove gira, l'indirizzo).
+- L'API finta raggiungibile all'indirizzo HTTPS scelto.
+- `docs/lavoro-svolto/M3/api-finta-in-https.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
+
+## Passi
+
+1. Crea il ramo `m3-t6-api-finta-in-https` da `origin/main` e spingilo.
+2. Crea `api/finta/` e installa Prism **solo lì dentro** (`npm install --save-dev @stoplight/prism-cli`, mai `-g`). Controlla il nome del pacchetto e la versione sulla documentazione ufficiale.
+3. Scrivi lo script di avvio che usa la specifica e la modalità dinamica.
+4. Pubblicala nel posto scelto in M3 - T1, in HTTPS.
+5. Prova ogni operazione con una chiamata (curl o browser) e controlla che la risposta abbia i campi della specifica.
+6. Scrivi `docs/lavoro-svolto/M3/api-finta-in-https.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+7. Scrivi l'indirizzo nel `LEGGIMI.md` e avvisa Andrea Comin. Commit, push e pull request.
+
+## Fatto quando
+
+- Un indirizzo HTTPS raggiungibile da fuori risponde a tutte le nove operazioni.
+- Le risposte hanno i campi della specifica; i dati sono finti.
+- Prism è installato solo in `api/finta/`: `git status` non mostra `node_modules/` (ignorato).
+- Andrea Comin ha provato a chiamarla dal proprio computer.
+- Il file `docs/lavoro-svolto/M3/api-finta-in-https.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Comando di prova** (Git Bash, dalla cartella del repository):
+
+```
+curl -s -o /dev/null -w '%{http_code}\n' https://<indirizzo-scelto>/api/listino   # 200
+curl -s https://<indirizzo-scelto>/api/io | head -c 300   # JSON coerente con la specifica
+```
+
+## Cosa NON fare
+
+- Non mettere dati veri nell'API finta.
+- Non installare Prism sul computer: solo in `api/finta/`.
+- Non cambiare la specifica per far funzionare il mock.
+- Non lasciare l'API finta online dopo la fine dello sviluppo senza dirlo.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m3-t6-api-finta-in-https`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `C'è un'API finta in HTTPS che risponde come il contratto, per provare il connector`
+- **Pull request:** titolo `M3 - T6 API finta in HTTPS`. Nel testo scrivi l'indirizzo scelto, come l'hai pubblicata e cosa hai provato.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T6** …` e aggiungi in fondo alla riga `· fatto il 6/11` (la data vera).

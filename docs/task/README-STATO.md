@@ -1,0 +1,254 @@
+# ARCADE Milano · Stato del progetto
+
+Aggiornato al 30 ottobre 2026. Autore: Firas Yousfi, team Keystone.
+
+Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
+file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
+risultato di una task si mette in `docs/lavoro-svolto/Mn/`, che è lo storico di quello che è stato fatto.
+La casella si spunta, con la data, nella pull request della task. I codici non si rinumerano.
+
+**Prima di iniziare qualsiasi task leggi `AGENTS.md`.**
+
+## Come si legge
+
+- **Una task è un ramo e una pull request** (`m1-t3-entita-e-relazioni`). La successiva è la
+  prima non spuntata che non ha già un ramo su `origin`.
+- **(BID)** o **(BAD)** dice quale squadra lavora alla task. Le ore sono al massimo circa 8 a task.
+- **«Decide Firas»**: chi prepara porta le opzioni, la scelta è del team lead e lì ci si ferma.
+- **Proposta al cliente**: si costruisce solo se il cliente approva. Non conta nel carico.
+- Il piano approvato il 29/10, con le ore e le scadenze originali, è in `docs/piano/`.
+
+## Le persone
+
+| Squadra | Persone |
+|---|---|
+| BID | Firas Yousfi (team lead), Vincenzo Angellotti, Alessio Bonina |
+| BAD | Andrea Asselle (vice team lead), Albert Spinu Buche, Andrea Comin, Babacar Sy |
+
+## Date
+
+| Data | Cosa |
+|---|---|
+| Lun 2/11 | Il team parte da M1 |
+| Ven 6/11 | SAL 1: analisi, processo, schema dati e contratto API (poi si congelano) |
+| Ven 13/11 | SAL 2: due edizioni caricate e un contratto 2026 venduto |
+| Ven 20/11 e 27/11 | Stato scritto al cliente |
+| Ven 27/11 | Congelamento delle funzioni: da qui solo correzioni |
+| Ven 4/12 | Presentazione finale con demo sulle tre fasi |
+| Mar 15/12 | Gli ambienti Developer non gestiti vengono sospesi |
+
+## M0 — Avvio
+
+M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse entro domenica 1/11.
+
+- [ ] **M0 - T1** Repository, README e README-STATO · Firas (BID) · 3 h · entro 1/11
+  - Cosa fare: Creare il repository privato su GitHub, fare il primo commit, invitare i colleghi e creare il project con una task per ogni riga di questa lista.
+- [ ] **M0 - T2** Dati originali intatti · Firas (BID) · 2 h · entro 1/11
+  - Cosa fare: Mettere le impronte sha256 dei file del cliente e provare che nel repository sono identici agli originali ricevuti.
+- [ ] **M0 - T3** Regole di lavoro e pagina Git per il BAD · Firas (BID) · 3 h · entro 1/11
+  - Cosa fare: Rileggere le regole di lavoro del team e scrivere una pagina di Git per chi del BAD non lo usa ogni giorno, provandola su un caso vero.
+- [ ] **M0 - T4** Script che unisce i `.md` in `.docx` · Firas (BID) · 3 h · entro 2/11
+  - Cosa fare: Un comando che prende il lavoro svolto di una macrotask in `docs/lavoro-svolto/Mn/` e produce `docs/lavoro-svolto/Mn/README-Mn.docx`, il Word per il cliente, con copertina Keystone e indice.
+- [ ] **M0 - T5** Raccolta M0 · Firas (BID) · 1 h · entro 3/11
+  - Cosa fare: Scrivere il riepilogo di M0 e produrre `docs/lavoro-svolto/M0/README-M0.docx`, il documento Word per il cliente.
+
+## M1 — Analisi e processo (SAL 1 il 6/11)
+
+- [ ] **M1 - T1** Processo di vendita e regole del listino · Andrea Asselle (BAD) · 3 h · entro 3/11
+  - Cosa fare: Descrivere in un documento come si vende uno stand (preventivo, contratto, acconto, saldo, rinnovo) con le regole di prezzo del listino 2026 scritte in modo che si possano programmare.
+- [ ] **M1 - T2** Schede dei sei KPI · Albert (BAD) · 6 h · entro 4/11
+  - Cosa fare: Scrivere una scheda per ognuno dei sei indicatori della direzione: definizione, formula, grana, assunzioni ed esempio sui dati 2025.
+- [ ] **M1 - T3** Matrice ruolo × dato · Babacar (BAD) · 4 h · entro 4/11
+  - Cosa fare: Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato.
+- [ ] **M1 - T4** Regole di qualità · Vincenzo (BID) · 4 h · entro 4/11
+  - Cosa fare: Elencare in una tabella ogni anomalia osservata nei file del cliente, con la condizione per riconoscerla e cosa fa il sistema: correggere, applicare una regola o mandare la riga in quarantena.
+- [ ] **M1 - T5** Elenco delle operazioni API · Firas (BID) · 3 h · entro 4/11
+  - Cosa fare: Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, input, output, errori e ruolo che può chiamarle, e dire quali vanno nel custom connector.
+- [ ] **M1 - T6** Criteri di accettazione · Albert (BAD) · 4 h · entro 5/11
+  - Cosa fare: Scrivere cosa vuol dire «funziona» per prima, durante e dopo e per ogni operazione dell'API, in frasi che si possono provare.
+- [ ] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide Firas · 2 h · entro 5/11
+  - Cosa fare: Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI.
+- [ ] **M1 - T8** Scheda del SAL 1 · Babacar (BAD) · 3 h · entro 5/11
+  - Cosa fare: Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le domande al cliente e al docente stampabili con spazio per le risposte, gli scarti che dichiariamo e cosa si congela.
+- [ ] **M1 - T9** Mockup e stato aggiornati · Firas (BID) · 1 h · entro 5/11
+  - Cosa fare: Aggiornare il mockup per il SAL 1 del 6/11: date, sezione sviluppo, numeri delle domande e valori decisi in M1 - T7.
+- [ ] **M1 - T10** Esito del SAL 1 · Andrea Asselle (BAD) · 2 h · entro 9/11
+  - Cosa fare: Scrivere cosa hanno risposto cliente e docente al SAL 1, quali decisioni ne vengono e cosa cambia nel piano.
+- [ ] **M1 - T11** Raccolta M1 · Firas (BID) · 1 h · entro 9/11
+  - Cosa fare: Scrivere il riepilogo di M1 e produrre `docs/lavoro-svolto/M1/README-M1.docx`, il documento Word per il cliente.
+
+## M2 — Modello dati e caricamento
+
+- [ ] **M2 - T1** Diagramma ER e dizionario dati v0 · Alessio (BID) · 4 h · entro 4/11
+  - Cosa fare: Disegnare il modello dati condiviso (edizioni 2024-26, stand, contratti, biglietti, ingressi, visite, utenti) con un diagramma ER e un dizionario dati: chiavi, tipi e cosa vuol dire ogni colonna.
+- [ ] **M2 - T2** Bozza tabelle commerciali · Andrea Asselle (BAD) · 3 h · entro 4/11
+  - Cosa fare: Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce di listino, contratto, righe di contratto, pagamenti, prelazione e sponsorizzazioni.
+- [ ] **M2 - T3** DDL dello schema v0 · Alessio (BID) · 5 h · entro 5/11
+  - Cosa fare: Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno sempre lo stesso risultato: dati grezzi, puliti, quarantena, commerciale, utenti e ruoli.
+- [ ] **M2 - T4** Congelamento schema v1 · Alessio (BID) · 1 h · entro 6/11
+  - Cosa fare: Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fissarne la versione v1.
+- [ ] **M2 - T5** Decisione: presenze, permanenza, capienze · Alessio (BID) prepara, decide Firas · 2 h · entro 9/11
+  - Cosa fare: Preparare per Firas la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente.
+- [ ] **M2 - T6** Adattatore biglietteria 2024-25 · Vincenzo (BID) · 7 h · entro 10/11
+  - Cosa fare: Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità e produrre pulito e quarantena, con script che si possono rilanciare e danno sempre lo stesso risultato.
+- [ ] **M2 - T7** Adattatore tornelli 2024-25 · Vincenzo (BID) · 7 h · entro 11/11
+  - Cosa fare: Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due formati, e produrre pulito e quarantena: rifiuti, doppie letture, rientri e codici assenti trattati con regole scritte.
+- [ ] **M2 - T8** Aggancio dei contratti 2024 · Albert (BAD) · 3 h · entro 10/11
+  - Cosa fare: Collegare i 88 contratti 2024, che non hanno `id_espositore` né `partita_iva`, all'anagrafica degli espositori, con un metodo che si può rilanciare e un campione verificato.
+- [ ] **M2 - T9** Dati commerciali 2024-26 caricati · Andrea Comin (BAD) · 4 h · entro 11/11
+  - Cosa fare: Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
+- [ ] **M2 - T10** Regole di qualità e quarantena · Alessio (BID) · 5 h · entro 12/11
+  - Cosa fare: Completare e verificare le regole di qualità e la quarantena in modo che valgano per tutte le fonti: una tabella delle regole, una tabella della quarantena con riga e motivo, stati chiari per chi gestisce le anomalie.
+- [ ] **M2 - T11** Viste KPI, prima parte · Alessio (BID) · 8 h · entro 12/11
+  - Cosa fare: Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, saturazione, ricavo per m²), una vista per KPI, con prove che confrontano i valori attesi.
+- [ ] **M2 - T12** Adattatore visite agli stand 2025 · Vincenzo (BID) · 3 h · entro 18/11
+  - Cosa fare: Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena: la riga con 912 scansioni alle 08:00 in quarantena, gli stand senza dati segnati «nessun dato» e mai zero.
+- [ ] **M2 - T13** Viste KPI, seconda parte · Alessio (BID) · 8 h · entro 20/11
+  - Cosa fare: Scrivere le viste del picco e delle presenze stimate (con la permanenza regolabile) e del costo per contatto, con prove sui valori attesi.
+- [ ] **M2 - T14** Accesso per espositore e minori · Alessio (BID) · 4 h · entro 20/11
+  - Cosa fare: Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non escano: regole nel database, provate con due espositori.
+- [ ] **M2 - T15** Decisione: contatti 2025, caricarli o no · Vincenzo (BID) prepara, decide Firas · 1 h · entro 10/11
+  - Cosa fare: Preparare per Firas la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma.
+- [ ] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 4 h · entro 20/11
+  - Cosa fare: Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, quante righe sono state lette, corrette, mandate in quarantena o escluse, prima e dopo la pulizia.
+- [ ] **M2 - T17** Raccolta M2 · Firas (BID) · 1 h · entro 20/11
+  - Cosa fare: Scrivere il riepilogo di M2 e produrre `docs/lavoro-svolto/M2/README-M2.docx`, il documento Word per il cliente.
+
+## M3 — Integrazione
+
+- [ ] **M3 - T1** Decisione: hosting dell'API in HTTPS · Firas (BID) · 1 h · entro 4/11
+  - Cosa fare: Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso.
+- [ ] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide Firas · 1 h · entro 4/11
+  - Cosa fare: Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le nove operazioni oppure convertita da quella che genera springdoc.
+- [ ] **M3 - T3** Ambiente Developer · Andrea Comin (BAD) · 2 h · entro 4/11
+  - Cosa fare: Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e i sei colleghi come maker, e scrivere come si entra.
+- [ ] **M3 - T4** Specifica OpenAPI 2.0 (9 operazioni) · Andrea Comin (BAD) · 5 h · entro 5/11
+  - Cosa fare: Scrivere la specifica OpenAPI 2.0 delle nove operazioni che la Power Platform usa, sotto 1 MB e validata.
+- [ ] **M3 - T5** Congelamento contratto API v1 · Firas (BID) · 1 h · entro 6/11
+  - Cosa fare: Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 con le correzioni del SAL e il numero di versione.
+- [ ] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11
+  - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
+- [ ] **M3 - T7** Custom connector (9 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11
+  - Cosa fare: Creare il custom connector con le nove operazioni, collegato all'API finta, provando ogni operazione.
+- [ ] **M3 - T8** API commerciale, parte 1 · Firas (BID) · 5 h · entro 10/11
+  - Cosa fare: Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime tre operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato.
+- [ ] **M3 - T9** API commerciale, parte 2 · Firas (BID) · 8 h · entro 12/11
+  - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo.
+- [ ] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11
+  - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
+- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11
+  - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
+- [ ] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11
+  - Cosa fare: Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, il documento Word per il cliente.
+
+## M4 — Back-office Power Apps
+
+- [ ] **M4 - T1** App, ruoli, listino e planimetria · Andrea Asselle (BAD) · 4 h · entro 6/11
+  - Cosa fare: Creare l'app canvas del back-office nell'ambiente Developer, con la struttura delle schermate, i pulsanti diversi per ruolo, la schermata del listino e quella della planimetria, con dati d'esempio pronti per essere sostituiti dal connector.
+- [ ] **M4 - T2** Preventivo · Andrea Asselle (BAD) · 6 h · entro 12/11
+  - Cosa fare: Costruire nell'app la schermata del preventivo: stand dalla planimetria, maggiorazione, extra, sponsorizzazioni, sconto e totale in anteprima.
+- [ ] **M4 - T3** Contratto · Andrea Asselle (BAD) · 3 h · entro 12/11
+  - Cosa fare: Costruire la schermata del contratto: firma con data e stato dello stand.
+- [ ] **M4 - T4** Acconti e saldi · Andrea Asselle (BAD) · 5 h · entro 20/11
+  - Cosa fare: Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scadenze e i ritardi.
+- [ ] **M4 - T5** Prelazione e rinnovo · Andrea Asselle (BAD) · 5 h · entro 25/11
+  - Cosa fare: Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stato della prelazione.
+- [ ] **M4 - T6** Coda anomalie · Andrea Asselle (BAD) · 5 h · entro 25/11
+  - Cosa fare: Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude.
+- [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · solo se il cliente approva
+  - Cosa fare: Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progressivo e per più stand, con un tetto del 20%.
+- [ ] **M4 - T8** Raccolta M4 · Firas (BID) · 1 h · entro 27/11
+  - Cosa fare: Scrivere il riepilogo di M4 e produrre `docs/lavoro-svolto/M4/README-M4.docx`, il documento Word per il cliente.
+
+## M5 — Flussi Power Automate
+
+- [ ] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11
+  - Cosa fare: Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione, dal 5% al 20% un solo approvatore con commento, oltre il 20% non ammesso.
+- [ ] **M5 - T2** Scadenze e solleciti · Babacar (BAD) · 6 h · entro 20/11
+  - Cosa fare: Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acconto e saldo e un sollecito il giorno dopo, restando sotto le 750 esecuzioni al mese.
+- [ ] **M5 - T3** Campagna di rinnovo · Babacar (BAD) · 5 h · entro 27/11
+  - Cosa fare: Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con la prelazione stabilite dalla risposta del cliente (C6).
+- [ ] **M5 - T4** Allerta soglia padiglione · Babacar (BAD) · 4 h · entro 27/11
+  - Cosa fare: Costruire il flusso che legge le presenze nei padiglioni e avvisa quando superano la soglia, senza consumare il limite di esecuzioni.
+- [ ] **M5 - T5** Raccolta M5 · Firas (BID) · 1 h · entro 30/11
+  - Cosa fare: Scrivere il riepilogo di M5 e produrre `docs/lavoro-svolto/M5/README-M5.docx`, il documento Word per il cliente.
+
+## M6 — Power BI
+
+- [ ] **M6 - T1** Collegamento e primo modello · Albert (BAD) · 3 h · entro 12/11
+  - Cosa fare: Collegare Power BI al database di sviluppo, leggendo solo le viste dello schema `kpi`, e costruire il primo modello con i valori dei KPI già giusti.
+- [ ] **M6 - T2** Report 2024-25 · Albert (BAD) · 8 h · entro 18/11
+  - Cosa fare: Costruire il report per la direzione sulle edizioni 2024 e 2025: visitatori, presenze, saturazione, ricavo per m² e confronto fra le due edizioni.
+- [ ] **M6 - T3** Report picco e costo per contatto · Albert (BAD) · 6 h · entro 24/11
+  - Cosa fare: Aggiungere al report il picco di presenza per padiglione e il costo per contatto per stand, con «nessun dato» dove manca.
+- [ ] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11
+  - Cosa fare: Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a confronto e i rinnovi.
+- [ ] **M6 - T5** Controllo con misura DAX · Albert (BAD) · 4 h · entro 2/12
+  - Cosa fare: Facoltativo.
+- [ ] **M6 - T6** Raccolta M6 · Firas (BID) · 1 h · entro 3/12
+  - Cosa fare: Scrivere il riepilogo di M6 e produrre `docs/lavoro-svolto/M6/README-M6.docx`, il documento Word per il cliente.
+
+## M7 — Web
+
+- [ ] **M7 - T1** Decisione: autenticazione di staff ed espositori · Firas (BID) · 1 h · entro 6/11
+  - Cosa fare: Scegliere come si autenticano lo staff e gli espositori sul web: login e ruoli in tabella, oppure una chiave condivisa più l'email.
+- [ ] **M7 - T2** Decisione: variante della pagina di scansione · Vincenzo (BID) prepara, decide Firas · 1 h · entro 9/11
+  - Cosa fare: Preparare per Firas la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand, oppure il personale scansiona il biglietto.
+- [ ] **M7 - T3** API: login, ruoli, accessi · Firas (BID) · 4 h · entro 17/11
+  - Cosa fare: Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli accessi, compresa la chiave del connector.
+- [ ] **M7 - T4** API fiera: ingressi e presenze · Vincenzo (BID) · 6 h · entro 17/11
+  - Cosa fare: Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GET /api/presenze?giorno=` con la stima delle persone presenti.
+- [ ] **M7 - T5** Simulatore · Vincenzo (BID) · 7 h · entro 20/11
+  - Cosa fare: Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se arrivassero in diretta, a velocità 1×, 2× e 5×.
+- [ ] **M7 - T6** Cruscotto staff · Firas (BID) · 8 h · entro 20/11
+  - Cosa fare: Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su uno schermo unico che si legge da lontano.
+- [ ] **M7 - T7** API visite e dati del portale · Alessio (BID) · 5 h · entro 24/11
+  - Cosa fare: Scrivere `POST /api/visite` (la visita a uno stand) e `GET /api/espositori/me/visite` (le visite del proprio stand per il portale).
+- [ ] **M7 - T8** API anomalie · Alessio (BID) · 4 h · entro 24/11
+  - Cosa fare: Scrivere le due operazioni della coda delle anomalie: `GET /api/anomalie` e `PATCH /api/anomalie/{id}`.
+- [ ] **M7 - T9** Pagina di scansione · Vincenzo (BID) · 6 h · entro 27/11
+  - Cosa fare: Costruire la pagina web da telefono che registra una visita allo stand, nella variante scelta in M7 - T2, con l'ora del server.
+- [ ] **M7 - T10** Portale espositori · Firas (BID) · 8 h · entro 27/11
+  - Cosa fare: Costruire il portale degli espositori: login, visite per ora del proprio stand, riepilogo.
+- [ ] **M7 - T11** Proposta P1: QR per stand e codice del giorno · Vincenzo (BID) · 4 h · entro 27/11 · solo se il cliente approva
+  - Cosa fare: Solo se il cliente approva (P1): ogni stand ha un QR e un codice che cambia ogni giorno, calcolato con l'ora del server, per contare le visite e limitare gli abusi.
+- [ ] **M7 - T12** Proposte P1-P3: punti, premi, classifica per classe · Alessio (BID) · 4 h · entro 27/11 · solo se il cliente approva
+  - Cosa fare: Solo se il cliente approva (P1-P3): punti, soglie per i premi e classifica per classe di dimensione.
+- [ ] **M7 - T13** Raccolta M7 · Firas (BID) · 1 h · entro 30/11
+  - Cosa fare: Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, il documento Word per il cliente.
+
+## M8 — Test e demo
+
+- [ ] **M8 - T1** Stato scritto del 20/11 · Andrea Asselle (BAD) · 1 h · entro 20/11
+  - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 20/11.
+- [ ] **M8 - T2** Stato scritto del 27/11 · Andrea Asselle (BAD) · 1 h · entro 27/11
+  - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 27/11.
+- [ ] **M8 - T3** Congelamento delle funzioni · Firas (BID) · 1 h · entro 27/11
+  - Cosa fare: Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa si può ancora fare.
+- [ ] **M8 - T4** Riconciliazione dei numeri · Andrea Comin (BAD) · 5 h · entro 30/11
+  - Cosa fare: Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale, e scrivere la tabella del confronto.
+- [ ] **M8 - T5** Prova di isolamento e minori · Babacar (BAD) · 4 h · entro 30/11
+  - Cosa fare: Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei minori non escono: tentativi di vedere quello che non si deve, che devono tutti fallire.
+- [ ] **M8 - T6** Prova «prima» · Andrea Asselle (BAD) · 4 h · entro 2/12
+  - Cosa fare: Provare la fase «prima» da capo a fondo con più persone: preventivo, approvazione, contratto, acconto, sollecito e rinnovo.
+- [ ] **M8 - T7** Prova «durante» · Vincenzo (BID) · 4 h · entro 2/12
+  - Cosa fare: Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite agli stand e portale.
+- [ ] **M8 - T8** Prova «dopo» · Alessio (BID) · 3 h · entro 2/12
+  - Cosa fare: Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
+- [ ] **M8 - T9** README finale · Andrea Comin (BAD) · 4 h · entro 3/12
+  - Cosa fare: Scrivere il README finale del repository: architettura, scelte, strada A, nota onesta sulle licenze e limiti noti.
+- [ ] **M8 - T10** Copione della demo · Andrea Asselle (BAD) · 4 h · entro 3/12
+  - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
+- [ ] **M8 - T11** Raccolta M8 · Firas (BID) · 1 h · entro 4/12
+  - Cosa fare: Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, il documento Word per il cliente.
+
+## M9 — Dopo la consegna
+
+- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide Firas · 2 h · entro 13/11
+  - Cosa fare: Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
+- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 11/12
+  - Cosa fare: Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.
+- [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 14/12
+  - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nel nuovo ambiente, con gli stessi numeri di prima.
+- [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 15/12
+  - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.

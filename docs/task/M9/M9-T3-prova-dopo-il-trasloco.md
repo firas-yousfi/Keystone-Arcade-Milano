@@ -1,0 +1,73 @@
+# M9 - T3 · Prova dopo il trasloco
+
+**Prima di iniziare leggi `AGENTS.md`.**
+
+| | |
+|---|---|
+| **Chi** | Andrea Comin |
+| **Squadra** | BAD |
+| **Ore** | 3 |
+| **Entro** | lunedì 14/12 |
+| **Ramo** | `m9-t3-prova-dopo-il-trasloco` |
+| **Dipende da** | M9 - T2 |
+| **Sblocca** | nessuna |
+
+## Obiettivo
+
+Provare che app, flussi, connector, report e pagine web funzionano nel nuovo ambiente, con gli stessi numeri di prima.
+
+## Contesto
+
+- Il trasloco (M9 - T2) cambia ambiente, indirizzi e connessioni: una funzione che funzionava può non funzionare più. Si ripetono le prove principali.
+- Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze giornaliere 46.425 e 55.498; presenze a 13:30 del 20/12/2025 circa 20.000 (simulatore); `P1-A12` 1.005 visite.
+- Si prova prima del 15/12: dopo la sospensione l'ambiente vecchio non c'è più.
+
+## Input
+
+| Cosa | Dove |
+|---|---|
+| Traslocato | `docs/lavoro-svolto/M9/trasloco.md` (M9 - T2) |
+| Prove da ripetere | `docs/lavoro-svolto/M8/prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `riconciliazione-numeri.md` |
+
+## Cosa produrre
+
+- `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md`: tabella `Funzione | Atteso | Ottenuto | Esito` per app, flussi, connector, report, cruscotto, portale e pagina di scansione.
+
+## Passi
+
+1. Crea il ramo `m9-t3-prova-dopo-il-trasloco` da `origin/main` e spingilo.
+2. App: crea il preventivo di controllo e firmalo (con un contratto di prova da togliere dopo).
+3. Flussi: approvazione di uno sconto del 10% e sollecito (verso indirizzi del team); allerta con il simulatore.
+4. Connector: le nove operazioni provate.
+5. Power BI: aggiorna e controlla i valori di controllo.
+6. Cruscotto, portale e pagina di scansione: controlla `P1-A12` (1.005) e la registrazione di una visita.
+7. Scrivi `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+8. Scrivi atteso e ottenuto per ogni funzione; per ogni problema una nota con chi lo risolve. Commit, push e pull request.
+
+## Fatto quando
+
+- Il preventivo di controllo dà imponibile 30.704,40 € nel nuovo ambiente.
+- Approvazione, sollecito e allerta funzionano.
+- Le nove operazioni del connector rispondono.
+- Power BI, cruscotto e portale mostrano gli stessi numeri di prima.
+- Ogni problema ha una nota con chi lo risolve.
+- Il file `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+
+**Prova a mano:** ripeti le funzioni principali nel nuovo ambiente e compila la tabella.
+
+## Cosa NON fare
+
+- Non aspettare il 15/12 per provare.
+- Non lasciare contratti di prova nei dati.
+- Non correggere il codice dentro questa task: segnala il problema.
+
+## Dati
+
+Non lavora sui dati del cliente: nessuna anomalia da gestire.
+
+## Consegna
+
+- **Ramo:** `m9-t3-prova-dopo-il-trasloco`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Dopo il trasloco app, flussi, connector, report e pagine web funzionano con gli stessi numeri`
+- **Pull request:** titolo `M9 - T3 Prova dopo il trasloco`. Nel testo scrivi le funzioni provate e i problemi trovati con chi li risolve.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T3** …` e aggiungi in fondo alla riga `· fatto il 14/12` (la data vera).
