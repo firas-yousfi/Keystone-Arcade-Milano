@@ -29,7 +29,7 @@ Dal repository locale, con il comando di prova della task, e poi su GitHub.
 | File tracciati in locale e su `origin/main` | 122 e 122, stesso commit |
 | `mockup/` su `origin/main` | solo `keystone-arcade-milano.html` e `keystone-arcade-milano.pptx`; niente `TEAM/`, `LOGO/` |
 | Visibilità su GitHub | «Private» |
-| Collaboratori | 4 hanno accettato (Vincenzo, Alessio, Albert, Andrea Comin); 2 inviti in attesa (Andrea Asselle, Babacar) |
+| Collaboratori | 4 hanno accettato (Vincenzo, Alessio, Albert, Andrea Comin); 2 inviti in attesa (Andrea Asselle, Babacar), al momento del controllo |
 | Project: righe | 92, dal 1 al 92 senza buchi |
 | Project: codici, assegnatari e scadenze contro la lista | confronto riga per riga con `README-STATO.md`: 92 righe, 0 differenze |
 | Il confronto si accorge di un errore? | sì: cambiando a mano una scadenza e un assegnatario ne segnala due |
@@ -49,10 +49,9 @@ piano cambia.
 
 1. **Impostare il ruleset «Protezione di main»** (lo fa Firas dalle impostazioni) e, se il piano cambia,
    controllare che GitHub lo applichi.
-2. **Assegnare le task di Andrea Asselle e di Babacar** quando accettano l'invito: si rilancia lo script, le
-   task già assegnate non cambiano.
-3. **Eliminare lo script, il suo `LEGGIMI` e il token** quando tutti hanno accettato. Il token (classic, permessi
-   `repo` e `project`) scade il 6/11 ed è ancora nelle impostazioni dell'account.
+2. **Assegnare le task di Babacar** (7) quando accetta l'invito: si rilancia lo script, le task già assegnate non
+   cambiano. Andrea Asselle ha accettato dopo il controllo e le sue 14 task sono già assegnate.
+3. **Eliminare lo script, il suo `LEGGIMI` e il token** usato per le assegnazioni, quando tutti hanno accettato.
 4. **Un project doppio.** Sull'account c'è anche «ARCADE Milano · Task» con le stesse 92 task ma senza
    «Scadenza», etichette e milestone nella vista. Quello giusto è «Keystone-Arcade-Milano · Task»; l'altro lo
    cancella Firas, a mano, se non serve.
