@@ -20,6 +20,7 @@ Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acc
 
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono davvero (analisi §8.2). Un promemoria 3 giorni prima e un sollecito il giorno dopo sono un'ASSUNZIONE da confermare.
 - Gli 8 contratti con acconto senza data e saldo pagato sono date mancanti più che crediti: sono anomalie, non solleciti. I veri importi aperti sono gli 8 saldi senza data (3 nel 2024, 5 nel 2025) (C8).
+- Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), il flusso manda un solo promemoria per contratto che nomina entrambe le scadenze: due messaggi lo stesso giorno sarebbero un'esecuzione in più per niente.
 - Un flusso a ricorrenza giornaliera si avvia una volta al giorno (circa 30 esecuzioni al mese) e cicla sui pagamenti in scadenza: tienilo così e non un flusso per contratto, per restare sotto il limite.
 - Per leggere le scadenze serve un'operazione nel connector. Se M1 - T5 non l'ha prevista, **fermati** e avvisa Firas e Andrea Comin (il connector cambia).
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
@@ -27,7 +28,7 @@ Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acc
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
-- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?»
 
 ## Input
 

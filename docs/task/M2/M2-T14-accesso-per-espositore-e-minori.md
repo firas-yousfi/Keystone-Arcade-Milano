@@ -10,7 +10,7 @@
 | **Entro** | venerdì 20/11 |
 | **Ramo** | `m2-t14-accesso-per-espositore-e-minori` |
 | **Dipende da** | M1 - T3, M2 - T4, M2 - T12 |
-| **Sblocca** | M7 - T7, M8 - T5 |
+| **Sblocca** | M7 - T7, M8 - T5, M8 - T12 |
 
 ## Obiettivo
 
@@ -22,10 +22,11 @@ Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non e
 - La matrice di M1 - T3 dice chi vede cosa. L'API è l'unico ingresso ai dati (analisi §5.2), ma la regola non deve dipendere solo dall'API: il database deve rifiutare.
 - Allo stand ci sono solo visite anonime. Dei conteggi degli altri stand l'espositore non vede niente, nemmeno aggregato; della classifica (proposta) solo la posizione.
 - Minori: nessun dato personale in più. Soglia 14 o 18 anni: ASSUNZIONE, in attesa del parere (D7).
+- **Passaporto (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se il cliente approva il passaporto la visita è legata al codice del biglietto: nessun account visitatore e nessun dato in più sui minori. Della classifica l'espositore vede solo la sua posizione: provalo con due espositori.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
-- **D7** (nell'elenco al docente del mockup: n. 7): «Minori: soglia dei 14 o dei 18 anni, registrazione con data di nascita, consenso dei genitori (parere del docente di Copyright).»
+- **D7** (nell'elenco al docente del mockup: n. 7): «Minori: nel passaporto il codice del biglietto basta, senza registrazione, data di nascita né consenso dei genitori: tutela abbastanza i minori, o serve il parere del docente di Copyright?»
 
 ## Input
 

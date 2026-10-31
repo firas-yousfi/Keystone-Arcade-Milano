@@ -10,7 +10,7 @@
 | **Entro** | martedì 24/11 |
 | **Ramo** | `m7-t7-api-visite-e-dati-del-portale` |
 | **Dipende da** | M2 - T12, M2 - T14, M7 - T2, M7 - T3 |
-| **Sblocca** | M7 - T9, M7 - T10, M7 - T12 |
+| **Sblocca** | M7 - T9, M7 - T10, M7 - T12, M7 - T5 |
 
 ## Obiettivo
 
@@ -19,6 +19,8 @@ Scrivere `POST /api/visite` (la visita a uno stand) e `GET /api/espositori/me/vi
 ## Contesto
 
 - Allo stand si registrano solo visite anonime; l'espositore ricava i passaggi dalle scansioni (analisi §4.1 n. 12, 13). `POST /api/visite` è lo stesso nelle due varianti della pagina di scansione (decisione di M7 - T2).
+- **Passaporto (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** `POST /api/visite` riceve il codice dello stand, il codice del biglietto, il codice del giorno (solo se si costruisce M7 - T11) e `origine` (`visitatore` o `stand`). Risponde «registrata», «già timbrata» o «rifiutata» con il motivo. Una riga per scansione, con vincolo unico su biglietto, stand e giorno; le scansioni rifiutate vanno in quarantena con il motivo. Il biglietto deve esistere ed essere entrato ai tornelli quel giorno. Nessun dato nuovo sui minori.
+- La visita allo stand conta i biglietti distinti per stand e giorno. Il tasso di adesione (biglietti con almeno un timbro diviso biglietti entrati) è un nuovo indicatore: va esposto accanto al conteggio.
 - L'ora della visita è quella del **server**, non quella del telefono (analisi §4.2, P1).
 - Un espositore vede solo il suo stand (M2 - T14): `GET /api/espositori/me/visite` usa l'espositore del login, mai un parametro.
 - Le visite 2025 sono conteggi orari; dal 2026 una riga per scansione: la risposta deve poter mostrare per ora in tutti e due i casi.

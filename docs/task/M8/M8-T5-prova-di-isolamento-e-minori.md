@@ -39,7 +39,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 
 1. Crea il ramo `m8-t5-prova-di-isolamento-e-minori` da `origin/main` e spingilo.
 2. Prepara due espositori di prova (A e B) e un utente staff.
-3. Tentativi sull'API: A chiede le visite di B; A chiede la classifica con i conteggi; A prova una operazione dello staff; nessuna sessione; sessione scaduta.
+3. Tentativi sull'API: A chiede le visite di B; A chiede la classifica con i conteggi; A prova una operazione dello staff; nessuna sessione; sessione scaduta. Se il passaporto è approvato: un biglietto non entrato ai tornelli non può timbrare, e un secondo timbro dello stesso biglietto, stesso stand e stesso giorno è rifiutato.
 4. Tentativi sul portale: da una sessione di A apri a mano l'indirizzo di B; cambia un parametro nell'indirizzo; prova a scaricare dati di altri.
 5. Tentativi sul database: con il ruolo dell'espositore A leggi le visite di B e le tabelle; con il ruolo di sola lettura di Power BI prova a leggere le tabelle.
 6. Minori: cerca in ogni risposta dell'API e in ogni vista esposta le colonne `email`, nome o fascia d'età di singole persone; cerca `contatti_stand_2025` in qualsiasi risposta. Non devono esserci.

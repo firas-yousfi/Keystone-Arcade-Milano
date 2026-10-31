@@ -9,7 +9,7 @@
 | **Ore** | 3 |
 | **Entro** | mercoledì 2/12 |
 | **Ramo** | `m8-t8-prova-dopo` |
-| **Dipende da** | M4 - T5, M5 - T3, M6 - T4, M7 - T10 |
+| **Dipende da** | M4 - T5, M5 - T3, M6 - T4, M7 - T10, M8 - T12 |
 | **Sblocca** | M8 - T9, M8 - T10 |
 
 ## Obiettivo

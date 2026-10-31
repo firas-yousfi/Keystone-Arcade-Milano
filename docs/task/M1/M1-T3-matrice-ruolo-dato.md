@@ -27,7 +27,7 @@ Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato. È la r
 **Domande collegate** (testo intero, dall'analisi §11):
 
 - **C7** (nell'elenco al cliente del mockup: n. 7): «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?»
-- **D7** (nell'elenco al docente del mockup: n. 7): «Minori: soglia dei 14 o dei 18 anni, registrazione con data di nascita, consenso dei genitori (parere del docente di Copyright).»
+- **D7** (nell'elenco al docente del mockup: n. 7): «Minori: nel passaporto il codice del biglietto basta, senza registrazione, data di nascita né consenso dei genitori: tutela abbastanza i minori, o serve il parere del docente di Copyright?»
 
 ## Input
 

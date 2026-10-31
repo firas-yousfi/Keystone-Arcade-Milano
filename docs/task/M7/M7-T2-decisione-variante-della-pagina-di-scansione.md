@@ -19,6 +19,7 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 ## Contesto
 
 - Il minimo che costruiamo comunque: la pagina di scansione e `POST /api/visite` (analisi §4.3). Cambia solo chi scansiona.
+- **Aggiornamento del 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** La variante del visitatore diventa il **passaporto ARCADE**: nessun account, il visitatore si identifica con il codice del biglietto e il server controlla che il biglietto esista, sia entrato ai tornelli quel giorno e non abbia già un timbro di quello stand. Nella raccomandazione considera il passaporto come la variante del visitatore; il personale che scansiona il biglietto resta il ripiego, con lo stesso `POST /api/visite`.
 - Variante visitatore (proposta P1): ogni stand espone un QR, il visitatore lo scansiona con l'app e guadagna punti; il biglietto si scansiona solo all'ingresso. Si costruisce solo se il cliente approva. Variante personale: il personale dello stand scansiona il QR del biglietto del visitatore (flusso del mockup, superato dalla proposta).
 - Dipende dalle risposte del cliente: se il biglietto 2026 ha un QR leggibile da telefono (C9) e se approva le proposte (C13).
 - Allo stand si registrano solo visite anonime: nessun modulo con email (analisi §4.1 n. 12).
@@ -26,8 +27,8 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
-- **C9** (nell'elenco al cliente del mockup: n. 9): «Biglietto 2026. Ha un QR leggibile da telefono? Il Family ha un QR per persona?»
-- **C13** (nell'elenco al cliente del mockup: n. 10): «Le proposte (analisi §4.2): QR e punti, premi e sorteggio, classifica dei primi tre con sconto, sconti per rinnovo e più stand, percentuale sugli stand migliori, app visitatore. Siete d'accordo? Con quali vincoli?»
+- **C9** (nell'elenco al cliente del mockup: n. 9): «Biglietto 2026. Ha un QR leggibile da telefono e un codice leggibile dal visitatore, da inserire nella pagina del passaporto? Il Family ha un codice per persona?»
+- **C13** (nell'elenco al cliente del mockup: n. 10): «Il passaporto ARCADE, al posto di punti, premi, sorteggio e app visitatore: ogni stand espone un QR, il visitatore si identifica con il codice del biglietto e ogni stand visitato vale un timbro. Siete d'accordo con uno sconto sul biglietto 2027 in base agli stand visitati, con quali percentuali e quale tetto (proposta: 5%, 10%, 15%)? La vostra biglietteria può accettare codici sconto generati da noi, come già fa con EARLY10? Gli espositori accettano di esporre un cartello con il QR? Per i primi tre stand di ogni classe di dimensione vanno bene il titolo, la precedenza nella scelta dello stand 2027 e uno sconto sul rinnovo, e quanto vale lo sconto? Possiamo aggiungere tre righe sulla scansione degli stand all'informativa privacy del biglietto, e chi è il titolare del trattamento? Restano le altre proposte (analisi §4.2): sconti per rinnovo e più stand, percentuale sugli stand migliori. Siete d'accordo? Con quali vincoli?»
 
 ## Input
 
@@ -39,7 +40,7 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per Firas, conseguenze su M7 - T7, T9, T11, T12.
+- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per Firas, conseguenze su M7 - T7, T9, T11, T12 e T14.
 - `docs/lavoro-svolto/M7/decisione-variante-della-pagina-di-scansione.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi

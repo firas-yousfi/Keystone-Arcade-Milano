@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 4 |
-| **Entro** | mercoledì 11/11 |
+| **Entro** | martedì 10/11 |
 | **Ramo** | `m2-t9-dati-commerciali-2024-26-caricati` |
 | **Dipende da** | M1 - T4, M2 - T2, M2 - T4, M2 - T8 |
 | **Sblocca** | M2 - T10, M2 - T11, M2 - T12, M2 - T16, M3 - T9, M6 - T4 |
@@ -23,6 +23,7 @@ Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, li
 - I contratti 2024 non hanno `id_espositore`: l'aggancio è in M2 - T8. Nelle righe di contratto i codici sono `SPAZIO` e `MAGG`, nel listino `SPAZIO-P1/P2/P3` e `MAGG-ANGOLO/PENISOLA/ISOLA`: la regola di corrispondenza è in M1 - T1.
 - Il 2026 per ora ha solo listino e planimetria: i contratti 2026 non ci sono ancora (il primo si crea in M4 - T3).
 - Contratti già controllati e superati (analisi §9.2): nessuno stand venduto due volte per edizione; imponibile = listino × (1 − sconto); somma delle righe = imponibile di listino; area = metri quadri della planimetria; maggiorazione coerente con la posizione. Si rifanno dopo il caricamento.
+- Il contratto `C2025-0120` ha la scadenza dell'acconto dopo quella del saldo: è un caso del processo (C8), non un'anomalia dei dati. Si carica com'è, senza quarantena.
 - Il metodo di caricamento deve essere uno script ripetibile (non clic a mano). Lo stesso linguaggio degli altri adattatori, deciso da Firas (vedi M2 - T6).
 
 ## Input
@@ -75,6 +76,7 @@ SELECT count(*) FROM quarantena.riga WHERE fonte LIKE 'commerciale%';
 - Non modificare l'xlsx originale né salvarlo con Excel.
 - Non cancellare i pagamenti anomali: vanno in quarantena con il motivo.
 - Non inventare le date di pagamento mancanti.
+- Non mandare in quarantena i contratti con l'acconto che scade dopo il saldo (`C2025-0120`).
 - Non caricare contratti 2026: ancora non esistono.
 - Non scrivere nel documento nomi o email di referenti.
 
@@ -95,4 +97,4 @@ Grezzo e pulito. Parti dal grezzo (i fogli come sono) e produci il commerciale p
 - **Ramo:** `m2-t9-dati-commerciali-2024-26-caricati`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `I dati commerciali 2024 e 2025 sono nel database, con l'aggancio degli espositori e i pagamenti dubbi messi da parte`
 - **Pull request:** titolo `M2 - T9 Dati commerciali 2024-26 caricati`. Nel testo scrivi i conteggi caricati, le righe in quarantena e i controlli rifatti.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T9** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T9** …` e aggiungi in fondo alla riga `· fatto il 10/11` (la data vera).

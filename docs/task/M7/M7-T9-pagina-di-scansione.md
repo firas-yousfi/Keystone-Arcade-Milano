@@ -7,7 +7,7 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 6 |
-| **Entro** | venerdì 27/11 |
+| **Entro** | mercoledì 25/11 |
 | **Ramo** | `m7-t9-pagina-di-scansione` |
 | **Dipende da** | M7 - T2, M7 - T7 |
 | **Sblocca** | M7 - T11, M8 - T7 |
@@ -22,11 +22,12 @@ Costruire la pagina web da telefono che registra una visita allo stand, nella va
 - È una pagina web in italiano, da telefono, senza accessi per i visitatori. Registra con `POST /api/visite` (M7 - T7) e non salva dati personali.
 - Leggere un QR con la fotocamera dal browser richiede una pagina servita in HTTPS (contesto sicuro) e il permesso della fotocamera: verifica nella documentazione dei browser. La libreria per leggere il QR si sceglie leggendo la documentazione e si installa solo dentro il progetto.
 - Due varianti (decisione di M7 - T2): il visitatore scansiona il QR dello stand; oppure il personale scansiona il QR del biglietto. Se il biglietto 2026 non ha un QR leggibile (C9), la seconda non si può fare.
+- **Passaporto (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Nella variante del visitatore la pagina chiede il codice del biglietto alla prima scansione (il telefono lo ricorda) e risponde in parole semplici: «Stand timbrati oggi: N · padiglioni: k su 3», oppure il motivo del rifiuto (biglietto non trovato, non entrato oggi, già timbrato). Il codice è scritto sul biglietto (nel 2025 per esempio `T25000001`): non si salva altro.
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
-- **C9** (nell'elenco al cliente del mockup: n. 9): «Biglietto 2026. Ha un QR leggibile da telefono? Il Family ha un QR per persona?»
+- **C9** (nell'elenco al cliente del mockup: n. 9): «Biglietto 2026. Ha un QR leggibile da telefono e un codice leggibile dal visitatore, da inserire nella pagina del passaporto? Il Family ha un codice per persona?»
 
 ## Input
 
@@ -77,4 +78,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m7-t9-pagina-di-scansione`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Da un telefono si registra la visita a uno stand scansionando un QR, con l'ora del server`
 - **Pull request:** titolo `M7 - T9 Pagina di scansione`. Nel testo scrivi la variante costruita, i telefoni provati e cosa succede se la fotocamera non parte.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T9** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T9** …` e aggiungi in fondo alla riga `· fatto il 25/11` (la data vera).

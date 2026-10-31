@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Andrea Asselle |
+| **Chi** | Babacar Sy |
 | **Squadra** | BAD |
 | **Ore** | 4 |
 | **Entro** | giovedì 3/12 |

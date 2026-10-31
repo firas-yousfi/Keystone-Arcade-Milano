@@ -19,7 +19,7 @@ Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa s
 ## Contesto
 
 - Calendario critico (analisi §10.1): venerdì 27/11 congelamento delle funzioni; da qui solo correzioni fino alla presentazione del 4/12.
-- Le proposte al cliente (QR e punti, premi, classifica, sconti, percentuale, app visitatore) si costruiscono solo se il cliente approva; quelle non approvate o non finite restano fuori e vanno dichiarate.
+- Le proposte al cliente (passaporto con QR, timbri e sconto 2027, classifica, sconti, percentuale) si costruiscono solo se il cliente approva; quelle non approvate o non finite restano fuori e vanno dichiarate.
 - La demo del 4/12 deve coprire le tre fasi (commessa p. 2): prima, durante, dopo.
 
 ## Input

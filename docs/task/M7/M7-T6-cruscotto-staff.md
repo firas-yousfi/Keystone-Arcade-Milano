@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 8 |
-| **Entro** | venerdì 20/11 |
+| **Entro** | giovedì 26/11 |
 | **Ramo** | `m7-t6-cruscotto-staff` |
 | **Dipende da** | M7 - T3, M7 - T4 |
 | **Sblocca** | M8 - T4, M8 - T7 |
@@ -74,4 +74,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m7-t6-cruscotto-staff`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Lo staff vede su uno schermo le persone presenti in ogni padiglione, il picco e le soglie`
 - **Pull request:** titolo `M7 - T6 Cruscotto staff`. Nel testo scrivi come hai provato con il simulatore e cosa è provvisorio.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T6** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T6** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).

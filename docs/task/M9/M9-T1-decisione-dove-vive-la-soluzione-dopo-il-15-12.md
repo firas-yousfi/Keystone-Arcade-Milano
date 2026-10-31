@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin prepara; decide Firas Yousfi |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | venerdì 13/11 |
+| **Entro** | venerdì 20/11 |
 | **Ramo** | `m9-t1-decisione-dove-vive-la-soluzione-dopo-il-15-12` |
 | **Dipende da** | M1 - T10, M3 - T3 |
 | **Sblocca** | M8 - T9, M9 - T2 |
@@ -80,4 +80,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t1-decisione-dove-vive-la-soluzione-dopo-il-15-12`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `È scelto dove vive la soluzione dopo il 15 dicembre e dove girano API e database`
 - **Pull request:** titolo `M9 - T1 Decisione: dove vive la soluzione dopo il 15/12`. Nel testo scrivi le opzioni, le fonti consultate (con data) e cosa va fatto prima del 15/11.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T1** …` e aggiungi in fondo alla riga `· fatto il 13/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T1** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
