@@ -19,13 +19,14 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 ## Contesto
 
 - Acconto del 30% (`COND-ACCONTO`) e saldo 30 giorni prima dell'apertura. Nei dati la scadenza dell'acconto è sempre firma + 15 giorni, nel listino «alla firma»: C8, in attesa.
+- Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), la schermata lo dice chiaramente.
 - Nei dati ci sono solo le date, non gli importi: se il cliente vuole registrare gli importi la schermata li chiede, altrimenti solo le date (C8).
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono (analisi §8.2). Il flusso dei solleciti è M5 - T2.
 - Anomalie già note nei dati storici (finiscono in quarantena in M2 - T9): acconto senza data con saldo pagato (8), saldo senza data con acconto pagato (8; sono i veri importi aperti), acconto pagato dopo il saldo (2).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
-- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?»
 
 ## Input
 

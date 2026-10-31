@@ -7,7 +7,7 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 6 |
-| **Entro** | martedì 17/11 |
+| **Entro** | lunedì 23/11 |
 | **Ramo** | `m7-t4-api-fiera-ingressi-e-presenze` |
 | **Dipende da** | M2 - T5, M2 - T7, M2 - T13, M3 - T8 |
 | **Sblocca** | M5 - T4, M7 - T5, M7 - T6 |
@@ -21,7 +21,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 - I varchi (o il simulatore) mandano ogni lettura all'API, che salva la riga grezza e applica le stesse regole degli adattatori: rifiuti, doppie letture, rientri, codici assenti (M2 - T7). Un solo insieme di regole, non due.
 - Ogni lettura ha: codice del biglietto, varco, istante (ISO 8601 con fuso), esito, un identificatore dell'evento (per non contare due volte la stessa lettura se viene rinviata) e l'origine (varco reale o simulatore). Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
 - `GET /api/presenze?giorno=` restituisce per padiglione le persone presenti stimate, il picco del giorno e il confronto con le soglie. È usata da cruscotto (M7 - T6) e allerta (M5 - T4); è nel connector.
-- **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11), ma questa task è entro 17/11. Se la vista non c'è ancora, **fermati** e avvisa Firas: il piano mette una task prima di quella da cui dipende.
+- **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11) e questa task è entro 23/11, dopo la vista (dal 31/10: prima era entro 17/11, cioè prima della vista). Se la vista non c'è ancora, **fermati** e avvisa Firas.
 
 ## Input
 
@@ -87,4 +87,4 @@ Grezzo e pulito. L'API salva la lettura grezza e produce il pulito con le regole
 - **Ramo:** `m7-t4-api-fiera-ingressi-e-presenze`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `I varchi mandano le letture all'API e lo staff vede le presenze stimate per padiglione`
 - **Pull request:** titolo `M7 - T4 API fiera: ingressi e presenze`. Nel testo scrivi come hai gestito le letture rinviate, i valori del 20/12/2025 e la segnalazione sul calendario.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T4** …` e aggiungi in fondo alla riga `· fatto il 17/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T4** …` e aggiungi in fondo alla riga `· fatto il 23/11` (la data vera).

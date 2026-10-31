@@ -22,6 +22,7 @@ Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sez
 - Dicono ancora «SAL 1, 30 ottobre 2026» e «Bozza al 28 ottobre 2026». Il SAL 1 è venerdì 6/11.
 - Le domande al cliente dal n. 10 non corrispondono ai codici C dell'analisi (il 10 è C13, l'11 è C10, il 12 è C11, il 13 è C12). La domanda sui dati (n. 13) non chiede i tipi di biglietto né i codici SCUOLA e STUDENTI, che C12 chiede.
 - Il costo per contatto mostra 18,43 €. Dopo la scelta di M1 - T7 potrebbe diventare 18,90 €.
+- **Passaporto e domande (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Le proposte P1, P2 e P6 (QR e punti, premi e sorteggio, app visitatore) diventano il passaporto ARCADE: stesse schermate del visitatore, senza registrazione, con il codice del biglietto. L'«app visitatore» resta solo nel mockup. Cambiano anche il testo delle domande C8, C9, C13, D7 e D8 (vedi M1 - T8): il numero e l'ordine nel mockup restano quelli di ora.
 - Le foto del team e il logo non sono nel repository: nella pagina HTML compaiono le iniziali e il logo manca, nel PowerPoint c'è la scritta KEYSTONE. Non aggiungerli.
 
 ## Input

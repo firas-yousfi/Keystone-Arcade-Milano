@@ -21,6 +21,7 @@ Spostare il connector dall'API finta all'API vera e provare che crea un preventi
 - Il connector è stato provato contro l'API finta (M3 - T7). L'API vera è nella versione commerciale di M3 - T8 e T9.
 - L'indirizzo dell'API vera dipende da dove è ospitata (M3 - T1). Dopo il cambio di indirizzo la connessione va rifatta.
 - Il preventivo è l'operazione che serve al SAL 2 del 13/11: un contratto 2026 venduto.
+- **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 
 ## Input
 

@@ -44,7 +44,7 @@ Disegnare il modello dati condiviso (edizioni 2024-26, stand, contratti, bigliet
 1. Crea il ramo `m2-t1-diagramma-er-e-dizionario-dati-v0` da `origin/main` e spingilo.
 2. Elenca entità e relazioni leggendo le intestazioni e qualche riga di ogni file. Entità minime: edizione, padiglione, stand, espositore, contratto, riga di contratto, pagamento, voce di listino, ordine, biglietto, tipo di biglietto, varco, ingresso, visita allo stand, utente, ruolo, riga in quarantena, regola di qualità.
 3. Scegli le chiavi. Usa le chiavi naturali del cliente quando sono uniche e stabili (`codice_stand`, `id_espositore`, `id_contratto`, `ID biglietto`) e scrivi perché.
-4. Tabella `edizione` (2024, 2025, 2026) con le date di apertura: il 2026 è il giorno zero del confronto (C3, edizione da confermare).
+4. Tabella `edizione` (2024, 2025, 2026) con le date di apertura: il 2026 è il giorno zero del confronto (C3, edizione da confermare). Aggiungi `data_limite_vendite` (parametro dell'edizione, può restare vuoto: C8): oltre quella data non si firma più.
 5. Visite agli stand: scegli come tenere insieme i conteggi orari del 2025 e le scansioni del 2026 (una tabella con una colonna di granularità, oppure due tabelle e una vista). Scrivi il motivo della scelta.
 6. Ingressi: prevedi il grezzo (come arriva: ora locale o UTC, esito `1/0` o `OK/KO`, varco «P1 Nord» o «P1-Nord») e il pulito (un solo formato, `accettato` sì/no, ingresso o rientro, padiglione del varco).
 7. Utenti e ruoli: una tabella utenti con il ruolo (la matrice è in M1 - T3, in lavorazione) e un campo «chi ha chiuso la vendita» sul contratto.

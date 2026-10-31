@@ -23,13 +23,14 @@ Descrivere in un documento come si vende uno stand (preventivo, contratto, accon
 - I contratti scrivono `SPAZIO` e `MAGG` senza suffisso; il listino ha `SPAZIO-P1`, `SPAZIO-P2`, `SPAZIO-P3` e `MAGG-ANGOLO`, `MAGG-PENISOLA`, `MAGG-ISOLA`. Il processo deve dire come si passa dagli uni agli altri (padiglione dello stand; descrizione «Maggiorazione angolo/penisola/isola»).
 - L'approvazione dei preventivi non è il cuore della richiesta (parere del docente): si semplifica (analisi §4.1 n. 11). Schema proposto (analisi §8.1, PROPOSTA AL CLIENTE): fino al 5% nessuna approvazione; oltre il 5% e fino al 20% un solo approvatore con commento; oltre il 20% non ammesso.
 - Acconto: il listino dice «alla firma» (`COND-ACCONTO`, 30%), nei contratti la scadenza è sempre firma + 15 giorni (IN ATTESA, C8). Saldo: 30 giorni prima dell'apertura. Solleciti: promemoria 3 giorni prima della scadenza e sollecito il giorno dopo (ASSUNZIONE, analisi §8.2).
+- **Firma tardiva e data limite delle vendite (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Con apertura il 18/12 (C3, da confermare) il saldo 2026 scade il 18/11: chi firma dal 4/11 ha l'acconto (firma + 15 giorni) dopo il saldo, e il contratto del SAL 2 (13/11) è già in questo caso. Nei dati succede una volta, nel 2025 (`C2025-0120`: firma 6/11, acconto che scade il 21/11, saldo il 19/11). L'ultima firma è arrivata 20 giorni prima del saldo nel 2024 e 13 nel 2025. Scrivi nel processo la regola provvisoria, **IN ATTESA (C8)**: la scadenza dell'acconto è firma + 15 giorni ma mai dopo quella del saldo; dopo una data limite delle vendite (parametro dell'edizione, proposta 5/11) non si firma più.
 - Prelazione: «fino al 31 marzo 2026 sullo stesso stand» (`COND-PRELAZ`): è già passata. Il rinnovo riguarda il 2026 o il 2027? (C6).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
 - **C6** (nell'elenco al cliente del mockup: n. 6): «Rinnovo e prelazione. Riguarda il 2026 o il 2027? La prelazione vale ancora? Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?»
 - **C7** (nell'elenco al cliente del mockup: n. 7): «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?»
-- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?»
 
 ## Input
 
@@ -54,7 +55,7 @@ Descrivere in un documento come si vende uno stand (preventivo, contratto, accon
 5. Tre esempi svolti con stand veri: `P1-A01` (36 m², linea), `P1-A07` (144 m², angolo), `P2-A03` (96 m², penisola). I valori di controllo sono nel «Fatto quando».
 6. Controlla la formula su due contratti 2025 veri (uno con `MAGG`, uno senza): area, maggiorazione, extra e `imponibile_listino_eur` devono tornare. Nei contratti passati i prezzi dell'area sono quelli di allora (2025: 180, 160, 120 €/m²), non quelli del listino 2026. Scrivi id e valori nel documento.
 7. Scrivi la tabella di corrispondenza dei codici: `SPAZIO` + padiglione dello stand → `SPAZIO-P1`/`P2`/`P3`; `MAGG` + descrizione → `MAGG-ANGOLO`/`MAGG-PENISOLA`/`MAGG-ISOLA`. Controlla che tutti i 14 codici distinti di `Righe_contratto` (`SPAZIO`, `MAGG`, `EX-EL3`, `EX-EL6`, `EX-FIBRA`, `EX-ARR`, `EX-PASS`, `EX-PARK`, `SP-STAGE`, `SP-TORNEO`, `SP-COSPLAY`, `SP-BADGE`, `SP-SOCIAL`, `SP-INDIE`) abbiano un codice del listino.
-8. Scrivi i pagamenti: acconto 30% e saldo 30 giorni prima dell'apertura, con la formula delle scadenze; i solleciti come ASSUNZIONE.
+8. Scrivi i pagamenti: acconto 30% e saldo 30 giorni prima dell'apertura, con la formula delle scadenze; i solleciti come ASSUNZIONE. Includi il caso della firma tardiva e la data limite delle vendite (vedi il Contesto).
 9. Scrivi i punti aperti (C6, C7, C8) con la domanda per esteso e il marcatore IN ATTESA.
 10. Lancia il comando di prova, poi commit, push e pull request.
 11. Scrivi `docs/lavoro-svolto/M1/processo-di-vendita.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.

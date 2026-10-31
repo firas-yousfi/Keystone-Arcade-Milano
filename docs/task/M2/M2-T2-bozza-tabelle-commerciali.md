@@ -26,7 +26,7 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 **Domande collegate** (testo intero, dall'analisi §11):
 
 - **C6** (nell'elenco al cliente del mockup: n. 6): «Rinnovo e prelazione. Riguarda il 2026 o il 2027? La prelazione vale ancora? Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?»
-- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?»
 - **C11** (nell'elenco al cliente del mockup: n. 12): «Contratti 2024. Mancano id espositore e partita IVA. Esiste una chiave per collegarli all'anagrafica?»
 
 ## Input
@@ -46,7 +46,7 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 1. Crea il ramo `m2-t2-bozza-tabelle-commerciali` da `origin/main` e spingilo.
 2. Per ogni foglio scrivi la tabella corrispondente, colonna per colonna, con il tipo (testo, numero, data, importo) e se è obbligatoria.
 3. `riga_contratto`: il codice della riga deve essere un codice del listino (`SPAZIO-P1`…`MAGG-ISOLA`…). Nei fogli le righe hanno `SPAZIO` e `MAGG` senza suffisso: scrivi come si ricava il codice del listino (padiglione dello stand; descrizione della maggiorazione), come in M1 - T1.
-4. `pagamento`: una riga per acconto e una per saldo, con scadenza, data di pagamento (facoltativa) e importo (se si registra: C8).
+4. `pagamento`: una riga per acconto e una per saldo, con scadenza, data di pagamento (facoltativa) e importo (se si registra: C8). Le due scadenze non hanno un ordine obbligato: nel 2025 c'è un acconto che scade dopo il saldo (`C2025-0120`) e nel 2026 chi firma dal 4/11 sarà nello stesso caso (C8).
 5. `sponsorizzazione`: ha la disponibilità del listino (`SP-STAGE` 1, `SP-TORNEO` 3, `SP-COSPLAY` 1, `SP-BADGE` 1, `SP-SOCIAL` 10, `SP-INDIE` 1): scrivi la regola che impedisce di vendere più pacchetti della disponibilità.
 6. Scrivi le regole di validità come frasi che si possono provare con una query.
 7. Per ogni campo nuovo rispetto ai fogli scrivi il motivo (per esempio «chiusore»: serve a sapere chi ha chiuso la vendita).

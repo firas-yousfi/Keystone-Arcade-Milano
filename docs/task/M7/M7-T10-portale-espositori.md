@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 8 |
-| **Entro** | venerdì 27/11 |
+| **Entro** | mercoledì 25/11 |
 | **Ramo** | `m7-t10-portale-espositori` |
 | **Dipende da** | M1 - T3, M7 - T3, M7 - T7 |
 | **Sblocca** | M8 - T4, M8 - T5, M8 - T7, M8 - T8 |
@@ -73,4 +73,4 @@ Pulito. Mostra visite pulite. Anomalie da rispettare (analisi §9.3): riga da 91
 - **Ramo:** `m7-t10-portale-espositori`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Ogni espositore vede le visite del suo stand per ora e il riepilogo, e niente degli altri`
 - **Pull request:** titolo `M7 - T10 Portale espositori`. Nel testo scrivi come hai provato l'isolamento e i valori di `P1-A12`.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T10** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T10** …` e aggiungi in fondo alla riga `· fatto il 25/11` (la data vera).

@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 8 |
-| **Entro** | giovedì 12/11 |
+| **Entro** | mercoledì 11/11 |
 | **Ramo** | `m3-t9-api-commerciale-parte-2` |
 | **Dipende da** | M1 - T1, M1 - T10, M2 - T9, M3 - T8 |
 | **Sblocca** | M3 - T10, M4 - T3, M5 - T1 |
@@ -21,14 +21,15 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 - Con la strada A il preventivo intero (testata e righe) arriva in **una chiamata** e l'API lo salva in un'unica transazione: tutto o niente (analisi §5.3, decisioni §5).
 - Regole del listino 2026 (M1 - T1): area = `mq` × prezzo del padiglione (190, 170, 125 €/m²); maggiorazione sul solo costo dell'area (angolo 10%, penisola 15%, isola 25%); extra e sponsorizzazioni come da listino con le loro disponibilità; imponibile = totale a listino × (1 − sconto).
 - Sconti (analisi §8.1, PROPOSTA): fino al 5% nessuna approvazione; oltre il 5% e fino al 20% un approvatore; oltre il 20% non ammesso. L'API non accetta mai lo sconto oltre il 20% (422).
-- Pagamenti: acconto 30% dell'imponibile (ASSUNZIONE), scadenza da decidere (C8: alla firma o firma + 15 giorni); saldo 30 giorni prima dell'apertura. Gli importi si registrano se il cliente li vuole (C8, in attesa).
+- Pagamenti: acconto 30% dell'imponibile (ASSUNZIONE), scadenza da decidere (C8: alla firma o firma + 15 giorni); saldo 30 giorni prima dell'apertura. Gli importi si registrano se il cliente li vuole (C8, in attesa). Ipotesi di lavoro in attesa di C8: la scadenza dell'acconto è firma + 15 giorni ma mai dopo quella del saldo, e la firma dopo `data_limite_vendite` (parametro dell'edizione, M2 - T1) è rifiutata con 409 «vendite chiuse». La data limite non sta nel codice.
+- **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Controlli nell'API (decisioni §5): stand già venduto, limite di sconto, scrittura tutto o niente, registro delle modifiche. Se serve una tabella in più per il registro, migrazione nuova con il sì di Firas (schema congelato).
 - L'esito dell'approvazione di un preventivo con sconto oltre il 5% lo scrive il flusso M5 - T1: serve un'operazione per registrarlo. Se M1 - T5 non l'ha prevista, aggiungila e dillo ad Andrea Comin (il connector passa a 10 operazioni).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
 - **C7** (nell'elenco al cliente del mockup: n. 7): «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?»
-- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?»
+- **C8** (nell'elenco al cliente del mockup: n. 8): «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?»
 
 ## Input
 
@@ -98,4 +99,4 @@ Pulito. Leggi e scrivi sul commerciale pulito. Anomalie da rispettare: acconti e
 - **Ramo:** `m3-t9-api-commerciale-parte-2`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `L'API crea un preventivo completo in una sola operazione, firma il contratto e registra acconto e saldo`
 - **Pull request:** titolo `M3 - T9 API commerciale, parte 2`. Nel testo scrivi i casi di errore provati, le scelte su sconto e pagamenti e cosa dipende ancora dal cliente (C7, C8).
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T9** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T9** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).

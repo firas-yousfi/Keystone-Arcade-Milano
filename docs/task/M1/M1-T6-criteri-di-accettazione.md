@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| **Chi** | Albert Spinu Buche |
-| **Squadra** | BAD |
+| **Chi** | Firas Yousfi |
+| **Squadra** | BID |
 | **Ore** | 4 |
 | **Entro** | giovedì 5/11 |
 | **Ramo** | `m1-t6-criteri-di-accettazione` |
@@ -47,7 +47,7 @@ Scrivere cosa vuol dire «funziona» per prima, durante e dopo e per ogni operaz
 3. Scrivi lo scenario «prima»: preventivo → contratto → acconto → sollecito → rinnovo. Scenario «durante»: ingressi dal simulatore → cruscotto → allerta; visite → portale. Scenario «dopo»: riepilogo dell'espositore, confronto fra edizioni, rinnovo.
 4. Per ogni chiamata di `docs/lavoro-svolto/M1/operazioni-api.md` scrivi almeno un criterio di successo e uno di errore (per esempio «dato uno stand già venduto nel 2026, quando si crea un preventivo per quello stand, allora la risposta è 409»).
 5. Per ogni criterio scrivi come si prova in meno di cinque minuti: un comando, una chiamata o una schermata. Se non sai come si prova, il criterio è vago: riscrivilo.
-6. Metti le proposte (QR, punti, premi, classifica, app) in una sezione a parte «solo se approvate dal cliente».
+6. Metti le proposte (passaporto con QR e codice del biglietto, sconto 2027, classifica) in una sezione a parte «solo se approvate dal cliente».
 7. Numera i criteri `CA-01`, `CA-02`… senza buchi. Commit, push e pull request.
 
 ## Fatto quando

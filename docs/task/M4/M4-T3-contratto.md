@@ -20,7 +20,8 @@ Costruire la schermata del contratto: firma con data e stato dello stand. Firmar
 
 - Il contratto è la firma di un preventivo (analisi §8.2). Il preventivo non ha un'approvazione a sé; con sconto oltre il 5% deve essere approvato prima della firma (M5 - T1).
 - Chi chiude la vendita è un campo del contratto: lo scrive l'API dall'email dell'utente (analisi §4.1 n. 9).
-- Al SAL 2 (venerdì 13/11) serve «un contratto 2026 venduto»: questa task lo produce. L'API vera e il connector definitivo arrivano il 12/11 (M3 - T9, T10): organizza la prova per il 12/11.
+- Al SAL 2 (venerdì 13/11) serve «un contratto 2026 venduto»: questa task lo produce. L'API vera arriva l'11/11 (M3 - T9) e il connector definitivo il 12/11 (M3 - T10): organizza la prova per il 12/11.
+- **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Per il 2026 c'è solo il listino: lo stand da vendere è uno qualsiasi dei 130 (tutti liberi nel 2026).
 
 ## Input
