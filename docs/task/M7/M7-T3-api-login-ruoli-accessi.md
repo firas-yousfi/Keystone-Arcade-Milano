@@ -10,7 +10,7 @@
 | **Entro** | martedì 17/11 |
 | **Ramo** | `m7-t3-api-login-ruoli-accessi` |
 | **Dipende da** | M1 - T3, M2 - T3, M3 - T8, M7 - T1 |
-| **Sblocca** | M7 - T6, M7 - T7, M7 - T8, M7 - T10, M8 - T5, M8 - T12 |
+| **Sblocca** | M7 - T6, M7 - T7, M7 - T8, M7 - T10, M8 - T5, M8 - T11 |
 
 ## Obiettivo
 

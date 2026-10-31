@@ -1,4 +1,4 @@
-# M7 - T13 · Raccolta M7
+# M7 - T14 · Raccolta M7
 
 **Prima di iniziare leggi `AGENTS.md`.**
 
@@ -8,8 +8,8 @@
 | **Squadra** | BID |
 | **Ore** | 1 |
 | **Entro** | lunedì 30/11 |
-| **Ramo** | `m7-t13-raccolta-m7` |
-| **Dipende da** | M7 - T1, M7 - T2, M7 - T3, M7 - T4, M7 - T5, M7 - T6, M7 - T7, M7 - T8, M7 - T9, M7 - T10, M7 - T11, M7 - T12, M0 - T4 |
+| **Ramo** | `m7-t14-raccolta-m7` |
+| **Dipende da** | M7 - T1, M7 - T2, M7 - T3, M7 - T4, M7 - T5, M7 - T6, M7 - T7, M7 - T8, M7 - T9, M7 - T10, M7 - T11, M7 - T12, M7 - T13, M0 - T4 |
 | **Sblocca** | la macrotask successiva |
 
 ## Obiettivo
@@ -73,7 +73,7 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 
 ## Consegna
 
-- **Ramo:** `m7-t13-raccolta-m7`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m7-t14-raccolta-m7`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il cliente ha il documento di avanzamento di M7, interfacce web`
-- **Pull request:** titolo `M7 - T13 Raccolta M7`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T13** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Pull request:** titolo `M7 - T14 Raccolta M7`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T14** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).

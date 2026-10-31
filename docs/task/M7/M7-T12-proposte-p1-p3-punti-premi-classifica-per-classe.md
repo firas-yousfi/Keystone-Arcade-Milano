@@ -10,7 +10,7 @@
 | **Entro** | giovedì 26/11 |
 | **Ramo** | `m7-t12-proposte-p1-p3-punti-premi-classifica-per-classe` |
 | **Dipende da** | M1 - T10, M7 - T7, M7 - T11 |
-| **Sblocca** | M7 - T14 |
+| **Sblocca** | M7 - T13 |
 
 > **Proposta al cliente.** Questa task si fa solo se il cliente approva (esito del SAL 1, M1 - T10). Finché non c'è l'approvazione non si inizia e le ore non contano nel carico.
 

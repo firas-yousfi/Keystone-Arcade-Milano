@@ -21,7 +21,7 @@ Le tre cose mancanti:
 
 - **Visite nel simulatore:** vero. M7-T5 le rimanda (+2 h, ora 9 h).
 - **Tecnologia delle pagine web:** è già assegnata. La sceglie Firas in M7 - T3 e vale per T6, T9 e T10; le pagine stanno nell'applicazione Spring Boot dell'API. Nessuna task nuova.
-- **Dati di prova per la demo:** in parte coperti (M8 - T6, passo 2). Nuova task M8 - T12 (Alessio, 2 h): da lei dipendono M8 - T6, T7 e T8.
+- **Dati di prova per la demo:** in parte coperti (M8 - T6, passo 2). Nuova task M8 - T11 (Alessio, 2 h): da lei dipendono M8 - T6, T7 e T8.
 
 Il SAL 1 nell'analisi del 28/10 è ancora scritto al 30/10. L'analisi non si riscrive: questa nota è l'aggiornamento. Il SAL 1 è venerdì 6/11.
 
@@ -51,7 +51,7 @@ Ogni stand espone un QR; il visitatore lo inquadra, si identifica con il **codic
 
 Verificato sui dati 2025: le 55.736 letture OK ai tornelli hanno tutte il codice in biglietteria. Il 26,5% dei biglietti usa già un codice sconto, ma solo l'8,7% è `EARLY10` (gli altri sono `SCUOLA` e `STUDENTI`). Il 36% ha un titolare sotto i 18 anni.
 
-Task toccate: M7-T2, T5, T7, T9, T11, T12 (riscritte), **M7-T14** (nuova: codici sconto 2027, proposta), M2-T14, M8-T5, M1-T5 (le chiamate diventano 14), M1-T6, M1-T8 (testo di C9, C13, D7 e D8), M1-T9, M7-T13 e M8-T3.
+Task toccate: M7-T2, T5, T7, T9, T11, T12 (riscritte), **M7-T13** (nuova: codici sconto 2027, proposta), M2-T14, M8-T5, M1-T5 (le chiamate diventano 14), M1-T6, M1-T8 (testo di C9, C13, D7 e D8), M1-T9, M7-T14 (la raccolta) e M8-T3.
 
 Limiti da dichiarare:
 
@@ -62,6 +62,17 @@ Limiti da dichiarare:
 
 ## 5. Cosa resta da fare
 
-- **GitHub** (dopo l'unione): assegnatari di M1-T6 (Firas), M1-T10, M8-T1, M8-T2 e M8-T10 (Babacar); colonna Scadenza di 16 task; titoli di M7-T11 e M7-T12; issue nuove M7-T14 (con la label `proposta`) e M8-T12; testo «Chi:» nel corpo delle issue.
+- **GitHub** (dopo l'unione): assegnatari di M1-T6 (Firas), M1-T10, M8-T1, M8-T2 e M8-T10 (Babacar); colonna Scadenza di 16 task; titoli di M7-T11 e M7-T12; issue nuove M7-T13 (con la label `proposta`) e M8-T11; testo «Chi:» nel corpo delle issue.
 - **Mockup** (HTML e PowerPoint): lo aggiorna Firas in M1 - T9.
 - **Avvisare il team** delle persone e delle date cambiate.
+
+## 6. L'ordine dei codici (aggiornato il 31/10)
+
+Le due task nuove erano nate dopo le raccolte e avevano i codici in coda: M7 - T14 e M8 - T12. Su richiesta di Firas i codici sono stati scambiati, così in ogni macrotask la raccolta resta l'ultima task:
+
+| Macrotask | Prima | Ora |
+|---|---|---|
+| M7 | T13 Raccolta M7, T14 Proposta passaporto: codici sconto 2027 | **T13** Proposta passaporto: codici sconto 2027, **T14** Raccolta M7 |
+| M8 | T11 Raccolta M8, T12 Dati di prova per la demo | **T11** Dati di prova per la demo, **T12** Raccolta M8 |
+
+Persone, ore e date non cambiano. Le due raccolte ora dipendono anche dalla task nuova, e quella di M8 aspetta `dati-di-prova.md`. Il piano del 29/10 (`docs/piano/2026-10-29-piano-task-ore-e-scadenze.md`) elenca ancora i vecchi codici delle raccolte: è memoria e non si riscrive. Su GitHub lo scambio lo porta lo script che allinea le issue (titoli, testi, etichette, assegnatari e scadenze si scambiano fra le due issue di ogni coppia).

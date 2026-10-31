@@ -1,4 +1,4 @@
-# M8 - T12 · Dati di prova per la demo
+# M8 - T11 · Dati di prova per la demo
 
 **Prima di iniziare leggi `AGENTS.md`.**
 
@@ -8,9 +8,9 @@
 | **Squadra** | BID |
 | **Ore** | 2 |
 | **Entro** | lunedì 30/11 |
-| **Ramo** | `m8-t12-dati-di-prova-per-la-demo` |
+| **Ramo** | `m8-t11-dati-di-prova-per-la-demo` |
 | **Dipende da** | M7 - T3, M2 - T14 |
-| **Sblocca** | M8 - T6, M8 - T7, M8 - T8 |
+| **Sblocca** | M8 - T6, M8 - T7, M8 - T8, M8 - T12 |
 
 ## Obiettivo
 
@@ -38,7 +38,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 
 ## Passi
 
-1. Crea il ramo `m8-t12-dati-di-prova-per-la-demo` da `origin/main` e spingilo.
+1. Crea il ramo `m8-t11-dati-di-prova-per-la-demo` da `origin/main` e spingilo.
 2. Elenca gli utenti che servono alle prove M8 - T5, T6, T7 e T8: commerciale, approvatore, osservatore, staff, due espositori di prova con il loro stand.
 3. Scrivi lo script (nello stesso linguaggio degli adattatori) che li crea con i ruoli di M7 - T3 e li toglie. Rilanciato, non duplica niente.
 4. Aggiungi i dati d'esempio per le prove: due espositori di prova con uno stand ciascuno, e visite di prova a quegli stand.
@@ -68,7 +68,7 @@ Non lavora sui dati del cliente: crea dati inventati e li toglie. Nessuna anomal
 
 ## Consegna
 
-- **Ramo:** `m8-t12-dati-di-prova-per-la-demo`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m8-t11-dati-di-prova-per-la-demo`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Le prove della demo partono da utenti e dati di prova uguali per tutti, creati e tolti con un comando`
-- **Pull request:** titolo `M8 - T12 Dati di prova per la demo`. Nel testo scrivi quali utenti e ruoli, come si toglie tutto e come hai controllato che i dati veri non cambino.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T12** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Pull request:** titolo `M8 - T11 Dati di prova per la demo`. Nel testo scrivi quali utenti e ruoli, come si toglie tutto e come hai controllato che i dati veri non cambino.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T11** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).

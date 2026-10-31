@@ -9,7 +9,7 @@
 | **Ore** | 4 |
 | **Entro** | mercoledì 2/12 |
 | **Ramo** | `m8-t6-prova-prima` |
-| **Dipende da** | M4 - T3, M4 - T4, M4 - T5, M5 - T1, M5 - T2, M5 - T3, M8 - T12 |
+| **Dipende da** | M4 - T3, M4 - T4, M4 - T5, M5 - T1, M5 - T2, M5 - T3, M8 - T11 |
 | **Sblocca** | M8 - T9, M8 - T10 |
 
 ## Obiettivo

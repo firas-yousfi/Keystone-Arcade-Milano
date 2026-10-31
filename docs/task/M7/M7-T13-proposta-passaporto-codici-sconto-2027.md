@@ -1,4 +1,4 @@
-# M7 - T14 · Proposta passaporto: codici sconto 2027
+# M7 - T13 · Proposta passaporto: codici sconto 2027
 
 **Prima di iniziare leggi `AGENTS.md`.**
 
@@ -8,9 +8,9 @@
 | **Squadra** | BID |
 | **Ore** | 2 |
 | **Entro** | giovedì 26/11 |
-| **Ramo** | `m7-t14-proposta-passaporto-codici-sconto-2027` |
+| **Ramo** | `m7-t13-proposta-passaporto-codici-sconto-2027` |
 | **Dipende da** | M1 - T10, M7 - T12 |
-| **Sblocca** | nessuna |
+| **Sblocca** | M7 - T14 |
 
 > **Proposta al cliente.** Questa task si fa solo se il cliente approva il passaporto (esito del SAL 1, M1 - T10). Finché non c'è l'approvazione non si inizia e le ore non contano nel carico.
 
@@ -46,7 +46,7 @@ Solo se il cliente approva il passaporto ARCADE: a fine giornata, ogni biglietto
 ## Passi
 
 1. Controlla in `docs/decisioni/*esito-sal1.md` che il cliente abbia approvato il passaporto e il formato dei codici. Se no, non iniziare e segna la task «non fatta, in attesa».
-2. Crea il ramo `m7-t14-proposta-passaporto-codici-sconto-2027` da `origin/main` e spingilo.
+2. Crea il ramo `m7-t13-proposta-passaporto-codici-sconto-2027` da `origin/main` e spingilo.
 3. Migrazione nuova per la tabella dei codici sconto 2027, con il sì di Firas (schema congelato dal 6/11).
 4. L'operazione di fine giornata assegna un codice per biglietto, della soglia più alta raggiunta, e rilanciata non crea duplicati.
 5. Prova con visite di prova: un biglietto sotto soglia non ha codice; un biglietto con 10 stand in 3 padiglioni ha il codice del 10%; rilanciando non cambia niente.
@@ -75,7 +75,7 @@ Pulito. Lavori sulle visite pulite. Le scansioni rifiutate (in quarantena) non c
 
 ## Consegna
 
-- **Ramo:** `m7-t14-proposta-passaporto-codici-sconto-2027`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m7-t13-proposta-passaporto-codici-sconto-2027`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Chi raggiunge una soglia del passaporto riceve il suo codice sconto per il biglietto 2027`
-- **Pull request:** titolo `M7 - T14 Proposta passaporto: codici sconto 2027`. Nel testo scrivi il formato dei codici, come li hai provati e l'approvazione del cliente.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T14** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).
+- **Pull request:** titolo `M7 - T13 Proposta passaporto: codici sconto 2027`. Nel testo scrivi il formato dei codici, come li hai provati e l'approvazione del cliente.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T13** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).
