@@ -10,7 +10,7 @@
 | **Entro** | venerdì 20/11 |
 | **Ramo** | `m2-t14-accesso-per-espositore-e-minori` |
 | **Dipende da** | M1 - T3, M2 - T4, M2 - T12 |
-| **Sblocca** | M7 - T7, M8 - T5, M8 - T12 |
+| **Sblocca** | M7 - T7, M8 - T5, M8 - T11 |
 
 ## Obiettivo
 

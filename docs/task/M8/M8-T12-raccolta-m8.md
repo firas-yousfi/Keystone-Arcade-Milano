@@ -1,4 +1,4 @@
-# M8 - T11 · Raccolta M8
+# M8 - T12 · Raccolta M8
 
 **Prima di iniziare leggi `AGENTS.md`.**
 
@@ -8,8 +8,8 @@
 | **Squadra** | BID |
 | **Ore** | 1 |
 | **Entro** | venerdì 4/12 |
-| **Ramo** | `m8-t11-raccolta-m8` |
-| **Dipende da** | M8 - T1, M8 - T2, M8 - T3, M8 - T4, M8 - T5, M8 - T6, M8 - T7, M8 - T8, M8 - T9, M8 - T10, M0 - T4 |
+| **Ramo** | `m8-t12-raccolta-m8` |
+| **Dipende da** | M8 - T1, M8 - T2, M8 - T3, M8 - T4, M8 - T5, M8 - T6, M8 - T7, M8 - T8, M8 - T9, M8 - T10, M8 - T11, M0 - T4 |
 | **Sblocca** | la macrotask successiva |
 
 ## Obiettivo
@@ -21,7 +21,7 @@ Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, i
 - A fine di ogni macrotask il team scrive un file per aggiornare tutti (decisioni, §2 n. 6; analisi §4.1 n. 16). Per il cliente quel file è un Word.
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M8/`: per primo `riepilogo-M8.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
-- Risultati attesi di M8: `riconciliazione-numeri.md`, `prova-isolamento-e-minori.md`, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `copione-demo.md`, `stato-2026-11-20.md`, `stato-2026-11-27.md`.
+- Risultati attesi di M8: `riconciliazione-numeri.md`, `prova-isolamento-e-minori.md`, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `copione-demo.md`, `dati-di-prova.md`, `stato-2026-11-20.md`, `stato-2026-11-27.md`.
 
 ## Input
 
@@ -73,7 +73,7 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 
 ## Consegna
 
-- **Ramo:** `m8-t11-raccolta-m8`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m8-t12-raccolta-m8`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il cliente ha il documento di avanzamento di M8, test e demo`
-- **Pull request:** titolo `M8 - T11 Raccolta M8`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T11** …` e aggiungi in fondo alla riga `· fatto il 4/12` (la data vera).
+- **Pull request:** titolo `M8 - T12 Raccolta M8`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T12** …` e aggiungi in fondo alla riga `· fatto il 4/12` (la data vera).
