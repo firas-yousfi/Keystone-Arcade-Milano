@@ -21,6 +21,7 @@ Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione
 - L'approvazione dei preventivi non è il cuore della richiesta (parere del docente): si semplifica a un solo passaggio (analisi §4.1 n. 11, §8.1). I numeri: il 77% dei contratti ha uno sconto fino al 5% e solo il 12,1% (24 su 198) arriva al 15–20%; sopra il 5% sono circa 23 contratti all'anno: nulla vicino al limite di 750 esecuzioni al mese.
 - Schema proposto (PROPOSTA AL CLIENTE, C7): fino al 5% decide chi vende e il sistema registra chi; oltre il 5% e fino al 20% un solo approvatore approva o rifiuta con un commento; oltre il 20% non ammesso (l'API lo rifiuta con 422 e il flusso non parte).
 - Chi sia l'approvatore (responsabile commerciale o direzione) non è deciso (C7): l'approvatore è un parametro del flusso, non scritto nel flusso.
+- **Attesa dell'approvazione (decisione del 1/11, `docs/decisioni/2026-11-01-correzione-data-limite-saldi-e-approvazione.md`).** Nessun documento definisce tempi di risposta, promemoria o sostituto dell'approvatore, e C7 non li chiede. Nella prima versione non ci sono: se l'approvatore non risponde, il preventivo resta «in approvazione» e il commerciale può ripiegare su uno sconto fino al 5%, che non richiede approvazione. Scrivilo come limite noto nel documento.
 - L'esito (approvato o rifiutato, con il commento) deve tornare all'API perché il preventivo possa essere firmato: serve un'operazione per registrarlo. Se M1 - T5 non l'ha prevista, la aggiunge Firas e il connector passa a 10 operazioni: **fermati** e avvisa Firas e Andrea Comin.
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
@@ -60,7 +61,7 @@ Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione
 - Sconto 25%: il preventivo è rifiutato dall'API e il flusso non parte.
 - Sconto 5%: nessuna approvazione richiesta.
 - L'approvatore è un parametro, non scritto nel flusso.
-- Il documento stima le esecuzioni al mese (molto sotto 750) e dice cosa dipende da C7.
+- Il documento stima le esecuzioni al mese (molto sotto 750), dice cosa dipende da C7 e scrive il limite noto sull'attesa dell'approvazione.
 - Il file `docs/lavoro-svolto/M5/approvazione-sconti.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Prova a mano:** crea tre preventivi di prova con sconto 5%, 10% e 25% e controlla gli esiti nell'app; l'approvatore è una persona del team.
@@ -68,6 +69,7 @@ Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione
 ## Cosa NON fare
 
 - Non scrivere nel flusso il nome dell'approvatore.
+- Non costruire promemoria, tempi di risposta o sostituto dell'approvatore: non sono definiti (decisione del 1/11).
 - Non permettere sconti oltre il 20%.
 - Non inviare richieste a persone fuori dal team durante le prove.
 - Non decidere C7: segna IN ATTESA.
