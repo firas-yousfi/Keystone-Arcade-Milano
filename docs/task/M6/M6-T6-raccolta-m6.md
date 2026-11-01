@@ -39,7 +39,7 @@ Scrivere il riepilogo di M6 e produrre `docs/lavoro-svolto/M6/README-M6.docx`, i
 
 ## Passi
 
-1. Crea il ramo `m6-raccolta` da `origin/main` e spingilo (comandi in `AGENTS.md`).
+1. Crea il ramo `m6-t6-raccolta-m6` da `origin/main` e spingilo (comandi in `AGENTS.md`).
 2. Controlla in `docs/task/README-STATO.md` che tutte le task di M6 siano spuntate. Una task proposta al cliente e non approvata si scrive nel riepilogo come «non fatta, in attesa del cliente».
 3. Scrivi `docs/lavoro-svolto/M6/riepilogo-M6.md`: cosa è stato fatto (M6, report Power BI), le decisioni prese (con il nome del file in `docs/decisioni/`), i numeri che il cliente può vedere, i limiti noti e cosa resta.
 4. Lancia lo script: `node scripts/raccolta/raccolta.mjs M6`.

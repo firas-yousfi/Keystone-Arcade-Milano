@@ -10,7 +10,7 @@
 | **Entro** | lunedì 9/11 |
 | **Ramo** | `m1-t10-esito-del-sal-1` |
 | **Dipende da** | M1 - T8 |
-| **Sblocca** | M2 - T5, M3 - T9, M4 - T4, M4 - T5, M4 - T7, M5 - T1, M5 - T2, M5 - T3, M7 - T2, M7 - T11, M7 - T12, M8 - T3, M9 - T1, M7 - T13 |
+| **Sblocca** | M2 - T5, M3 - T9, M4 - T4, M4 - T5, M4 - T7, M5 - T1, M5 - T2, M5 - T3, M7 - T2, M7 - T11, M7 - T12, M8 - T3, M9 - T1, M7 - T13, M8 - T1, M8 - T2 |
 
 ## Obiettivo
 

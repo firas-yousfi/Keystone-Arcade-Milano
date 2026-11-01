@@ -9,7 +9,7 @@
 | **Ore** | 1 |
 | **Entro** | mercoledì 4/11 |
 | **Ramo** | `m3-t2-decisione-chi-scrive-l-openapi-2-0` |
-| **Dipende da** | M0 - T1 |
+| **Dipende da** | M0 - T1, M1 - T5 |
 | **Sblocca** | M3 - T4 |
 
 ## Obiettivo

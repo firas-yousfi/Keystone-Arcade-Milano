@@ -9,7 +9,7 @@
 | **Ore** | 3 |
 | **Entro** | lunedì 14/12 |
 | **Ramo** | `m9-t3-prova-dopo-il-trasloco` |
-| **Dipende da** | M9 - T2 |
+| **Dipende da** | M8 - T6, M9 - T2 |
 | **Sblocca** | nessuna |
 
 ## Obiettivo

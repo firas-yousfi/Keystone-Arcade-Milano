@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 4/11 |
 | **Ramo** | `m2-t1-diagramma-er-e-dizionario-dati-v0` |
 | **Dipende da** | M0 - T2 |
-| **Sblocca** | M2 - T3 |
+| **Sblocca** | M2 - T3, M3 - T4 |
 
 ## Obiettivo
 

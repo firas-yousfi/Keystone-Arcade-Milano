@@ -9,7 +9,7 @@
 | **Ore** | 1 |
 | **Entro** | venerdì 27/11 |
 | **Ramo** | `m8-t2-stato-scritto-del-27-11` |
-| **Dipende da** | nessuna |
+| **Dipende da** | M1 - T10 |
 | **Sblocca** | nessuna |
 
 ## Obiettivo

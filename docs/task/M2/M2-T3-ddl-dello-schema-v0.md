@@ -10,7 +10,7 @@
 | **Entro** | giovedì 5/11 |
 | **Ramo** | `m2-t3-ddl-dello-schema-v0` |
 | **Dipende da** | M2 - T1, M2 - T2, M1 - T3, M1 - T4 |
-| **Sblocca** | M2 - T4, M2 - T6, M7 - T3 |
+| **Sblocca** | M2 - T4, M2 - T6, M7 - T3, M9 - T2 |
 
 ## Obiettivo
 

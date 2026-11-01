@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 31 ottobre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 1 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -184,7 +184,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11
   - Cosa fare: Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a confronto e i rinnovi.
 - [ ] **M6 - T5** Controllo con misura DAX · Albert (BAD) · 4 h · entro 2/12
-  - Cosa fare: Facoltativo.
+  - Cosa fare: Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e costo per contatto e controllare che coincidano con le viste SQL.
 - [ ] **M6 - T6** Raccolta M6 · Firas (BID) · 1 h · entro 3/12
   - Cosa fare: Scrivere il riepilogo di M6 e produrre `docs/lavoro-svolto/M6/README-M6.docx`, il documento Word per il cliente.
 
@@ -248,7 +248,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M9 — Dopo la consegna
 
-- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide Firas · 2 h · entro 20/11
+- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide Firas · 2 h · entro 13/11
   - Cosa fare: Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 11/12
   - Cosa fare: Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.

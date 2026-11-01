@@ -9,8 +9,8 @@
 | **Ore** | 1 |
 | **Entro** | mercoledì 4/11 |
 | **Ramo** | `m3-t1-decisione-hosting-dell-api-in-https` |
-| **Dipende da** | M0 - T1 |
-| **Sblocca** | M3 - T6, M3 - T8, M6 - T1 |
+| **Dipende da** | M0 - T1, M1 - T5 |
+| **Sblocca** | M3 - T6, M3 - T8, M6 - T1, M9 - T1 |
 
 ## Obiettivo
 

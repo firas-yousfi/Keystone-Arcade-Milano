@@ -10,7 +10,7 @@
 | **Entro** | venerdì 27/11 |
 | **Ramo** | `m8-t3-congelamento-delle-funzioni` |
 | **Dipende da** | M1 - T10 |
-| **Sblocca** | nessuna |
+| **Sblocca** | M8 - T9, M8 - T10 |
 
 ## Obiettivo
 

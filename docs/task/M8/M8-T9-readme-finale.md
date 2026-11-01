@@ -9,7 +9,7 @@
 | **Ore** | 4 |
 | **Entro** | giovedì 3/12 |
 | **Ramo** | `m8-t9-readme-finale` |
-| **Dipende da** | M8 - T4, M8 - T5, M8 - T6, M8 - T7, M8 - T8, M9 - T1 |
+| **Dipende da** | M8 - T3, M8 - T4, M8 - T5, M8 - T6, M8 - T7, M8 - T8, M9 - T1 |
 | **Sblocca** | nessuna |
 
 ## Obiettivo
