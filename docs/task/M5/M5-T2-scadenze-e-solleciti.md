@@ -19,7 +19,7 @@ Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acc
 ## Contesto
 
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono davvero (analisi §8.2). Un promemoria 3 giorni prima e un sollecito il giorno dopo sono un'ASSUNZIONE da confermare.
-- Gli 8 contratti con acconto senza data e saldo pagato sono date mancanti più che crediti: sono anomalie, non solleciti. I veri importi aperti sono gli 8 saldi senza data (3 nel 2024, 5 nel 2025) (C8).
+- Gli 8 contratti con acconto senza data e saldo pagato sono date mancanti più che crediti: sono anomalie, non solleciti. Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) possono essere crediti aperti o date mancanti: lo dice C8 (`docs/decisioni/2026-11-01-correzione-data-limite-saldi-e-approvazione.md`). Finché il cliente non risponde sono anomalie e non generano solleciti.
 - Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), il flusso manda un solo promemoria per contratto che nomina entrambe le scadenze: due messaggi lo stesso giorno sarebbero un'esecuzione in più per niente.
 - Un flusso a ricorrenza giornaliera si avvia una volta al giorno (circa 30 esecuzioni al mese) e cicla sui pagamenti in scadenza: tienilo così e non un flusso per contratto, per restare sotto il limite.
 - Per leggere le scadenze serve un'operazione nel connector. Se M1 - T5 non l'ha prevista, **fermati** e avvisa Firas e Andrea Comin (il connector cambia).

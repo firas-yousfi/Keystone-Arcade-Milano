@@ -22,7 +22,7 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 - Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), la schermata lo dice chiaramente.
 - Nei dati ci sono solo le date, non gli importi: se il cliente vuole registrare gli importi la schermata li chiede, altrimenti solo le date (C8).
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono (analisi §8.2). Il flusso dei solleciti è M5 - T2.
-- Anomalie già note nei dati storici (finiscono in quarantena in M2 - T9): acconto senza data con saldo pagato (8), saldo senza data con acconto pagato (8; sono i veri importi aperti), acconto pagato dopo il saldo (2).
+- Anomalie già note nei dati storici (finiscono in quarantena in M2 - T9): acconto senza data con saldo pagato (8), saldo senza data con acconto pagato (8; forse crediti aperti, lo dice C8), acconto pagato dopo il saldo (2).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

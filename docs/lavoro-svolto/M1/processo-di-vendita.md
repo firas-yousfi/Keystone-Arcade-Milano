@@ -130,7 +130,9 @@ una volta nella stessa edizione: 88 stand diversi nel 2024 e 110 nel 2025.
 - Dopo la data limite delle vendite la firma è rifiutata e il contratto resta `da firmare` (IN ATTESA, C8).
 - **Attesa dell'approvazione.** Nell'attesa il contratto resta `in approvazione` e lo stand `in preventivo`. Il commerciale
   può sempre ripiegare su uno sconto fino al 5%, che non richiede approvazione. Tempi di risposta, promemoria
-  all'approvatore e sostituto dell'approvatore non sono definiti: IN ATTESA (C7).
+  all'approvatore e sostituto dell'approvatore non sono definiti e nessuna domanda al cliente li copre (C7 non li chiede):
+  nella prima versione non ci sono (decisione del 01/11/2026,
+  `docs/decisioni/2026-11-01-correzione-data-limite-saldi-e-approvazione.md`).
 - Lo stato dei pagamenti si ricava dalle due date. L'ordine non è obbligato: nei dati ci sono due contratti con
   l'acconto pagato dopo il saldo (`C2024-0078`, `C2025-0116`).
 - «In ritardo» non è uno stato: è un'etichetta che si calcola quando la scadenza è passata e la data di pagamento manca.
@@ -544,8 +546,9 @@ script e il `grep` più stretto sulle parti.
 ## Cosa resta aperto
 
 1. **C6, C7, C8** (C8 con le due frasi aggiunte da Firas) aspettano il cliente (SAL 1 del 6/11).
-2. **Correzione nei documenti di Firas.** La task e `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`
-   dicono ancora 05/11 per la data limite. Li corregge Firas: in `docs/decisioni/` non si riscrive senza di lui. Finché C8
+2. **Correzione nei documenti di Firas.** La task M1 - T1 non dice più 05/11 (corretta il
+   01/11/2026) e la decisione del 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`) è corretta dalla
+   nota `docs/decisioni/2026-11-01-correzione-data-limite-saldi-e-approvazione.md`: in `docs/decisioni/` non si riscrive. Finché C8
    non ha risposta il parametro resta vuoto, altrimenti il contratto del SAL 2 (13/11/2026) e le prove di dicembre
    riceverebbero l'errore 409 «vendite chiuse».
 3. **C3**: la data dell'edizione 2026 (18-20 dicembre nel brief, «fine novembre» nella commessa) cambia la scadenza del
@@ -553,6 +556,8 @@ script e il `grep` più stretto sulle parti.
 4. **Anomalie dei pagamenti** (date mancanti, acconto dopo il saldo): le tratterà M1 - T4 con le regole di qualità, non
    questa task.
 5. **Gli 8 saldi senza data.** L'analisi (§8.2) li chiama importi aperti, il documento li tratta come date mancanti
-   (ASSUNZIONE). Da confermare con Firas e poi con il cliente (C8).
+   (ASSUNZIONE). Firas ha deciso il 01/11/2026 di non scegliere finché C8 non risponde: stesso trattamento in tutte le task
+   (quarantena, nessun sollecito), che dicono «forse crediti aperti».
 6. **Attesa dell'approvazione degli sconti.** Nessun documento definisce tempi di risposta, promemoria o sostituto
-   dell'approvatore. Lo segnalo a Firas (C7) e a Babacar, che costruisce il flusso (M5 - T1).
+   dell'approvatore, e C7 non li chiede. Firas ha deciso il 01/11/2026 di non aggiungere niente a C7: nella prima versione
+   non ci sono, ed è scritto come limite noto in M5 - T1 (Babacar).
