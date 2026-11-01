@@ -7,9 +7,9 @@
 | **Chi** | Andrea Comin prepara; decide Firas Yousfi |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | venerdì 20/11 |
+| **Entro** | venerdì 13/11 |
 | **Ramo** | `m9-t1-decisione-dove-vive-la-soluzione-dopo-il-15-12` |
-| **Dipende da** | M1 - T10, M3 - T3 |
+| **Dipende da** | M1 - T10, M3 - T1, M3 - T3 |
 | **Sblocca** | M8 - T9, M9 - T2 |
 
 ## Obiettivo
@@ -19,7 +19,7 @@ Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove gir
 ## Contesto
 
 - Ambiente Developer (documentazione Microsoft, analisi §5.4): dal 15/11/2026 non si creano più ambienti non gestiti; dal 15/12/2026 quelli esistenti sono sospesi; dal 15/01/2027 eliminati. È per sviluppo e test, non per la produzione. La consegna del 4/12 viene prima della sospensione, l'edizione (18–20/12) dopo.
-- Per questo la scelta va fatta **prima del 15/11**, mentre si può ancora creare un ambiente.
+- Per questo la scelta va fatta **prima del 15/11**, mentre si può ancora creare un ambiente. Il 15/11 è una domenica: l'ultimo giorno utile è venerdì 13/11, che è la scadenza di questa task (il 31/10 era stata spostata al 20/11 per errore; correzione del 1/11 in `docs/decisioni/2026-11-01-correzioni-dopo-il-controllo-delle-task.md`).
 - Il connettore PostgreSQL e il custom connector sono premium: in produzione servono licenze Power Apps o Power Automate; le cifre dei piani non sono verificate.
 - Dopo il 15/12 serve un posto per: la soluzione (app, flussi, connector), l'API in HTTPS e il database, almeno fino al 20/12 e fino a quando il cliente vorrà usare il sistema.
 - Il docente può dare indicazioni (D4): la risposta arriva al SAL 1 (6/11).
@@ -80,4 +80,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t1-decisione-dove-vive-la-soluzione-dopo-il-15-12`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `È scelto dove vive la soluzione dopo il 15 dicembre e dove girano API e database`
 - **Pull request:** titolo `M9 - T1 Decisione: dove vive la soluzione dopo il 15/12`. Nel testo scrivi le opzioni, le fonti consultate (con data) e cosa va fatto prima del 15/11.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T1** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T1** …` e aggiungi in fondo alla riga `· fatto il 13/11` (la data vera).

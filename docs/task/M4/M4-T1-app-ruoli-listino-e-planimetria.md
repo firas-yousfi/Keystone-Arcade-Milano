@@ -9,7 +9,7 @@
 | **Ore** | 4 |
 | **Entro** | venerdì 6/11 |
 | **Ramo** | `m4-t1-app-ruoli-listino-e-planimetria` |
-| **Dipende da** | M1 - T1, M1 - T3, M1 - T5, M3 - T3 |
+| **Dipende da** | M1 - T1, M1 - T3, M1 - T5, M3 - T3, M3 - T4 |
 | **Sblocca** | M4 - T2 |
 
 ## Obiettivo

@@ -9,8 +9,8 @@
 | **Ore** | 5 |
 | **Entro** | giovedì 5/11 |
 | **Ramo** | `m3-t4-specifica-openapi-2-0-9-operazioni` |
-| **Dipende da** | M1 - T5, M3 - T2 |
-| **Sblocca** | M3 - T5, M3 - T6, M3 - T7 |
+| **Dipende da** | M1 - T5, M2 - T1, M3 - T2 |
+| **Sblocca** | M3 - T5, M3 - T6, M3 - T7, M4 - T1 |
 
 ## Obiettivo
 

@@ -9,7 +9,7 @@
 | **Ore** | 4 |
 | **Entro** | giovedì 3/12 |
 | **Ramo** | `m8-t10-copione-della-demo` |
-| **Dipende da** | M8 - T6, M8 - T7, M8 - T8 |
+| **Dipende da** | M8 - T3, M8 - T6, M8 - T7, M8 - T8 |
 | **Sblocca** | nessuna |
 
 ## Obiettivo

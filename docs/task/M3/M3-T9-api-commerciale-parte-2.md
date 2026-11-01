@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 11/11 |
 | **Ramo** | `m3-t9-api-commerciale-parte-2` |
 | **Dipende da** | M1 - T1, M1 - T10, M2 - T9, M3 - T8 |
-| **Sblocca** | M3 - T10, M4 - T3, M5 - T1 |
+| **Sblocca** | M3 - T10, M4 - T3, M5 - T1, M9 - T2 |
 
 ## Obiettivo
 

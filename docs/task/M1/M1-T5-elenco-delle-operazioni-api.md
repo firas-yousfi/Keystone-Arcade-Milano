@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 4/11 |
 | **Ramo** | `m1-t5-elenco-delle-operazioni-api` |
 | **Dipende da** | M0 - T1, M1 - T1 |
-| **Sblocca** | M1 - T6, M1 - T8, M3 - T4, M3 - T5, M4 - T1, M7 - T1 |
+| **Sblocca** | M1 - T6, M1 - T8, M3 - T1, M3 - T2, M3 - T4, M3 - T5, M4 - T1, M7 - T1 |
 
 ## Obiettivo
 

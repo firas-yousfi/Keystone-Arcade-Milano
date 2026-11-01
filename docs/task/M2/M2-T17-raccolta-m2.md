@@ -39,7 +39,7 @@ Scrivere il riepilogo di M2 e produrre `docs/lavoro-svolto/M2/README-M2.docx`, i
 
 ## Passi
 
-1. Crea il ramo `m2-raccolta` da `origin/main` e spingilo (comandi in `AGENTS.md`).
+1. Crea il ramo `m2-t17-raccolta-m2` da `origin/main` e spingilo (comandi in `AGENTS.md`).
 2. Controlla in `docs/task/README-STATO.md` che tutte le task di M2 siano spuntate. Una task proposta al cliente e non approvata si scrive nel riepilogo come «non fatta, in attesa del cliente».
 3. Scrivi `docs/lavoro-svolto/M2/riepilogo-M2.md`: cosa è stato fatto (M2, modello dati e caricamento), le decisioni prese (con il nome del file in `docs/decisioni/`), i numeri che il cliente può vedere, i limiti noti e cosa resta.
 4. Lancia lo script: `node scripts/raccolta/raccolta.mjs M2`.
