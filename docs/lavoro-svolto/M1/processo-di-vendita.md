@@ -518,8 +518,7 @@ sessione precedente era stata cancellata), ho aggiunto il confronto con il testo
 prove: 24 difetti, tutti trovati dallo script. I tre `grep` della task da soli non bastano: per questo ho usato lo
 script e il `grep` più stretto sulle parti.
 
-**Non provato:** lo schema Mermaid. Non ho uno strumento per vederlo disegnato; la sintassi segue quella standard e va
-aperto su GitHub per controllarlo.
+**Schema Mermaid.** Dopo il push ho aperto il documento su GitHub e lo schema della parte 1 si vede disegnato.
 
 ## Cosa ho deciso
 
@@ -551,10 +550,9 @@ aperto su GitHub per controllarlo.
    riceverebbero l'errore 409 «vendite chiuse».
 3. **C3**: la data dell'edizione 2026 (18-20 dicembre nel brief, «fine novembre» nella commessa) cambia la scadenza del
    saldo.
-4. **Lo schema Mermaid** è scritto ma non l'ho visto disegnato: va aperto su GitHub per controllarlo.
-5. **Anomalie dei pagamenti** (date mancanti, acconto dopo il saldo): le tratterà M1 - T4 con le regole di qualità, non
+4. **Anomalie dei pagamenti** (date mancanti, acconto dopo il saldo): le tratterà M1 - T4 con le regole di qualità, non
    questa task.
-6. **Gli 8 saldi senza data.** L'analisi (§8.2) li chiama importi aperti, il documento li tratta come date mancanti
+5. **Gli 8 saldi senza data.** L'analisi (§8.2) li chiama importi aperti, il documento li tratta come date mancanti
    (ASSUNZIONE). Da confermare con Firas e poi con il cliente (C8).
-7. **Attesa dell'approvazione degli sconti.** Nessun documento definisce tempi di risposta, promemoria o sostituto
+6. **Attesa dell'approvazione degli sconti.** Nessun documento definisce tempi di risposta, promemoria o sostituto
    dell'approvatore. Lo segnalo a Firas (C7) e a Babacar, che costruisce il flusso (M5 - T1).
