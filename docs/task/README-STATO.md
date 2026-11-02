@@ -60,7 +60,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere una scheda per ognuno dei sei indicatori della direzione: definizione, formula, grana, assunzioni ed esempio sui dati 2025.
 - [ ] **M1 - T3** Matrice ruolo × dato · Babacar (BAD) · 4 h · entro 4/11
   - Cosa fare: Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato.
-- [ ] **M1 - T4** Regole di qualità · Vincenzo (BID) · 4 h · entro 4/11
+- [x] **M1 - T4** Regole di qualità · Vincenzo (BID) · 4 h · entro 4/11 · fatto il 2/11
   - Cosa fare: Elencare in una tabella ogni anomalia osservata nei file del cliente, con la condizione per riconoscerla e cosa fa il sistema: correggere, applicare una regola o mandare la riga in quarantena.
 - [ ] **M1 - T5** Elenco delle operazioni API · Firas (BID) · 3 h · entro 4/11
   - Cosa fare: Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, input, output, errori e ruolo che può chiamarle, e dire quali vanno nel custom connector.
