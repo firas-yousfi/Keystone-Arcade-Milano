@@ -79,7 +79,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M2 — Modello dati e caricamento
 
-- [ ] **M2 - T1** Diagramma ER e dizionario dati v0 · Alessio (BID) · 4 h · entro 4/11
+- [x] **M2 - T1** Diagramma ER e dizionario dati v0 · Alessio (BID) · 4 h · entro 4/11 · fatto il 2/11
   - Cosa fare: Disegnare il modello dati condiviso (edizioni 2024-26, stand, contratti, biglietti, ingressi, visite, utenti) con un diagramma ER e un dizionario dati: chiavi, tipi e cosa vuol dire ogni colonna.
 - [ ] **M2 - T2** Bozza tabelle commerciali · Andrea Asselle (BAD) · 3 h · entro 4/11
   - Cosa fare: Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce di listino, contratto, righe di contratto, pagamenti e prelazione. Le sponsorizzazioni sono righe di contratto, senza tabella.
