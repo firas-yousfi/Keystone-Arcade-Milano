@@ -22,6 +22,7 @@ Mettere online un'API finta che risponde con dati d'esempio generati dalla speci
 - Prism (Stoplight) fa il mock server da specifiche OpenAPI 2.0 e 3.x: `prism mock -d <specifica>` genera risposte dinamiche dagli schemi; `-p` sceglie la porta, `-h` l'indirizzo (documentazione di Prism, verificata il 30/10).
 - L'API finta serve solo per sviluppo: non contiene dati veri.
 - Dove si ospita è deciso in M3 - T1. Se serve installare qualcosa sul computer, chiedi a Firas.
+- Scelto il 2/11 in M3 - T1: Azure App Service (Linux, livello gratuito F1) all'indirizzo `https://<nome>-finta.azurewebsites.net`; `<nome>` si sceglie alla creazione e si scrive nel `LEGGIMI.md`. **L'abbonamento Azure lo apre il team BAD.** Prima del passo 4 controlla di poterci pubblicare; se non c'è ancora, avvisa Firas e non cercare un altro posto da solo.
 
 ## Input
 

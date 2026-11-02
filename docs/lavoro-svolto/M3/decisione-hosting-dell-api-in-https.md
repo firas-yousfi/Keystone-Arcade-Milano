@@ -1,0 +1,42 @@
+# Decisione: hosting dell'API in HTTPS e linguaggio degli adattatori
+
+Documento di M3 - T1, scritto il 2/11/2026. Raccoglie quello che è stato fatto per preparare due scelte di Firas: dove ospitare l'API e il database di sviluppo, e in quale linguaggio scrivere gli adattatori e il simulatore. **Le due scelte sono fatte il 2/11/2026**: Firas ha scelto Azure per l'hosting e ha lasciato all'assistente AI la scelta del linguaggio, che ha scelto Node.js. La scelta dell'hosting resta provvisoria fino alla risposta del docente a D5.
+
+## Cosa ho fatto
+
+- **Hosting dell'API e database.** `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md`: sei opzioni per l'API in tre famiglie (servizio cloud gestito, server nostro, tunnel verso il computer di sviluppo) e sei per il database, ognuna con le sei domande della task (indirizzo stabile, regge fino al 20/12, costo, dove stanno i dati, chi la gestisce, cosa si installa). Quattro opzioni sono escluse con il motivo; una è letta solo in parte. Una raccomandazione netta, il piano B e cosa si fa dopo la risposta del docente (D5).
+- **Linguaggio degli adattatori.** `docs/decisioni/2026-11-02-linguaggio-degli-adattatori.md`: le tre opzioni (Java, SQL puro con `psql`, Node.js) con pro, contro, ore extra e cosa serve, la raccomandazione e la regola «un solo linguaggio per tutti gli adattatori e per il simulatore».
+- **Dati misurati sul computer di Firas**, in sola lettura: Node 24.18.1, npm 11.16.0, Docker 29.9.2, Git 2.54.0; **nessun Java e nessun `psql`**. I sette file del cliente pesano 12 MB.
+- **README-STATO.** La casella di M3 - T1 è spuntata con il 2/11, lo stesso giorno in cui sono state compilate le due righe «Scelta:».
+- **Una task toccata: M3 - T6** (API finta, Vincenzo). Nel «Contesto» ora c'è dove e come si pubblica (Azure App Service, livello gratuito) e che l'abbonamento Azure lo apre il team BAD. Chi, ore, data, ramo e dipendenze non cambiano.
+- **Le risposte di Firas del 2/11 dopo la prima consegna** (abbonamento al BAD, Node ce l'hanno tutti, Java si installa senza problemi) sono scritte nei due documenti e qui, prima del commit.
+
+## Come l'ho provato
+
+1. **Ogni cifra viene da una pagina.** Prezzi e limiti sono scritti con la pagina e la data di consultazione (2/11/2026) nella sezione «Fonti» di ciascun documento. Il prezzo di Azure App Service B1 non è sulla pagina dei prezzi (che mostrava «$-»): viene dalle API pubbliche dei prezzi di Azure. **Limite:** le pagine di Render, Neon, Supabase, Hetzner, ngrok, Cloudflare, Google Cloud e Azure for Students, e le righe dei limiti di App Service, le ho lette con uno strumento che le riassume e non come testo intero; dove la risposta non conteneva una cifra l'ho scritto «non letto» e non l'ho ricostruita. Sono arrivate come testo intero le pagine Microsoft sui piani di App Service, sulle domande frequenti e sui limiti dei dev tunnels, sulla guida dei connector e sul connettore PostgreSQL. Per Hetzner una ricerca ha trovato fonti non ufficiali con cifre diverse in mesi diversi: nel documento c'è il prezzo della pagina ufficiale del 2/11 (5,99 € IVA esclusa), con l'avviso di ricontrollarlo all'ordine.
+2. **I conti si rifanno.** Ricalcolati a mano e dallo script: 0,0162 €/h × 730 h = 11,83 € al mese; 0,0162 × 24 × 40 giorni = 15,6 € dal 10/11 al 20/12; 6 chiamate all'ora × 720 ore = 4.320 esecuzioni al mese per tenere sveglio un servizio (contro il limite di 750); 8 ore × 3.600 s ÷ 10 s = 2.880 richieste al giorno per un cruscotto; 5/11 + 30 giorni = 5/12 e + 14 = 19/12 per la scadenza del database Free di Render; 7 + 7 + 3 + 4 + 3 + 9 = 33 ore di adattatori.
+3. **Lo script di controllo** `_fuori-repository/strumenti-di-controllo/verifica-decisioni-m3t1.mjs` (fuori da Git, come gli altri) confronta i due documenti con `README-STATO.md`: persone e ore delle sei task di adattatori, numero di opzioni, righe «Scelta:» (con la stessa prova della task, `grep -n 'Scelta:'`: la riga deve avere il testo), fonti con la data, conti, parole che non devono comparire, file toccati. **Esito: 39 controlli, 0 falliti.** Controlla anche che in M3 - T6 non sia cambiata nessuna riga della tabella (Vincenzo, 3 ore, 6/11) e che la nota sull'abbonamento ci sia.
+4. **Ho rimesso i difetti.** Con `DIFETTO=1…11` lo script rimette in memoria undici difetti (sezione «Scelta» tolta, prezzo cambiato in 12,83, data delle fonti tolta, il nome dello strumento di assistenza nel testo, opzioni di database ridotte a due, ore di una task cambiate, casella non spuntata, un file del cliente toccato, riga «Scelta:» lasciata vuota, nota sull'abbonamento tolta da M3 - T6, una riga della tabella di M3 - T6 cambiata): **ognuno fa fallire almeno un controllo, in tutti e undici i casi.** Alla prima prova lo script aveva tre difetti miei, non dei documenti: il controllo «cambia una riga sola» non leggeva niente (0 righe, perché scartava le righe che cominciano con «-», come le caselle di una lista); il difetto 5 era troppo debole (togliendo due opzioni di database su sei ne restavano quattro, e la regola ne chiede tre); il controllo sulla riga «Scelta:» cercava un'intestazione e non la riga che cerca il comando di prova della task, quindi quel comando non l'avrebbe trovata, e poi accettava anche «(Firas, data)» da solo come testo. Corretti tutti e tre, nei documenti e nello script, e rilanciato tutto.
+5. **Il resto del repository non si è mosso.** `verifica-coerenza.mjs` dà ancora **91 problemi**, tutti «la raccolta non è elencata in Sblocca»: non è salito. Non ho toccato `dati/originali/` né `docs/cliente/`.
+
+## Cosa ho deciso
+
+**Le due scelte di fondo.** Hosting: Firas ha scelto **Azure** (App Service per l'API, Azure Database for PostgreSQL per il database, regione UE), provvisoriamente fino a D5. Linguaggio: Firas l'ha lasciato all'assistente AI, che ha scelto **Node.js**; è la raccomandazione del documento, con il suo motivo (sei task su sei coperte, simulatore compreso; già nel repository e sul computer di Firas; strumento più leggero per il BAD) e il suo prezzo (due linguaggi nel repository, da scrivere nel README finale).
+
+**Il resto l'ho scelto io, e lo dichiaro:**
+
+- di **escludere** dai confronti Cloudflare Quick Tunnel (l'indirizzo cambia a ogni avvio), ngrok gratuito (1 GB e 20.000 richieste al mese) e il database Free di Render (scade dopo 30 giorni);
+- di **non** proporre Google Cloud Run, letto solo in parte;
+- di **non toccare** le task che citano il linguaggio degli adattatori: rimandano già al documento di decisione;
+- di tenere la scelta dell'hosting **provvisoria** fino alla risposta del docente (D5), come dice la task.
+
+## Cosa resta aperto
+
+1. **Il costo di B1.** Dal 10/11 l'API vera su Azure passa al livello Basic: circa 11,83 € al mese, 15,6 € fino al 20/12. Firas lo conferma quando serve; senza conferma l'API vera resta sul livello gratuito F1 (60 minuti di CPU al giorno, nessun Always On).
+2. **L'abbonamento Azure lo apre il team BAD** (risposta di Firas, 2/11), ma la persona non è ancora indicata. Serve prima di M3 - T6 (6/11); la nota è scritta nel «Contesto» di M3 - T6, l'unica task toccata. Senza abbonamento la scelta non è eseguibile e il piano B è Render + Neon. Azure for Students vale, secondo la pagina, per studenti universitari a tempo pieno, uno per persona: non l'ho verificato per nessuno del team.
+3. **Java per l'API (M3 - T8 e T9).** Non è un blocco: sul computer di Firas non c'è, ma Firas lo ha su un altro e dice che lo può installare anche su questo, come il resto del team (2/11). L'installazione la fa lui, entro il 10/11.
+4. **Node dai colleghi.** Firas dice che tutti lo hanno (2/11). Non l'ho misurato: chi comincia una task di adattatori controlla che `node -v` risponda 20 o successivo.
+5. **Cose da provare in M3 - T6 e M3 - T8:** HTTPS dell'indirizzo `azurewebsites.net`; indirizzo invariato passando da F1 a B1; regole di firewall del database di Azure per Power BI.
+6. **Cifre non lette:** prezzi di Cloud Run oltre la quota, dei piani a pagamento di Render e del database di Azure dopo i 12 mesi; disponibilità dei server di Hetzner (il 2/11 la pagina li segna «currently unavailable»).
+7. **D5 al docente,** al SAL 1 (6/11): la risposta può cambiare l'hosting. Cosa costa cambiare è scritto nella sezione 5 del documento sull'hosting.
+8. **Un solo punto che contraddice il 24/10:** per Power BI il database non può restare «non esposto». È dichiarato nel documento; la mitigazione (ruolo di sola lettura sullo schema `kpi`, SSL, password fuori dal repository) cade su M2 - T3, M2 - T11 e M6 - T1.
