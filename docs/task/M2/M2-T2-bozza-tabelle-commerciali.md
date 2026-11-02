@@ -14,12 +14,13 @@
 
 ## Obiettivo
 
-Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce di listino, contratto, righe di contratto, pagamenti, prelazione e sponsorizzazioni. Le conosce chi vende gli stand: il BID le trasforma in schema.
+Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce di listino, contratto, righe di contratto, pagamenti e prelazione. Le sponsorizzazioni non hanno una tabella: sono righe di contratto con codice `SP-…`. Le conosce chi vende gli stand: il BID le trasforma in schema.
 
 ## Contesto
 
 - Il processo di vendita lo conoscono il BAD 1 e il BAD 2: per questo le tabelle commerciali le abbozzano loro (decisioni §4.4). Il BID le trasforma in SQL in M2 - T3.
 - Regole che i dati rispettano già, da tenere come regole di validità (analisi §9.2): nessuno stand venduto due volte nella stessa edizione; imponibile = imponibile di listino × (1 − sconto); somma delle righe = imponibile di listino; area = metri quadri della planimetria; maggiorazione coerente con la posizione.
+- Sponsorizzazioni: nel foglio `Righe_contratto` sono righe con `codice_voce` `SP-…` (32 righe in 29 contratti, quantità sempre 1), richiamate dal listino con lo stesso codice. Non hanno una tabella propria: avrebbe gli stessi campi di `riga_contratto` e M2 - T9 non la carica. Decisione del 2/11/2026 in `docs/decisioni/2026-11-02-sponsorizzazioni-senza-tabella.md`.
 - Campi che i fogli non hanno e il sistema sì: chi ha chiuso la vendita (campo sul contratto, non un ruolo), stato del preventivo, approvazione dello sconto oltre il 5%, importo pagato (se il cliente registra gli importi: C8).
 - `rinnovo = 1` nei contratti 2025 significa «ha già esposto nel 2024» (70 contratti su 110); per il 2026 non è confermato (C6).
 
@@ -39,7 +40,7 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 
 ## Cosa produrre
 
-- `docs/lavoro-svolto/M2/tabelle-commerciali.md`: per ogni tabella (`espositore`, `stand`, `voce_listino`, `contratto`, `riga_contratto`, `pagamento`, `prelazione`, `sponsorizzazione`) lo scopo, le colonne (nome, tipo, obbligatoria, descrizione, colonna del foglio da cui viene o «nuova»), le chiavi, le regole di validità e una riga d'esempio.
+- `docs/lavoro-svolto/M2/tabelle-commerciali.md`: per ogni tabella (`espositore`, `stand`, `voce_listino`, `contratto`, `riga_contratto`, `pagamento`, `prelazione`) lo scopo, le colonne (nome, tipo, obbligatoria, descrizione, colonna del foglio da cui viene o «nuova»), le chiavi, le regole di validità e una riga d'esempio; in più una sezione «Sponsorizzazioni» con la regola sulla disponibilità.
 
 ## Passi
 
@@ -47,7 +48,7 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 2. Per ogni foglio scrivi la tabella corrispondente, colonna per colonna, con il tipo (testo, numero, data, importo) e se è obbligatoria.
 3. `riga_contratto`: il codice della riga deve essere un codice del listino (`SPAZIO-P1`…`MAGG-ISOLA`…). Nei fogli le righe hanno `SPAZIO` e `MAGG` senza suffisso: scrivi come si ricava il codice del listino (padiglione dello stand; descrizione della maggiorazione), come in M1 - T1.
 4. `pagamento`: una riga per acconto e una per saldo, con scadenza, data di pagamento (facoltativa) e importo (se si registra: C8). Le due scadenze non hanno un ordine obbligato: nel 2025 c'è un acconto che scade dopo il saldo (`C2025-0120`) e nel 2026 chi firma dal 4/11 sarà nello stesso caso (C8).
-5. `sponsorizzazione`: ha la disponibilità del listino (`SP-STAGE` 1, `SP-TORNEO` 3, `SP-COSPLAY` 1, `SP-BADGE` 1, `SP-SOCIAL` 10, `SP-INDIE` 1): scrivi la regola che impedisce di vendere più pacchetti della disponibilità.
+5. Sponsorizzazioni (nessuna tabella): sono righe di `riga_contratto` con codice `SP-…` e la disponibilità sta in `voce_listino` (`SP-STAGE` 1, `SP-TORNEO` 3, `SP-COSPLAY` 1, `SP-BADGE` 1, `SP-SOCIAL` 10, `SP-INDIE` 1). Scrivi la regola che impedisce di vendere più pacchetti della disponibilità: per ogni edizione e per ogni codice `SP-…`, la somma delle quantità nelle righe dei contratti non annullati non supera la disponibilità della voce di listino. Conta la somma delle quantità, non il numero di righe; «non annullati» è un'ASSUNZIONE: un preventivo non ancora firmato tiene occupato il pacchetto. Scrivila come frase che si prova con una query.
 6. Scrivi le regole di validità come frasi che si possono provare con una query.
 7. Per ogni campo nuovo rispetto ai fogli scrivi il motivo (per esempio «chiusore»: serve a sapere chi ha chiuso la vendita).
 8. Scrivi `docs/lavoro-svolto/M2/tabelle-commerciali.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
@@ -55,8 +56,9 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 
 ## Fatto quando
 
-- Le otto tabelle sono descritte con tutte le colonne dei fogli corrispondenti più quelle nuove motivate.
-- Le sei regole di validità dell'analisi §9.2 ci sono tutte, scritte in modo da poterle provare con una query.
+- Le sette tabelle sono descritte con tutte le colonne dei fogli corrispondenti più quelle nuove motivate.
+- Le cinque regole di validità dell'analisi §9.2 ci sono tutte, scritte in modo da poterle provare con una query.
+- La regola sulla disponibilità delle sponsorizzazioni è scritta in modo da poterla provare con una query.
 - Il codice delle righe di contratto è un codice del listino.
 - Le colonne in attesa del cliente hanno il marcatore IN ATTESA e il codice della domanda.
 - Il file `docs/lavoro-svolto/M2/tabelle-commerciali.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
