@@ -22,7 +22,8 @@ Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, inpu
 - Strada A: Power Apps e Power Automate → custom connector → API Spring Boot → PostgreSQL (analisi §5.3). Il connector accetta solo OpenAPI 2.0 e il file deve pesare meno di 1 MB: per questo nel connector vanno solo le operazioni che la Power Platform usa davvero.
 - L'analisi §5.3 parla di «circa 12 operazioni»: nel mockup sono 12 righe, ma `anomalie` è una riga con due chiamate (GET e PATCH), quindi le chiamate sono 13. Nel connector ne vanno 9: le 6 commerciali, le 2 delle anomalie e `GET /api/presenze`. `GET /api/classifica` è proposta al cliente: si costruisce solo se approva.
 - **Attenzione, possibili buchi.** M4 - T4, M4 - T5, M5 - T2 e M5 - T3 devono leggere scadenze di pagamento, contratti e rinnovabili, e M5 - T1 deve scrivere l'esito dell'approvazione di uno sconto: nessuna delle 9 operazioni lo fa in modo esplicito. Controlla se «stand con stato», «creare un preventivo» e «registrare un acconto o un saldo» bastano. Se no, aggiungi le operazioni, scrivi nel documento che il connector passa da 9 a 10 (o più) e dillo ad Andrea Comin (M3 - T4 e T7) e nel SAL 1.
-- **Passaporto (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** `POST /api/visite` riceve il codice dello stand, il codice del biglietto, il codice del giorno (solo se si costruisce M7 - T11) e `origine` (`visitatore` o `stand`), e risponde «registrata», «già timbrata» o «rifiutata» con il motivo. `GET /api/passaporto/{codice_biglietto}` (stand e padiglioni timbrati oggi, sconto raggiunto) è una proposta come `GET /api/classifica`: le chiamate diventano 14 e nel connector non vanno.
+- **Passaporto (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** `POST /api/visite` riceve il codice dello stand, il codice del biglietto, il codice del giorno (solo se si costruisce M7 - T11) e `scansionato_da` (`visitatore` o `stand`), più `origine` (`reale` o `simulatore`, predefinita `reale`), e risponde «registrata», «già timbrata» o «rifiutata» con il motivo. `GET /api/passaporto/{codice_biglietto}` (stand e padiglioni timbrati oggi, sconto raggiunto) è una proposta come `GET /api/classifica`: le chiamate diventano 14 e nel connector non vanno.
+- **Dati reali e simulati (decisione del 2/11/2026, `docs/decisioni/2026-11-02-correzioni-dopo-la-seconda-analisi.md`).** `POST /api/ingressi`, `POST /api/visite` e `GET /api/presenze?giorno=` hanno un campo `origine` (`reale` o `simulatore`, predefinito `reale`; per le presenze è un parametro facoltativo): le letture del simulatore (M7 - T5) non si confondono con i dati veri del 2025 già caricati. Le doppie letture si cercano solo dentro la stessa origine. Per le visite chi scansiona è un altro campo, `scansionato_da`.
 - Autenticazione del connector: una chiave condivisa più l'email dell'utente in un header; il ruolo lo decide l'API (decisioni §5, DA CONFERMARE). Le web app per staff ed espositori hanno un login: lo decide M7 - T1.
 
 **Domande collegate** (testo intero, dall'analisi §11):
@@ -59,7 +60,7 @@ Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, inpu
 ## Fatto quando
 
 - Ogni chiamata ha la sua scheda con tutte le voci.
-- In testa al documento ci sono i numeri: quante righe, quante chiamate (13 salvo aggiunte), quante nel connector (9 salvo aggiunte), quante proposte (1).
+- In testa al documento ci sono i numeri: quante righe, quante chiamate (14 salvo aggiunte: le 13 del mockup più `GET /api/passaporto/{codice_biglietto}`), quante nel connector (9 salvo aggiunte), quante proposte (2: `GET /api/classifica` e `GET /api/passaporto/{codice_biglietto}`).
 - La tabella «schermata o flusso → operazione» non ha MANCA senza una proposta.
 - Il body del preventivo ha testata e righe.
 - Il file `docs/lavoro-svolto/M1/operazioni-api.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
@@ -67,7 +68,7 @@ Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, inpu
 **Comando di prova** (Git Bash, dalla cartella del repository):
 
 ```
-grep -c '^### ' docs/lavoro-svolto/M1/operazioni-api.md   # almeno 13
+grep -c '^### ' docs/lavoro-svolto/M1/operazioni-api.md   # almeno 14
 grep -n 'MANCA' docs/lavoro-svolto/M1/operazioni-api.md || echo "nessun buco"
 ```
 

@@ -9,7 +9,7 @@
 | **Ore** | 6 |
 | **Entro** | venerdì 27/11 |
 | **Ramo** | `m6-t4-report-completo-con-il-2026` |
-| **Dipende da** | M2 - T9, M4 - T3, M6 - T3 |
+| **Dipende da** | M2 - T9, M2 - T16, M4 - T3, M6 - T3 |
 | **Sblocca** | M8 - T4, M8 - T8 |
 
 ## Obiettivo
@@ -21,7 +21,7 @@ Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a conf
 - Power BI legge solo le viste dello schema `kpi`, mai le tabelle. La definizione di ogni KPI è nella vista (una sola), non nel report (decisioni §3, principio 2).
 - Il 2026 ha il listino e la planimetria; i contratti 2026 nascono con le vendite dal 12/11 (M4 - T3). Il report li mostra man mano che entrano nel database.
 - Rinnovi (brief p. 8: «quali espositori tornano e quali perdiamo»): nel 2025 sono tornati 70 espositori su 88 (79,5%); i 18 persi valevano 131.210 € nel 2024; i 40 nuovi 195.684 € (analisi §3). Per il 2026 la regola di rinnovo (2026 o 2027, prelazione) dipende da C6.
-- **Possibile buco.** Se nessuna vista di M2 espone i rinnovi (chi torna, chi si perde), non calcolarli in Power BI: scrivilo nel documento e avvisa Firas e Alessio (serve una vista nuova con il sì di Firas).
+- **Vista dei rinnovi.** La scrive M2 - T16 (20/11, decisione del 2/11): leggi i rinnovi da `kpi.rinnovi`. Se a quella data non c'è, non calcolarli in Power BI: scrivilo nel documento e avvisa Firas e Vincenzo.
 - Il 2026 ha lo stesso numero di stand del 2025 (130): P1 e P3 quasi saturi, spazio solo in P2 (analisi §9.5).
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
 

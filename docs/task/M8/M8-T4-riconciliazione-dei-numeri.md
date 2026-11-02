@@ -42,7 +42,7 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 1. Crea il ramo `m8-t4-riconciliazione-dei-numeri` da `origin/main` e spingilo.
 2. Scrivi la query `db/prove/riconciliazione.sql` che estrae dalle viste i valori della tabella.
 3. Per ogni KPI leggi il valore in Power BI, nel cruscotto (dove c'è) e nel portale (dove c'è) e scrivilo nella tabella.
-4. Per le presenze: con il simulatore sul 20/12/2025, il valore del cruscotto alle 13:30 deve essere quello della vista alla stessa ora.
+4. Per le presenze: sul giorno 20/12/2025, già caricato, il valore del cruscotto alle 13:30 deve essere quello della vista alla stessa ora (il simulatore si prova in M8 - T7).
 5. Per il portale: `P1-A12` deve mostrare 1.005 visite, come la vista.
 6. Per ogni differenza diversa da zero cerca la causa e scrivila; non correggere il report per far tornare il numero.
 7. Scrivi `docs/lavoro-svolto/M8/riconciliazione-numeri.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.

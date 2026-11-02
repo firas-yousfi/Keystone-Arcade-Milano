@@ -20,7 +20,7 @@ Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le dom
 
 - Il SAL 1 (cliente e docente presenti) è la presentazione di analisi, processo, schema dati e contratto API; schema e contratto si congelano (commessa p. 2).
 - Scaletta del mockup (analisi §13): Stato 1 min, Team 1, Scelte 2, Flusso e API 2, Una giornata in fiera 4, Schermate 3, Numeri e dati 2, Roadmap 2, Proposte e domande 3 = 20 minuti.
-- Scarti da dichiarare: la pagina di scansione la costruisce il BID e non il BAD (D3); il brief completo non esiste e gli endpoint li definiamo noi (D2); l'approvazione dei preventivi è semplificata; il collegamento è la strada A (D1); «RBAC» e gli accessi separati sono un requisito nostro.
+- Scarti da dichiarare: la pagina di scansione la costruisce il BID e non il BAD (D3); il brief completo non esiste e gli endpoint li definiamo noi (D2); l'approvazione dei preventivi è semplificata; il collegamento è la strada A (D1); «RBAC» e gli accessi separati sono un requisito nostro; la domanda del brief «in quali giorni il pubblico compra i biglietti» non ha un report: la data d'acquisto c'è in biglietteria, ma non è prevista una vista (decisione del 2/11).
 - Nel mockup i numeri delle domande al cliente coincidono con i codici C solo fino al 9: il 10 è C13, l'11 è C10, il 12 è C11, il 13 è C12, il 14 è C14. Nella scheda stampa il codice e il numero del mockup.
 - Priorità (analisi §11): P0 bloccante: C1, C2, D1, D2. P1 alta: C3, C4, C5, C6, C7, C8, C9, C13, D3, D4, D5, D6, D7. P2 media: C10, C11, C12, D8, D9. P3 bassa: C14.
 
@@ -68,7 +68,7 @@ Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le dom
 1. Crea il ramo `m1-t8-scheda-del-sal-1` da `origin/main` e spingilo.
 2. Scrivi la scaletta di 20 minuti con i minuti di ogni parte e chi parla (i nomi li decidi con Firas).
 3. Copia le 23 domande **identiche** nel testo (sono qui sopra) in due tabelle: al cliente e al docente. Aggiungi codice, numero del mockup per il cliente, priorità e una colonna «Risposta» vuota.
-4. Scrivi gli scarti dichiarati in cinque frasi, ognuna con la sua domanda (D1, D2, D3).
+4. Scrivi gli scarti dichiarati in sei frasi, ognuna con la sua domanda dove c'è (D1, D2, D3).
 5. Scrivi cosa si congela al SAL 1 (schema v1 in M2 - T4, contratto API v1 in M3 - T5) e che dopo il congelamento si cambia solo con l'accordo di Firas.
 6. Leggi la scheda ad alta voce con un cronometro: i 20 minuti devono bastare. Se no, taglia.
 7. Scrivi `docs/lavoro-svolto/M1/scheda-sal1.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
@@ -78,7 +78,7 @@ Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le dom
 
 - Le 23 domande ci sono, con il testo intero, il codice e (per il cliente) il numero del mockup.
 - La scaletta somma 20 minuti.
-- Ci sono i cinque scarti e cosa si congela.
+- Ci sono i sei scarti e cosa si congela.
 - Almeno una persona del team ha fatto la prova a voce con il cronometro.
 - Il file `docs/lavoro-svolto/M1/scheda-sal1.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 

@@ -37,27 +37,27 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 ## Cosa produrre
 
 - La pagina del cruscotto nell'applicazione `api/arcade/`.
-- `docs/lavoro-svolto/M7/cruscotto-staff.md`: cosa mostra, aggiornamento, come si prova col simulatore, immagini.
+- `docs/lavoro-svolto/M7/cruscotto-staff.md`: cosa mostra, aggiornamento, come si prova sul giorno 20/12/2025 già caricato, immagini.
 
 ## Passi
 
 1. Crea il ramo `m7-t6-cruscotto-staff` da `origin/main` e spingilo.
 2. Pagina con: presenze per padiglione (numero grande), percentuale sulla capienza con colore a soglie, picco del giorno con l'ora, totale, ora dei dati.
-3. Aggiornamento automatico ogni pochi secondi. Un selettore del giorno serve alle prove.
+3. Aggiornamento automatico ogni pochi secondi. Un selettore del giorno e uno dell'origine dei dati (reali o simulati, predefinito reali) servono alle prove.
 4. Deve entrare in una sola schermata a 1920×1080, senza scorrere, leggibile da lontano, con contrasto adeguato.
 5. Accesso solo per staff e amministratore.
-6. Provalo con il simulatore (M7 - T5) sul 20/12/2025 a 5×: i numeri crescono e il picco si ferma verso le 13:30.
+6. Provalo sul giorno 20/12/2025, già caricato da M2 - T7 (selettore del giorno): la curva della giornata sale e il picco a 4 ore cade verso le 13:30. Il simulatore (M7 - T5) arriva il 30/11, dopo questa task: la prova con le letture che arrivano in diretta è in M8 - T7.
 7. Scrivi `docs/lavoro-svolto/M7/cruscotto-staff.md` con le immagini. Commit, push e pull request.
 
 ## Fatto quando
 
-- Con il simulatore sul 20/12/2025 le presenze salgono e il picco a 4 ore è circa 20.000 verso le 13:30.
+- Sul giorno 20/12/2025 la curva delle presenze sale e il picco a 4 ore è circa 20.000 verso le 13:30.
 - La pagina entra in 1920×1080 senza scorrimento.
 - Un espositore che apre il cruscotto riceve 403.
 - Le capienze provvisorie portano la dicitura «provvisoria».
 - Il file `docs/lavoro-svolto/M7/cruscotto-staff.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
-**Prova a mano:** avvia il simulatore sul 20/12/2025 a 5×, apri il cruscotto a 1920×1080 e guarda i numeri; poi prova con l'utente espositore.
+**Prova a mano:** apri il cruscotto a 1920×1080 sul giorno 20/12/2025 e guarda i numeri; poi prova con l'utente espositore.
 
 ## Cosa NON fare
 
@@ -73,5 +73,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 
 - **Ramo:** `m7-t6-cruscotto-staff`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Lo staff vede su uno schermo le persone presenti in ogni padiglione, il picco e le soglie`
-- **Pull request:** titolo `M7 - T6 Cruscotto staff`. Nel testo scrivi come hai provato con il simulatore e cosa è provvisorio.
+- **Pull request:** titolo `M7 - T6 Cruscotto staff`. Nel testo scrivi come hai provato sul giorno caricato e cosa è provvisorio.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T6** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).

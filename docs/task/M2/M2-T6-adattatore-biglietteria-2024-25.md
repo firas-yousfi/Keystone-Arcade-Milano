@@ -9,7 +9,7 @@
 | **Ore** | 7 |
 | **Entro** | martedì 10/11 |
 | **Ramo** | `m2-t6-adattatore-biglietteria-2024-25` |
-| **Dipende da** | M1 - T4, M2 - T3, M2 - T4 |
+| **Dipende da** | M1 - T4, M2 - T3, M2 - T4, M3 - T1 |
 | **Sblocca** | M2 - T7, M2 - T10, M2 - T11, M2 - T16 |
 
 ## Obiettivo
@@ -24,7 +24,7 @@ Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità
 - Il Family vale 4 persone (colonna `Persone`; 2.420 righe nel 2024 e 2.901 nel 2025). Per gli abbonamenti `Giorno valido` è «3 giorni» e non una data (5.602 e 6.815 righe).
 - Fascia d'età vuota in 1.382 righe (2024) e 1.719 (2025): sono biglietti senza fascia, non minori. «famiglia» usata come fascia in 2.327 e 2.794. Regola proposta (analisi §9.4, ASSUNZIONE): età mancante o «famiglia» è trattata come minore; Business Day e Accredito stampa non hanno mai titolari minorenni, quindi si deducono adulti.
 - Province: 64 valori distinti, con `MILANO`, `Milano`, `MI` per la stessa provincia, e circa il 6% vuote (2.158 e 2.525). I codici sconto sono `EARLY10` (−10%), `SCUOLA` e `STUDENTI` (non cambiano il prezzo: C12). Il prezzo è netto.
-- Il linguaggio degli adattatori (Java, che è lo stack del BID, oppure SQL puro eseguito con `psql`) lo sceglie Firas una volta sola, per tutti gli adattatori: se non è ancora scritto in `docs/decisioni/`, preparalo con le due opzioni e fermati (`AGENTS.md`: «decide Firas»).
+- Il linguaggio degli adattatori è deciso una volta sola, per tutti, in M3 - T1 (`docs/decisioni/*linguaggio-degli-adattatori.md`): leggilo prima di cominciare.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -49,7 +49,7 @@ Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità
 ## Passi
 
 1. Crea il ramo `m2-t6-adattatore-biglietteria-2024-25` da `origin/main` e spingilo.
-2. Controlla in `docs/decisioni/` che il linguaggio degli adattatori sia deciso; se no, preparalo per Firas e fermati.
+2. Leggi in `docs/decisioni/*linguaggio-degli-adattatori.md` (M3 - T1) il linguaggio degli adattatori.
 3. Carica i due file nel grezzo così come sono: tutte le colonne come testo, più nome del file e numero di riga. Nessuna conversione.
 4. Scrivi le regole `Q-BIG-…` nella tabella delle regole e applicale una per una: tipo (mappatura), prezzo (virgola → numero), data di acquisto (testo → istante in ora italiana), `Giorno valido` (data oppure abbonamento), fascia d'età e minorenni, province (una sigla per provincia: `MILANO`, `Milano` e `MI` diventano `MI`; vuote restano «non indicata»).
 5. Le righe che nessuna regola sa correggere (campo obbligatorio vuoto, prezzo non numerico, tipo sconosciuto) vanno in quarantena con il motivo in italiano.

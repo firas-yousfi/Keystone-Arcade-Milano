@@ -21,7 +21,7 @@ Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, i
 - A fine di ogni macrotask il team scrive un file per aggiornare tutti (decisioni, §2 n. 6; analisi §4.1 n. 16). Per il cliente quel file è un Word.
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M3/`: per primo `riepilogo-M3.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
-- Risultati attesi di M3: `connettore-prove.md`, `ambiente-developer.md`, `procedura-soluzione-in-git.md`.
+- Risultati attesi di M3: `decisione-hosting-dell-api-in-https.md`, `decisione-chi-scrive-l-openapi-2-0.md`, `ambiente-developer.md`, `specifica-openapi-2-0-9-operazioni.md`, `congelamento-contratto-api-v1.md`, `api-finta-in-https.md`, `connettore-prove.md`, `api-commerciale-parte-1.md`, `api-commerciale-parte-2.md` e `procedura-soluzione-in-git.md`.
 
 ## Input
 

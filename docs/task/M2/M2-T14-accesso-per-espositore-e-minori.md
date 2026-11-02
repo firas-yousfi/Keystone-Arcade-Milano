@@ -33,7 +33,7 @@ Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non e
 | Cosa | Dove |
 |---|---|
 | Regole | `docs/lavoro-svolto/M1/matrice-ruolo-dato.md` (M1 - T3) |
-| Schema e viste | `db/migrazioni/` (schema v1), viste di M2 - T11 e T13 |
+| Schema e visite | `db/migrazioni/` (schema v1) e la tabella delle visite agli stand (M2 - T12) |
 | Visite | `pulito.visita_stand` (M2 - T12), collegamento stand-espositore in `commerciale.contratto` |
 
 ## Cosa produrre

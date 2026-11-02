@@ -44,18 +44,19 @@ Costruire la schermata del contratto: firma con data e stato dello stand. Firmar
 2. Schermata dei contratti: elenco con stand, espositore, edizione, imponibile, stato (preventivo, in approvazione, firmato).
 3. Dettaglio con pulsante «Firma» visibile solo agli utenti che possono firmare (utente commerciale e amministratore).
 4. La firma chiama `firmaContratto`; dopo la firma lo stand risulta venduto nella planimetria e il contratto riporta data e chi ha chiuso la vendita.
-5. Prova con il preventivo di controllo di M4 - T2 e firmalo. Controlla che un secondo preventivo sullo stesso stand sia rifiutato.
+5. Prova con un preventivo sullo stesso stand del controllo di M4 - T2 (`P1-A07`, arredo base, allaccio 6 kW) ma con **sconto 5%**: totale a listino 34.116,00 €, imponibile 32.410,20 €, e firmalo. Con lo sconto 10% del controllo il preventivo nasce «in approvazione» e non si può firmare finché non c'è l'approvazione di M5 - T1 (13/11, dopo questa task). Controlla che un secondo preventivo sullo stesso stand sia rifiutato.
 6. Scrivi `docs/lavoro-svolto/M4/contratto.md`. Commit, push e pull request.
 
 ## Fatto quando
 
-- Esiste almeno un contratto 2026 firmato, con data e chiusore.
+- Esiste almeno un contratto 2026 firmato, con data e chiusore, su un preventivo con sconto fino al 5% (oltre il 5% la firma aspetta l'approvazione di M5 - T1).
+- Il preventivo con sconto 10% resta «in approvazione» e la firma è rifiutata.
 - Dopo la firma lo stand risulta venduto nella planimetria del 2026.
 - Un utente senza il ruolo giusto non vede il pulsante «Firma» e l'API rifiuta la chiamata (403).
 - Il contratto firmato si vede nell'elenco e nel dettaglio.
 - Il file `docs/lavoro-svolto/M4/contratto.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
-**Prova a mano:** firma il preventivo di controllo; riapri la planimetria e controlla che lo stand sia venduto; prova con un utente senza ruolo.
+**Prova a mano:** firma il preventivo con sconto 5% (quello al 10% è «in approvazione» e la firma deve essere rifiutata); riapri la planimetria e controlla che lo stand sia venduto; prova con un utente senza ruolo.
 
 ## Cosa NON fare
 

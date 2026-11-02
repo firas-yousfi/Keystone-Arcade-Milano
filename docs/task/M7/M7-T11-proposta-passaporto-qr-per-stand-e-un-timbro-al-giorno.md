@@ -8,7 +8,7 @@
 | **Squadra** | BID |
 | **Ore** | 4 |
 | **Entro** | giovedì 26/11 |
-| **Ramo** | `m7-t11-proposta-p1-qr-per-stand-e-codice-del-giorno` |
+| **Ramo** | `m7-t11-proposta-passaporto-qr-per-stand-e-un-timbro-al-giorno` |
 | **Dipende da** | M1 - T10, M7 - T9 |
 | **Sblocca** | M7 - T12 |
 
@@ -20,7 +20,7 @@ Solo se il cliente approva il passaporto ARCADE: ogni stand ha un QR con un codi
 
 ## Contesto
 
-- Il passaporto sostituisce le proposte P1 (QR e punti), P2 (premi e sorteggio) e P6 (app visitatore) dell'analisi §4.2: ogni stand espone un QR, il visitatore si identifica con il **codice del biglietto**, senza account e senza dati nuovi, e ogni stand visitato vale un timbro (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`). Se il cliente non approva resta la variante del personale che scansiona il biglietto: stessa operazione `POST /api/visite`, cambia solo `origine`.
+- Il passaporto sostituisce le proposte P1 (QR e punti), P2 (premi e sorteggio) e P6 (app visitatore) dell'analisi §4.2: ogni stand espone un QR, il visitatore si identifica con il **codice del biglietto**, senza account e senza dati nuovi, e ogni stand visitato vale un timbro (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`). Se il cliente non approva resta la variante del personale che scansiona il biglietto: stessa operazione `POST /api/visite`, cambia solo `scansionato_da`.
 - Un QR fisso si può fotografare e scansionare da casa: per questo il codice dello stand cambia ogni giorno e conta l'ora del server, non quella del telefono. In più il server controlla che il biglietto esista, sia entrato ai tornelli quel giorno e non abbia già un timbro di quello stand oggi (controlli di M7 - T7).
 - Il codice del biglietto ha il formato di biglietteria e tornelli (nel 2025 `T25000001`: le 55.736 letture OK ai tornelli hanno tutte il codice in biglietteria). Il formato 2026 va confermato (C9).
 - Le visite contano solo chi partecipa: va misurato il **tasso di adesione** (biglietti con almeno un timbro diviso biglietti entrati) per non sottostimare gli stand.
@@ -47,7 +47,7 @@ Solo se il cliente approva il passaporto ARCADE: ogni stand ha un QR con un codi
 ## Passi
 
 1. Controlla che il cliente abbia approvato il passaporto in `docs/decisioni/*esito-sal1.md`. Se no, non iniziare e segna la task «non fatta, in attesa».
-2. Crea il ramo `m7-t11-proposta-p1-qr-per-stand-e-codice-del-giorno` da `origin/main` e spingilo.
+2. Crea il ramo `m7-t11-proposta-passaporto-qr-per-stand-e-un-timbro-al-giorno` da `origin/main` e spingilo.
 3. Il codice del giorno si ricava da stand, data (del server) e un segreto tenuto nell'ambiente, non nel repository. Scrivi come.
 4. Genera il QR di ogni stand (130) con il codice del giorno. Controlla la documentazione della libreria che usi; installala solo nel progetto.
 5. `POST /api/visite` (M7 - T7) controlla il codice del giorno dello stand; i controlli sul biglietto restano quelli di M7 - T7. Un timbro per biglietto, stand e giorno.
@@ -79,7 +79,7 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 
 ## Consegna
 
-- **Ramo:** `m7-t11-proposta-p1-qr-per-stand-e-codice-del-giorno`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m7-t11-proposta-passaporto-qr-per-stand-e-un-timbro-al-giorno`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Ogni stand ha un QR con un codice che cambia ogni giorno e il visitatore lo timbra con il codice del biglietto`
 - **Pull request:** titolo `M7 - T11 Proposta passaporto: QR per stand e un timbro al giorno`. Nel testo scrivi come hai generato il codice, come hai provato gli abusi e l'approvazione del cliente.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T11** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).

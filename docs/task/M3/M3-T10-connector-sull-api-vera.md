@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
+Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo. L'API vera di M3 - T8 e T9 ha le sei operazioni commerciali (chi sono io, listino, stand, preventivo, firma, pagamento); le altre tre del connector (`elencoAnomalie`, `aggiornaAnomalia`, `leggiPresenze`) le scrive M7 - T8 e M7 - T4 dopo il 23/11 e si riprovano lì.
 
 ## Contesto
 
@@ -34,19 +34,19 @@ Spostare il connector dall'API finta all'API vera e provare che crea un preventi
 ## Cosa produrre
 
 - Il connector che punta all'API vera.
-- `docs/lavoro-svolto/M3/connettore-prove.md` aggiornato: le nove operazioni provate sull'API vera, con il preventivo end-to-end.
+- `docs/lavoro-svolto/M3/connettore-prove.md` aggiornato: le sei operazioni commerciali provate sull'API vera, con il preventivo end-to-end; le tre di M7 segnate «da riprovare».
 
 ## Passi
 
 1. Crea il ramo `m3-t10-connector-sull-api-vera` da `origin/main` e spingilo.
 2. Cambia l'indirizzo del connector con quello dell'API vera e rifai la connessione con la chiave di sviluppo.
-3. Riprova le nove operazioni. Per il preventivo: stand `P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €.
+3. Riprova le sei operazioni commerciali (`chiSonoIo`, `leggiListino`, `elencoStand`, `creaPreventivo`, `firmaContratto`, `registraPagamento`) e segna «da riprovare» le tre di M7. Per il preventivo: stand `P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €.
 4. Prova gli errori: stesso stand due volte (409), sconto 25% (422), utente senza ruolo (403).
 5. Aggiorna `docs/lavoro-svolto/M3/connettore-prove.md` e riesporta i file in `power-platform/connettore/`. Commit, push e pull request.
 
 ## Fatto quando
 
-- Le nove operazioni rispondono dall'API vera.
+- Le sei operazioni commerciali rispondono dall'API vera; le tre di M7 (anomalie e presenze) sono segnate «da riprovare» nel documento.
 - Il preventivo su `P1-A07` dà imponibile 30.704,40 € dal connector.
 - Gli errori 409, 422 e 403 sono riprodotti dal connector.
 - Nessuna chiave nei file esportati.

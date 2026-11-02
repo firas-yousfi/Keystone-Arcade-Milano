@@ -6,15 +6,15 @@
 |---|---|
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
-| **Ore** | 1 |
+| **Ore** | 2 |
 | **Entro** | mercoledì 4/11 |
 | **Ramo** | `m3-t1-decisione-hosting-dell-api-in-https` |
 | **Dipende da** | M0 - T1, M1 - T5 |
-| **Sblocca** | M3 - T6, M3 - T8, M6 - T1, M9 - T1 |
+| **Sblocca** | M2 - T6, M2 - T8, M2 - T9, M2 - T12, M3 - T6, M3 - T8, M6 - T1, M9 - T1 |
 
 ## Obiettivo
 
-Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso. L'API deve essere raggiungibile da internet: il connector gira nel cloud Microsoft e i telefoni devono poterla usare. Firas decide e scrive la scelta.
+Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso. L'API deve essere raggiungibile da internet: il connector gira nel cloud Microsoft e i telefoni devono poterla usare. Firas decide e scrive la scelta. Nella stessa decisione sceglie il linguaggio degli adattatori (decisione del 2/11): serve prima del 10/11, quando comincia M2 - T6.
 
 ## Contesto
 
@@ -23,6 +23,7 @@ Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condi
 - **Buco del piano da chiudere qui.** Nessuna task dice dove vive il database di sviluppo condiviso. Power BI (M6 - T1) e l'API vera (M3 - T8) lo devono raggiungere. Scrivi nella decisione anche questo, anche se la scelta può essere diversa.
 - Il docente potrebbe avere indicazioni o strumenti (D5): la risposta arriva al SAL 1 (6/11), dopo questa scadenza. La scelta è provvisoria e si conferma dopo il SAL.
 - Dove vive tutto dopo il 15/12 e per l'edizione del 18–20/12 lo decide M9 - T1.
+- **Linguaggio degli adattatori** (decisione del 2/11): gli adattatori di biglietteria, tornelli, commerciale e visite (M2 - T6, T7, T8, T9, T12) e il simulatore (M7 - T5) sono scritti nello stesso linguaggio, scelto una volta sola. Opzioni: (A) Java, lo stack del BID, con una libreria per leggere l'xlsx; (B) SQL puro con `psql` sui CSV, con una conversione dell'xlsx in CSV; (C) Node.js, già usato nel repository (`scripts/raccolta/raccolta.mjs`). Pesa che gli adattatori del commerciale (M2 - T8 e T9) sono del BAD e che il database di sviluppo è nel posto scelto qui. Ogni libreria si installa solo dentro il progetto.
 - I dati hanno nomi ed email (inventati, da trattare come dati personali): preferire un servizio in UE e non mettere dati veri in servizi senza controllo.
 
 **Domande collegate** (testo intero, dall'analisi §11):
@@ -40,6 +41,7 @@ Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condi
 ## Cosa produrre
 
 - `docs/decisioni/<data>-hosting-dell-api-e-del-database.md`: opzioni con pro e contro, raccomandazione, riga «Scelta: …» per Firas, indirizzo scelto e cosa fare se cambia.
+- `docs/decisioni/<data>-linguaggio-degli-adattatori.md`: le tre opzioni con pro, contro, ore e cosa serve, raccomandazione, riga «Scelta: …» per Firas, regola «un solo linguaggio per tutti gli adattatori e per il simulatore».
 - `docs/lavoro-svolto/M3/decisione-hosting-dell-api-in-https.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -49,8 +51,9 @@ Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condi
 3. Per ogni opzione rispondi: ha un URL HTTPS stabile? Regge fino al 20/12? Costa? Dove stanno i dati (UE)? Chi la gestisce? Serve installare qualcosa sul computer (in tal caso serve il sì di Firas)?
 4. Fai lo stesso per il database di sviluppo condiviso: dove vive e come lo raggiungono Power BI e l'API.
 5. Scrivi una raccomandazione netta.
-6. Scrivi `docs/lavoro-svolto/M3/decisione-hosting-dell-api-in-https.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
-7. Firas compila la riga «Scelta: ______» con la data. Commit, push e pull request.
+6. Linguaggio degli adattatori: scrivi le tre opzioni (A, B, C) con pro, contro, ore e cosa serve (librerie, installazioni solo nel progetto) e la raccomandazione, in `docs/decisioni/<data>-linguaggio-degli-adattatori.md`.
+7. Scrivi `docs/lavoro-svolto/M3/decisione-hosting-dell-api-in-https.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+8. Firas compila le righe «Scelta: ______» (hosting e linguaggio) con la data. Commit, push e pull request.
 
 ## Fatto quando
 
@@ -58,12 +61,14 @@ Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condi
 - C'è una raccomandazione e la riga «Scelta:» è compilata da Firas.
 - È chiaro l'indirizzo HTTPS scelto per l'API finta (M3 - T6) e per quella vera.
 - La decisione dice cosa si fa dopo la risposta del docente (D5).
+- Il documento sul linguaggio degli adattatori ha tre opzioni, una raccomandazione e la riga «Scelta:» compilata da Firas prima del 10/11.
 - Il file `docs/lavoro-svolto/M3/decisione-hosting-dell-api-in-https.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 
 ```
 grep -n 'Scelta:' docs/decisioni/*hosting-dell-api-e-del-database.md   # la riga deve avere il testo
+grep -n 'Scelta:' docs/decisioni/*linguaggio-degli-adattatori.md   # la riga deve avere il testo
 ```
 
 ## Cosa NON fare
