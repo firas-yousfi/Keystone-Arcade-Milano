@@ -8,7 +8,7 @@
 | **Squadra** | BID |
 | **Ore** | 4 |
 | **Entro** | giovedì 26/11 |
-| **Ramo** | `m7-t12-proposte-p1-p3-punti-premi-classifica-per-classe` |
+| **Ramo** | `m7-t12-proposta-passaporto-sconto-2027-e-classifica-per-classe` |
 | **Dipende da** | M1 - T10, M7 - T7, M7 - T11 |
 | **Sblocca** | M7 - T13 |
 
@@ -22,7 +22,7 @@ Solo se il cliente approva il passaporto ARCADE: le soglie dello sconto sul bigl
 
 - Il passaporto sostituisce punti, premi e sorteggio (P1, P2): al posto dei punti ci sono i **timbri** (uno per stand e per giorno, M7 - T11) e al posto del sorteggio uno **sconto sul biglietto 2027 a scalini** (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`). Percentuali e tetto li decide il cliente (C13).
 - Soglie proposte, nella giornata: 5 stand con almeno 2 padiglioni = 5%; 10 stand in tutti e 3 i padiglioni = 10%; 15 stand in tutti e 3 i padiglioni = 15% (tetto). La condizione sui padiglioni porta gente anche in P2 e P3: oggi P1 prende il 69,8% degli ingressi.
-- La classifica resta la proposta P3: una classifica sui conteggi grezzi premia i più grandi (nel 2025 i primi 10 stand per scansioni sono tutti in P1 e grandi in media 90 m², contro 31 m² per gli 84 con dati; correlazione 0,93). Per questo è per classe: **L** da 64 m² (13 stand con dati), **M** da 16 a 48 m² (38), **S** fino a 12 m² (33).
+- La classifica resta la proposta P3: una classifica sui conteggi grezzi premia i più grandi (nel 2025 i primi 10 stand per scansioni sono tutti in P1 e grandi in media 93 m² (92,8), contro 31 m² per gli 84 con dati; correlazione 0,93). Per questo è per classe: **L** da 64 m² (13 stand con dati), **M** da 16 a 48 m² (38), **S** fino a 12 m² (33).
 - Primi tre per classe nel 2025 senza la riga da 912 scansioni (verificati il 30/10): L `P1-A09` (2.141), `P1-A08` (1.532), `P1-A07` (1.496); M `P1-A12` (1.005), `P1-A03` (947), `P1-A14` (890); S `P2-C07` (250), `P3-B14` (221), `P2-C04` (212).
 - Requisito: gli espositori non vedono i dati dei concorrenti: mostrano solo la **posizione**, mai i conteggi degli altri. Il contratto deve prevedere la pubblicazione del nome dei primi tre. Ai primi tre di ogni classe: titolo «Stand più visitato di ARCADE 2026», precedenza nella scelta dello stand 2027 e uno sconto sul rinnovo, da decidere con il cliente (C13).
 - Lo sconto sul biglietto 2027 non è un concorso a premio solo se rientra nelle esclusioni dell'art. 6 del DPR 430/2001. È una lettura nostra da far confermare al docente (D8), non un parere legale: finché il docente non risponde, lo sconto non si costruisce.
@@ -49,7 +49,7 @@ Solo se il cliente approva il passaporto ARCADE: le soglie dello sconto sul bigl
 ## Passi
 
 1. Controlla in `docs/decisioni/*esito-sal1.md` cosa il cliente ha approvato del passaporto, e la risposta del docente a D8. Per le parti non approvate non iniziare e segna «non fatta, in attesa». Se il docente dice che servono cauzione e comunicazione, non costruire lo sconto e fermati: la scelta è da decidere con il team.
-2. Crea il ramo `m7-t12-proposte-p1-p3-punti-premi-classifica-per-classe` da `origin/main` e spingilo.
+2. Crea il ramo `m7-t12-proposta-passaporto-sconto-2027-e-classifica-per-classe` da `origin/main` e spingilo.
 3. Scrivi nel documento le regole approvate (soglie, percentuali, premi agli stand) e non le nostre bozze.
 4. `GET /api/passaporto/{codice_biglietto}`: stand e padiglioni timbrati oggi e sconto raggiunto, secondo le soglie approvate.
 5. Classifica per classe L, M, S in base ai metri quadri. Lo staff vede posizioni e conteggi; l'espositore vede solo la propria classe e la propria posizione.
@@ -87,7 +87,7 @@ Pulito. Calcola sulle visite pulite. Anomalie da rispettare (analisi §9.3): rig
 
 ## Consegna
 
-- **Ramo:** `m7-t12-proposte-p1-p3-punti-premi-classifica-per-classe`, staccato da `origin/main` come in `AGENTS.md`.
+- **Ramo:** `m7-t12-proposta-passaporto-sconto-2027-e-classifica-per-classe`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il passaporto mostra lo sconto 2027 raggiunto e la classifica per classe, e gli espositori vedono solo la loro posizione`
 - **Pull request:** titolo `M7 - T12 Proposta passaporto: sconto 2027 a scalini e classifica per classe`. Nel testo scrivi le regole approvate con la fonte, i primi tre per classe e come hai provato l'isolamento.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T12** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).

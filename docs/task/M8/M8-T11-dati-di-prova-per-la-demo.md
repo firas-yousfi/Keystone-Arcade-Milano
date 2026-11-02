@@ -18,7 +18,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 
 ## Contesto
 
-- Task aggiunta il 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`): le prove M8 - T6, T7 e T8, il cruscotto, il portale e la prova di isolamento (M8 - T5) hanno bisogno di utenti e dati di prova, e oggi ognuno dovrebbe prepararseli da solo (per esempio M8 - T6, passo 2).
+- Task aggiunta il 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`): le prove M8 - T6, T7 e T8, il cruscotto e il portale hanno bisogno di utenti e dati di prova (M8 - T5 usa i due espositori d'esempio di M2 - T14 e gli utenti di prova di M7 - T3), e oggi ognuno dovrebbe prepararseli da solo (per esempio M8 - T6, passo 2).
 - Il contratto 2026 dimostrativo è quello che si firma in M4 - T3: qui non si inventa un secondo contratto, si descrive come ritrovarlo e come rifarlo da capo.
 - Utenti e dati sono inventati: niente nomi, email o contatti veri, e niente dati dei minori (analisi §9.3).
 - Lo script deve poter creare e togliere i dati di prova senza toccare i dati veri del 2024-25.
@@ -39,7 +39,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 ## Passi
 
 1. Crea il ramo `m8-t11-dati-di-prova-per-la-demo` da `origin/main` e spingilo.
-2. Elenca gli utenti che servono alle prove M8 - T5, T6, T7 e T8: commerciale, approvatore, osservatore, staff, due espositori di prova con il loro stand.
+2. Elenca gli utenti che servono alle prove M8 - T6, T7 e T8: commerciale, approvatore, osservatore, staff, due espositori di prova con il loro stand.
 3. Scrivi lo script (nello stesso linguaggio degli adattatori) che li crea con i ruoli di M7 - T3 e li toglie. Rilanciato, non duplica niente.
 4. Aggiungi i dati d'esempio per le prove: due espositori di prova con uno stand ciascuno, e visite di prova a quegli stand.
 5. Controlla che dopo la rimozione i dati veri siano intatti (conteggi prima e dopo).

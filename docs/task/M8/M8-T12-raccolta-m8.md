@@ -21,7 +21,7 @@ Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, i
 - A fine di ogni macrotask il team scrive un file per aggiornare tutti (decisioni, §2 n. 6; analisi §4.1 n. 16). Per il cliente quel file è un Word.
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M8/`: per primo `riepilogo-M8.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
-- Risultati attesi di M8: `riconciliazione-numeri.md`, `prova-isolamento-e-minori.md`, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `copione-demo.md`, `dati-di-prova.md`, `stato-2026-11-20.md`, `stato-2026-11-27.md`.
+- Risultati attesi di M8: `riconciliazione-numeri.md`, `prova-isolamento-e-minori.md`, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `copione-demo.md`, `dati-di-prova.md`, `stato-2026-11-20.md`, `stato-2026-11-27.md`, `congelamento-delle-funzioni.md` e `readme-finale.md`.
 
 ## Input
 

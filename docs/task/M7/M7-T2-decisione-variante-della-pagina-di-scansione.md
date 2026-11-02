@@ -40,7 +40,7 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per Firas, conseguenze su M7 - T7, T9, T11, T12 e T14.
+- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per Firas, conseguenze su M7 - T7, T9, T11, T12 e T13.
 - `docs/lavoro-svolto/M7/decisione-variante-della-pagina-di-scansione.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi

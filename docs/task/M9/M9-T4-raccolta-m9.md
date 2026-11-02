@@ -21,7 +21,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - A fine di ogni macrotask il team scrive un file per aggiornare tutti (decisioni, §2 n. 6; analisi §4.1 n. 16). Per il cliente quel file è un Word.
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M9/`: per primo `riepilogo-M9.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
-- Risultati attesi di M9: `trasloco.md`, `prova-dopo-il-trasloco.md`.
+- Risultati attesi di M9: `decisione-dove-vive-la-soluzione-dopo-il-15-12.md`, `trasloco.md`, `prova-dopo-il-trasloco.md`.
 
 ## Input
 

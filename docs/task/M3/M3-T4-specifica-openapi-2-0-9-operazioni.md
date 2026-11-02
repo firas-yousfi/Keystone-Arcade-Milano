@@ -19,7 +19,7 @@ Scrivere la specifica OpenAPI 2.0 delle nove operazioni che la Power Platform us
 ## Contesto
 
 - Il custom connector accetta solo OpenAPI 2.0 e il file deve pesare meno di 1 MB (documentazione Microsoft, «define OpenAPI definition»; analisi §5.3). springdoc genera OpenAPI 3.1 per impostazione predefinita (si può scegliere 3.0, non 2.0).
-- Le nove operazioni nel connector (da M1 - T5): leggere il listino, stand con stato, creare un preventivo con le righe, firmare un contratto, registrare un acconto o un saldo, chi sono io, `GET /api/anomalie`, `PATCH /api/anomalie/{id}`, `GET /api/presenze`. Se M1 - T5 le ha cambiate, vale M1 - T5.
+- Le nove operazioni nel connector (da M1 - T5): leggere il listino, stand con stato, creare un preventivo con le righe, firmare un contratto, registrare un acconto o un saldo, chi sono io, `GET /api/anomalie`, `PATCH /api/anomalie/{id}`, `GET /api/presenze`. Se M1 - T5 le ha cambiate, vale M1 - T5. `GET /api/presenze` ha i parametri `giorno` e `origine` (facoltativo: `reale` o `simulatore`, predefinito `reale`).
 - Autenticazione del connector: una chiave condivisa più l'email dell'utente in un header; il ruolo lo decide l'API (decisioni §5, DA CONFERMARE). Proposta di nomi degli header: `X-Api-Key` e `X-Utente-Email`.
 - Il brief completo con gli endpoint non esiste: li definiamo noi e li dichiariamo al SAL 1 (analisi §4.1 n. 10).
 - La decisione su chi scrive la specifica (a mano o convertita) è in M3 - T2.

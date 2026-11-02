@@ -20,7 +20,7 @@ Scrivere le viste del picco e delle presenze stimate (con la permanenza regolabi
 
 - I varchi registrano solo ingressi: le persone dentro sono una stima con una permanenza media (ASSUNZIONE: 4 ore, regolabile da 2 a 5), attribuita al padiglione del varco d'ingresso. Parametri e capienze: decisione di M2 - T5.
 - Costo per contatto: contatto = visita allo stand (scansione), costo = importo del contratto dello stand. Gli stand senza dati sono «nessun dato», mai zero. Il valore da mostrare (con o senza la riga da 912 scansioni) lo ha scelto Firas in M1 - T7.
-- Il picco di ingressi orario del 2025 è di 7.693 passaggi, sabato 20/12 alle 10. Il picco di presenze stimate a 4 ore è circa 20.000, sabato 20/12 verso le 13:30 (analisi: 20.038, con P1 13.936, P2 4.063, P3 2.039; un ricalcolo del 30/10 dà 19.954: la differenza sotto l'1% dipende dalla convenzione sulla finestra).
+- Il picco di persone entrate in un'ora nel 2025 è di 8.647, sabato 20/12 alle 10 (prima lettura accettata per biglietto e giorno, Family = 4, come le presenze). Le 7.693 dell'analisi §7 sono le letture accettate ai varchi, comprese doppie letture e componenti dei Family: con le regole di M2 - T7 non sono ingressi (decisione del 2/11). Il picco di presenze stimate a 4 ore è circa 20.000, sabato 20/12 verso le 13:30 (analisi: 20.038, con P1 13.936, P2 4.063, P3 2.039; un ricalcolo del 30/10 dà 19.954: la differenza sotto l'1% dipende dalla convenzione sulla finestra).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -45,17 +45,17 @@ Scrivere le viste del picco e delle presenze stimate (con la permanenza regolabi
 ## Passi
 
 1. Crea il ramo `m2-t13-viste-kpi-seconda-parte` da `origin/main` e spingilo.
-2. Scrivi `kpi.parametro` e la vista delle presenze stimate: una persona è presente da quando entra (prima lettura accettata per biglietto e giorno, Family = 4) per la durata della permanenza. Il parametro si cambia senza modificare la vista.
-3. Scrivi `kpi.picco_presenza`: il massimo per giorno e padiglione con l'ora in cui accade.
+2. Scrivi `kpi.parametro` e la vista delle presenze stimate: una persona è presente da quando entra (prima lettura accettata per biglietto e giorno, Family = 4) per la durata della permanenza. Il parametro si cambia senza modificare la vista. La vista ha la colonna `origine` e conta separatamente i dati `reale` e `simulatore`.
+3. Scrivi `kpi.picco_presenza`: il massimo per giorno e padiglione con l'ora in cui accade, e il massimo di persone entrate in un'ora (prima lettura accettata per biglietto e giorno, Family = 4).
 4. Scrivi `kpi.costo_per_contatto` per gli stand del 2025: importo del contratto diviso visite; per gli stand venduti senza dati il valore è vuoto e una colonna dice «nessun dato».
-5. Prova che cambiando la permanenza a 2, 3, 4, 5 ore il picco cambia come nella tabella dell'analisi (entro l'1%) e che gli ingressi orari massimi sono 7.693.
+5. Prova che cambiando la permanenza a 2, 3, 4, 5 ore il picco cambia come nella tabella dell'analisi (entro l'1%) e che il massimo di persone entrate in un'ora è 8.647.
 6. Rimetti il difetto: sostituisci temporaneamente il valore degli stand senza dati con zero e controlla che la prova se ne accorga.
 7. Aggiorna `docs/lavoro-svolto/M2/viste-kpi.md`. Commit, push e pull request.
 
 ## Fatto quando
 
 - Picco a 4 ore: circa 20.000, sabato 20/12 verso le 13:30; per padiglione P1 circa 13.900, P2 circa 4.000, P3 circa 2.000. A 2, 3 e 5 ore: circa 15.500, 19.100–19.150 e 20.400–20.450.
-- Picco di ingressi orari: 7.693 passaggi, sabato 20/12 alle 10.
+- Picco di persone entrate in un'ora: 8.647, sabato 20/12 alle 10.
 - Costo per contatto 2025: il valore deciso in M1 - T7 (18,43 € con tutte le 36.213 scansioni o 18,90 € senza la riga da 912) e 26 stand «nessun dato», nessuno a zero.
 - Cambiando la permanenza il picco cambia senza toccare le viste.
 - `db/prove/kpi_parte2.sql` non restituisce righe; con il difetto rimesso ne restituisce.

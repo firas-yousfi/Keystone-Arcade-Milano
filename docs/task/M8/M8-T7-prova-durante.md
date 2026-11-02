@@ -19,9 +19,9 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 ## Contesto
 
 - Fase «durante»: affluenza nei padiglioni e visite agli stand in tempo reale (commessa p. 2). La demo del 4/12 precede l'edizione (18–20/12): si usa il simulatore sui dati del 2025.
-- Un'ora di giornata a 5× dura circa 12 minuti: scegli un intervallo (per esempio 12:00–14:00 del 20/12/2025, circa 24 minuti).
+- Un'ora di giornata a 5× dura circa 12 minuti: scegli un intervallo che parta da 09:30, perché la stima a 4 ore conta chi è entrato nelle quattro ore prima (per esempio 09:30–14:00 del 20/12/2025, circa 54 minuti).
 - L'allerta (flusso M5 - T4) si accende solo per la prova e si spegne dopo, per non consumare esecuzioni (limite 750 al mese).
-- Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 20.000; picco di ingressi orari 7.693 alle 10; stand `P1-A12` 1.005 visite.
+- Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 20.000; picco di persone entrate in un'ora 8.647 alle 10; stand `P1-A12` 1.005 visite.
 
 ## Input
 
@@ -37,8 +37,8 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 ## Passi
 
 1. Crea il ramo `m8-t7-prova-durante` da `origin/main` e spingilo.
-2. Accendi il flusso dell'allerta con una soglia bassa (provvisoria) e il simulatore sul 20/12/2025, da 12:00 a 14:00 a 5×.
-3. Guarda il cruscotto: le presenze crescono, il picco si ferma intorno alle 13:30, le percentuali cambiano colore alle soglie.
+2. Accendi il flusso dell'allerta con una soglia bassa (provvisoria) e il simulatore sul 20/12/2025, da 09:30 a 14:00 a 5×, con `origine = simulatore`.
+3. Guarda il cruscotto, impostato sui dati simulati: le presenze crescono, il picco si ferma intorno alle 13:30, le percentuali cambiano colore alle soglie.
 4. Controlla che arrivi un avviso per padiglione e non uno a ogni controllo.
 5. Da due telefoni scansiona il QR di `P1-A12`: la visita è registrata con l'ora del server.
 6. Entra come espositore di `P1-A12`: il portale mostra la visita nuova.

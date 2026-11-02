@@ -19,7 +19,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 ## Contesto
 
 - I varchi (o il simulatore) mandano ogni lettura all'API, che salva la riga grezza e applica le stesse regole degli adattatori: rifiuti, doppie letture, rientri, codici assenti (M2 - T7). Un solo insieme di regole, non due.
-- Ogni lettura ha: codice del biglietto, varco, istante (ISO 8601 con fuso), esito, un identificatore dell'evento (per non contare due volte la stessa lettura se viene rinviata) e l'origine (varco reale o simulatore). Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
+- Ogni lettura ha: codice del biglietto, varco, istante (ISO 8601 con fuso), esito, un identificatore dell'evento (per non contare due volte la stessa lettura se viene rinviata) e l'`origine` (`reale` o `simulatore`, predefinita `reale`). Le doppie letture e i rientri si cercano solo fra letture della stessa origine: così le letture del simulatore non si confondono con quelle vere del 2025 già caricate (decisione del 2/11). Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
 - `GET /api/presenze?giorno=` restituisce per padiglione le persone presenti stimate, il picco del giorno e il confronto con le soglie. È usata da cruscotto (M7 - T6) e allerta (M5 - T4); è nel connector.
 - **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11) e questa task è entro 23/11, dopo la vista (dal 31/10: prima era entro 17/11, cioè prima della vista). Se la vista non c'è ancora, **fermati** e avvisa Firas.
 
@@ -43,8 +43,8 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 1. Crea il ramo `m7-t4-api-fiera-ingressi-e-presenze` da `origin/main` e spingilo.
 2. Controlla che la vista delle presenze stimate (M2 - T13) esista. Se no, fermati e avvisa Firas.
 3. `POST /api/ingressi`: accetta una lettura o un blocco di letture (per esempio fino a 1.000), salva la riga grezza e applica le regole. Una lettura con lo stesso identificatore di evento non si conta due volte. Risposte chiare per le righe scartate.
-4. `GET /api/presenze?giorno=`: restituisce le presenze stimate per padiglione, il picco e il confronto con la soglia, leggendo la vista.
-5. Prova con il caso del 20/12/2025: mandate le letture del giorno, le presenze stimate alle 13:30 (4 ore) sono circa 20.000 e il picco di ingressi orari è 7.693.
+4. `GET /api/presenze?giorno=&origine=` (`origine` facoltativa, predefinita `reale`): restituisce le presenze stimate per padiglione, il picco e il confronto con la soglia, leggendo la vista.
+5. Prova con il caso del 20/12/2025: mandate le letture del giorno con `origine = simulatore`, le presenze stimate alle 13:30 (4 ore) sono circa 20.000 e il picco di persone entrate in un'ora è 8.647, gli stessi valori dei dati veri già caricati (`origine = reale`), che non cambiano.
 6. Scrivi i test (compresa la lettura rinviata due volte e il codice sconosciuto). Rimetti il difetto: togli il controllo dell'identificatore e verifica che il test fallisca.
 7. Scrivi `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md`. Commit, push e pull request.
 
@@ -52,7 +52,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 
 - Una lettura inviata due volte con lo stesso identificatore conta una volta.
 - Un blocco di 1.000 letture è accettato e le righe scartate sono indicate con il motivo.
-- Dopo le letture del 20/12/2025: presenze stimate a 13:30 circa 20.000 (4 ore) e picco di ingressi orari 7.693.
+- Dopo le letture simulate del 20/12/2025: presenze stimate a 13:30 circa 20.000 (4 ore) e picco di persone entrate in un'ora 8.647; con `origine = reale` i valori sono quelli di prima.
 - Le regole sono quelle dell'adattatore dei tornelli (un solo codice per le regole).
 - `./mvnw test` passa.
 - Il file `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

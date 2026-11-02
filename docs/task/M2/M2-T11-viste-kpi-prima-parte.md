@@ -49,7 +49,7 @@ Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, sa
 2. Scrivi le quattro viste nello schema `kpi`, ognuna con `COMMENT ON VIEW` che rimanda alla scheda del KPI. Grana: per edizione; presenze anche per giorno e padiglione; saturazione e ricavo anche per padiglione.
 3. Scrivi `db/prove/kpi_parte1.sql`: per ogni valore atteso una query che restituisce una riga solo se il valore è sbagliato.
 4. Rimetti il difetto: cambia temporaneamente una regola (per esempio conta anche le letture rifiutate) e controlla che la prova se ne accorga. Poi rimetti tutto.
-5. Crea il ruolo di sola lettura con `SELECT` solo sullo schema `kpi` e provalo: deve poter leggere le viste e non le tabelle.
+5. Il ruolo di sola lettura lo ha creato M2 - T3 (`SELECT` solo sullo schema `kpi`): controlla che legga le viste appena scritte (se serve, aggiungi i permessi sulle viste) e provalo: deve poter leggere le viste e non le tabelle.
 6. Scrivi `docs/lavoro-svolto/M2/viste-kpi.md`. Commit, push e pull request.
 
 ## Fatto quando

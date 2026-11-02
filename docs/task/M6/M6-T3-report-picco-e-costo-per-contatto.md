@@ -19,7 +19,7 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 ## Contesto
 
 - Power BI legge solo le viste dello schema `kpi`, mai le tabelle. La definizione di ogni KPI è nella vista (una sola), non nel report (decisioni §3, principio 2).
-- Brief p. 8: «a che ora i padiglioni sono più pieni?». I varchi registrano solo ingressi: le presenze sono una stima con una permanenza media (decisione di M2 - T5). Il picco del 2025 a 4 ore è circa 20.000, sabato 20/12 verso le 13:30 (P1 circa 13.900, P2 circa 4.000, P3 circa 2.000). Il picco di ingressi orari è 7.693, sabato 20/12 alle 10.
+- Brief p. 8: «a che ora i padiglioni sono più pieni?». I varchi registrano solo ingressi: le presenze sono una stima con una permanenza media (decisione di M2 - T5). Il picco del 2025 a 4 ore è circa 20.000, sabato 20/12 verso le 13:30 (P1 circa 13.900, P2 circa 4.000, P3 circa 2.000). Il picco di persone entrate in un'ora è 8.647, sabato 20/12 alle 10.
 - Costo per contatto: contatto = visita allo stand, costo = importo del contratto dello stand (definizione proposta, C4). Il valore mostrato è quello deciso in M1 - T7 (18,43 € con tutte le scansioni o 18,90 € senza la riga da 912). Gli stand venduti senza dati (26 su 110) sono «nessun dato», mai zero.
 - La permanenza è un parametro del database (`kpi.parametro`): il report non la cambia. Mostra la permanenza di default; se la vista espone più valori (2, 3, 4, 5 ore), un selettore.
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
@@ -53,7 +53,7 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 
 ## Fatto quando
 
-- Picco a 4 ore circa 20.000 sabato 20/12 verso le 13:30 (P1 circa 13.900, P2 circa 4.000, P3 circa 2.000); picco di ingressi 7.693 alle 10.
+- Picco a 4 ore circa 20.000 sabato 20/12 verso le 13:30 (P1 circa 13.900, P2 circa 4.000, P3 circa 2.000); picco di persone entrate in un'ora 8.647 alle 10.
 - Costo per contatto 2025 uguale al valore deciso in M1 - T7; 26 stand con «nessun dato» e nessuno con zero.
 - La permanenza usata è scritta nella pagina.
 - Ogni numero è uguale a quello della vista SQL.

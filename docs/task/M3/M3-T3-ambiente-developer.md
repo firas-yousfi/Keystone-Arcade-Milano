@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e i sei colleghi come maker, e scrivere come si entra. Tutti devono esserci entro il 13/11.
+Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori (te e un'altra persona) e gli altri cinque come maker, e scrivere come si entra. Tutti devono esserci entro il 13/11.
 
 ## Contesto
 

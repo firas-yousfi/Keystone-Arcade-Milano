@@ -46,14 +46,14 @@ Completare e verificare le regole di qualità e la quarantena in modo che valgan
 3. Controlla che ogni adattatore scriva la quarantena con gli stessi campi e che il motivo sia leggibile da una persona dell'ufficio.
 4. Definisci gli stati della riga in quarantena e chi può cambiarli (amministratore e utente commerciale; matrice di M1 - T3).
 5. Crea la vista delle righe da gestire. Provala con una riga d'esempio.
-6. Prova la regola «nessuna riga si perde»: per ogni fonte, righe grezze = pulite + quarantena + escluse.
+6. Prova la regola «nessuna riga si perde»: per ogni fonte, righe grezze = pulite + quarantena (le «escluse» sono righe della quarantena con stato `esclusa`: non si contano due volte).
 7. Scrivi `docs/lavoro-svolto/M2/regole-e-quarantena.md`. Commit, push e pull request.
 
 ## Fatto quando
 
 - Ogni regola `Q-…` di M1 - T4 è nella tabella e applicata da un adattatore (o segnata «da applicare» con motivo).
 - Tutte le righe in quarantena hanno fonte, motivo e stato.
-- Per ogni fonte, righe grezze = pulite + quarantena + escluse.
+- Per ogni fonte, righe grezze = pulite + quarantena (le «escluse» sono già in quarantena).
 - La vista delle righe da gestire funziona.
 - Il file `docs/lavoro-svolto/M2/regole-e-quarantena.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 

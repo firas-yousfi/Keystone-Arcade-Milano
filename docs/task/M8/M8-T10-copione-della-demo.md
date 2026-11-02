@@ -39,7 +39,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 
 1. Crea il ramo `m8-t10-copione-della-demo` da `origin/main` e spingilo.
 2. Dividi i 15 minuti: prima 5, durante 5, dopo 4, chiusura 1. Scrivi chi parla (i nomi li decidi con Firas e Andrea Asselle).
-3. Per ogni minuto scrivi cosa si clicca e il numero che il pubblico deve vedere (per esempio 30.704,40 €, circa 20.000 alle 13:30, 1.005 visite di `P1-A12`, 70 su 88).
+3. Per ogni minuto scrivi cosa si clicca e il numero che il pubblico deve vedere (per esempio 30.704,40 €, circa 20.000 alle 13:30, 1.005 visite di `P1-A12`, 70 su 88). Il simulatore a 5× impiega circa 54 minuti da 09:30 a 14:00: fallo partire prima della demo, così al «durante» il cruscotto è già alle 13:30.
 4. Scrivi la preparazione: stato del database, simulatore da lanciare, utenti da avere pronti, flusso dell'allerta da accendere.
 5. Scrivi il piano B senza rete: cosa gira in locale e quali registrazioni dello schermo si mostrano.
 6. Aggiungi le dieci domande più probabili del cliente e del docente con la risposta (strada A, licenze, minori, perché la pagina di scansione è del BID…).

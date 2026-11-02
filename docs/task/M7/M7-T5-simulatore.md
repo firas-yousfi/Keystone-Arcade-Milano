@@ -19,9 +19,9 @@ Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se
 ## Contesto
 
 - La demo del 4/12 precede l'edizione (18–20/12): serve un simulatore (analisi §1). Rilegge i dati veri del 2025 e li manda a `POST /api/ingressi`, così cruscotto, portale e Power BI mostrano numeri veri.
-- Gli eventi del simulatore hanno `origine = simulatore`: si distinguono dai veri e si possono cancellare.
-- **Aggiornamento del 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Il simulatore rimanda anche le visite agli stand 2025 (`visite_stand_2025.csv`, conteggi orari): ogni conteggio diventa altrettante scansioni distribuite dentro l'ora, a `POST /api/visite` con `origine = simulatore`. Così la prova del «durante» (M8 - T7) mostra anche le visite. +2 ore rispetto al piano del 29/10 (ora 9).
-- Si lancia da riga di comando, nello stesso linguaggio degli adattatori (deciso da Firas). Qualunque libreria si installa solo dentro il progetto.
+- Gli eventi del simulatore hanno `origine = simulatore`: si distinguono dai veri e si possono cancellare. I dati veri del 2025 sono già nel database (M2 - T7, `origine = reale`): il simulatore li rimanda con `origine = simulatore` e API e cruscotto leggono l'origine scelta, senza raddoppiare niente (decisione del 2/11).
+- **Aggiornamento del 31/10 (`docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Il simulatore rimanda anche le visite agli stand 2025 (`visite_stand_2025.csv`, conteggi orari): ogni conteggio diventa altrettante scansioni distribuite dentro l'ora, a `POST /api/visite` con `origine = simulatore` e senza codice del biglietto (i conteggi 2025 sono anonimi: il vincolo unico su biglietto, stand e giorno vale solo quando il codice c'è). Le visite si rileggono dal pulito: la riga da 912 scansioni è in quarantena e non si rimanda. Così la prova del «durante» (M8 - T7) mostra anche le visite. +2 ore rispetto al piano del 29/10 (ora 9).
+- Si lancia da riga di comando, nello stesso linguaggio degli adattatori (deciso in M3 - T1). Qualunque libreria si installa solo dentro il progetto.
 - Una giornata dura dalle 09:00 alle 18:00: a 1× sono 9 ore, a 5× circa 108 minuti. Per le prove serve poter partire da un'ora e fermarsi a un'altra.
 
 ## Input
@@ -41,7 +41,7 @@ Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se
 
 1. Crea il ramo `m7-t5-simulatore` da `origin/main` e spingilo.
 2. Opzioni: giorno (19, 20, 21/12/2025), velocità (1, 2, 5), ora di partenza e ora di arrivo, indirizzo e chiave dell'API (dall'ambiente).
-3. Invia le letture in ordine di tempo, scalate sulla velocità, a blocchi (non una chiamata per lettura) con `origine = simulatore` e un identificatore stabile per evento, così un rilancio non conta due volte. Dopo gli ingressi manda le visite agli stand del 2025, distribuite dentro l'ora, a `POST /api/visite` con `origine = simulatore`.
+3. Invia le letture in ordine di tempo, scalate sulla velocità, a blocchi (non una chiamata per lettura) con `origine = simulatore` e un identificatore stabile per evento, così un rilancio non conta due volte. Dopo gli ingressi manda le visite agli stand del 2025, distribuite dentro l'ora, a `POST /api/visite` con `origine = simulatore`, senza codice del biglietto e dal pulito (la riga da 912 non si rimanda).
 4. Aggiungi il comando per cancellare gli eventi del simulatore.
 5. Prova: simula 13:00–13:30 del 20/12/2025 a 5× e poi tutto il giorno; confronta le presenze con la vista.
 6. Scrivi `docs/lavoro-svolto/M7/simulatore.md`. Commit, push e pull request.
@@ -49,8 +49,9 @@ Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se
 ## Fatto quando
 
 - Un'ora di giornata a 5× dura circa 12 minuti.
-- Dopo il giorno intero del 20/12/2025 le presenze stimate a 13:30 (4 ore) coincidono con la vista (circa 20.000) e il picco di ingressi orari è 7.693.
+- Dopo il giorno intero del 20/12/2025 le presenze stimate a 13:30 (4 ore) coincidono con la vista (circa 20.000) e il picco di persone entrate in un'ora è 8.647.
 - Rilanciando lo stesso intervallo i numeri non cambiano.
+- I dati veri non cambiano: con `origine = reale` presenze e picco restano quelli di prima.
 - Le visite simulate dello stand `P1-A12` sono quelle del 2025 (per esempio 90 alle 12:00 del 20/12).
 - Il comando di cancellazione toglie solo gli eventi del simulatore.
 - Il file `docs/lavoro-svolto/M7/simulatore.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
