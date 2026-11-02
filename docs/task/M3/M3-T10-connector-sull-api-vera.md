@@ -14,10 +14,11 @@
 
 ## Obiettivo
 
-Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo. L'API vera di M3 - T8 e T9 ha le sei operazioni commerciali (chi sono io, listino, stand, preventivo, firma, pagamento); le altre tre del connector (`elencoAnomalie`, `aggiornaAnomalia`, `leggiPresenze`) le scrive M7 - T8 e M7 - T4 dopo il 23/11 e si riprovano lì.
+Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo. L'API vera di M3 - T8 e T9 ha le nove operazioni commerciali (chi sono io, listino, stand, anagrafica degli espositori, preventivo, elenco dei contratti, esito dell'approvazione, firma, pagamento); le altre tre del connector (`elencoAnomalie`, `aggiornaAnomalia`, `leggiPresenze`) le scrive M7 - T8 e M7 - T4 dopo il 23/11 e si riprovano lì.
 
 ## Contesto
 
+- **Novità del 2/11 per Andrea Comin.** Il connector ha 12 operazioni e non 9: Firas le ha confermate dopo M1 - T5 (`docs/decisioni/2026-11-02-connector-a-12-operazioni.md`). Le tre in più sono `elencoEspositori`, `elencoContratti` e `registraEsitoApprovazione`, descritte in `docs/lavoro-svolto/M1/operazioni-api.md`. Sull'API vera del 12/11 ci sono le nove operazioni commerciali (le tre nuove le scrivono M3 - T8 e T9); le altre tre le scrive M7.
 - Il connector è stato provato contro l'API finta (M3 - T7). L'API vera è nella versione commerciale di M3 - T8 e T9.
 - L'indirizzo dell'API vera dipende da dove è ospitata (M3 - T1). Dopo il cambio di indirizzo la connessione va rifatta.
 - Il preventivo è l'operazione che serve al SAL 2 del 13/11: un contratto 2026 venduto.
@@ -34,19 +35,19 @@ Spostare il connector dall'API finta all'API vera e provare che crea un preventi
 ## Cosa produrre
 
 - Il connector che punta all'API vera.
-- `docs/lavoro-svolto/M3/connettore-prove.md` aggiornato: le sei operazioni commerciali provate sull'API vera, con il preventivo end-to-end; le tre di M7 segnate «da riprovare».
+- `docs/lavoro-svolto/M3/connettore-prove.md` aggiornato: le nove operazioni commerciali provate sull'API vera, con il preventivo end-to-end; le tre di M7 segnate «da riprovare».
 
 ## Passi
 
 1. Crea il ramo `m3-t10-connector-sull-api-vera` da `origin/main` e spingilo.
 2. Cambia l'indirizzo del connector con quello dell'API vera e rifai la connessione con la chiave di sviluppo.
-3. Riprova le sei operazioni commerciali (`chiSonoIo`, `leggiListino`, `elencoStand`, `creaPreventivo`, `firmaContratto`, `registraPagamento`) e segna «da riprovare» le tre di M7. Per il preventivo: stand `P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €.
+3. Riprova le nove operazioni commerciali (`chiSonoIo`, `leggiListino`, `elencoStand`, `elencoEspositori`, `creaPreventivo`, `elencoContratti`, `registraEsitoApprovazione`, `firmaContratto`, `registraPagamento`) e segna «da riprovare» le tre di M7. Per il preventivo: stand `P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €.
 4. Prova gli errori: stesso stand due volte (409), sconto 25% (422), utente senza ruolo (403).
 5. Aggiorna `docs/lavoro-svolto/M3/connettore-prove.md` e riesporta i file in `power-platform/connettore/`. Commit, push e pull request.
 
 ## Fatto quando
 
-- Le sei operazioni commerciali rispondono dall'API vera; le tre di M7 (anomalie e presenze) sono segnate «da riprovare» nel documento.
+- Le nove operazioni commerciali rispondono dall'API vera; le tre di M7 (anomalie e presenze) sono segnate «da riprovare» nel documento.
 - Il preventivo su `P1-A07` dà imponibile 30.704,40 € dal connector.
 - Gli errori 409, 422 e 403 sono riprodotti dal connector.
 - Nessuna chiave nei file esportati.

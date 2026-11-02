@@ -32,7 +32,7 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 
 | Cosa | Dove |
 |---|---|
-| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5): `registraPagamento` (e la lettura delle scadenze: se manca, vedi M1 - T5) |
+| Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5): `registraPagamento` e `elencoContratti` (le scadenze) |
 | Regole sui pagamenti | `docs/lavoro-svolto/M1/processo-di-vendita.md` (M1 - T1); `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §8.2 |
 | Contratti | `docs/lavoro-svolto/M4/contratto.md` (M4 - T3) |
 

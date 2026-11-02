@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo. Il server calcola gli importi e rifiuta quello che non va.
+Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e i ritardi e registrare l'esito dell'approvazione di uno sconto. Il server calcola gli importi e rifiuta quello che non va.
 
 ## Contesto
 
@@ -24,7 +24,7 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 - Pagamenti: acconto 30% dell'imponibile (ASSUNZIONE), scadenza da decidere (C8: alla firma o firma + 15 giorni); saldo 30 giorni prima dell'apertura. Gli importi si registrano se il cliente li vuole (C8, in attesa). Ipotesi di lavoro in attesa di C8: la scadenza dell'acconto è firma + 15 giorni ma mai dopo quella del saldo, e la firma dopo `data_limite_vendite` (parametro dell'edizione, M2 - T1) è rifiutata con 409 «vendite chiuse». La data limite non sta nel codice.
 - **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Controlli nell'API (decisioni §5): stand già venduto, limite di sconto, scrittura tutto o niente, registro delle modifiche. Se serve una tabella in più per il registro, migrazione nuova con il sì di Firas (schema congelato).
-- L'esito dell'approvazione di un preventivo con sconto oltre il 5% lo scrive il flusso M5 - T1: serve un'operazione per registrarlo. Se M1 - T5 non l'ha prevista, aggiungila e dillo ad Andrea Comin (il connector passa a 10 operazioni).
+- L'esito dell'approvazione di un preventivo con sconto oltre il 5% lo scrive il flusso M5 - T1 con `POST /api/contratti/{id}/approvazione` (`registraEsitoApprovazione`, `docs/lavoro-svolto/M1/operazioni-api.md`).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -43,7 +43,7 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 
 ## Cosa produrre
 
-- Nel progetto `api/arcade/`: `POST /api/preventivi`, `POST /api/contratti/{id}/firma`, `POST /api/contratti/{id}/pagamenti`, conformi al contratto.
+- Nel progetto `api/arcade/`: `POST /api/preventivi`, `POST /api/contratti/{id}/firma`, `POST /api/contratti/{id}/pagamenti`, `GET /api/contratti` e `POST /api/contratti/{id}/approvazione`, conformi al contratto.
 - Test automatici, compresi i casi di errore e la transazione.
 - Aggiornamento di `api/arcade/LEGGIMI.md`.
 - `docs/lavoro-svolto/M3/api-commerciale-parte-2.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
@@ -56,9 +56,10 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 4. Sconto oltre il 5%: il preventivo nasce in stato «in approvazione» e non si può firmare finché non è approvato (l'approvatore lo decide C7: in attesa).
 5. Firma: registra la data e chi ha chiuso la vendita (l'utente dell'email), mette lo stand come venduto nell'edizione. Solo utente commerciale e amministratore.
 6. Pagamenti: acconto e saldo con scadenza calcolata e, se richiesto, importo e data.
-7. Scrivi i test, compreso quello della transazione (una riga sbagliata → niente nel database). Rimetti il difetto: togli la transazione e controlla che il test lo segnali.
-8. Scrivi `docs/lavoro-svolto/M3/api-commerciale-parte-2.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
-9. Aggiorna il `LEGGIMI.md`. Commit, push e pull request.
+7. `GET /api/contratti`: contratti e preventivi con righe, pagamenti, scadenze, `in_ritardo` e `giorni_di_ritardo`, con i filtri `edizione`, `stato`, `id_espositore`, `codice_stand` e `id_contratto`. `POST /api/contratti/{id}/approvazione`: l'esito (`approvato` o `rifiutato` con commento) porta il preventivo da «in approvazione» a «da firmare» oppure lo riapre; solo amministratore; 409 se il preventivo non è in approvazione, 422 se manca il commento di un rifiuto.
+8. Scrivi i test, compreso quello della transazione (una riga sbagliata → niente nel database). Rimetti il difetto: togli la transazione e controlla che il test lo segnali.
+9. Scrivi `docs/lavoro-svolto/M3/api-commerciale-parte-2.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
+10. Aggiorna il `LEGGIMI.md`. Commit, push e pull request.
 
 ## Fatto quando
 
@@ -68,6 +69,8 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 - Uno sconto del 25% dà 422.
 - Con una riga non valida non resta niente nel database (transazione).
 - La firma registra chi ha chiuso la vendita.
+- `GET /api/contratti` restituisce il contratto firmato con le righe e le due scadenze; un pagamento registrato dopo la scadenza ha `in_ritardo` vero.
+- Con l'esito `approvato` un preventivo al 10% passa da «in approvazione» a «da firmare» e si può firmare; con `rifiutato` si riapre; un rifiuto senza commento dà 422.
 - Il file `docs/lavoro-svolto/M3/api-commerciale-parte-2.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
