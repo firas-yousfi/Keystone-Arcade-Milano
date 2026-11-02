@@ -18,6 +18,7 @@ Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce
 
 ## Contesto
 
+- **Prima di cominciare, una cosa che non riguarda le tabelle** (decisione del 2/11): l'API gira su Azure e l'abbonamento Azure lo apre il team BAD. **Chi lo apre lo sceglie Andrea Asselle**, Azure for Students (per la pagina, studenti universitari a tempo pieno) oppure un account gratuito: vedi `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md`. Serve prima che Vincenzo pubblichi l'API finta (entro 6/11): senza abbonamento non si può pubblicare. Di' a Firas e a Vincenzo chi hai scelto. Ore e data di questa task non cambiano.
 - Il processo di vendita lo conoscono il BAD 1 e il BAD 2: per questo le tabelle commerciali le abbozzano loro (decisioni §4.4). Il BID le trasforma in SQL in M2 - T3.
 - Regole che i dati rispettano già, da tenere come regole di validità (analisi §9.2): nessuno stand venduto due volte nella stessa edizione; imponibile = imponibile di listino × (1 − sconto); somma delle righe = imponibile di listino; area = metri quadri della planimetria; maggiorazione coerente con la posizione.
 - Sponsorizzazioni: nel foglio `Righe_contratto` sono righe con `codice_voce` `SP-…` (32 righe in 29 contratti, quantità sempre 1), richiamate dal listino con lo stesso codice. Non hanno una tabella propria: avrebbe gli stessi campi di `riga_contratto` e M2 - T9 non la carica. Decisione del 2/11/2026 in `docs/decisioni/2026-11-02-sponsorizzazioni-senza-tabella.md`.

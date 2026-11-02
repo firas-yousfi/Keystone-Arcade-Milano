@@ -86,7 +86,7 @@ Scelta: Azure, con App Service (Linux) per l'API e Azure Database for PostgreSQL
 
 **Da fare dopo la scelta**
 
-- **L'abbonamento Azure lo apre il team BAD** (Firas, 2/11/2026): Azure for Students oppure un account gratuito, a seconda di chi è idoneo. La persona non è ancora indicata. Serve prima di M3 - T6, che pubblica l'API finta entro il 6/11; la nota è scritta nel «Contesto» di M3 - T6. Finché non c'è, la scelta non è eseguibile e il piano B è Render + Neon.
+- **L'abbonamento Azure lo apre il team BAD** (Firas, 2/11/2026): Azure for Students oppure un account gratuito, a seconda di chi è idoneo. Chi del BAD lo apre lo sceglie Andrea Asselle, vice team lead (Firas, 2/11/2026). Serve prima di M3 - T6, che pubblica l'API finta entro il 6/11; la nota è scritta nel «Contesto» di M3 - T6 (per Vincenzo) e di M2 - T2 (per Andrea Asselle, la sua prima task). Finché non c'è, la scelta non è eseguibile e il piano B è Render + Neon.
 - **Il passaggio a B1** dal 10/11 costa circa 11,83 € al mese (15,6 € fino al 20/12): Firas lo conferma quando serve. Senza conferma l'API vera resta sul livello gratuito F1, con i suoi limiti.
 - **Da provare in M3 - T6 e M3 - T8:** HTTPS dell'indirizzo `azurewebsites.net`, indirizzo invariato passando da F1 a B1, regole di firewall del database per Power BI.
 
