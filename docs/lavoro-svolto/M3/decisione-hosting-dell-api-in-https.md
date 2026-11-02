@@ -8,7 +8,7 @@ Documento di M3 - T1, scritto il 2/11/2026. Raccoglie quello che è stato fatto 
 - **Linguaggio degli adattatori.** `docs/decisioni/2026-11-02-linguaggio-degli-adattatori.md`: le tre opzioni (Java, SQL puro con `psql`, Node.js) con pro, contro, ore extra e cosa serve, la raccomandazione e la regola «un solo linguaggio per tutti gli adattatori e per il simulatore».
 - **Dati misurati sul computer di Firas**, in sola lettura: Node 24.18.1, npm 11.16.0, Docker 29.9.2, Git 2.54.0; **nessun Java e nessun `psql`**. I sette file del cliente pesano 12 MB.
 - **README-STATO.** La casella di M3 - T1 è spuntata con il 2/11, lo stesso giorno in cui sono state compilate le due righe «Scelta:».
-- **Una task toccata: M3 - T6** (API finta, Vincenzo). Nel «Contesto» ora c'è dove e come si pubblica (Azure App Service, livello gratuito) e che l'abbonamento Azure lo apre il team BAD. Chi, ore, data, ramo e dipendenze non cambiano.
+- **Due task toccate, solo nel «Contesto»:** M3 - T6 (API finta, Vincenzo) dice dove e come si pubblica (Azure App Service, livello gratuito) e che l'abbonamento Azure lo apre il team BAD; M2 - T2 (Andrea Asselle, la sua prima task) le chiede di scegliere chi lo apre. In tutte e due chi, ore, data, ramo e dipendenze non cambiano. M2 - T2 è stata aggiunta nella correzione dello stesso giorno, dopo la risposta di Firas.
 - **Le risposte di Firas del 2/11 dopo la prima consegna** (abbonamento al BAD, Node ce l'hanno tutti, Java si installa senza problemi) sono scritte nei due documenti e qui, prima del commit.
 
 ## Come l'ho provato
@@ -33,7 +33,7 @@ Documento di M3 - T1, scritto il 2/11/2026. Raccoglie quello che è stato fatto 
 ## Cosa resta aperto
 
 1. **Il costo di B1.** Dal 10/11 l'API vera su Azure passa al livello Basic: circa 11,83 € al mese, 15,6 € fino al 20/12. Firas lo conferma quando serve; senza conferma l'API vera resta sul livello gratuito F1 (60 minuti di CPU al giorno, nessun Always On).
-2. **L'abbonamento Azure lo apre il team BAD** (risposta di Firas, 2/11), ma la persona non è ancora indicata. Serve prima di M3 - T6 (6/11); la nota è scritta nel «Contesto» di M3 - T6, l'unica task toccata. Senza abbonamento la scelta non è eseguibile e il piano B è Render + Neon. Azure for Students vale, secondo la pagina, per studenti universitari a tempo pieno, uno per persona: non l'ho verificato per nessuno del team.
+2. **L'abbonamento Azure lo apre il team BAD** (risposta di Firas, 2/11), e chi lo apre lo sceglie Andrea Asselle, vice team lead (non ha ancora scelto). Serve prima di M3 - T6 (6/11); la nota è scritta nel «Contesto» di M3 - T6 (per Vincenzo) e di M2 - T2 (per Andrea Asselle, la sua prima task). Senza abbonamento la scelta non è eseguibile e il piano B è Render + Neon. Azure for Students vale, secondo la pagina, per studenti universitari a tempo pieno, uno per persona: non l'ho verificato per nessuno del team.
 3. **Java per l'API (M3 - T8 e T9).** Non è un blocco: sul computer di Firas non c'è, ma Firas lo ha su un altro e dice che lo può installare anche su questo, come il resto del team (2/11). L'installazione la fa lui, entro il 10/11.
 4. **Node dai colleghi.** Firas dice che tutti lo hanno (2/11). Non l'ho misurato: chi comincia una task di adattatori controlla che `node -v` risponda 20 o successivo.
 5. **Cose da provare in M3 - T6 e M3 - T8:** HTTPS dell'indirizzo `azurewebsites.net`; indirizzo invariato passando da F1 a B1; regole di firewall del database di Azure per Power BI.
