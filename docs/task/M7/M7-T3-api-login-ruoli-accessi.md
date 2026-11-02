@@ -21,7 +21,7 @@ Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli 
 - La scelta di come ci si autentica è in M7 - T1. I ruoli sono in una tabella utenti in PostgreSQL (`accesso.utente`): amministratore e utente commerciale (usati dal connector con chiave più email), staff ed espositore (web).
 - Un espositore è legato al suo `id_espositore` e vede solo il suo stand (la regola è nel database, M2 - T14, e nell'API). Lo staff ha un ruolo operativo comune: affluenza e classifica (analisi §5.5).
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
-- Il contratto API è congelato alla versione 1.0.0 (M3 - T5): i percorsi di login delle pagine web non fanno parte delle nove operazioni del connector, ma vanno documentati nel `LEGGIMI.md` dell'API.
+- Il contratto API è congelato alla versione 1.0.0 (M3 - T5): i percorsi di login delle pagine web non fanno parte delle dodici operazioni del connector, ma vanno documentati nel `LEGGIMI.md` dell'API.
 
 ## Input
 
@@ -55,7 +55,7 @@ Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli 
 - `./mvnw test` passa.
 - Password sbagliata: errore; nessuna sessione: 401; ruolo non ammesso: 403.
 - L'espositore A che chiede lo stand di B riceve 403.
-- La chiave del connector continua a funzionare per le nove operazioni.
+- La chiave del connector continua a funzionare per le dodici operazioni.
 - Nessuna password o chiave nel repository; le password nel database sono hash.
 - Il file `docs/lavoro-svolto/M7/login-ruoli-accessi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -70,7 +70,7 @@ cd api/arcade && ./mvnw test
 - Non salvare password in chiaro.
 - Non mettere chiavi o password nel repository.
 - Non usare dati personali veri negli utenti di prova.
-- Non cambiare le nove operazioni del connector.
+- Non cambiare le dodici operazioni del connector.
 
 ## Dati
 

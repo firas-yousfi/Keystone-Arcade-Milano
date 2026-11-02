@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime tre operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato.
+Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime quattro operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato e anagrafica degli espositori.
 
 ## Contesto
 
@@ -37,8 +37,8 @@ Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le pr
 ## Cosa produrre
 
 - `api/arcade/`: progetto Spring Boot con Maven (con il Maven Wrapper dentro il progetto), `application.properties` senza segreti, `LEGGIMI.md` (come si avvia, variabili d'ambiente, versioni).
-- Operazioni `GET /api/io`, `GET /api/listino`, `GET /api/stand` conformi al contratto.
-- Test automatici delle tre operazioni.
+- Operazioni `GET /api/io`, `GET /api/listino`, `GET /api/stand`, `GET /api/espositori` conformi al contratto.
+- Test automatici delle quattro operazioni.
 - `docs/lavoro-svolto/M3/api-commerciale-parte-1.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -47,8 +47,8 @@ Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le pr
 2. Genera il progetto con Spring Initializr (start.spring.io) dentro `api/arcade/`: Java LTS, Maven, dipendenze Web, Validation, accesso al database (JDBC o JPA: scegli e scrivi il motivo) e driver PostgreSQL. Usa il Maven Wrapper (`mvnw`) così non serve installare Maven.
 3. Collega il database con variabili d'ambiente (indirizzo, utente, password).
 4. Scrivi il controllo dell'accesso: senza chiave 401; con chiave ma senza utente noto 403.
-5. `GET /api/io`: ruolo e nome dell'utente dall'email nell'header. `GET /api/listino`: le voci di `Listino_2026`. `GET /api/stand`: i 130 stand con padiglione, metri quadri, posizione e stato nell'edizione 2026 (libero o venduto).
-6. Scrivi i test: risposta conforme alla specifica per ognuna delle tre, 401 senza chiave, 403 per utente sconosciuto.
+5. `GET /api/io`: ruolo e nome dell'utente dall'email nell'header. `GET /api/listino`: le voci di `Listino_2026`. `GET /api/stand`: i 130 stand con padiglione, metri quadri, posizione e stato nell'edizione 2026 (libero, in preventivo o venduto). `GET /api/espositori`: l'anagrafica (`id_espositore`, `ragione_sociale`, `partita_iva`, `settore`, `citta`), senza referenti né indirizzi.
+6. Scrivi i test: risposta conforme alla specifica per ognuna delle quattro, 401 senza chiave, 403 per utente sconosciuto.
 7. Rimetti il difetto: togli il controllo della chiave e controlla che il test lo segnali.
 8. Scrivi `docs/lavoro-svolto/M3/api-commerciale-parte-1.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 9. Scrivi il `LEGGIMI.md`. Commit, push e pull request.
@@ -56,7 +56,7 @@ Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le pr
 ## Fatto quando
 
 - `./mvnw test` passa.
-- `GET /api/listino` restituisce 20 voci; `GET /api/stand` restituisce 130 stand, tutti liberi nel 2026 prima dei contratti nuovi. Se M2 - T9 (che carica planimetria e listino) non è ancora pronta, prova con i due fogli caricati a mano nel database di sviluppo, solo per la prova e non nel repository, e scrivilo nel documento.
+- `GET /api/listino` restituisce 20 voci; `GET /api/stand` restituisce 130 stand, tutti liberi nel 2026 prima dei contratti nuovi. `GET /api/espositori` restituisce 135 espositori, senza referenti né indirizzi. Se M2 - T9 (che carica planimetria e listino) non è ancora pronta, prova con i due fogli caricati a mano nel database di sviluppo, solo per la prova e non nel repository, e scrivilo nel documento.
 - Senza chiave la risposta è 401; con utente sconosciuto 403.
 - I campi delle risposte coincidono con la specifica 1.0.0.
 - Nel repository non ci sono password né chiavi.

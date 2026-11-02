@@ -38,7 +38,7 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 1. Crea il ramo `m9-t3-prova-dopo-il-trasloco` da `origin/main` e spingilo.
 2. App: crea il preventivo di controllo e firmalo (con un contratto di prova da togliere dopo).
 3. Flussi: approvazione di uno sconto del 10% e sollecito (verso indirizzi del team); allerta con il simulatore.
-4. Connector: le nove operazioni provate.
+4. Connector: le dodici operazioni provate.
 5. Power BI: aggiorna e controlla i valori di controllo.
 6. Cruscotto, portale e pagina di scansione: controlla `P1-A12` (1.005) e la registrazione di una visita.
 7. Scrivi `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
@@ -48,7 +48,7 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 
 - Il preventivo di controllo dà imponibile 30.704,40 € nel nuovo ambiente.
 - Approvazione, sollecito e allerta funzionano.
-- Le nove operazioni del connector rispondono.
+- Le dodici operazioni del connector rispondono.
 - Power BI, cruscotto e portale mostrano gli stessi numeri di prima.
 - Ogni problema ha una nota con chi lo risolve.
 - Il file `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

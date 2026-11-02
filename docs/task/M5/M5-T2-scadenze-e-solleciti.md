@@ -22,7 +22,7 @@ Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acc
 - Gli 8 contratti con acconto senza data e saldo pagato sono date mancanti più che crediti: sono anomalie, non solleciti. Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) possono essere crediti aperti o date mancanti: lo dice C8 (`docs/decisioni/2026-11-01-correzione-data-limite-saldi-e-approvazione.md`). Finché il cliente non risponde sono anomalie e non generano solleciti.
 - Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), il flusso manda un solo promemoria per contratto che nomina entrambe le scadenze: due messaggi lo stesso giorno sarebbero un'esecuzione in più per niente.
 - Un flusso a ricorrenza giornaliera si avvia una volta al giorno (circa 30 esecuzioni al mese) e cicla sui pagamenti in scadenza: tienilo così e non un flusso per contratto, per restare sotto il limite.
-- Per leggere le scadenze serve un'operazione nel connector. Se M1 - T5 non l'ha prevista, **fermati** e avvisa Firas e Andrea Comin (il connector cambia).
+- Le scadenze si leggono con `GET /api/contratti` (`elencoContratti`, `docs/lavoro-svolto/M1/operazioni-api.md`). Se manca nel connector, **fermati** e avvisa Firas e Andrea Comin.
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
 

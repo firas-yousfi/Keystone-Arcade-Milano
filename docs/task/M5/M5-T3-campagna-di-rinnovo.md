@@ -21,7 +21,7 @@ Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con 
 - La prelazione a listino scade il 31/03/2026 ed è già passata. Il flusso di rinnovo può riguardare il 2026 o il 2027 (C6, in attesa fino al SAL 1; analisi §8.3).
 - Nei contratti 2025 `rinnovo = 1` significa «ha già esposto nel 2024» (70 su 110).
 - I destinatari sono i referenti dell'anagrafica (`referente`, `email_referente`): dati personali, anche se i nomi sono inventati. Durante le prove si scrive solo a indirizzi del team.
-- Per leggere gli espositori rinnovabili serve un'operazione nel connector. Se M1 - T5 non l'ha prevista, **fermati** e avvisa Firas e Andrea Comin.
+- Gli espositori rinnovabili si leggono con `GET /api/contratti` sull'edizione precedente (`elencoContratti`, `docs/lavoro-svolto/M1/operazioni-api.md`). Se manca nel connector, **fermati** e avvisa Firas e Andrea Comin.
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
 

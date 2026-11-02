@@ -36,7 +36,7 @@ Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condi
 |---|---|
 | Requisiti di raggiungibilità | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §5.4 «Hosting dell'API»; `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md` §5 e §9 (rischio 1) |
 | Operazioni e chi le chiama | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5) |
-| Cosa serve a chi | Power Platform (connector, 9 operazioni), telefoni (pagina di scansione), browser (cruscotto e portale), Power BI (database) |
+| Cosa serve a chi | Power Platform (connector, 12 operazioni), telefoni (pagina di scansione), browser (cruscotto e portale), Power BI (database) |
 
 ## Cosa produrre
 

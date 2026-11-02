@@ -49,7 +49,7 @@ Mettere online un'API finta che risponde con dati d'esempio generati dalla speci
 
 ## Fatto quando
 
-- Un indirizzo HTTPS raggiungibile da fuori risponde a tutte le nove operazioni.
+- Un indirizzo HTTPS raggiungibile da fuori risponde a tutte le dodici operazioni.
 - Le risposte hanno i campi della specifica; i dati sono finti.
 - Prism è installato solo in `api/finta/`: `git status` non mostra `node_modules/` (ignorato).
 - Andrea Comin ha provato a chiamarla dal proprio computer.
