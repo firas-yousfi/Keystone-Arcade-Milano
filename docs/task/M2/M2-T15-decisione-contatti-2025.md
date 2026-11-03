@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Vincenzo Angellotti prepara; decide Firas Yousfi |
+| **Chi** | Vincenzo Angellotti prepara; decide il team |
 | **Squadra** | BID |
 | **Ore** | 1 |
 | **Entro** | martedì 10/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma. Vincenzo porta le opzioni, Firas decide.
+Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma. Vincenzo porta le opzioni, il team decide.
 
 ## Contesto
 
@@ -33,7 +33,7 @@ Preparare per Firas la scelta su cosa fare del file dei contatti 2025: lasciarlo
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-contatti-2025.md`: opzioni con pro e contro, raccomandazione, riga «Scelta: …» per Firas, conseguenze sulle altre task.
+- `docs/decisioni/<data>-contatti-2025.md`: opzioni con pro e contro, raccomandazione, riga «Scelta: …» per il team, conseguenze sulle altre task.
 - `docs/lavoro-svolto/M2/decisione-contatti-2025.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -43,14 +43,14 @@ Preparare per Firas la scelta su cosa fare del file dei contatti 2025: lasciarlo
 3. Conta in sola lettura le anomalie (9, 14, 19) e scrivi come le hai contate.
 4. Scrivi una raccomandazione (sii netto: una delle tre).
 5. Scrivi cosa cambia nelle altre task per ogni opzione (adattatore da fare o no, matrice, rapporto di qualità).
-6. Porta il documento a Firas con «Scelta: ______» vuota. Firas la compila con la data.
+6. Porta il documento al team con «Scelta: ______» vuota. Il team la compila con la data.
 7. Scrivi `docs/lavoro-svolto/M2/decisione-contatti-2025.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 8. Commit, push e pull request.
 
 ## Fatto quando
 
 - Il documento ha tre opzioni con pro e contro, il conteggio delle anomalie, una raccomandazione e le conseguenze.
-- La riga «Scelta:» è compilata da Firas con la data.
+- La riga «Scelta:» è compilata dal team con la data.
 - Se la scelta è B o C, c'è una nuova task per l'adattatore (la aggiunge Firas al piano).
 - Il file `docs/lavoro-svolto/M2/decisione-contatti-2025.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -64,7 +64,7 @@ grep -n 'Scelta:' docs/decisioni/*contatti-2025.md   # la riga deve avere il tes
 
 - Non caricare i contatti prima della decisione.
 - Non copiare email o nomi nel documento.
-- Non scegliere al posto di Firas.
+- Non scegliere al posto del team.
 - Non usare i contatti per il costo per contatto.
 
 ## Dati

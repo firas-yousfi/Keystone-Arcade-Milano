@@ -146,7 +146,7 @@ Fonte: `visite_stand_2025.csv` (2.451 righe, `codice_stand,data,ora,scansioni`),
 
 ## 4. Contatti agli stand
 
-Fonte: `contatti_stand_2025.csv` (1.707 righe). Il file è storico e non si carica finché Firas non decide (M2 -
+Fonte: `contatti_stand_2025.csv` (1.707 righe). Il file è storico e non si carica finché il team non decide (M2 -
 T15): le regole Q-CON-02…04 valgono solo se il file viene caricato. Qui non si decide cosa farne.
 
 | Codice | Fonte | Condizione | Trattamento | Motivo in quarantena | Righe osservate | Stato |
@@ -279,7 +279,7 @@ I numeri qui sotto non li ho corretti nei documenti. Li segnalo perché Firas de
 - **Fine della «mattina»** per il Business Day (Q-TOR-08): ho scelto le 13:00. Gli orari sono in C3.
 - **Province negli ordini**: i biglietti dello stesso ordine hanno sempre la stessa provincia, a meno della grafia. In
   1.323 ordini 2024 e 1.580 ordini 2025 un biglietto ha la provincia vuota e un altro dello stesso ordine no. Si
-  potrebbe completarla dall'ordine: decide Firas, e se sì diventa una regola nuova.
+  potrebbe completarla dall'ordine: decide il team, e se sì diventa una regola nuova.
 - **Le domande C11 e C12** confermano o cambiano le regole segnate IN ATTESA: tipi di biglietto, rifiuti, stand senza
   dati, riga da 912, `SCUOLA` e `STUDENTI`, aggancio dei contratti 2024.
 - **I contatti 2025**: le regole Q-CON-02…04 valgono solo se M2 - T15 decide di caricare il file.

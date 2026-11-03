@@ -140,7 +140,7 @@ grep -c '^### ' docs/lavoro-svolto/M1/schede-kpi.md
 ## Cosa NON fare
 
 - Non scegliere tra le cinque letture di «visitatori» (A, B, C, D, E dell'analisi §7): è
-  M1 - T7 e decide Firas.
+  M1 - T7 e decide il team.
 - Non cambiare le formule dell'analisi. Se ti sembra sbagliata, scrivilo nella scheda e
   avvisa Firas.
 - Non scrivere SQL, DAX o codice: le viste sono M2 - T11 e M2 - T13, i report sono M6.

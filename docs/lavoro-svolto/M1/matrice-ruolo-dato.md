@@ -63,7 +63,7 @@ Il ruolo lo decide l'API dalla tabella utenti, mai l'app (decisioni del 24/10, �
 - **16.** `V*` per commerciale, staff ed espositore: `GET /api/io` restituisce il proprio nome e ruolo. Solo l'amministratore crea e cambia utenti e ruoli.
 - **17.** La direzione e l'amministratore vedono solo numeri aggregati. Anche i conteggi per fascia d'età o provincia sono aggregati (nessun singolo biglietto): ASSUNZIONE.
 - **18.** Il dettaglio per biglietto non lo vede nessun ruolo. Il visitatore vedrebbe il proprio biglietto solo nel mockup.
-- **19.** Il file è storico e non si carica finché Firas non decide (M2 - T15, IN ATTESA). Se verrà caricato lo vedrà solo l'amministratore, e senza l'email dei 14-17 (regola 6 della sezione 3).
+- **19.** Il file è storico e non si carica finché il team non decide (M2 - T15, IN ATTESA). Se verrà caricato lo vedrà solo l'amministratore, e senza l'email dei 14-17 (regola 6 della sezione 3).
 - **20.** Nessun ruolo, nemmeno l'amministratore. Vedi la sezione 3, regola 6.
 - **21.** Solo se il cliente approva il passaporto: **IN ATTESA (C13)**. Il visitatore non ha un account: il codice del biglietto basta, e non vede i timbri degli altri.
 

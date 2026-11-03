@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Vincenzo Angellotti prepara; decide Firas Yousfi |
+| **Chi** | Vincenzo Angellotti prepara; decide il team |
 | **Squadra** | BID |
 | **Ore** | 1 |
 | **Entro** | lunedì 9/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand, oppure il personale scansiona il biglietto. Vincenzo porta le opzioni, Firas decide.
+Preparare per il team la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand, oppure il personale scansiona il biglietto. Vincenzo porta le opzioni, il team decide.
 
 ## Contesto
 
@@ -40,7 +40,7 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per Firas, conseguenze su M7 - T7, T9, T11, T12 e T13.
+- `docs/decisioni/<data>-variante-pagina-di-scansione.md`: opzioni con pro e contro, cosa serve per ognuna, raccomandazione, «Scelta: …» per il team, conseguenze su M7 - T7, T9, T11, T12 e T13.
 - `docs/lavoro-svolto/M7/decisione-variante-della-pagina-di-scansione.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -50,12 +50,12 @@ Preparare per Firas la scelta della variante della pagina di scansione: il visit
 3. Scrivi le due varianti: chi scansiona, cosa serve (QR dello stand e codice del giorno; QR del biglietto 2026), cosa vede l'espositore, rischi (tasso di adozione dell'app; QR fotografabile), costo in ore.
 4. Scrivi cosa è uguale (`POST /api/visite`, tabella delle visite, ora del server) e cosa cambia (pagina, QR, punti).
 5. Scrivi `docs/lavoro-svolto/M7/decisione-variante-della-pagina-di-scansione.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
-6. Scrivi una raccomandazione netta. Firas compila «Scelta: ______» con la data. Commit, push e pull request.
+6. Scrivi una raccomandazione netta. Il team compila «Scelta: ______» con la data. Commit, push e pull request.
 
 ## Fatto quando
 
 - Il documento ha due varianti con costi e rischi e una raccomandazione.
-- La riga «Scelta:» è compilata da Firas con la data.
+- La riga «Scelta:» è compilata dal team con la data.
 - Sono nominate le task che cambiano a seconda della scelta.
 - Il file `docs/lavoro-svolto/M7/decisione-variante-della-pagina-di-scansione.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -67,7 +67,7 @@ grep -n 'Scelta:' docs/decisioni/*variante-pagina-di-scansione.md   # la riga de
 
 ## Cosa NON fare
 
-- Non scegliere al posto di Firas.
+- Non scegliere al posto del team.
 - Non iniziare a costruire la variante visitatore senza l'approvazione del cliente.
 - Non prevedere moduli con email: le visite sono anonime.
 

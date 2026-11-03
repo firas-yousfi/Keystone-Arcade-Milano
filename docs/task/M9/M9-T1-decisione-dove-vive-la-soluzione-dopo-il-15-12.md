@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Andrea Comin prepara; decide Firas Yousfi |
+| **Chi** | Andrea Comin prepara; decide il team |
 | **Squadra** | BAD |
 | **Ore** | 2 |
 | **Entro** | venerdì 13/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12. Andrea Comin porta le opzioni, Firas decide.
+Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12. Andrea Comin porta le opzioni, il team decide.
 
 ## Contesto
 
@@ -39,7 +39,7 @@ Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove gir
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-dove-vive-la-soluzione-dopo-il-15-12.md`: opzioni con pro e contro (ambiente gestito con licenze, tenant del cliente, ambiente di un altro tipo, solo documentazione e export), costi e licenze da dichiarare, dove girano API e database fino al 20/12 e dopo, riga «Scelta: …» per Firas.
+- `docs/decisioni/<data>-dove-vive-la-soluzione-dopo-il-15-12.md`: opzioni con pro e contro (ambiente gestito con licenze, tenant del cliente, ambiente di un altro tipo, solo documentazione e export), costi e licenze da dichiarare, dove girano API e database fino al 20/12 e dopo, riga «Scelta: …» per il team.
 - `docs/lavoro-svolto/M9/decisione-dove-vive-la-soluzione-dopo-il-15-12.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -50,13 +50,13 @@ Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove gir
 4. Scrivi le opzioni con pro, contro, costi (da pagine ufficiali, con data) e cosa serve fare prima del 15/11.
 5. Scrivi dove girano API e database fino al 20/12 e dopo.
 6. Scrivi `docs/lavoro-svolto/M9/decisione-dove-vive-la-soluzione-dopo-il-15-12.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
-7. Scrivi una raccomandazione netta. Firas compila «Scelta: ______» con la data. Commit, push e pull request.
+7. Scrivi una raccomandazione netta. Il team compila «Scelta: ______» con la data. Commit, push e pull request.
 
 ## Fatto quando
 
 - Il documento ha almeno tre opzioni con fonti e date di consultazione.
 - Dice cosa fare prima del 15/11 e dove girano API e database dopo il 15/12.
-- La riga «Scelta:» è compilata da Firas con la data, prima del 15/11.
+- La riga «Scelta:» è compilata dal team con la data, prima del 15/11.
 - Il file `docs/lavoro-svolto/M9/decisione-dove-vive-la-soluzione-dopo-il-15-12.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):

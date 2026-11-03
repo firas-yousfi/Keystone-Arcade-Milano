@@ -58,6 +58,6 @@ della task) li guarda Firas aprendo il Word.
 1. **Il Word di M0 è stato guardato da Firas il 30/10 e va bene.** Se in futuro un numero di pagina
    dell'indice non torna: tasto destro sull'indice e «Aggiorna campo».
 2. **L'ordine alfabetico non segue i codici delle task.** Nel Word di M0 i capitoli vengono T2, T3, T1. Per
-   cambiarlo, i nomi dei file dovrebbero avere un prefisso: lo decide Firas.
+   cambiarlo, i nomi dei file dovrebbero avere un prefisso: lo decide il team.
 3. **Fatto in M0 - T5:** l'indirizzo email d'esempio della pagina Git è stato tolto, perché la raccolta chiede un
    documento per il cliente senza email.
