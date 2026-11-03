@@ -26,7 +26,7 @@ I sette membri del team sono stati aggiunti all'ambiente il 3 novembre 2026.
 | Andrea Comin | Environment Maker | 3/11/2026 | Da confermare entro il 13/11 |
 | Babacar | Environment Maker | 3/11/2026 | Da confermare entro il 13/11 |
 
-Essere aggiunti non basta: la conferma di accesso c'è quando la persona apre ARCADE-dev da make.powerapps.com e dice che la vede. Chi conferma scrive qui la data nella sua riga, con una pull request. Gli utenti non vengono aggiunti in automatico: l'aggiunta si fa a mano.
+Essere aggiunti non basta: la conferma di accesso c'è quando la persona apre ARCADE-dev da make.powerapps.com e dice che la vede. Le conferme le controlla Andrea Asselle (amministratore dell'ambiente, task M4 - T1): verifica che ognuno veda ARCADE-dev e scrive qui la data nella riga di ognuno, con una pull request, entro il 13/11. Gli utenti non vengono aggiunti in automatico: l'aggiunta si fa a mano.
 
 Non vengono riportati gli indirizzi e-mail degli utenti.
 
@@ -77,10 +77,9 @@ Consultate il 3 novembre 2026.
 
 **Come l'ho provato.** Ho letto le due pagine Microsoft della sezione 6 e ne ho riportato le frasi su account, inattività, scadenze e capacità. **Non ho verificato l'ambiente**: nome, indirizzo e ruoli sono quelli scritti da Andrea Comin. Il comando della task (`grep -c -E '15/11|15/12|15/01'`) conta almeno 3 righe.
 
-**Cosa ho deciso.** Niente di nuovo. Non ho scritto nessuna data di conferma, perché nessuno l'ha data.
+**Cosa ho deciso.** Non ho scritto nessuna data di conferma, perché nessuno l'ha data. Il 3/11 Firas ha deciso che gli amministratori sono due, Firas Yousfi e Andrea Asselle (Andrea Comin resta Environment Maker), e che le conferme le controlla Andrea Asselle (`docs/decisioni/2026-11-03-pendenze-affidate-ad-andrea-asselle.md`).
 
 **Cosa resta aperto.**
 
-- Le sette conferme di accesso, ognuna con la sua data, entro il 13/11. Le raccoglie Andrea Comin.
-- Andrea Comin, che ha creato l'ambiente, risulta Environment Maker, mentre la task diceva amministratori «te e un'altra persona». Gli amministratori sono due (Firas e Andrea Asselle), quindi l'ambiente non resta bloccato. Va bene così, o Comin deve essere amministratore? Decide Firas.
+- Le sette conferme di accesso, ognuna con la sua data, entro il 13/11. Le controlla Andrea Asselle (M4 - T1).
 - Dove vive la soluzione dopo il 15/12: lo decide M9 - T1.
