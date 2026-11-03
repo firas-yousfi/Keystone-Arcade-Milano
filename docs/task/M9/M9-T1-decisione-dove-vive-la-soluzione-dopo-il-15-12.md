@@ -81,3 +81,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `È scelto dove vive la soluzione dopo il 15 dicembre e dove girano API e database`
 - **Pull request:** titolo `M9 - T1 Decisione: dove vive la soluzione dopo il 15/12`. Nel testo scrivi le opzioni, le fonti consultate (con data) e cosa va fatto prima del 15/11.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T1** …` e aggiungi in fondo alla riga `· fatto il 13/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

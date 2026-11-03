@@ -87,3 +87,4 @@ Pulito. Leggi dal commerciale pulito (M2 - T9). Se mancano dati, guarda prima la
 - **Messaggio di commit** (una riga): `L'API risponde con chi sei, il listino e l'elenco degli stand con il loro stato`
 - **Pull request:** titolo `M3 - T8 API commerciale, parte 1`. Nel testo scrivi versioni scelte, come hai provato i controlli di accesso e le differenze dal contratto.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T8** …` e aggiungi in fondo alla riga `· fatto il 10/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

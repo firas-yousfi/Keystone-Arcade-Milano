@@ -82,3 +82,4 @@ Pulito. Il flusso legge i pagamenti puliti. Anomalie da rispettare (analisi §9.
 - **Messaggio di commit** (una riga): `Chi deve pagare riceve un promemoria prima della scadenza e un sollecito il giorno dopo`
 - **Pull request:** titolo `M5 - T2 Scadenze e solleciti`. Nel testo scrivi le esecuzioni stimate al mese e cosa dipende da C8.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T2** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

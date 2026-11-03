@@ -98,3 +98,4 @@ Grezzo e pulito. Parti dal grezzo (i fogli come sono) e produci il commerciale p
 - **Messaggio di commit** (una riga): `I dati commerciali 2024 e 2025 sono nel database, con l'aggancio degli espositori e i pagamenti dubbi messi da parte`
 - **Pull request:** titolo `M2 - T9 Dati commerciali 2024-26 caricati`. Nel testo scrivi i conteggi caricati, le righe in quarantena e i controlli rifatti.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T9** …` e aggiungi in fondo alla riga `· fatto il 10/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

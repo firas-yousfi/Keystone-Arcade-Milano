@@ -81,3 +81,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `È scelto chi scansiona allo stand: il visitatore con il QR dello stand o il personale con il biglietto`
 - **Pull request:** titolo `M7 - T2 Decisione: variante della pagina di scansione`. Nel testo scrivi le due varianti, la raccomandazione e cosa dipende dalle risposte del cliente.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T2** …` e aggiungi in fondo alla riga `· fatto il 9/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

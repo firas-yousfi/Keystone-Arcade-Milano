@@ -87,3 +87,4 @@ Grezzo. I valori della tabella sono calcoli in sola lettura sui tornelli 2025, c
 - **Messaggio di commit** (una riga): `Per le persone presenti nei padiglioni sono scelti permanenza media e capienze, con il motivo`
 - **Pull request:** titolo `M2 - T5 Decisione: presenze, permanenza, capienze`. Nel testo scrivi le opzioni, la raccomandazione e cosa dipende ancora dal cliente.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T5** …` e aggiungi in fondo alla riga `· fatto il 9/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

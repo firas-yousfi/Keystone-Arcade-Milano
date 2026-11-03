@@ -82,3 +82,4 @@ Grezzo e pulito. Lavori sulle tabelle già caricate dagli adattatori. Anomalie: 
 - **Messaggio di commit** (una riga): `Le regole di qualità e la quarantena sono uguali per tutte le fonti, e l'ufficio vede cosa c'è da gestire`
 - **Pull request:** titolo `M2 - T10 Regole di qualità e quarantena`. Nel testo scrivi le regole che mancavano, le righe in quarantena per fonte e come hai provato che nessuna riga si perde.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T10** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

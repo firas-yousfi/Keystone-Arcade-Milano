@@ -82,3 +82,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Staff ed espositori entrano dal web con un login e ognuno vede solo quello che il suo ruolo permette`
 - **Pull request:** titolo `M7 - T3 API: login, ruoli, accessi`. Nel testo scrivi la scelta per le pagine web, come hai provato gli accessi e i test.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T3** …` e aggiungi in fondo alla riga `· fatto il 17/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

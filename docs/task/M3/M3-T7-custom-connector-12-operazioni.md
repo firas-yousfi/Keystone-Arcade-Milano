@@ -80,3 +80,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il connector con le dodici operazioni è provato contro l'API finta`
 - **Pull request:** titolo `M3 - T7 Custom connector (12 operazioni)`. Nel testo scrivi le dodici prove, i problemi di importazione e come li hai risolti.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T7** …` e aggiungi in fondo alla riga `· fatto il 9/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

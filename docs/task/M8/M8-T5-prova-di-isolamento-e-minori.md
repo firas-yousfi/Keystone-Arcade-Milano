@@ -73,3 +73,4 @@ Pulito. Lavori con utenti e dati di prova. Anomalie da rispettare (analisi §9.3
 - **Messaggio di commit** (una riga): `È provato che gli espositori non vedono i concorrenti e che i dati dei minori non escono`
 - **Pull request:** titolo `M8 - T5 Prova di isolamento e minori`. Nel testo scrivi la tabella dei tentativi e ogni segnalazione fatta a Firas.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T5** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

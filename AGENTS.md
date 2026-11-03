@@ -93,7 +93,11 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
    Il nome del file è scritto nella task. Mettilo nella stessa pull request e spunta la
    casella della task in `docs/task/README-STATO.md` con la data. I codici delle task non si
    rinumerano.
-6. L'unione in `main` la fa Firas. La task successiva è la prima non spuntata che non ha
+6. La pull request la apri e la unisci tu, quando la task è finita: hai riletto «Fatto quando»,
+   il comando di prova dà l'esito atteso e hai spuntato la casella. Premi «Merge pull request»;
+   poi cancella il ramo, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`).
+   Se non sei sicuro che la task sia finita, non unire: chiedi a Firas. Le decisioni segnate
+   «decide Firas» restano sue. La task successiva è la prima non spuntata che non ha
    già un ramo su `origin`.
 7. Non cambiare chi fa cosa, le ore o le date di una task: se non tornano, dillo a Firas.
 

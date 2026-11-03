@@ -52,7 +52,7 @@ Spingi. Dopo ogni commit si rifà:
 ```
 git push
 ```
-Quando Firas ha unito la pull request, per la task dopo ricominci da `git fetch origin`: non serve tornare su `main`.
+Quando la pull request è unita (vedi «Come si unisce e si cancella il ramo»), per la task dopo ricominci da `git fetch origin`: non serve tornare su `main`.
 
 ## Come si apre la pull request
 
@@ -60,7 +60,27 @@ Quando Firas ha unito la pull request, per la task dopo ricominci da `git fetch 
 2. Controlla che la base sia `main` e che il ramo sia il tuo.
 3. Titolo: il codice e il nome della task, come `M1 - T2 Schede dei KPI`.
 4. Testo: cosa cambia, come si prova, quali scelte hai fatto.
-5. Premi «Create pull request». L'unione in `main` la fa Firas: tu non la fai.
+5. Premi «Create pull request». L'unione in `main` la fai tu: vedi la sezione qui sotto.
+
+## Come si unisce e si cancella il ramo
+
+L'unione la fai tu, ma solo quando la task è finita: hai riletto «Fatto quando» nel file della task, il comando di prova dà l'esito atteso e la casella è spuntata nella pull request. Se non sei sicuro, non unire: scrivi a Firas.
+
+1. Sulla pagina della pull request premi «Merge pull request» e poi «Confirm merge».
+2. Premi «Delete branch»: cancella il ramo su GitHub.
+3. Sul tuo computer scarica le novità e togli i rami che su GitHub non esistono più:
+```
+git fetch origin --prune
+```
+4. Il ramo su cui stai non si può cancellare. Passa alla versione di GitHub (resti senza ramo, va bene: il prossimo lo crei da qui):
+```
+git switch --detach origin/main
+```
+5. Cancella il ramo in locale, con il nome della tua task:
+```
+git branch -d m1-t2-schede-dei-kpi
+```
+Deve rispondere «Deleted branch». Se risponde «not fully merged», la pull request non risulta unita: fermati e chiedi a Firas. Non usare mai `-D`, che cancella anche quello che non è unito. Fai il passo 5 solo dopo il passo 2: finché il ramo esiste su GitHub, `-d` cancella anche un ramo non unito.
 
 ## Se qualcosa va storto
 

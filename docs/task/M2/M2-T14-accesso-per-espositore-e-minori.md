@@ -89,3 +89,4 @@ Pulito. Lavori sul pulito, ma non carichi dati. Anomalie da rispettare: minori e
 - **Messaggio di commit** (una riga): `Ogni espositore vede solo il suo stand e i dati dei minori non escono dal database`
 - **Pull request:** titolo `M2 - T14 Accesso per espositore e minori`. Nel testo scrivi il meccanismo scelto, come hai provato l'isolamento e cosa resta in attesa (D7).
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T14** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

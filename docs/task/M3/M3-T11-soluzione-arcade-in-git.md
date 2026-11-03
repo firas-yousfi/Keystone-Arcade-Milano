@@ -82,3 +82,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `La soluzione della Power Platform è nel repository in formato leggibile, con la procedura per aggiornarla`
 - **Pull request:** titolo `M3 - T11 Soluzione ARCADE in Git`. Nel testo scrivi come hai provato la sequenza, cosa è finito nel repository e cosa hai escluso.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T11** …` e aggiungi in fondo alla riga `· fatto il 18/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

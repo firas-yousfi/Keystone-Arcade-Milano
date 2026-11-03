@@ -80,3 +80,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Lo staff riceve un avviso quando un padiglione supera la soglia, senza ripetizioni`
 - **Pull request:** titolo `M5 - T4 Allerta soglia padiglione`. Nel testo scrivi le esecuzioni al giorno, come hai provato sui giorni del 2025 e cosa dipende da C2.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T4** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

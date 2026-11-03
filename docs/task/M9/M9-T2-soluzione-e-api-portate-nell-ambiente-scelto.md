@@ -76,3 +76,4 @@ Pulito. Porti nel nuovo database i dati del cliente passando dagli adattatori, n
 - **Messaggio di commit** (una riga): `La soluzione, l'API e il database sono nel nuovo ambiente, pronti per l'edizione`
 - **Pull request:** titolo `M9 - T2 Soluzione e API portate nell'ambiente scelto`. Nel testo scrivi i passi fatti, gli indirizzi cambiati e cosa hai rifatto a mano.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 11/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

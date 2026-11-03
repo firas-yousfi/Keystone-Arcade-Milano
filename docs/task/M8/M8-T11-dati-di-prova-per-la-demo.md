@@ -72,3 +72,4 @@ Non lavora sui dati del cliente: crea dati inventati e li toglie. Nessuna anomal
 - **Messaggio di commit** (una riga): `Le prove della demo partono da utenti e dati di prova uguali per tutti, creati e tolti con un comando`
 - **Pull request:** titolo `M8 - T11 Dati di prova per la demo`. Nel testo scrivi quali utenti e ruoli, come si toglie tutto e come hai controllato che i dati veri non cambino.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T11** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

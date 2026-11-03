@@ -78,3 +78,4 @@ Pulito. Il report legge le viste. Anomalie da rispettare: aggancio dei contratti
 - **Messaggio di commit** (una riga): `Il report completo mostra il 2026, le tre edizioni e i rinnovi`
 - **Pull request:** titolo `M6 - T4 Report completo con il 2026`. Nel testo scrivi cosa hai potuto mostrare, i buchi segnalati e i confronti con le viste.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M6 - T4** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

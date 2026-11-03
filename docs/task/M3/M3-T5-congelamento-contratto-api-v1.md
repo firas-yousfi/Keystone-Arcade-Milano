@@ -81,3 +81,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il contratto dell'API è congelato alla versione 1.0.0 dopo il SAL 1`
 - **Pull request:** titolo `M3 - T5 Congelamento contratto API v1`. Nel testo scrivi cosa è cambiato rispetto alla bozza e quali osservazioni del SAL 1 non hai accolto.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T5** …` e aggiungi in fondo alla riga `· fatto il 6/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

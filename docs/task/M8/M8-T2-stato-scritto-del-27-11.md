@@ -80,3 +80,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il cliente riceve lo stato scritto di venerdì 27 novembre`
 - **Pull request:** titolo `M8 - T2 Stato scritto del 27/11`. Nel testo scrivi cosa hai messo fra i blocchi e le richieste al cliente.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T2** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

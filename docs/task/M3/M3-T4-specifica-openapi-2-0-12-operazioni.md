@@ -87,3 +87,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Le dodici operazioni dell'API sono descritte in una specifica OpenAPI 2.0 che il connector può importare`
 - **Pull request:** titolo `M3 - T4 Specifica OpenAPI 2.0 (12 operazioni)`. Nel testo scrivi come hai validato il file, quanto pesa e cosa hai dovuto adattare rispetto a `operazioni-api.md`.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T4** …` e aggiungi in fondo alla riga `· fatto il 5/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

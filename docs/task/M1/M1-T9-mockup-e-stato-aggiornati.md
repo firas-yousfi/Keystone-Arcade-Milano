@@ -84,3 +84,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il mockup riporta il SAL 1 del 6 novembre e le domande con gli stessi numeri dell'analisi`
 - **Pull request:** titolo `M1 - T9 Mockup e stato aggiornati`. Nel testo scrivi cosa hai cambiato nel mockup, nell'HTML e nel PowerPoint, e come lo hai controllato.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T9** …` e aggiungi in fondo alla riga `· fatto il 5/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

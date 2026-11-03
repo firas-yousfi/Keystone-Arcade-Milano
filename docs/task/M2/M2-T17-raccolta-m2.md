@@ -77,3 +77,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il cliente ha il documento di avanzamento di M2, modello dati e caricamento`
 - **Pull request:** titolo `M2 - T17 Raccolta M2`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T17** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

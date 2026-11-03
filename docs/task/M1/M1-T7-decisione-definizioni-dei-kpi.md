@@ -86,3 +86,4 @@ Grezzo. I valori sono calcoli nostri sui file originali, in sola lettura (vedi M
 - **Messaggio di commit** (una riga): `Per ogni KPI è scelta la definizione da proporre al cliente, con il motivo`
 - **Pull request:** titolo `M1 - T7 Decisione: definizioni dei KPI da proporre`. Nel testo scrivi la raccomandazione, le opzioni scartate e cosa cambia nelle schede dei KPI.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T7** …` e aggiungi in fondo alla riga `· fatto il 5/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

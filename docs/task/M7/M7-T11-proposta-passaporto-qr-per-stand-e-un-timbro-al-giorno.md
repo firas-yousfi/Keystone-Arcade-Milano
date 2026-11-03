@@ -83,3 +83,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Ogni stand ha un QR con un codice che cambia ogni giorno e il visitatore lo timbra con il codice del biglietto`
 - **Pull request:** titolo `M7 - T11 Proposta passaporto: QR per stand e un timbro al giorno`. Nel testo scrivi come hai generato il codice, come hai provato gli abusi e l'approvazione del cliente.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T11** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

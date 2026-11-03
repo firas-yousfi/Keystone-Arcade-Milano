@@ -82,3 +82,4 @@ Pulito. Legge le visite pulite. Anomalie da rispettare (analisi §9.3): riga da 
 - **Messaggio di commit** (una riga): `Le visite agli stand si registrano con l'ora del server e ogni espositore legge solo le sue`
 - **Pull request:** titolo `M7 - T7 API visite e dati del portale`. Nel testo scrivi i valori di `P1-A12`, come hai provato l'isolamento e i test.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T7** …` e aggiungi in fondo alla riga `· fatto il 24/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

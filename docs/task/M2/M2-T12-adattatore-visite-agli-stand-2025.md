@@ -97,3 +97,4 @@ Grezzo e pulito. Parti dal grezzo (copia fedele del file) e produci pulito e qua
 - **Messaggio di commit** (una riga): `Le visite agli stand 2025 entrano nel database; gli stand senza dati sono «nessun dato», mai zero`
 - **Pull request:** titolo `M2 - T12 Adattatore visite agli stand 2025`. Nel testo scrivi i conteggi, la soglia per i valori anomali che hai scelto e le fasce mancanti.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T12** …` e aggiungi in fondo alla riga `· fatto il 18/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

@@ -81,3 +81,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Il README spiega cosa fa il sistema, come si avvia, le scelte fatte e i limiti, con una nota onesta sulle licenze`
 - **Pull request:** titolo `M8 - T9 README finale`. Nel testo scrivi chi ha letto il README da zero, dove si è bloccato e cosa hai cambiato.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T9** …` e aggiungi in fondo alla riga `· fatto il 3/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

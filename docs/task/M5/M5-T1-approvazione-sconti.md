@@ -84,3 +84,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Gli sconti oltre il 5% passano da un solo approvatore con commento e l'esito torna al preventivo`
 - **Pull request:** titolo `M5 - T1 Approvazione sconti`. Nel testo scrivi i tre casi provati, le esecuzioni stimate al mese e cosa dipende ancora da C7.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T1** …` e aggiungi in fondo alla riga `· fatto il 13/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

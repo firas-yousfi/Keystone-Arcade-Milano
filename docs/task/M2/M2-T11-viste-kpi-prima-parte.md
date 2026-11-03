@@ -86,3 +86,4 @@ Pulito. Le viste leggono il pulito. Se un valore non torna con quelli attesi, co
 - **Messaggio di commit** (una riga): `Visitatori, presenze, saturazione e ricavo per m² escono da viste SQL con i valori che tornano`
 - **Pull request:** titolo `M2 - T11 Viste KPI, prima parte`. Nel testo scrivi le viste, i valori ottenuti e le differenze dai valori attesi.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T11** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).
