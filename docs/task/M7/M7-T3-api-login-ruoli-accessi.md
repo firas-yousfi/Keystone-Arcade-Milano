@@ -18,7 +18,7 @@ Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli 
 
 ## Contesto
 
-- La scelta di come ci si autentica è in M7 - T1. I ruoli sono in una tabella utenti in PostgreSQL (`accesso.utente`): amministratore e utente commerciale (usati dal connector con chiave più email), staff ed espositore (web).
+- La scelta di come ci si autentica è in M7 - T1: **A**, login con utenti e ruoli in tabella per staff ed espositori, chiave condivisa più email per il connector (`docs/decisioni/2026-11-03-autenticazione-staff-ed-espositori.md`; le conseguenze per l'API sono nella sezione 7). I ruoli sono in una tabella utenti in PostgreSQL (`accesso.utente`): amministratore e utente commerciale (usati dal connector con chiave più email), staff ed espositore (web).
 - Un espositore è legato al suo `id_espositore` e vede solo il suo stand (la regola è nel database, M2 - T14, e nell'API). Lo staff ha un ruolo operativo comune: affluenza e classifica (analisi §5.5).
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
 - Il contratto API è congelato alla versione 1.0.0 (M3 - T5): i percorsi di login delle pagine web non fanno parte delle dodici operazioni del connector, ma vanno documentati nel `LEGGIMI.md` dell'API.

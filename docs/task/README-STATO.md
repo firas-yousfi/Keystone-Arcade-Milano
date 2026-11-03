@@ -191,7 +191,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M7 — Web
 
-- [ ] **M7 - T1** Decisione: autenticazione di staff ed espositori · Firas (BID) · 1 h · entro 6/11
+- [x] **M7 - T1** Decisione: autenticazione di staff ed espositori · Firas (BID) · 1 h · entro 6/11 · fatto il 3/11
   - Cosa fare: Scegliere come si autenticano lo staff e gli espositori sul web: login e ruoli in tabella, oppure una chiave condivisa più l'email.
 - [ ] **M7 - T2** Decisione: variante della pagina di scansione · Vincenzo (BID) prepara, decide il team · 1 h · entro 9/11
   - Cosa fare: Preparare per il team la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand e si identifica con il codice del biglietto (passaporto), oppure il personale scansiona il biglietto.
