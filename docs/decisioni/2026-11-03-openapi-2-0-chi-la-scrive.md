@@ -4,13 +4,13 @@
 - **Data:** 3 novembre 2026
 - **Preparato da:** Andrea Comin (team BAD)
 - **Decisione finale:** Firas Yousfi
-- **Scelta:** In attesa della decisione di Firas Yousfi.
+- **Scelta:** A. La specifica OpenAPI 2.0 si scrive a mano (Firas Yousfi, 3 novembre 2026).
 
 ## Contesto
 
 Il progetto prevede un custom connector per Microsoft Power Platform, che permette alle app e ai flussi di chiamare l'API di Arcade Milano. Per crearlo serve una specifica OpenAPI nel formato accettato da Microsoft. Bisogna quindi decidere come ottenerla.
 
-Questo documento confronta le due strade possibili e contiene una raccomandazione. Non contiene una decisione: la scelta spetta a Firas.
+Questo documento confronta le due strade possibili e contiene una raccomandazione. La scelta di Firas è in fondo, nella sezione «Decisione».
 
 ## Vincoli di Microsoft
 
@@ -150,9 +150,13 @@ Questa è una raccomandazione, non una decisione definitiva.
 
 ## Decisione
 
-**Scelta:** In attesa della decisione di Firas Yousfi.
+**Scelta:** A. La specifica OpenAPI 2.0 si scrive a mano (Firas Yousfi, 3 novembre 2026).
 
-**Responsabile della realizzazione (M3-T4):** da definire da Firas Yousfi.
+**Responsabile della realizzazione (M3-T4):** Andrea Comin, come nel piano (Firas Yousfi, 3 novembre 2026).
+
+**Motivo.** Oltre a quelli della raccomandazione, uno di tempo: la conversione parte dal codice dell'API, che nasce in M3 - T8 (10/11), mentre la specifica serve prima, in M3 - T4 (5/11), per l'API finta di M3 - T6 e per il congelamento del contratto in M3 - T5 (6/11).
+
+**Allineamento con l'API.** Vale quanto scritto in «Rischio di disallineamento»: la specifica si aggiorna a ogni cambio del contratto e, dopo il congelamento del 6/11 (SAL 1), cambia solo con l'accordo di Firas e un nuovo numero di versione.
 
 ## Fonti consultate
 

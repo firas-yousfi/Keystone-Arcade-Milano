@@ -119,7 +119,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [x] **M3 - T1** Decisione: hosting dell'API in HTTPS · Firas (BID) · 2 h · entro 4/11 · fatto il 2/11
   - Cosa fare: Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso. Sceglie anche il linguaggio degli adattatori.
-- [ ] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide Firas · 1 h · entro 4/11
+- [x] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide Firas · 1 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc.
 - [x] **M3 - T3** Ambiente Developer · Andrea Comin (BAD) · 2 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e gli altri cinque come maker, e scrivere come si entra.
