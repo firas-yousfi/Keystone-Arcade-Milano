@@ -36,7 +36,7 @@ Vantaggi, svantaggi, prerequisiti e rischio di disallineamento sono descritti pe
 
 ## Verifiche eseguite
 
-- Letto `docs/lavoro-svolto/M1/operazioni-api.md`: distingue 17 chiamate complessive, 12 operazioni nel connector e 2 proposte al cliente non incluse. La parte "Cosa resta aperto" indica che la conferma di Firas sulle 12 operazioni è ancora da dare.
+- Letto `docs/lavoro-svolto/M1/operazioni-api.md`: distingue 17 chiamate complessive, 12 operazioni nel connector e 2 proposte al cliente non incluse. La parte "Cosa resta aperto" riportava la conferma delle 12 operazioni come aperta; questa informazione è superata dalla decisione di Firas del 2 novembre 2026.
 - Controllato con `findstr` il documento di analisi: conferma che il connector accetta solo OpenAPI 2.0, che il file deve essere sotto 1 MB, che springdoc genera 3.1 di default (configurabile a 3.0) e che serve convertire o scrivere a mano la specifica. Conferma anche che la vecchia stima di mezza giornata per l'importazione non è più valida.
 - Controllata la cartella `docs/decisioni`: il documento di decisione non esisteva prima di questo lavoro.
 - Controllata la cartella `docs/lavoro-svolto/M3`: conteneva solo `.gitkeep` e `decisione-hosting-dell-api-in-https.md`. Questo documento non esisteva.
@@ -52,7 +52,7 @@ Vantaggi, svantaggi, prerequisiti e rischio di disallineamento sono descritti pe
 
 - La scelta tra alternativa A e alternativa B spetta a Firas Yousfi.
 - Il responsabile della realizzazione (M3-T4) è da definire da Firas Yousfi.
-- Il perimetro delle 12 operazioni è quello attualmente documentato. La conferma formale di Firas risulta ancora aperta, quindi va confermato formalmente.
+- Il perimetro delle 12 operazioni è già stato confermato da Firas Yousfi il 2 novembre 2026, come riportato in `docs/decisioni/2026-11-02-connector-a-12-operazioni.md`. Non resta quindi da confermare il perimetro.
 
 ## Cosa non è stato fatto
 
