@@ -4,7 +4,7 @@
 - **Data:** 3 novembre 2026
 - **Autore:** Andrea Comin (team BAD)
 - **Documento di decisione:** `docs/decisioni/2026-11-03-openapi-2-0-chi-la-scrive.md`
-- **Decisione finale:** spetta a Firas Yousfi, ancora in attesa.
+- **Decisione finale:** Firas Yousfi, 3 novembre 2026: alternativa A, specifica scritta a mano.
 
 ## Cosa è stato analizzato
 
@@ -40,7 +40,7 @@ Vantaggi, svantaggi, prerequisiti e rischio di disallineamento sono descritti pe
 - Controllato con `findstr` il documento di analisi: conferma che il connector accetta solo OpenAPI 2.0, che il file deve essere sotto 1 MB, che springdoc genera 3.1 di default (configurabile a 3.0) e che serve convertire o scrivere a mano la specifica. Conferma anche che la vecchia stima di mezza giornata per l'importazione non è più valida.
 - Controllata la cartella `docs/decisioni`: il documento di decisione non esisteva prima di questo lavoro.
 - Controllata la cartella `docs/lavoro-svolto/M3`: conteneva solo `.gitkeep` e `decisione-hosting-dell-api-in-https.md`. Questo documento non esisteva.
-- Controllato con `findstr` che il documento di decisione contenga il campo "Scelta:" (righe 7 e 153), con il testo "In attesa della decisione di Firas Yousfi".
+- Controllato con `findstr` che il documento di decisione contenga il campo "Scelta:" (righe 7 e 153). Il 3 novembre il campo diceva "In attesa della decisione di Firas Yousfi"; ora dice la scelta A, compilata da Firas.
 
 ## Risultati
 
@@ -48,10 +48,10 @@ Vantaggi, svantaggi, prerequisiti e rischio di disallineamento sono descritti pe
 - La conversione è più costosa in tempo e dipende da uno strumento poco mantenuto.
 - Il documento di decisione contiene quindi una **raccomandazione** di Andrea Comin per l'alternativa A. Non è una decisione.
 
-## Cosa rimane da decidere
+## Cosa resta aperto
 
-- La scelta tra alternativa A e alternativa B spetta a Firas Yousfi.
-- Il responsabile della realizzazione (M3-T4) è da definire da Firas Yousfi.
+- Niente da decidere: la scelta è l'alternativa A (Firas Yousfi, 3 novembre 2026) e il responsabile della realizzazione è Andrea Comin, come nel piano.
+- Resta da fare M3-T4: scrivere la specifica OpenAPI 2.0 delle 12 operazioni, sotto 1 MB, e validarla.
 - Il perimetro delle 12 operazioni è già stato confermato da Firas Yousfi il 2 novembre 2026, come riportato in `docs/decisioni/2026-11-02-connector-a-12-operazioni.md`. Non resta quindi da confermare il perimetro.
 
 ## Cosa non è stato fatto
