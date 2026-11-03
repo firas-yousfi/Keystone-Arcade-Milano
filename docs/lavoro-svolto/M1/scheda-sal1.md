@@ -100,7 +100,7 @@ Sei cose in cui il nostro lavoro è diverso da quello che dicono i documenti del
 
 ## Cosa resta aperto
 
-- **La prova a voce con il cronometro** (richiesta da «Fatto quando»): si fa quando il testo della scaletta è nel mockup. Finché non si fa, la casella di M1 - T8 resta da spuntare.
+- **La prova a voce con il cronometro** (richiesta da «Fatto quando») si fa in M1 - T9, quando il testo della scaletta è nel mockup: è scritta in quella task. La casella di M1 - T8 è spuntata senza questa prova per scelta di Firas (3/11), perché la scheda non dipende dal testo.
 - **M1 - T7** (Albert prepara, decide Firas) non è fatta, e M1 - T8 dipende da lei. La scelta fra le cinque letture di «visitatori» non cambia le domande, ma cambia le schede dei KPI e il mockup.
 - **Chi parla** per ogni parte: lo sceglie Firas con M1 - T9.
 - **D6** chiede al docente quello che decide M3 - T2 (OpenAPI 2.0 scritta a mano o convertita). Se la scelta di M3 - T2 arriva prima di venerdì, D6 si pone come conferma.

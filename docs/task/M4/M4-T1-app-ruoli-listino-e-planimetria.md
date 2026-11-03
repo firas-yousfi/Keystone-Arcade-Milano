@@ -18,6 +18,9 @@ Creare l'app canvas del back-office nell'ambiente Developer, con la struttura de
 
 ## Contesto
 
+- **Prima di cominciare, due cose che non riguardano l'app** (decisione del 3/11, `docs/decisioni/2026-11-03-pendenze-affidate-ad-andrea-asselle.md`). Ore e data di questa task non cambiano.
+  - **Abbonamento Azure.** L'API gira su Azure e l'abbonamento lo apre il team BAD (`docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md`). Verifica come si fa: Azure for Students (per la pagina Microsoft, solo studenti universitari a tempo pieno, un account a persona) oppure un account gratuito con carta. Di' a Firas e a Vincenzo chi lo apre e come, **entro il 5/11**: senza abbonamento Vincenzo non può pubblicare l'API finta, che scade il 6/11. Se nessuno può aprirlo, il piano B a costo zero è Render più Neon (stessa decisione).
+  - **Conferme di accesso.** Sei amministratore dell'ambiente ARCADE-dev insieme a Firas. Controlla che ognuno dei sette lo veda da make.powerapps.com e scrivi la data di ognuno nella colonna «Conferma di accesso» di `docs/lavoro-svolto/M3/ambiente-developer.md`, **entro il 13/11**, con una pull request a parte.
 - Il back-office commerciale è dell'ufficio commerciale e lo costruisce il BAD 1 in Power Apps (analisi §2, §5.5). Tutto quello che toccano persone esterne è web: qui lavora solo l'ufficio.
 - Il ruolo dell'utente lo dà l'API (`GET /api/io`): la Power App mostra i pulsanti in base al ruolo e l'API rifiuta comunque le azioni non ammesse (decisioni §3). Ruoli del back-office: amministratore e utente commerciale (matrice di M1 - T3).
 - I dati sono piccoli (135 espositori, 130 stand, 20 voci di listino, circa 200 contratti): all'avvio l'app carica le liste intere in una collection, senza filtri lato server né paginazione (decisioni §5).
@@ -55,6 +58,7 @@ Creare l'app canvas del back-office nell'ambiente Developer, con la struttura de
 - Il listino mostra le 20 voci d'esempio e la planimetria 130 stand per padiglione con lo stato.
 - I nomi delle collection e dei campi coincidono con quelli della specifica: il passaggio al connector non richiede di cambiare le schermate.
 - Il documento ha la tabella pulsante → ruoli e le immagini.
+- Hai detto a Firas e a Vincenzo chi apre l'abbonamento Azure e come, entro il 5/11. Le conferme di accesso dei sette si scrivono entro il 13/11, in una pull request a parte.
 - Il file `docs/lavoro-svolto/M4/app-backoffice.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Prova a mano:** apri l'app in modalità di prova, scegli il ruolo «utente commerciale» e poi «amministratore» e controlla i pulsanti della home; apri listino e planimetria e conta le righe (20 e 130).
