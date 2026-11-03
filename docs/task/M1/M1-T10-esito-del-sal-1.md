@@ -90,7 +90,7 @@ grep -c -E '^\| (C|D)[0-9]+ ' docs/decisioni/*esito-sal1.md   # deve dire 23
 
 - Non interpretare risposte vaghe: riportale e segnale da chiarire.
 - Non cambiare priorità, date o ore delle task.
-- Non cambiare le definizioni dei KPI: decide Firas.
+- Non cambiare le definizioni dei KPI: decide il team.
 
 ## Dati
 

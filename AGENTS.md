@@ -61,7 +61,7 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
   privato. Non finiscono in screenshot, presentazioni o documenti per il cliente. Ai
   minorenni non si associano dati personali. All'assistente AI dai le intestazioni e poche
   righe, non interi file di contatti o di anagrafica.
-- Il file `contatti_stand_2025.csv` è storico: non si carica finché Firas non decide.
+- Il file `contatti_stand_2025.csv` è storico: non si carica finché il team non decide.
 
 ## Autore e commit
 
@@ -97,7 +97,7 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
    il comando di prova dà l'esito atteso e hai spuntato la casella. Premi «Merge pull request»;
    poi cancella il ramo, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`).
    Se non sei sicuro che la task sia finita, non unire: chiedi a Firas. Le decisioni segnate
-   «decide Firas» restano sue. La task successiva è la prima non spuntata che non ha
+   «decide il team» restano del team. La task successiva è la prima non spuntata che non ha
    già un ramo su `origin`.
 7. Non cambiare chi fa cosa, le ore o le date di una task: se non tornano, dillo a Firas.
 
@@ -105,7 +105,7 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
 
 Fermati e chiedi a Firas, senza provare «per vedere», quando:
 
-- la task è segnata «decide Firas»: porti le opzioni con pro e contro, la scelta è sua;
+- la task è segnata «decide il team»: porti le opzioni con pro e contro, la scelta è del team;
 - una decisione cambia lo schema dei dati o il contratto dell'API dopo il loro
   congelamento (6/11), o cambia una definizione di KPI;
 - stai per toccare `dati/originali/`, i file del cliente o i dati personali dei minori;

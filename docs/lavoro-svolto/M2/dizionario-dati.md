@@ -99,7 +99,7 @@ distinte da `file_origine`.
 ### grezzo.contatti_stand_2025
 
 La tabella esiste perché ogni colonna dei file del cliente abbia un posto, ma **resta vuota**: il file è storico e non
-si carica finché Firas non decide in M2 - T15 (Q-CON-01). Contiene dati personali (email) e dati di minori (14-17):
+si carica finché il team non decide in M2 - T15 (Q-CON-01). Contiene dati personali (email) e dati di minori (14-17):
 se si carica, valgono le regole di M2 - T14.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |

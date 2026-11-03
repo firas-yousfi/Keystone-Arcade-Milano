@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Alessio Bonina prepara; decide Firas Yousfi |
+| **Chi** | Alessio Bonina prepara; decide il team |
 | **Squadra** | BID |
 | **Ore** | 2 |
 | **Entro** | lunedì 9/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente. Alessio porta le opzioni, Firas decide.
+Preparare per il team la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente. Alessio porta le opzioni, il team decide.
 
 ## Contesto
 
@@ -39,7 +39,7 @@ Preparare per Firas la scelta su come si calcolano le persone presenti nei padig
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-presenze-permanenza-capienze.md`: opzioni (stima con permanenza, uscite se esistono, mista) con pro e contro; parametri (permanenza di default e intervallo; capienze per padiglione con la fonte); come si presenta il numero; conseguenze su vista (M2 - T13), API (M7 - T4), cruscotto (M7 - T6) e allerta (M5 - T4); riga «Scelta: …» per Firas.
+- `docs/decisioni/<data>-presenze-permanenza-capienze.md`: opzioni (stima con permanenza, uscite se esistono, mista) con pro e contro; parametri (permanenza di default e intervallo; capienze per padiglione con la fonte); come si presenta il numero; conseguenze su vista (M2 - T13), API (M7 - T4), cruscotto (M7 - T6) e allerta (M5 - T4); riga «Scelta: …» per il team.
 - `docs/lavoro-svolto/M2/decisione-presenze-permanenza-capienze.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -49,14 +49,14 @@ Preparare per Firas la scelta su come si calcolano le persone presenti nei padig
 3. Capienze: se il cliente le ha date, scrivi la fonte; se no, scrivi «capienze provvisorie» con il marcatore ASSUNZIONE e i valori d'esempio del mockup.
 4. Scrivi una tabella di sensibilità: picco per permanenza di 2, 3, 4 e 5 ore. Usa i valori dell'analisi e spiega la convenzione di calcolo che segui.
 5. Scrivi le opzioni con pro e contro e una raccomandazione.
-6. Porta il documento a Firas con la riga «Scelta: ______» vuota; Firas la compila con la data.
+6. Porta il documento al team con la riga «Scelta: ______» vuota; il team la compila con la data.
 7. Scrivi `docs/lavoro-svolto/M2/decisione-presenze-permanenza-capienze.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 8. Commit, push e pull request.
 
 ## Fatto quando
 
 - Il documento ha opzioni, tabella di sensibilità, parametri (permanenza e capienze con fonte o ASSUNZIONE) e conseguenze.
-- La riga «Scelta:» è compilata da Firas con la data.
+- La riga «Scelta:» è compilata dal team con la data.
 - Se C2 non ha risposta, il documento dice cosa si fa nel frattempo e chi la deve dare.
 - Il file `docs/lavoro-svolto/M2/decisione-presenze-permanenza-capienze.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -68,7 +68,7 @@ grep -n 'Scelta:' docs/decisioni/*presenze-permanenza-capienze.md   # la riga de
 
 ## Cosa NON fare
 
-- Non scegliere al posto di Firas.
+- Non scegliere al posto del team.
 - Non inventare capienze: se non sono del cliente, sono provvisorie e marcate.
 - Non scrivere codice.
 

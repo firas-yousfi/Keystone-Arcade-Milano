@@ -15,7 +15,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
   prima non spuntata che non ha già un ramo su `origin`. La pull request la apri e la unisci tu
   quando la task è finita, poi cancelli il ramo (regola 6 di `AGENTS.md`).
 - **(BID)** o **(BAD)** dice quale squadra lavora alla task. Le ore sono al massimo circa 8 a task.
-- **«Decide Firas»**: chi prepara porta le opzioni, la scelta è del team lead e lì ci si ferma.
+- **«Decide il team»**: chi prepara porta le opzioni, la scelta è del team e lì ci si ferma.
 - **Proposta al cliente**: si costruisce solo se il cliente approva. Non conta nel carico.
 - Il piano approvato il 29/10, con le ore e le scadenze originali, è in `docs/piano/`.
 
@@ -67,8 +67,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, input, output, errori e ruolo che può chiamarle, e dire quali vanno nel custom connector.
 - [x] **M1 - T6** Criteri di accettazione · Firas (BID) · 4 h · entro 5/11 · fatto il 2/11
   - Cosa fare: Scrivere cosa vuol dire «funziona» per prima, durante e dopo e per ogni operazione dell'API, in frasi che si possono provare.
-- [ ] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide Firas · 2 h · entro 5/11
-  - Cosa fare: Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI.
+- [ ] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide il team · 2 h · entro 5/11
+  - Cosa fare: Preparare per il team la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI.
 - [x] **M1 - T8** Scheda del SAL 1 · Babacar (BAD) · 3 h · entro 5/11 · fatto il 3/11
   - Cosa fare: Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le domande al cliente e al docente stampabili con spazio per le risposte, gli scarti che dichiariamo e cosa si congela.
 - [ ] **M1 - T9** Mockup e stato aggiornati · Firas (BID) · 1 h · entro 5/11
@@ -88,8 +88,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno sempre lo stesso risultato: dati grezzi, puliti, quarantena, commerciale, utenti e ruoli.
 - [ ] **M2 - T4** Congelamento schema v1 · Alessio (BID) · 1 h · entro 6/11
   - Cosa fare: Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fissarne la versione v1.
-- [ ] **M2 - T5** Decisione: presenze, permanenza, capienze · Alessio (BID) prepara, decide Firas · 2 h · entro 9/11
-  - Cosa fare: Preparare per Firas la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente.
+- [ ] **M2 - T5** Decisione: presenze, permanenza, capienze · Alessio (BID) prepara, decide il team · 2 h · entro 9/11
+  - Cosa fare: Preparare per il team la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente.
 - [ ] **M2 - T6** Adattatore biglietteria 2024-25 · Vincenzo (BID) · 7 h · entro 10/11
   - Cosa fare: Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità e produrre pulito e quarantena, con script che si possono rilanciare e danno sempre lo stesso risultato.
 - [ ] **M2 - T7** Adattatore tornelli 2024-25 · Vincenzo (BID) · 7 h · entro 11/11
@@ -108,8 +108,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le viste del picco e delle presenze stimate (con la permanenza regolabile) e del costo per contatto, con prove sui valori attesi.
 - [ ] **M2 - T14** Accesso per espositore e minori · Alessio (BID) · 4 h · entro 20/11
   - Cosa fare: Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non escano: regole nel database, provate con due espositori.
-- [ ] **M2 - T15** Decisione: contatti 2025, caricarli o no · Vincenzo (BID) prepara, decide Firas · 1 h · entro 10/11
-  - Cosa fare: Preparare per Firas la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma.
+- [ ] **M2 - T15** Decisione: contatti 2025, caricarli o no · Vincenzo (BID) prepara, decide il team · 1 h · entro 10/11
+  - Cosa fare: Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma.
 - [ ] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 6 h · entro 20/11
   - Cosa fare: Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, quante righe sono state lette, corrette, mandate in quarantena o escluse, prima e dopo la pulizia. Scrive anche la vista dei rinnovi (tornati, persi, nuovi).
 - [ ] **M2 - T17** Raccolta M2 · Firas (BID) · 1 h · entro 20/11
@@ -119,8 +119,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [x] **M3 - T1** Decisione: hosting dell'API in HTTPS · Firas (BID) · 2 h · entro 4/11 · fatto il 2/11
   - Cosa fare: Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso. Sceglie anche il linguaggio degli adattatori.
-- [x] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide Firas · 1 h · entro 4/11 · fatto il 3/11
-  - Cosa fare: Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc.
+- [x] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide il team · 1 h · entro 4/11 · fatto il 3/11
+  - Cosa fare: Preparare per il team la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc.
 - [x] **M3 - T3** Ambiente Developer · Andrea Comin (BAD) · 2 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e gli altri cinque come maker, e scrivere come si entra.
 - [ ] **M3 - T4** Specifica OpenAPI 2.0 (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 5/11
@@ -193,8 +193,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [ ] **M7 - T1** Decisione: autenticazione di staff ed espositori · Firas (BID) · 1 h · entro 6/11
   - Cosa fare: Scegliere come si autenticano lo staff e gli espositori sul web: login e ruoli in tabella, oppure una chiave condivisa più l'email.
-- [ ] **M7 - T2** Decisione: variante della pagina di scansione · Vincenzo (BID) prepara, decide Firas · 1 h · entro 9/11
-  - Cosa fare: Preparare per Firas la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand e si identifica con il codice del biglietto (passaporto), oppure il personale scansiona il biglietto.
+- [ ] **M7 - T2** Decisione: variante della pagina di scansione · Vincenzo (BID) prepara, decide il team · 1 h · entro 9/11
+  - Cosa fare: Preparare per il team la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand e si identifica con il codice del biglietto (passaporto), oppure il personale scansiona il biglietto.
 - [ ] **M7 - T3** API: login, ruoli, accessi · Firas (BID) · 4 h · entro 17/11
   - Cosa fare: Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli accessi, compresa la chiave del connector.
 - [ ] **M7 - T4** API fiera: ingressi e presenze · Vincenzo (BID) · 6 h · entro 23/11
@@ -249,8 +249,8 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M9 — Dopo la consegna
 
-- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide Firas · 2 h · entro 13/11
-  - Cosa fare: Preparare per Firas la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
+- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11
+  - Cosa fare: Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 11/12
   - Cosa fare: Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.
 - [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 14/12

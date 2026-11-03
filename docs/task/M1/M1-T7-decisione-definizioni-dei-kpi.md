@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Albert Spinu Buche prepara; decide Firas Yousfi |
+| **Chi** | Albert Spinu Buche prepara; decide il team |
 | **Squadra** | BAD |
 | **Ore** | 2 |
 | **Entro** | giovedì 5/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI. Albert porta le opzioni e la raccomandazione, Firas decide, la decisione si scrive.
+Preparare per il team la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI. Albert porta le opzioni e la raccomandazione, il team decide, la decisione si scrive.
 
 ## Contesto
 
@@ -41,7 +41,7 @@ Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare 
 
 ## Cosa produrre
 
-- `docs/decisioni/<data della decisione>-definizioni-dei-kpi.md`: contesto, opzioni con pro e contro, raccomandazione, «Scelta: …» (la scrive Firas), conseguenze.
+- `docs/decisioni/<data della decisione>-definizioni-dei-kpi.md`: contesto, opzioni con pro e contro, raccomandazione, «Scelta: …» (la scrive il team), conseguenze.
 - Aggiornamento di `docs/lavoro-svolto/M1/schede-kpi.md` dopo la scelta, nella stessa pull request.
 
 ## Passi
@@ -53,13 +53,13 @@ Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare 
 5. Scrivi la permanenza media proposta (4 ore, regolabile) e come si presenta il picco.
 6. Costo per contatto: scrivi le tre opzioni (18,43 € con la riga da 912; 18,90 € senza; 12,2 € o 12,5 € con solo area e maggiorazioni) con pro e contro, e il motivo per cui l'analisi propone la quarantena.
 7. Per C4 e C5 scrivi la motivazione in tre righe ciascuna.
-8. Porta il documento a Firas con la riga «Scelta: ______» vuota. Firas la compila e scrive la data.
+8. Porta il documento al team con la riga «Scelta: ______» vuota. Il team la compila e scrive la data.
 9. Dopo la scelta aggiorna le schede in `docs/lavoro-svolto/M1/schede-kpi.md` e avvisa Firas di aggiornare il mockup (M1 - T9). Commit, push e pull request.
 
 ## Fatto quando
 
 - Il documento ha la tabella A–E con i valori, la raccomandazione, le opzioni del costo per contatto e le motivazioni di C1, C4 e C5.
-- La riga «Scelta:» è compilata da Firas con la data.
+- La riga «Scelta:» è compilata dal team con la data.
 - Le schede dei KPI riportano la scelta (stessi valori in schede e decisione).
 - Il file `docs/lavoro-svolto/M1/schede-kpi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -71,7 +71,7 @@ grep -n 'Scelta:' docs/decisioni/*definizioni-dei-kpi.md   # la riga deve avere 
 
 ## Cosa NON fare
 
-- Non scegliere al posto di Firas.
+- Non scegliere al posto del team.
 - Non cambiare le formule oltre la scelta.
 - Non mostrare al cliente cinque numeri senza una raccomandazione.
 - Non scrivere SQL o DAX.

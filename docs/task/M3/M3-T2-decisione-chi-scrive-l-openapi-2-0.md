@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Andrea Comin prepara; decide Firas Yousfi |
+| **Chi** | Andrea Comin prepara; decide il team |
 | **Squadra** | BAD |
 | **Ore** | 1 |
 | **Entro** | mercoledì 4/11 |
@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc. Andrea Comin porta le opzioni, Firas decide.
+Preparare per il team la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc. Andrea Comin porta le opzioni, il team decide.
 
 ## Contesto
 
@@ -38,7 +38,7 @@ Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il c
 
 ## Cosa produrre
 
-- `docs/decisioni/<data>-openapi-2-0-chi-la-scrive.md`: opzioni con pro e contro (a mano, convertita con strumento), stima in ore, raccomandazione, riga «Scelta: …» per Firas.
+- `docs/decisioni/<data>-openapi-2-0-chi-la-scrive.md`: opzioni con pro e contro (a mano, convertita con strumento), stima in ore, raccomandazione, riga «Scelta: …» per il team.
 - `docs/lavoro-svolto/M3/decisione-chi-scrive-l-openapi-2-0.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
 ## Passi
@@ -49,12 +49,12 @@ Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il c
 4. Scrivi le opzioni: (A) a mano per le dodici operazioni; (B) convertita da springdoc con uno strumento. Per ognuna ore stimate, rischio di disallineamento, cosa serve.
 5. Scrivi la raccomandazione (la proposta di partenza è A).
 6. Scrivi `docs/lavoro-svolto/M3/decisione-chi-scrive-l-openapi-2-0.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
-7. Firas compila «Scelta: ______» con la data. Commit, push e pull request.
+7. Il team compila «Scelta: ______» con la data. Commit, push e pull request.
 
 ## Fatto quando
 
 - Due opzioni con ore stimate, rischio di disallineamento e fonti con data.
-- La raccomandazione e la riga «Scelta:» compilata da Firas.
+- La raccomandazione e la riga «Scelta:» compilata dal team.
 - È scritto chi fa la specifica (M3 - T4) e come si tiene allineata all'API.
 - Il file `docs/lavoro-svolto/M3/decisione-chi-scrive-l-openapi-2-0.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
@@ -68,7 +68,7 @@ grep -n 'Scelta:' docs/decisioni/*openapi-2-0-chi-la-scrive.md   # la riga deve 
 
 - Non installare strumenti di conversione sul computer.
 - Non scrivere la specifica in questa task: è M3 - T4.
-- Non scegliere al posto di Firas.
+- Non scegliere al posto del team.
 
 ## Dati
 
