@@ -59,7 +59,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Descrivere in un documento come si vende uno stand (preventivo, contratto, acconto, saldo, rinnovo) con le regole di prezzo del listino 2026 scritte in modo che si possano programmare.
 - [x] **M1 - T2** Schede dei sei KPI · Albert (BAD) · 6 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Scrivere una scheda per ognuno dei sei indicatori della direzione: definizione, formula, grana, assunzioni ed esempio sui dati 2025.
-- [ ] **M1 - T3** Matrice ruolo × dato · Babacar (BAD) · 4 h · entro 4/11
+- [x] **M1 - T3** Matrice ruolo × dato · Babacar (BAD) · 4 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato.
 - [x] **M1 - T4** Regole di qualità · Vincenzo (BID) · 4 h · entro 4/11 · fatto il 2/11
   - Cosa fare: Elencare in una tabella ogni anomalia osservata nei file del cliente, con la condizione per riconoscerla e cosa fa il sistema: correggere, applicare una regola o mandare la riga in quarantena.
