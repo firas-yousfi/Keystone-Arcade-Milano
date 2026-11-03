@@ -21,6 +21,7 @@ Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno se
 - Un solo database PostgreSQL. Power BI e le web app leggono le viste dello schema `kpi`, non le tabelle (analisi §5.2).
 - Strati: grezzo → regole di qualità → pulito oppure quarantena. Schemi proposti: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi` (le viste arrivano in M2 - T11 e T13).
 - Lo schema v0 è pronto il 5/11, si discute al SAL 1 del 6/11 e si congela in M2 - T4. Dove vive il database condiviso lo decide M3 - T1; per ora un PostgreSQL in Docker sul computer di ognuno.
+- **Password degli utenti web** (decisione del 3/11, `docs/decisioni/2026-11-03-autenticazione-staff-ed-espositori.md`). Staff ed espositori entrano dal web con login e password, quindi `accesso.utente` ha delle colonne in più, che il dizionario di oggi non ha. La prima è `password_hash`, di tipo testo: obbligatoria se `codice_ruolo` è `staff` o `espositore`, vuota per `amministratore` e `commerciale`, che usano il connector con chiave più email (è un `CHECK`). La seconda è `deve_cambiare_password`, booleano obbligatorio con predefinito vero. Mai password in chiaro. Vanno in `V006__accesso.sql`, prima del congelamento del 6/11. Ore e data di questa task non cambiano.
 - Docker è già sul computer di Firas; se manca sul tuo, chiedi a Firas (`AGENTS.md`: niente installazioni senza chiedere). Le password del database di sviluppo non vanno nel repository.
 
 ## Input
@@ -47,7 +48,7 @@ Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno se
 4. Scrivi le migrazioni, una per area, con chiavi primarie, chiavi esterne, `NOT NULL`, `CHECK` e `COMMENT ON` in italiano. Vincoli da non dimenticare: un solo contratto per stand ed edizione; sconto fra 0 e 20%; importi `numeric(12,2)`; istanti di ingressi e visite `timestamptz`; `origine` di ingressi e visite (`reale` o `simulatore`, predefinita `reale`). Nessun `CHECK` che obbliga la scadenza dell'acconto a venire prima di quella del saldo: nel 2025 c'è un caso contrario (`C2025-0120`, C8).
 5. Crea il ruolo di sola lettura per l'analisi (`SELECT` solo sullo schema `kpi`) e il ruolo dell'API: ognuno con la sua password presa dall'ambiente.
 6. Prova da zero: butta giù il database e ricrealo con le migrazioni. Poi ripeti e confronta lo schema (`pg_dump --schema-only`) prima e dopo: deve essere identico.
-7. Prova i vincoli: due contratti per lo stesso stand e la stessa edizione devono fallire; uno sconto del 25% deve fallire.
+7. Prova i vincoli: due contratti per lo stesso stand e la stessa edizione devono fallire; uno sconto del 25% deve fallire; un utente `staff` o `espositore` senza `password_hash` deve fallire.
 8. Scrivi `docs/lavoro-svolto/M2/dizionario-dati.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 9. Aggiorna il dizionario dati e confrontalo con lo schema: stesse tabelle, stesse colonne. Commit, push e pull request.
 
@@ -56,6 +57,7 @@ Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno se
 - Da un database vuoto, un solo comando applica tutte le migrazioni senza errori.
 - Le tabelle sono quelle del dizionario dati e viceversa.
 - Due contratti per lo stesso stand e la stessa edizione falliscono; uno sconto del 25% fallisce.
+- `accesso.utente` ha `password_hash` e `deve_cambiare_password`: un utente `staff` o `espositore` senza `password_hash` fallisce, mentre uno `commerciale` senza `password_hash` è accettato.
 - Due ricreazioni da zero danno lo stesso schema.
 - Nel repository non ci sono password: `git ls-files | grep -i env` mostra solo `db/.env.example`.
 - Il file `docs/lavoro-svolto/M2/dizionario-dati.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
