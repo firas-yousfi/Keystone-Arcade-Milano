@@ -83,3 +83,4 @@ Grezzo. Leggi `contatti_stand_2025.csv` in sola lettura, solo per contare. Anoma
 - **Messaggio di commit** (una riga): `Per i contatti 2025 è scelto se caricarli o lasciarli come storico, con il motivo`
 - **Pull request:** titolo `M2 - T15 Decisione: contatti 2025, caricarli o no`. Nel testo scrivi le tre opzioni, la raccomandazione e cosa cambia nelle altre task.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T15** …` e aggiungi in fondo alla riga `· fatto il 10/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

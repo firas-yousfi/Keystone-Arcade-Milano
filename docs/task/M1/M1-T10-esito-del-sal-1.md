@@ -102,3 +102,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Le risposte del cliente e del docente al SAL 1 sono scritte, con le decisioni e le task che sbloccano`
 - **Pull request:** titolo `M1 - T10 Esito del SAL 1`. Nel testo scrivi le risposte che cambiano il piano e quelle ancora in attesa.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T10** …` e aggiungi in fondo alla riga `· fatto il 9/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

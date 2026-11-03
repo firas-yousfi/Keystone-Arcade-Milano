@@ -74,3 +74,4 @@ Pulito. Mostra visite pulite. Anomalie da rispettare (analisi §9.3): riga da 91
 - **Messaggio di commit** (una riga): `Ogni espositore vede le visite del suo stand per ora e il riepilogo, e niente degli altri`
 - **Pull request:** titolo `M7 - T10 Portale espositori`. Nel testo scrivi come hai provato l'isolamento e i valori di `P1-A12`.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T10** …` e aggiungi in fondo alla riga `· fatto il 25/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

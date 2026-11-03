@@ -75,3 +75,4 @@ Grezzo, pulito e quarantena. Lavora sulla quarantena. Anomalie in coda: quelle c
 - **Messaggio di commit** (una riga): `L'ufficio può leggere e aggiornare le righe in quarantena dall'API, con chi e quando`
 - **Pull request:** titolo `M7 - T8 API anomalie`. Nel testo scrivi come hai provato i ruoli e i test.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T8** …` e aggiungi in fondo alla riga `· fatto il 24/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

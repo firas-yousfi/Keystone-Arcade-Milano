@@ -70,3 +70,4 @@ Pulito. Lavori sulle viste, che leggono il pulito
 - **Messaggio di commit** (una riga): `I numeri di Power BI sono ricalcolati con una misura indipendente e coincidono con le viste SQL`
 - **Pull request:** titolo `M6 - T5 Controllo con misura DAX`. Nel testo scrivi da quali righe hai ricalcolato e il confronto per indicatore.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M6 - T5** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

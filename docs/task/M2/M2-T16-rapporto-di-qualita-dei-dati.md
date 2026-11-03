@@ -85,3 +85,4 @@ Grezzo, pulito e quarantena. Il rapporto confronta i tre livelli. Gestisci tutte
 - **Messaggio di commit** (una riga): `Il cliente può vedere quante anomalie sono state trovate e gestite, per ogni fonte e regola, prima e dopo`
 - **Pull request:** titolo `M2 - T16 Rapporto di qualità dei dati`. Nel testo scrivi i totali per fonte, le righe ancora da gestire e come hai provato che nessuna riga si perde.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T16** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

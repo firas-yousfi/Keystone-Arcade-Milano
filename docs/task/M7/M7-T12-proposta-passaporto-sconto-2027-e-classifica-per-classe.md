@@ -91,3 +91,4 @@ Pulito. Calcola sulle visite pulite. Anomalie da rispettare (analisi §9.3): rig
 - **Messaggio di commit** (una riga): `Il passaporto mostra lo sconto 2027 raggiunto e la classifica per classe, e gli espositori vedono solo la loro posizione`
 - **Pull request:** titolo `M7 - T12 Proposta passaporto: sconto 2027 a scalini e classifica per classe`. Nel testo scrivi le regole approvate con la fonte, i primi tre per classe e come hai provato l'isolamento.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T12** …` e aggiungi in fondo alla riga `· fatto il 26/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

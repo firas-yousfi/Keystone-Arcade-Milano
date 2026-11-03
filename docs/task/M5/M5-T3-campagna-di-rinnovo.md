@@ -79,3 +79,4 @@ Pulito. Il flusso legge l'anagrafica pulita. I referenti sono dati personali: us
 - **Messaggio di commit** (una riga): `Gli espositori rinnovabili ricevono un invito a rinnovare, dopo una conferma`
 - **Pull request:** titolo `M5 - T3 Campagna di rinnovo`. Nel testo scrivi come hai provato il flusso senza scrivere agli indirizzi veri e cosa dipende da C6.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M5 - T3** …` e aggiungi in fondo alla riga `· fatto il 27/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

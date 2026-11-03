@@ -93,3 +93,4 @@ Grezzo. Non carichi niente: leggi solo le intestazioni dei file per sapere quali
 - **Messaggio di commit** (una riga): `Per ogni ruolo è scritto cosa può vedere e fare, con le regole su concorrenti e minori`
 - **Pull request:** titolo `M1 - T3 Matrice ruolo × dato`. Nel testo scrivi le celle in cui hai dovuto scegliere tu e le domande ancora aperte (C7, D7).
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T3** …` e aggiungi in fondo alla riga `· fatto il 4/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

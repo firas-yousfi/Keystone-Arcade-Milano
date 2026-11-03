@@ -72,3 +72,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `La fase «prima» è provata da capo a fondo con più persone, dal preventivo al rinnovo`
 - **Pull request:** titolo `M8 - T6 Prova «prima»`. Nel testo scrivi i passi provati, i problemi trovati e chi li risolve.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T6** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

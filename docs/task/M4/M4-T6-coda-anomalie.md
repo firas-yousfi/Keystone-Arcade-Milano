@@ -75,3 +75,4 @@ Grezzo, pulito e quarantena. L'app non tocca il grezzo: lavora sulla quarantena.
 - **Messaggio di commit** (una riga): `L'ufficio vede le righe in quarantena e le corregge o le esclude senza toccare i file del cliente`
 - **Pull request:** titolo `M4 - T6 Coda anomalie`. Nel testo scrivi come hai provato le azioni e il conteggio per stato.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M4 - T6** …` e aggiungi in fondo alla riga `· fatto il 25/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

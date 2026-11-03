@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 1 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 3 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -12,7 +12,8 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 ## Come si legge
 
 - **Una task è un ramo e una pull request** (`m1-t3-entita-e-relazioni`). La successiva è la
-  prima non spuntata che non ha già un ramo su `origin`.
+  prima non spuntata che non ha già un ramo su `origin`. La pull request la apri e la unisci tu
+  quando la task è finita, poi cancelli il ramo (regola 6 di `AGENTS.md`).
 - **(BID)** o **(BAD)** dice quale squadra lavora alla task. Le ore sono al massimo circa 8 a task.
 - **«Decide Firas»**: chi prepara porta le opzioni, la scelta è del team lead e lì ci si ferma.
 - **Proposta al cliente**: si costruisce solo se il cliente approva. Non conta nel carico.
@@ -56,7 +57,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [x] **M1 - T1** Processo di vendita e regole del listino · Andrea Asselle (BAD) · 3 h · entro 3/11 · fatto il 1/11
   - Cosa fare: Descrivere in un documento come si vende uno stand (preventivo, contratto, acconto, saldo, rinnovo) con le regole di prezzo del listino 2026 scritte in modo che si possano programmare.
-- [x] **M1 - T2** Schede dei sei KPI · Albert (BAD) · 6 h · entro 4/11  · fatto il 3/11
+- [x] **M1 - T2** Schede dei sei KPI · Albert (BAD) · 6 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Scrivere una scheda per ognuno dei sei indicatori della direzione: definizione, formula, grana, assunzioni ed esempio sui dati 2025.
 - [ ] **M1 - T3** Matrice ruolo × dato · Babacar (BAD) · 4 h · entro 4/11
   - Cosa fare: Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato.
@@ -68,7 +69,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere cosa vuol dire «funziona» per prima, durante e dopo e per ogni operazione dell'API, in frasi che si possono provare.
 - [ ] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide Firas · 2 h · entro 5/11
   - Cosa fare: Preparare per Firas la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI.
-- [x] **M1 - T8** Scheda del SAL 1 · Babacar (BAD) · 3 h · entro 5/11 fatto il 3/11
+- [ ] **M1 - T8** Scheda del SAL 1 · Babacar (BAD) · 3 h · entro 5/11
   - Cosa fare: Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le domande al cliente e al docente stampabili con spazio per le risposte, gli scarti che dichiariamo e cosa si congela.
 - [ ] **M1 - T9** Mockup e stato aggiornati · Firas (BID) · 1 h · entro 5/11
   - Cosa fare: Aggiornare il mockup per il SAL 1 del 6/11: date, sezione sviluppo, numeri delle domande e valori decisi in M1 - T7.
@@ -120,7 +121,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scegliere dove ospitare l'API in HTTPS e dove vive il database di sviluppo condiviso. Sceglie anche il linguaggio degli adattatori.
 - [ ] **M3 - T2** Decisione: chi scrive l'OpenAPI 2.0 · Andrea Comin (BAD) prepara, decide Firas · 1 h · entro 4/11
   - Cosa fare: Preparare per Firas la scelta su come ottenere la specifica OpenAPI 2.0 per il connector: scritta a mano per le dodici operazioni oppure convertita da quella che genera springdoc.
-- [x] **M3 - T3** Ambiente Developer · Andrea Comin (BAD) · 2 h · entro 4/11 fatto il 3/11
+- [x] **M3 - T3** Ambiente Developer · Andrea Comin (BAD) · 2 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e gli altri cinque come maker, e scrivere come si entra.
 - [ ] **M3 - T4** Specifica OpenAPI 2.0 (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 5/11
   - Cosa fare: Scrivere la specifica OpenAPI 2.0 delle dodici operazioni che la Power Platform usa, sotto 1 MB e validata.

@@ -80,3 +80,4 @@ Pulito. Power BI legge le viste, che leggono il pulito. Se un valore non torna, 
 - **Messaggio di commit** (una riga): `Power BI si collega al database leggendo solo le viste dei KPI, con i valori che tornano`
 - **Pull request:** titolo `M6 - T1 Collegamento e primo modello`. Nel testo scrivi come ti sei collegato, cosa hai dovuto installare (se qualcosa) e i valori ottenuti.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M6 - T1** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

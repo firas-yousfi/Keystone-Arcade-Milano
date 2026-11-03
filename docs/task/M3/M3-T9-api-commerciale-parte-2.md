@@ -103,3 +103,4 @@ Pulito. Leggi e scrivi sul commerciale pulito. Anomalie da rispettare: acconti e
 - **Messaggio di commit** (una riga): `L'API crea un preventivo completo in una sola operazione, firma il contratto e registra acconto e saldo`
 - **Pull request:** titolo `M3 - T9 API commerciale, parte 2`. Nel testo scrivi i casi di errore provati, le scelte su sconto e pagamenti e cosa dipende ancora dal cliente (C7, C8).
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M3 - T9** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

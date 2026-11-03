@@ -77,3 +77,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Dall'app si compone un preventivo completo e lo si salva con una sola chiamata`
 - **Pull request:** titolo `M4 - T2 Preventivo`. Nel testo scrivi come hai provato il preventivo di controllo e gli errori.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M4 - T2** …` e aggiungi in fondo alla riga `· fatto il 12/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

@@ -80,3 +80,4 @@ Pulito. Confronti numeri che nascono dal pulito. Se un valore non torna, control
 - **Messaggio di commit** (una riga): `Gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale`
 - **Pull request:** titolo `M8 - T4 Riconciliazione dei numeri`. Nel testo scrivi la tabella del confronto, le differenze trovate e le loro cause.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T4** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

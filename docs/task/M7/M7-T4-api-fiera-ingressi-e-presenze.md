@@ -88,3 +88,4 @@ Grezzo e pulito. L'API salva la lettura grezza e produce il pulito con le regole
 - **Messaggio di commit** (una riga): `I varchi mandano le letture all'API e lo staff vede le presenze stimate per padiglione`
 - **Pull request:** titolo `M7 - T4 API fiera: ingressi e presenze`. Nel testo scrivi come hai gestito le letture rinviate, i valori del 20/12/2025 e la segnalazione sul calendario.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T4** …` e aggiungi in fondo alla riga `· fatto il 23/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

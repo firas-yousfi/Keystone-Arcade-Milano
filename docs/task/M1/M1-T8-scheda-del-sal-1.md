@@ -106,3 +106,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `La scheda del SAL 1 ha la scaletta, le domande per cliente e docente e gli scarti dichiarati`
 - **Pull request:** titolo `M1 - T8 Scheda del SAL 1`. Nel testo scrivi le domande che hai riordinato o accorpato e perché.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M1 - T8** …` e aggiungi in fondo alla riga `· fatto il 5/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

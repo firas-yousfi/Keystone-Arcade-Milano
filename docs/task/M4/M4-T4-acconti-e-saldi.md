@@ -77,3 +77,4 @@ Pulito. Lavori sui pagamenti caricati e su quelli nuovi. Anomalie da gestire (an
 - **Messaggio di commit** (una riga): `L'app registra acconti e saldi, mostra i ritardi e non perde i pagamenti senza data`
 - **Pull request:** titolo `M4 - T4 Acconti e saldi`. Nel testo scrivi come hai gestito le date mancanti e cosa dipende ancora da C8.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M4 - T4** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

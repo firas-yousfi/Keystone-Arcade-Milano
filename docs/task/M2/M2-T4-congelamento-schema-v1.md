@@ -76,3 +76,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Lo schema dei dati è congelato alla versione 1 dopo il SAL 1`
 - **Pull request:** titolo `M2 - T4 Congelamento schema v1`. Nel testo scrivi cosa è cambiato rispetto a v0 e quali osservazioni del SAL 1 non hai accolto.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T4** …` e aggiungi in fondo alla riga `· fatto il 6/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

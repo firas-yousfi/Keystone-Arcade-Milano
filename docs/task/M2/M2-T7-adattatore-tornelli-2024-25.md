@@ -101,3 +101,4 @@ Grezzo e pulito. Parti dal grezzo (copia fedele dei due file) e produci pulito e
 - **Messaggio di commit** (una riga): `I passaggi ai varchi 2024 e 2025 entrano nel database in un solo formato, con rifiuti e codici sconosciuti messi da parte`
 - **Pull request:** titolo `M2 - T7 Adattatore tornelli 2024-25`. Nel testo scrivi i conteggi per regola e come hai scelto la finestra delle doppie letture.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T7** …` e aggiungi in fondo alla riga `· fatto il 11/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

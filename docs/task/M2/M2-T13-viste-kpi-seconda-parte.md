@@ -85,3 +85,4 @@ Pulito. Le viste leggono il pulito. Anomalie da rispettare: riga da 912 in quara
 - **Messaggio di commit** (una riga): `Picco di presenza e costo per contatto escono da viste SQL, con la permanenza regolabile e gli stand senza dati segnalati`
 - **Pull request:** titolo `M2 - T13 Viste KPI, seconda parte`. Nel testo scrivi i valori ottenuti, la convenzione sulla finestra e le differenze dai valori attesi.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M2 - T13** …` e aggiungi in fondo alla riga `· fatto il 20/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

@@ -71,3 +71,4 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Messaggio di commit** (una riga): `Dopo il trasloco app, flussi, connector, report e pagine web funzionano con gli stessi numeri`
 - **Pull request:** titolo `M9 - T3 Prova dopo il trasloco`. Nel testo scrivi le funzioni provate e i problemi trovati con chi li risolve.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T3** …` e aggiungi in fondo alla riga `· fatto il 14/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

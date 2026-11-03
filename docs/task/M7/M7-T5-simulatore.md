@@ -81,3 +81,4 @@ Pulito. Rilegge gli ingressi già puliti (o il grezzo con le stesse regole). Ano
 - **Messaggio di commit** (una riga): `Il simulatore rilegge le giornate del 2025 e le manda all'API come in diretta, a 1×, 2× e 5×`
 - **Pull request:** titolo `M7 - T5 Simulatore`. Nel testo scrivi come hai provato il rilancio e il confronto con la vista.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M7 - T5** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).
