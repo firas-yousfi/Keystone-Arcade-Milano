@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Albert Spinu Buche prepara; decide il team |
+| **Chi** | Albert Buche Spinu prepara; decide il team |
 | **Squadra** | BAD |
 | **Ore** | 2 |
 | **Entro** | giovedì 5/11 |

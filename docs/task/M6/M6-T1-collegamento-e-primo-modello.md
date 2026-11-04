@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Chi** | Albert Spinu Buche |
+| **Chi** | Albert Buche Spinu |
 | **Squadra** | BAD |
 | **Ore** | 3 |
 | **Entro** | giovedì 12/11 |

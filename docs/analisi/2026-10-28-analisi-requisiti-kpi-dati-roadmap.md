@@ -77,7 +77,7 @@ solo nel mockup.
 | BID | Vincenzo Angellotti | |
 | BID | Alessio Bonina | |
 | BAD | **Andrea Asselle** | Vice team lead, Power Apps |
-| BAD | Albert Spinu Buche | |
+| BAD | Albert Buche Spinu | |
 | BAD | Andrea Comin | |
 | BAD | Babacar Sy | |
 
@@ -98,7 +98,7 @@ Asselle. Il mockup mostra lo stesso abbinamento.
 | BID 3 · API e web | API Spring Boot e specifica OpenAPI; cruscotto staff; portale espositori; pagina di scansione | Firas Yousfi (proposta, team lead) |
 | BAD 1 · Power Apps | Listino, planimetria, preventivo, contratto, acconti, prelazione, rinnovo, coda anomalie | **Andrea Asselle** (confermato, vice team lead) |
 | BAD 2 · Integrazione | Ambiente Developer; soluzione in Git; custom connector e conversione OpenAPI; invio dati commerciali | Andrea Comin (proposta) |
-| BAD 3 · Power BI | Report per la direzione; schede dei KPI; controllo dei numeri | Albert Spinu Buche (proposta) |
+| BAD 3 · Power BI | Report per la direzione; schede dei KPI; controllo dei numeri | Albert Buche Spinu (proposta) |
 | BAD 4 · Power Automate | Approvazione sconti (semplificata), scadenze e solleciti, campagna di rinnovo, allerta soglia | Babacar Sy (proposta) |
 
 **Attenzione al carico del BID 3**: API, cruscotto, portale e pagina di scansione ricadono

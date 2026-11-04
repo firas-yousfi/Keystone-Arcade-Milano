@@ -1,6 +1,6 @@
 # Definizioni dei KPI da proporre al cliente
 
-Data della decisione: 4/11/2026 · Preparata da: Albert Spinu Buche (M1 - T7) · Decide: il team
+Data della decisione: 4/11/2026 · Preparata da: Albert Buche Spinu (M1 - T7) · Decide: il team
 
 ## Contesto
 
