@@ -67,7 +67,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, input, output, errori e ruolo che può chiamarle, e dire quali vanno nel custom connector.
 - [x] **M1 - T6** Criteri di accettazione · Firas (BID) · 4 h · entro 5/11 · fatto il 2/11
   - Cosa fare: Scrivere cosa vuol dire «funziona» per prima, durante e dopo e per ogni operazione dell'API, in frasi che si possono provare.
-- [ ] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide il team · 2 h · entro 5/11
+- [x] **M1 - T7** Decisione: definizioni dei KPI da proporre · Albert (BAD) prepara, decide il team · 2 h · entro 5/11 · fatto il 4/11
   - Cosa fare: Preparare per il team la scelta fra le cinque letture di «visitatori» e fissare permanenza media e formule dei sei KPI.
 - [x] **M1 - T8** Scheda del SAL 1 · Babacar (BAD) · 3 h · entro 5/11 · fatto il 3/11
   - Cosa fare: Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le domande al cliente e al docente stampabili con spazio per le risposte, gli scarti che dichiariamo e cosa si congela.
