@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 3 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 4 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il

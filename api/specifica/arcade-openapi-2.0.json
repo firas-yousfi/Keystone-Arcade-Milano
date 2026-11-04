@@ -1,4 +1,4 @@
-﻿{
+{
   "swagger": "2.0",
   "info": {
     "title": "ARCADE Milano API",
@@ -214,6 +214,7 @@
             "in": "query",
             "required": false,
             "type": "string",
+            "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato"],
             "description": "Filtra per stato del contratto."
           },
           {
@@ -666,7 +667,7 @@
       "required": ["codice_voce", "quantita"],
       "properties": {
         "codice_voce": {"type": "string"},
-        "quantita": {"type": "number", "format": "double"}
+        "quantita": {"type": "integer", "minimum": 1}
       }
     },
     "NuovoPreventivo": {
@@ -696,7 +697,7 @@
         "riga": {"type": "integer"},
         "codice_voce": {"type": "string"},
         "descrizione": {"type": "string"},
-        "quantita": {"type": "number", "format": "double"},
+        "quantita": {"type": "integer"},
         "prezzo_unitario_eur": {"type": "number", "format": "double"},
         "importo_eur": {"type": "number", "format": "double"}
       }
@@ -718,7 +719,7 @@
       "properties": {
         "id_contratto": {"type": "string"},
         "edizione": {"type": "integer"},
-        "stato": {"type": "string"},
+        "stato": {"type": "string", "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato"], "description": "«acconto pagato» e «saldato» si ricavano dai pagamenti; «bozza» esiste solo nell'app."},
         "codice_stand": {"type": "string"},
         "id_espositore": {"type": "string"},
         "espositore": {
@@ -733,7 +734,7 @@
         "imponibile_listino_eur": {"type": "number", "format": "double"},
         "imponibile_eur": {"type": "number", "format": "double"},
         "data_firma": {"type": "string", "format": "date"},
-        "chiusore": {"type": "integer"},
+        "chiusore": {"type": "string", "description": "Email dell'utente che ha chiuso la vendita; vuoto nei contratti storici."},
         "rinnovo": {"type": "boolean"},
         "righe": {
           "type": "array",
@@ -797,7 +798,7 @@
         "motivo": {"type": "string"},
         "proposta": {"type": "string"},
         "stato": {"type": "string", "enum": ["da_gestire", "corretta", "esclusa"]},
-        "gestita_da": {"type": "integer"},
+        "gestita_da": {"type": "string", "description": "Email dell'utente che ha gestito la riga; vuoto se è da gestire."},
         "gestita_il": {"type": "string", "format": "date-time"}
       }
     },

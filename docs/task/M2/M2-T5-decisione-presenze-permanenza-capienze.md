@@ -19,7 +19,7 @@ Preparare per il team la scelta su come si calcolano le persone presenti nei pad
 ## Contesto
 
 - I varchi registrano solo ingressi (analisi §9.3): le persone dentro sono una stima con una permanenza media, oppure servono le uscite. La proposta è 4 ore, regolabile da 2 a 5 (ASSUNZIONE). Ogni presenza è attribuita al padiglione del varco d'ingresso (ASSUNZIONE).
-- Picco del 2025 secondo l'analisi §7: 15.517 persone a 2 ore, 19.145 a 3, 20.038 a 4, 20.441 a 5, sempre sabato 20/12 (un ricalcolo del 30/10 con finestra mezza aperta dà 15.516, 19.088, 19.954, 20.364: stessa giornata e stessa mezz'ora, differenze sotto l'1%).
+- Picco del 2025 secondo l'analisi §7: 15.517 persone a 2 ore, 19.145 a 3, 20.038 a 4, 20.441 a 5, sempre sabato 20/12 (un ricalcolo del 4/11, istante per istante, dà 15.532–15.534, 19.146, 20.039 e 20.442: stessa giornata e stessa mezz'ora, differenze sotto lo 0,2%; i 19.954 del ricalcolo del 30/10 non si riproducono).
 - Le capienze del mockup (P1 15.000, P2 4.500, P3 2.300) sono esempi nostri, non del cliente. Servono per l'allerta di soglia (M5 - T4) e per il cruscotto (M7 - T6).
 - Se il cliente ha le uscite, la presenza è ingressi meno uscite e la permanenza non serve.
 
