@@ -23,7 +23,8 @@ Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sez
 - Le domande al cliente dal n. 10 non corrispondono ai codici C dell'analisi (il 10 è C13, l'11 è C10, il 12 è C11, il 13 è C12). La domanda sui dati (n. 13) non chiede i tipi di biglietto né i codici SCUOLA e STUDENTI, che C12 chiede.
 - Il costo per contatto mostra 18,43 €. Dopo la scelta di M1 - T7 potrebbe diventare 18,90 €.
 - **Passaporto e domande (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Le proposte P1, P2 e P6 (QR e punti, premi e sorteggio, app visitatore) diventano il passaporto ARCADE: stesse schermate del visitatore, senza registrazione, con il codice del biglietto. L'«app visitatore» resta solo nel mockup. Cambiano anche il testo delle domande C8, C9, C13, D7 e D8 (vedi M1 - T8): il numero e l'ordine nel mockup restano quelli di ora.
-- Le foto del team e il logo non sono nel repository: nella pagina HTML compaiono le iniziali e il logo manca, nel PowerPoint c'è la scritta KEYSTONE. Non aggiungerli.
+- Le foto del team e il logo non sono nel repository: nella pagina HTML compaiono le iniziali e il logo manca, nel PowerPoint c'è la scritta KEYSTONE. Non aggiungerli ai file del repository. Per mandare un solo file con foto e logo dentro (decisione del 4/11, `docs/decisioni/2026-11-04-mockup-per-il-sal-1.md`) c'è la copia `_fuori-repository/mockup-con-foto/keystone-arcade-milano.html`, che si rifà con `node _fuori-repository/strumenti-mockup/incorpora-foto.mjs`; il PowerPoint con foto è `_fuori-repository/keystone-arcade-milano-con-foto.pptx`.
+- **Durata e domande (4/11).** La presentazione dura da 15 a 20 minuti. Le domande al cliente sono già nel documento «Domande al cliente in vista del SAL 1» del 4/11 (24 domande, risposte in attesa): nel mockup si mostrano con il codice C e il numero nel documento, e non si leggono una per una.
 - La prova a voce con il cronometro della scaletta del SAL (`docs/lavoro-svolto/M1/scheda-sal1.md`, M1 - T8) si fa qui, perché il testo da dire è nel mockup. M1 - T8 è spuntata senza questa prova (decisione del 3/11, `docs/decisioni/2026-11-03-pendenze-affidate-ad-andrea-asselle.md`). Ore e data di questa task non cambiano.
 
 ## Input
@@ -31,7 +32,7 @@ Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sez
 | Cosa | Dove |
 |---|---|
 | Mockup, pagina HTML | `mockup/keystone-arcade-milano.html`: titolo e testi, sezione «Dove siamo», funzione `domande()` con gli array `cli` e `doc` in fondo al file, sezione «I numeri e i dati» |
-| Mockup, PowerPoint | `mockup/keystone-arcade-milano.pptx`: slide 1 (titolo), 3 «Dove siamo», 14 «I numeri e i dati» (costo per contatto), 22 e 23 «Cosa ci serve sapere» (domande al cliente), 25 (data della bozza). Il piè di pagina sta nello schema delle diapositive. I numeri delle slide sono quelli di oggi: se qualcuno le sposta, cerca il titolo |
+| Mockup, PowerPoint | `mockup/keystone-arcade-milano.pptx`: slide 1 (titolo), 3 «Dove siamo», 14 «I numeri e i dati» (costo per contatto), 22 e 23 «Cosa ci serve sapere» (domande al cliente), 25 (chiusura). Il piè di pagina sta nello schema delle diapositive. I numeri delle slide sono quelli di oggi: se qualcuno le sposta, cerca il titolo |
 | Scelta sui KPI | `docs/decisioni/*definizioni-dei-kpi.md` (M1 - T7) |
 | Testo delle domande | `docs/lavoro-svolto/M1/scheda-sal1.md` (M1 - T8) e analisi §11 |
 
@@ -43,13 +44,13 @@ Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sez
 ## Passi
 
 1. Crea il ramo `m1-t9-mockup-e-stato-aggiornati` da `origin/main` e spingilo.
-2. Pagina HTML, le date: `grep -n "ottobre" mockup/keystone-arcade-milano.html`. Cambia «30 ottobre» in «6 novembre» nel titolo e nei testi, e «Bozza al 28 ottobre 2026» con la data di oggi.
+2. Pagina HTML, le date: `grep -n "ottobre" mockup/keystone-arcade-milano.html`. Cambia «30 ottobre» in «6 novembre» nel titolo e nei testi, e togli «Bozza al 28 ottobre 2026» dal piè di pagina (decisione del 4/11): resta «Dati 2024 e 2025 della commessa, sintetici.»
 3. PowerPoint, le date: Home → Sostituisci, cerca «ottobre». Cambia le stesse scritte nelle slide 1, 3 e 25. Il piè di pagina «Keystone · ARCADE Milano · SAL 1, 30 ottobre 2026» sta nello schema: Visualizza → Schema diapositiva, layout `BASE`, e la ricerca non lo trova.
 4. Controlla in tutti e due la parte «Dove siamo» e «Sviluppo»: da lunedì 2 novembre, SAL 2 il 13/11, finale il 4/12.
 5. Allinea le domande al cliente: nell'HTML riordina l'array `cli` nell'ordine C1–C14 oppure mostra il codice C accanto al numero; nel PowerPoint (slide 22 e 23) fai lo stesso. Usa il testo dell'analisi §11.1.
 6. Completa la domanda sui dati, in tutti e due, con la corrispondenza dei tipi di biglietto e i codici SCUOLA e STUDENTI (C12).
 7. Metti nel costo per contatto, in tutti e due, il valore scelto in M1 - T7.
-8. Apri l'HTML nel browser, scorri tutte le sezioni e guarda la console: nessun errore. Avvia il PowerPoint in presentazione (F5): nessun testo esce dal suo riquadro. Poi leggi ad alta voce con un cronometro la scaletta di `scheda-sal1.md` sul testo del mockup: i 20 minuti devono bastare, se no taglia il testo. Scrivi nella tabella della scaletta di `scheda-sal1.md` chi parla in ogni parte.
+8. Apri l'HTML nel browser, scorri tutte le sezioni e guarda la console: nessun errore. Avvia il PowerPoint in presentazione (F5): nessun testo esce dal suo riquadro. Poi leggi ad alta voce con un cronometro la scaletta di `scheda-sal1.md` sul testo del mockup: la presentazione deve stare tra 15 e 20 minuti, se no taglia il testo. Scrivi nella tabella della scaletta di `scheda-sal1.md` chi parla in ogni parte.
 9. Scrivi `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 10. Commit, push e pull request.
 
@@ -59,7 +60,7 @@ Aggiornare il mockup (pagina HTML e PowerPoint) per il SAL 1 del 6/11: date, sez
 - Le 14 domande al cliente hanno lo stesso ordine e gli stessi codici dell'analisi, nell'HTML e nel PowerPoint.
 - Il costo per contatto è quello deciso in M1 - T7, in tutti e due.
 - L'HTML si apre senza errori in console e le 25 slide si vedono per intero.
-- La scaletta di `scheda-sal1.md`, letta a voce con il cronometro sul testo del mockup, sta nei 20 minuti (prova rimasta aperta da M1 - T8) e la tabella dice chi parla in ogni parte.
+- La scaletta di `scheda-sal1.md`, letta a voce con il cronometro sul testo del mockup, sta tra 15 e 20 minuti (prova rimasta aperta da M1 - T8) e la tabella dice chi parla in ogni parte.
 - Il file `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** per la pagina HTML (Git Bash, dalla cartella del repository). Per il PowerPoint: Home → Sostituisci, cerca `ottobre` e controlla anche lo schema delle diapositive.

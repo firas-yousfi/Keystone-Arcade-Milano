@@ -24,7 +24,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 | Squadra | Persone |
 |---|---|
 | BID | Firas Yousfi (team lead), Vincenzo Angellotti, Alessio Bonina |
-| BAD | Andrea Asselle (vice team lead), Albert Spinu Buche, Andrea Comin, Babacar Sy |
+| BAD | Andrea Asselle (vice team lead), Albert Buche Spinu, Andrea Comin, Babacar Sy |
 
 ## Date
 

@@ -11,7 +11,7 @@ Stato: **bozza**. Non è ancora `docs/README-STATO.md`: quel file nasce da quest
 - Ore: al massimo circa 8 a task. «Rev.» è il revisore dell'altra squadra, dove si toccano schema, contratto API, KPI o qualità dei dati.
 - «Decide Firas»: chi prepara porta le opzioni, la scelta è del team lead.
 - Le righe in corsivo, **proposta**, sono idee al cliente: si costruiscono solo se approva al SAL 1 e non contano nel carico.
-- Sigle: Asselle e Comin sono Andrea Asselle e Andrea Comin; Albert è Albert Spinu Buche.
+- Sigle: Asselle e Comin sono Andrea Asselle e Andrea Comin; Albert è Albert Buche Spinu.
 
 ## Cosa è cambiato rispetto alla proposta del 29/10
 

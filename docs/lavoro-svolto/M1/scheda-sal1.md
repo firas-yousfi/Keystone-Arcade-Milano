@@ -2,28 +2,28 @@ Autore: Firas Yousfi (BID) · scritta il 3/11/2026 · ramo `m1-t8-scheda-del-sal
 
 # M1 - T8 · Scheda del SAL 1
 
-Venerdì 6/11/2026, 20 minuti, con il cliente e il docente. La scheda si stampa: ha la scaletta, le domande con lo spazio per le risposte, gli scarti che dichiariamo e cosa si congela. La consegna del 3/11 (`modello-documento-docente.md`) non seguiva la task: è sostituita da questo file e tolta.
+Venerdì 6/11/2026, da 15 a 20 minuti, con il cliente e il docente. La scheda si stampa: ha la scaletta, le domande con lo spazio per le risposte, gli scarti che dichiariamo e cosa si congela. La consegna del 3/11 (`modello-documento-docente.md`) non seguiva la task: è sostituita da questo file e tolta.
 
 ## 1. Scaletta
 
-Le parti e i minuti sono quelli dell'analisi §13. **Il testo di ogni parte sta nel mockup**, che si aggiorna in M1 - T9: qui non lo ripeto, per non averlo scritto in due posti. Chi parla lo sceglie Firas insieme al mockup. I nomi delle sezioni sono quelli del mockup di oggi; M1 - T9 può cambiarli.
+Le parti sono quelle dell'analisi §13. La presentazione dura da 15 a 20 minuti (indicazione di Firas del 4/11): ogni parte ha un minimo e un massimo, e la somma va da 15 a 20. **Il testo di ogni parte sta nel mockup**, aggiornato in M1 - T9: qui non lo ripeto, per non averlo scritto in due posti. Le domande al cliente non si leggono una per una: sono già nel documento «Domande al cliente in vista del SAL 1» del 4/11. «Chi parla» è una proposta del 4/11, da confermare con il team.
 
 | Parte | Minuti | Sezione del mockup | Chi parla | Testo |
 |---|---|---|---|---|
-| Stato | 1 | Dove siamo | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Team | 1 | La squadra | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Scelte | 2 | Scelte e tecnologie | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Flusso e API | 2 | Il flusso dei dati e l'API del BID | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Una giornata in fiera | 4 | Una giornata in fiera con questo flusso | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Schermate | 3 | Le schermate | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Numeri e dati | 2 | I numeri e i dati | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Roadmap | 2 | La roadmap, da oggi alla consegna | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Proposte e domande | 3 | Le proposte che vi facciamo; Cosa ci serve sapere | Da scegliere (Firas, M1 - T9) | Nel mockup |
-| Totale | 20 | - | - | - |
+| Stato | 1 | Dove siamo | Firas (proposta) | Nel mockup |
+| Team | 1 | La squadra | Andrea Asselle (proposta) | Nel mockup |
+| Scelte | 1–2 | Scelte e tecnologie | Andrea Comin (proposta) | Nel mockup |
+| Flusso e API | 2 | Il flusso dei dati e l'API del BID | Alessio (proposta) | Nel mockup |
+| Una giornata in fiera | 3–4 | Una giornata in fiera con questo flusso | Vincenzo (proposta) | Nel mockup |
+| Schermate | 2–3 | Le schermate | Babacar (proposta) | Nel mockup |
+| Numeri e dati | 2 | I numeri e i dati | Albert (proposta) | Nel mockup |
+| Roadmap | 1–2 | La roadmap, da oggi alla consegna | Andrea Asselle (proposta) | Nel mockup |
+| Proposte e domande | 2–3 | Le proposte che vi facciamo; Cosa ci serve sapere | Firas (proposta) | Nel mockup |
+| Totale | 15–20 | - | - | - |
 
 ## 2. Domande al cliente
 
-Quattordici domande, nell'ordine del mockup (colonna «N. mockup»). Il testo è quello dell'analisi §11.1, uguale a quello della task, senza cambiare una parola. Nel mockup il numero coincide con il codice C solo fino al 9: il 10 è C13, l'11 è C10, il 12 è C11, il 13 è C12, il 14 è C14.
+Quattordici domande, nell'ordine dei codici C1–C14: dal 4/11 il mockup mostra il codice C e l'ordine coincide con quello dell'analisi (colonna «N. mockup»). Il testo è quello dell'analisi §11.1, uguale a quello della task, senza cambiare una parola. Le domande sono già nel documento «Domande al cliente in vista del SAL 1» del 4/11, con 24 domande: queste 14 e altre 10 di dettaglio. Il cliente non ha ancora risposto. Numero della domanda nel documento: C1 = 6, C2 = 7, C3 = 3, C4 = 8, C5 = 9, C6 = 13, C7 = 10, C8 = 11, C9 = 5, C10 = 22, C11 = 18, C12 = 19, C13 = 16, C14 = 24.
 
 Priorità (analisi §11): **P0** bloccante · **P1** alta · **P2** media · **P3** bassa.
 
@@ -38,10 +38,10 @@ Priorità (analisi §11): **P0** bloccante · **P1** alta · **P2** media · **P
 | C7 | 7 | «Sconti. Qual è la regola? Chi approva sopra il 5%? Lo sconto vale anche su extra e sponsorizzazioni? Confermate la griglia proposta (analisi §4.2, proposta P4)?» | P1 alta | |
 | C8 | 8 | «Pagamenti. Acconto alla firma o 15 giorni dopo? Registrate gli importi o solo le date? Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C'è una data oltre la quale non si vendono più stand? Se si firma dopo la scadenza del saldo, come si pagano acconto e saldo?» | P1 alta | |
 | C9 | 9 | «Biglietto 2026. Ha un QR leggibile da telefono e un codice leggibile dal visitatore, da inserire nella pagina del passaporto? Il Family ha un codice per persona?» | P1 alta | |
-| C13 | 10 | «Il passaporto ARCADE, al posto di punti, premi, sorteggio e app visitatore: ogni stand espone un QR, il visitatore si identifica con il codice del biglietto e ogni stand visitato vale un timbro. Siete d'accordo con uno sconto sul biglietto 2027 in base agli stand visitati, con quali percentuali e quale tetto (proposta: 5%, 10%, 15%)? La vostra biglietteria può accettare codici sconto generati da noi, come già fa con EARLY10? Gli espositori accettano di esporre un cartello con il QR? Per i primi tre stand di ogni classe di dimensione vanno bene il titolo, la precedenza nella scelta dello stand 2027 e uno sconto sul rinnovo, e quanto vale lo sconto? Possiamo aggiungere tre righe sulla scansione degli stand all'informativa privacy del biglietto, e chi è il titolare del trattamento? Restano le altre proposte (analisi §4.2): sconti per rinnovo e più stand, percentuale sugli stand migliori. Siete d'accordo? Con quali vincoli?» | P1 alta | |
-| C10 | 11 | «Pianta degli stand. Esiste una pianta grafica o delle coordinate?» | P2 media | |
-| C11 | 12 | «Contratti 2024. Mancano id espositore e partita IVA. Esiste una chiave per collegarli all'anagrafica?» | P2 media | |
-| C12 | 13 | «Dati. Perché 230 e 256 letture sono rifiutate? Perché 26 stand non hanno dati? La riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore? Confermate la corrispondenza dei tipi di biglietto (analisi §9.3)? A che servono i codici SCUOLA e STUDENTI?» | P2 media | |
+| C10 | 10 | «Pianta degli stand. Esiste una pianta grafica o delle coordinate?» | P2 media | |
+| C11 | 11 | «Contratti 2024. Mancano id espositore e partita IVA. Esiste una chiave per collegarli all'anagrafica?» | P2 media | |
+| C12 | 12 | «Dati. Perché 230 e 256 letture sono rifiutate? Perché 26 stand non hanno dati? La riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore? Confermate la corrispondenza dei tipi di biglietto (analisi §9.3)? A che servono i codici SCUOLA e STUDENTI?» | P2 media | |
+| C13 | 13 | «Il passaporto ARCADE, al posto di punti, premi, sorteggio e app visitatore: ogni stand espone un QR, il visitatore si identifica con il codice del biglietto e ogni stand visitato vale un timbro. Siete d'accordo con uno sconto sul biglietto 2027 in base agli stand visitati, con quali percentuali e quale tetto (proposta: 5%, 10%, 15%)? La vostra biglietteria può accettare codici sconto generati da noi, come già fa con EARLY10? Gli espositori accettano di esporre un cartello con il QR? Per i primi tre stand di ogni classe di dimensione vanno bene il titolo, la precedenza nella scelta dello stand 2027 e uno sconto sul rinnovo, e quanto vale lo sconto? Possiamo aggiungere tre righe sulla scansione degli stand all'informativa privacy del biglietto, e chi è il titolare del trattamento? Restano le altre proposte (analisi §4.2): sconti per rinnovo e più stand, percentuale sugli stand migliori. Siete d'accordo? Con quali vincoli?» | P1 alta | |
 | C14 | 14 | «Riferimenti e-mail per lo stato settimanale.» | P3 bassa | |
 
 ## 3. Domande al docente
@@ -105,3 +105,11 @@ Sei cose in cui il nostro lavoro è diverso da quello che dicono i documenti del
 - **Chi parla** per ogni parte: lo sceglie Firas con M1 - T9.
 - **D6** chiede al docente quello che decide M3 - T2 (OpenAPI 2.0 scritta a mano o convertita). Se la scelta di M3 - T2 arriva prima di venerdì, D6 si pone come conferma.
 - Se una domanda deve cambiare, si chiede a Firas: questa scheda non le riscrive.
+
+## Aggiornamento del 4/11 (M1 - T9)
+
+- **Durata:** da 15 a 20 minuti, non 20. Ogni parte ha un minimo e un massimo (somma 15–20); le parti più lunghe sono «Una giornata in fiera» (3–4) e «Proposte e domande» (2–3).
+- **Chi parla:** una proposta per ogni parte, con tutti e sette i nomi. Va confermata con il team.
+- **Domande al cliente:** nel mockup hanno il codice C e l'ordine C1–C14, e dicono «Nel documento: domanda N». Non si leggono una per una: il documento è già stato mandato e le risposte sono in attesa.
+- **D6:** nel mockup si pone come conferma, perché la specifica OpenAPI 2.0 è stata scritta a mano (decisione di M3 - T2, 3/11). La tabella qui sopra resta con il testo dell'analisi.
+- **La prova a voce con il cronometro** resta da fare: vedi `docs/lavoro-svolto/M1/mockup-e-stato-aggiornati.md`.

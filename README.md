@@ -15,7 +15,7 @@ Le tre fasi della fiera:
 | Squadra | Persone |
 |---|---|
 | BID | Firas Yousfi (team lead), Vincenzo Angellotti, Alessio Bonina |
-| BAD | Andrea Asselle (vice team lead), Albert Spinu Buche, Andrea Comin, Babacar Sy |
+| BAD | Andrea Asselle (vice team lead), Albert Buche Spinu, Andrea Comin, Babacar Sy |
 
 ## Come si lavora
 

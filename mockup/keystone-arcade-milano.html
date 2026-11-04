@@ -370,7 +370,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
 <header class="hero">
   <div class="hero-txt">
     <h1>ARCADE Milano, dal preventivo al rinnovo in un posto solo</h1>
-    <p class="lead">Analisi, mockup e stato del progetto per Factory Studios. SAL 1, 30 ottobre 2026.</p>
+    <p class="lead">Analisi, mockup e stato del progetto per Factory Studios. SAL 1, 6 novembre 2026.</p>
     <div class="legend" role="list" aria-label="Legenda degli stati">
       <span class="chip c-ok" role="listitem">Confermato</span>
       <span class="chip c-prop" role="listitem">Proposta al cliente</span>
@@ -381,18 +381,18 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
   <figure class="kfig" aria-hidden="true"><img src="LOGO/keystone-k.png" alt="" width="439" height="413"></figure>
 </header>
 
-<section class="agenda" aria-label="Scaletta dei 20 minuti">
-  <p class="note">In 20 minuti vediamo</p>
+<section class="agenda" aria-label="Scaletta di 15–20 minuti">
+  <p class="note">In 15–20 minuti vediamo</p>
   <ol class="scaletta">
     <li style="--m:1"><b>Stato</b>1 min</li>
     <li style="--m:1"><b>Team</b>1 min</li>
-    <li style="--m:2"><b>Scelte</b>2 min</li>
+    <li style="--m:2"><b>Scelte</b>1–2 min</li>
     <li style="--m:2"><b>Flusso e API</b>2 min</li>
-    <li class="k" style="--m:4"><b>Una giornata in fiera</b>4 min</li>
-    <li style="--m:3"><b>Schermate</b>3 min</li>
+    <li class="k" style="--m:4"><b>Una giornata in fiera</b>3–4 min</li>
+    <li style="--m:3"><b>Schermate</b>2–3 min</li>
     <li style="--m:2"><b>Numeri e dati</b>2 min</li>
-    <li style="--m:2"><b>Roadmap</b>2 min</li>
-    <li style="--m:3"><b>Proposte e domande</b>3 min</li>
+    <li style="--m:2"><b>Roadmap</b>1–2 min</li>
+    <li style="--m:3"><b>Proposte e domande</b>2–3 min</li>
   </ol>
 </section>
 
@@ -402,7 +402,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
   <ol class="fasi">
     <li class="fatta"><b>Analisi</b><span>Brief, commessa e sei file di dati letti per intero.</span></li>
     <li class="fatta"><b>Decisioni del team</b><span>Ruoli, tecnologie e collegamento con il database.</span></li>
-    <li class="ora"><b>SAL 1, 30 ottobre</b><span>Schema e contratto API da congelare.</span></li>
+    <li class="ora"><b>SAL 1, 6 novembre</b><span>Schema e contratto API da congelare.</span></li>
     <li><b>Sviluppo</b><span>Da lunedì 2 novembre. SAL 2 il 13/11, finale il 4/12.</span></li>
   </ol>
   <h3>Cosa chiudiamo oggi</h3>
@@ -471,9 +471,9 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
     <div class="lane">
       <div class="lane-h"><b>Durante: gli stand</b><span class="chip c-prop">Proposta al cliente</span></div>
       <div class="steps">
-        <div class="step prop"><small>app del visitatore</small>Il visitatore scansiona il QR dello stand</div><span class="arrow">→</span>
+        <div class="step prop"><small>app del visitatore</small>Il visitatore inquadra il QR dello stand e scrive il codice del biglietto</div><span class="arrow">→</span>
         <div class="step key"><small>POST /api/visite</small>Visita anonima per l'espositore</div><span class="arrow">→</span>
-        <div class="step"><small>BID 1</small>Un punto per stand e giorno, ora del server</div><span class="arrow">→</span>
+        <div class="step"><small>BID 1</small>Un timbro per stand e giorno, ora del server</div><span class="arrow">→</span>
         <div class="step"><small>portale · BID 3</small>Ogni espositore vede solo il suo stand</div>
       </div>
     </div>
@@ -593,7 +593,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
           <span class="nt"></span><h4>Il mio biglietto</h4>
           <div class="tkt"><svg viewBox="0 0 21 21" id="qr" shape-rendering="crispEdges" aria-label="QR d'esempio"></svg><b>Giornaliero intero</b><span class="note">Sabato 19 dicembre · 1 persona</span></div>
           <button class="btn sec" type="button" disabled>Aggiungi al telefono</button>
-          <span class="note">QR d'esempio. Il biglietto si legge solo all'ingresso.</span>
+          <span class="note">QR d'esempio. Il codice del biglietto è anche il tuo passaporto: niente registrazione.</span>
         </div>
         <div class="phone" aria-label="Mappa">
           <span class="nt"></span><h4>Mappa della fiera</h4>
@@ -603,9 +603,9 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
         </div>
         <div class="phone" aria-label="Scansione">
           <span class="nt"></span><h4>Hai visitato uno stand</h4>
-          <div class="sc"><span>Stand P1-B10</span><span class="pt">+1</span><span>punto</span></div>
-          <div class="prog" aria-label="3 stand su 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-          <span class="note">3 stand su 5 per il premio. Un punto per stand e per giorno.</span>
+          <div class="sc"><span>Stand P1-B10</span><span class="pt">+1</span><span>timbro</span></div>
+          <div class="prog" aria-label="3 stand timbrati"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <span class="note">3 timbri oggi: uno per stand e per giorno. Più stand, più sconto sul biglietto 2027 (5%, 10%, 15%, da concordare).</span>
           <span class="note">Lo stand riceve solo il conteggio delle visite.</span>
         </div>
       </div>
@@ -613,15 +613,15 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
       <div>
         <h3>Come funzionerebbe</h3>
         <ul class="rules">
-          <li>Ogni stand espone un QR. Il visitatore lo scansiona con la fotocamera e guadagna un punto.</li>
-          <li>Il biglietto si scansiona solo all'ingresso.</li>
-          <li>Premi e gadget a soglie di punti, estrazione finale, premi degli sponsor.</li>
+          <li>Ogni stand espone un QR. Il visitatore lo inquadra con il telefono e scrive il codice del suo biglietto: niente registrazione.</li>
+          <li>Il server controlla che il biglietto esista, sia entrato quel giorno e non abbia già il timbro di quello stand.</li>
+          <li>Più stand timbrati, più sconto sul biglietto 2027, a scalini (5%, 10%, 15%). Si attiva solo dopo la verifica della normativa sui concorsi a premio.</li>
           <li>Il codice dello stand cambia ogni giorno e l'ora è quella del server, per evitare scansioni da casa.</li>
-          <li>L'espositore ricava i passaggi dal numero di scansioni del suo QR. Va misurato anche il tasso di adozione dell'app.</li>
+          <li>L'espositore ricava i passaggi dal numero di timbri del suo QR. Va misurato anche il tasso di adesione: le visite contano solo chi partecipa.</li>
         </ul>
       </div>
       <div>
-        <div class="reco"><b>Cosa chiediamo</b><p>Siete d'accordo a tracciare le visite per account? Chi è il titolare del trattamento dei dati? Esiste una pianta grafica degli stand? Quanti punti per un premio?</p></div>
+        <div class="reco"><b>Cosa chiediamo</b><p>Siete d'accordo con il passaporto? Con quali percentuali di sconto sul biglietto 2027? Chi è il titolare del trattamento dei dati? Esiste una pianta grafica degli stand?</p></div>
       </div>
     </div>
   </div>
@@ -638,13 +638,13 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
     <article class="kpi"><h3>Picco di presenza</h3><div class="v"><div><small>2025, stima a 4 ore</small><b>circa 20.000</b></div></div><p>Sabato 20/12, verso le 13:30.</p><span class="chip c-ass">Assunzione</span></article>
     <article class="kpi"><h3>Saturazione</h3><div class="v"><div><small>2024</small><b>66,1%</b></div><div><small>2025</small><b>70,8%</b></div></div><p>Metri quadri venduti su quelli disponibili.</p><span class="chip c-prop">Proposta al cliente</span></article>
     <article class="kpi"><h3>Ricavo per m²</h3><div class="v"><div><small>2024</small><b>194 €</b></div><div><small>2025</small><b>209 €</b></div></div><p>Senza le sponsorizzazioni.</p><span class="chip c-prop">Proposta al cliente</span></article>
-    <article class="kpi"><h3>Costo per contatto</h3><div class="v"><div><small>2025, esempio</small><b>18,43 €</b></div></div><p>Contatto = visita. Costo = contratto dello stand.</p><span class="chip c-ok">Confermato</span></article>
+    <article class="kpi"><h3>Costo per contatto</h3><div class="v"><div><small>2025, senza la riga da 912</small><b>18,90 €</b></div></div><p>Contatto = visita, costo = contratto. 18,43 € con la riga da 912.</p><span class="chip c-prop">Proposta al cliente</span></article>
   </div>
   <div class="two">
     <div>
       <h3>Come tornano i visitatori</h3>
       <div class="ricon" id="rico"></div>
-      <p class="note">Nel brief le presenze 2025 sono 54.600. I visitatori unici del 2025 sono sotto i 50.000.</p>
+      <p class="note">Nel brief le presenze 2025 sono 54.600. I visitatori unici del 2025 sono sotto i 50.000. Il 54.600 sembra contare i passaggi ai varchi senza doppie letture: è un'ipotesi, ce la dovete confermare.</p>
     </div>
     <div>
       <h3>Cosa c'è da pulire</h3>
@@ -685,19 +685,19 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
   <p class="lead">Sono idee nostre, motivate con i dati. Non le costruiamo finché non ci dite di sì.</p>
   <div class="props">
     <details class="prop">
-      <summary><div class="ps"><b>QR per ogni stand e punti fedeltà</b><span>Visite certe per ogni stand, senza dipendere dal personale.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <summary><div class="ps"><b>Il passaporto ARCADE: un QR per ogni stand</b><span>Visite certe per ogni stand, senza account e senza dati nuovi.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
       <div class="pbody">
         <div><h4>Perché</h4><p>Nel 2025 il 24% degli stand venduti (26 su 110) non ha alcun dato, e le visite sono conteggi orari senza visitatori unici.</p></div>
-        <div><h4>Cosa serve</h4><p>Misuriamo il tasso di adozione dell'app. Codice che cambia ogni giorno e ora del server contro gli abusi.</p></div>
-        <div><h4>Cosa chiediamo</h4><p>Siete d'accordo a tracciare le visite per account? Quanti punti per un premio?</p></div>
+        <div><h4>Cosa serve</h4><p>Il visitatore inquadra il QR e scrive il codice del biglietto: un timbro per stand e per giorno, se il biglietto è entrato quel giorno. Il codice dello stand cambia ogni giorno e l'ora è quella del server. Misuriamo anche il tasso di adesione.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Siete d'accordo con il passaporto? Il biglietto 2026 avrà un QR e un codice leggibili? Gli espositori espongono il cartello con il QR?</p></div>
       </div>
     </details>
     <details class="prop">
-      <summary><div class="ps"><b>Premi, gadget e sorteggio finale</b><span>Più scansioni, e premi anche dagli sponsor.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <summary><div class="ps"><b>Sconto sul biglietto 2027 a scalini</b><span>Più stand visitati, più sconto: 5%, 10%, 15%. Al posto di premi e sorteggio.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
       <div class="pbody">
-        <div><h4>Perché</h4><p>Aumenta le scansioni e la qualità del dato. «Premi degli sponsor» può diventare un pacchetto nuovo a listino.</p></div>
-        <div><h4>Cosa serve</h4><p>Un concorso a premi ha regole proprie in Italia: le verifichiamo prima. Per i minori, premi senza dati personali.</p></div>
-        <div><h4>Cosa chiediamo</h4><p>Budget dei premi, chi li fornisce, chi gestisce l'estrazione.</p></div>
+        <div><h4>Perché</h4><p>Aumenta le scansioni e la qualità del dato. Nel 2025 il 26,5% dei biglietti usa già un codice sconto: la biglietteria sa già accettarli.</p></div>
+        <div><h4>Cosa serve</h4><p>Lo attiviamo solo dopo aver verificato che rientri nelle esclusioni dei concorsi a premio (DPR 430/2001, art. 6): lo chiediamo al docente. Ai minori non si associano dati personali.</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Percentuali e tetto (proponiamo 5%, 10%, 15%). La vostra biglietteria accetta codici sconto generati da noi? Gratuiti e accrediti: timbri sì, sconto no?</p></div>
       </div>
     </details>
     <details class="prop">
@@ -725,11 +725,11 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
       </div>
     </details>
     <details class="prop">
-      <summary><div class="ps"><b>Un'app unica per il visitatore</b><span>Per ora solo nel mockup: pagina web, senza licenze.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
+      <summary><div class="ps"><b>Un'app unica per il visitatore</b><span>Per ora solo nel mockup: pagina web, senza licenze e senza registrazione.</span></div><span class="chip c-prop">Proposta al cliente</span></summary>
       <div class="pbody">
-        <div><h4>Perché</h4><p>Mette in un posto iscrizione, biglietto, mappa, scansione dei QR e punti. Con circa 50.000 visitatori le licenze premium non sono sostenibili.</p></div>
-        <div><h4>Cosa serve</h4><p>La mappa è schematica. La data di nascita è autodichiarata: per i minori, account senza altri dati.</p></div>
-        <div><h4>Cosa chiediamo</h4><p>Esiste una pianta grafica? Chi è il titolare del trattamento dei dati?</p></div>
+        <div><h4>Perché</h4><p>Mette in un posto biglietto, mappa, scansione dei QR e timbri. Con circa 50.000 visitatori le licenze premium non sono sostenibili.</p></div>
+        <div><h4>Cosa serve</h4><p>La mappa è schematica. Non c'è registrazione né data di nascita: basta il codice del biglietto, anche per i minori (lo chiediamo al docente).</p></div>
+        <div><h4>Cosa chiediamo</h4><p>Esiste una pianta grafica? Chi è il titolare del trattamento dei dati? Possiamo aggiungere tre righe sulla scansione degli stand all'informativa privacy del biglietto?</p></div>
       </div>
     </details>
   </div>
@@ -738,6 +738,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
 <!-- ============ DOMANDE ============ -->
 <section id="domande">
   <h2>Cosa ci serve sapere</h2>
+  <p class="lead">Le domande al cliente sono già nel documento «Domande al cliente in vista del SAL 1» del 4 novembre, con 24 domande: queste 14 più 10 di dettaglio. Aspettiamo le risposte, quindi oggi non le leggiamo una per una. Il codice C è quello dell'analisi.</p>
   <h3>Al cliente</h3>
   <ol class="q cols" id="qCli"></ol>
   <details class="more docente">
@@ -748,8 +749,8 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
 
 <footer>
   <img class="logo" style="--lh:42px" src="LOGO/keystone-logo-ritagliato.png" alt="Keystone" width="181" height="42">
-  <span>Firas Yousfi, Vincenzo Angellotti, Alessio Bonina, Andrea Asselle, Albert Spinu Buche, Andrea Comin, Babacar Sy</span>
-  <span>Bozza al 28 ottobre 2026. Dati 2024 e 2025 della commessa, sintetici.</span>
+  <span>Firas Yousfi, Vincenzo Angellotti, Alessio Bonina, Andrea Asselle, Albert Buche Spinu, Andrea Comin, Babacar Sy</span>
+  <span>Dati 2024 e 2025 della commessa, sintetici.</span>
 </footer>
 
 </div>
@@ -773,7 +774,7 @@ const PERSONE = [
   { nome: 'Alessio Bonina', team: 'bid', ruolo: 'BID 2 · Database e KPI', foto: 'Alessio Bonina.jpg', sint: 'Schema PostgreSQL e viste dei KPI.' },
   { nome: 'Andrea Asselle', team: 'bad', ruolo: 'BAD 1 · Power Apps', carica: 'Vice team lead', foto: 'Andrea Asselle.jpg', sint: 'Back-office: preventivi, contratti, acconti e rinnovi.' },
   { nome: 'Andrea Comin', team: 'bad', ruolo: 'BAD 2 · Integrazione', foto: 'Andrea Comin.jpeg', sint: 'Ambiente, connector e dati commerciali.' },
-  { nome: 'Albert Spinu Buche', team: 'bad', ruolo: 'BAD 3 · Power BI', foto: 'Albert Spinu Buche.jpeg', sint: 'Report per la direzione.' },
+  { nome: 'Albert Buche Spinu', team: 'bad', ruolo: 'BAD 3 · Power BI', foto: 'Albert Buche Spinu.jpeg', sint: 'Report per la direzione.' },
   { nome: 'Babacar Sy', team: 'bad', ruolo: 'BAD 4 · Power Automate', foto: 'Babacar Sy.jpeg', sint: 'Flussi: approvazioni, solleciti, rinnovo e allerta.' },
 ];
 (function squadra() {
@@ -885,7 +886,7 @@ function aggiorna() {
   }).join('');
   // eventi
   const ev = [];
-  if (g === 0 && D.quarantena) ev.push({ t: 0, cls: 'warn', h: '08:00', txt: `<b>Quarantena.</b> ${D.quarantena.n} scansioni su ${D.quarantena.stand} prima dell'apertura, 10 volte sopra il resto. Il dato originale non cambia.` });
+  if (g === 0 && D.quarantena) ev.push({ t: 0, cls: 'warn', h: '08:00', txt: `<b>Quarantena.</b> ${D.quarantena.n} scansioni su ${D.quarantena.stand} prima dell'apertura, 63 volte la media dello stand. Il dato originale non cambia.` });
   const statoPrec = {};
   for (let j = 0; j <= i; j++) {
     const hh = hhmm(D.start + j * D.slot);
@@ -975,10 +976,10 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
 
 /* ---------- dati: riconciliazione e coda anomalie ---------- */
 (function dati() {
-  const f = [['Persone con biglietto', 51259], ['Persone entrate almeno una volta', 49441], ['Presenze giornaliere', 55498], ['Dichiarato nel brief', 54600]];
-  $('#rico').innerHTML = f.map((r, i) => `<div class="rline"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / 60000 * 100}%;${i === 3 ? 'background:var(--accent)' : ''}"></i></div><b class="num">${it(r[1])}</b></div>`).join('');
+  const f = [['Persone con biglietto', 51259], ['Persone entrate almeno una volta', 49441], ['Presenze giornaliere', 55498], ['Passaggi ai varchi senza doppie letture', 54619], ['Dichiarato nel brief', 54600]];
+  $('#rico').innerHTML = f.map((r, i) => `<div class="rline"><span>${r[0]}</span><div class="t"><i style="width:${r[1] / 60000 * 100}%;${i === 4 ? 'background:var(--accent)' : ''}"></i></div><b class="num">${it(r[1])}</b></div>`).join('');
   const righe = [
-    ['Visite stand', 'P1-A02 · 19/12 08:00 · 912', 'Prima dell\'apertura e 10 volte sopra il resto', 'Escludere', 'Escludi'],
+    ['Visite stand', 'P1-A02 · 19/12 08:00 · 912', 'Prima dell\'apertura e 63 volte la media dello stand', 'Escludere', 'Escludi'],
     ['Contratti', 'C2025-0093 · acconto', 'Senza data, ma il saldo è pagato', 'Chiedere la data', 'Segna da chiedere'],
     ['Contratti 2024', 'C2024-0028 · «Idra Entertainments.»', 'Non si aggancia per nome. Candidato ESP011', 'Verificare a campione', 'Conferma aggancio'],
     ['Tornelli', '35 codici assenti in biglietteria', 'Sono tutti letture rifiutate', 'Tenere nel grezzo', 'Segna come tentativi'],
@@ -993,26 +994,26 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
   const d0 = new Date(2026, 9, 26), TOT = 55, giorni = (a) => Math.round((new Date(2026, a[0] - 1, a[1]) - d0) / 864e5);
   const pct = (x) => (x / TOT * 100).toFixed(2) + '%';
   $('#gweeks').innerHTML = ['26 ott', '2 nov', '9 nov', '16 nov', '23 nov', '30 nov', '7 dic', '14 dic'].map(w => `<span>${w}</span>`).join('');
-  const mk = [[[10, 28], 'Oggi', 0, ''], [[10, 30], 'SAL 1', 1, ''], [[11, 13], 'SAL 2', 0, ''], [[11, 15], 'Stop ambienti', 1, 'red'], [[11, 20], 'Stato scritto', 0, ''], [[11, 27], 'Stato e funzioni congelate', 1, ''], [[12, 4], 'Finale', 0, ''], [[12, 15], 'Sospensione ambienti', 1, 'red'], [[12, 18], 'Edizione 2026', 0, '']];
+  const mk = [[[11, 4], 'Oggi', 0, ''], [[11, 6], 'SAL 1', 1, ''], [[11, 13], 'SAL 2', 0, ''], [[11, 15], 'Stop ambienti', 1, 'red'], [[11, 20], 'Stato scritto', 0, ''], [[11, 27], 'Stato e funzioni congelate', 1, ''], [[12, 4], 'Finale', 0, ''], [[12, 15], 'Sospensione ambienti', 1, 'red'], [[12, 18], 'Edizione 2026', 0, '']];
   $('#gmile').innerHTML = mk.map(m => { const fine = (giorni(m[0]) + .5) / TOT > .8; return `<div class="mk r${m[2]} ${m[3]}${fine ? ' fine' : ''}" style="left:${pct(giorni(m[0]) + .5)}"><b>${m[1]}</b>${m[0][1]}/${m[0][0]}</div>`; }).join('');
   const M = [
-    ['M0 · Avvio', 't', [10, 28], [10, 30], 'bid', 'Firas Yousfi e Andrea Asselle', 'Repository creato con struttura e README, analisi in docs, mockup pronto.'],
-    ['M1 · Analisi e processo', 't', [10, 28], [10, 30], 'mix', 'Andrea Asselle, Babacar Sy, Albert Spinu Buche, Alessio Bonina', 'Processo di vendita descritto con le regole del listino; schede dei KPI; matrice ruolo per dato; elenco delle operazioni dell\'API; presentazione del SAL 1.'],
-    ['M2 · Modello dati e caricamento', 't', [11, 2], [11, 11], 'bid', 'Vincenzo Angellotti, Alessio Bonina e Andrea Comin', 'Schema PostgreSQL con il 2024-26; adattatori dei varchi e delle vendite; commerciale caricato con l\'aggancio del 2024; viste dei KPI.'],
-    ['M3 · Integrazione', 't', [11, 2], [11, 11], 'mix', 'Firas Yousfi e Andrea Comin', 'API finta pubblicata; specifica OpenAPI 2.0 pronta; il connector crea un preventivo; soluzione esportata in Git a ogni lavoro finito.'],
-    ['M4 · Back-office Power Apps', 't', [11, 2], [11, 25], 'bad', 'Andrea Asselle', 'Listino e planimetria (6/11); preventivo e contratto (12/11); acconti (20/11); prelazione, rinnovo e coda anomalie (25/11).'],
-    ['M5 · Flussi Power Automate', 't', [11, 9], [11, 27], 'bad', 'Babacar Sy', 'Approvazione sconti (13/11); scadenze e solleciti (20/11); rinnovo e allerta soglia (27/11).'],
-    ['M6 · Power BI', 't', [10, 28], [11, 27], 'bad', 'Albert Spinu Buche', 'Schede KPI (30/10); report 2024-25 (13/11); report completo con il 2026 (27/11).'],
-    ['M7 · Web', 't', [11, 2], [11, 27], 'bid', 'Firas Yousfi', 'API della fiera e simulatore (13/11); cruscotto staff (20/11); portale espositori e pagina di scansione (27/11).'],
-    ['M8 · Test e demo', 't', [11, 23], [12, 4], 'mix', 'Tutti e sette', 'Numeri uguali ovunque; prova con tutti e sette; README con la nota sulle licenze; demo del 4 dicembre.'],
-    ['M9 · Dopo la consegna', 't', [12, 7], [12, 15], 'bad', 'Andrea Comin', 'Soluzione portata in un ambiente che non venga sospeso: dipende dalla risposta del docente.'],
+    ['M0 · Avvio', 't', [10, 28], [11, 3], 'bid', 'Firas Yousfi e Andrea Asselle', 'Repository creato con struttura e README, analisi in docs, mockup pronto.'],
+    ['M1 · Analisi e processo', 't', [10, 28], [11, 9], 'mix', 'Andrea Asselle, Babacar Sy, Albert Buche Spinu, Alessio Bonina', 'Processo di vendita descritto con le regole del listino; schede dei KPI; matrice ruolo per dato; elenco delle operazioni dell\'API; presentazione del SAL 1 (6/11) e suo esito (9/11).'],
+    ['M2 · Modello dati e caricamento', 't', [11, 2], [11, 20], 'bid', 'Vincenzo Angellotti, Alessio Bonina e Andrea Comin', 'Schema PostgreSQL con il 2024-26 (5/11, congelato dopo il SAL 1); adattatori dei varchi e delle vendite (10-11/11); commerciale caricato con l\'aggancio del 2024; viste dei KPI (12/11 e 20/11).'],
+    ['M3 · Integrazione', 't', [11, 2], [11, 18], 'mix', 'Firas Yousfi e Andrea Comin', 'Specifica OpenAPI 2.0 pronta (5/11); API finta pubblicata (6/11); il connector crea un preventivo (12/11); soluzione esportata in Git a ogni lavoro finito (18/11).'],
+    ['M4 · Back-office Power Apps', 't', [11, 2], [11, 27], 'bad', 'Andrea Asselle', 'Listino e planimetria (6/11); preventivo e contratto (12/11); acconti (20/11); prelazione, rinnovo e coda anomalie (25/11).'],
+    ['M5 · Flussi Power Automate', 't', [11, 9], [11, 30], 'bad', 'Babacar Sy', 'Approvazione sconti (13/11); scadenze e solleciti (20/11); rinnovo e allerta soglia (27/11).'],
+    ['M6 · Power BI', 't', [11, 9], [12, 3], 'bad', 'Albert Buche Spinu', 'Primo modello (12/11); report 2024-25 (18/11); picco e costo per contatto (24/11); report completo con il 2026 (27/11).'],
+    ['M7 · Web', 't', [11, 2], [11, 30], 'bid', 'Firas Yousfi', 'Login e ruoli (17/11); API della fiera (23/11); portale e pagina di scansione (25/11); cruscotto staff (26/11); simulatore (30/11).'],
+    ['M8 · Test e demo', 't', [11, 20], [12, 4], 'mix', 'Tutti e sette', 'Numeri uguali ovunque; prova con tutti e sette; README con la nota sulle licenze; demo del 4 dicembre.'],
+    ['M9 · Dopo la consegna', 't', [11, 13], [12, 15], 'bad', 'Andrea Comin', 'Scelta dell\'ambiente (13/11); soluzione portata in un ambiente che non venga sospeso (11/12): dipende dalla risposta del docente.'],
   ];
   $('#grows').innerHTML = M.map((m, i) => {
     const a = giorni(m[2]), b = giorni(m[3]) + 1, corta = b - a < 14, tarda = b / TOT > .8;
     const bar = `<button type="button" class="${m[4]}" data-i="${i}" aria-pressed="false" aria-label="${m[0]}" style="left:${pct(a)};width:${pct(b - a)}">${corta ? m[0].split(' · ')[0] : m[0]}</button>`;
     const lab = corta ? `<span class="gl" style="${tarda ? `right:calc(100% - ${pct(a)} + 8px)` : `left:calc(${pct(b)} + 8px)`}">${m[0].split(' · ')[1]}</span>` : '';
     return `<div class="gbar">${bar}${lab}</div>`;
-  }).join('') + `<div class="oggi" style="left:${pct(2.5)}" title="28 ottobre"></div>`;
+  }).join('') + `<div class="oggi" style="left:${pct(9.5)}" title="4 novembre"></div>`;
   const det = (i) => { const m = M[i]; $('#gdet').innerHTML = `<h3>${m[0]}</h3><p><b>Quando:</b> dal ${m[2][1]}/${m[2][0]} al ${m[3][1]}/${m[3][0]}. <b>Chi:</b> ${m[5]}.</p><p><b>Fatto quando:</b> ${m[6]}</p><p class="note">Proposta del team: le stime orarie le rifacciamo con le persone assegnate.</p>`; $$('.gbar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false')); };
   $$('.gbar button').forEach(b => b.addEventListener('click', () => det(+b.dataset.i)));
   det(1);
@@ -1021,35 +1022,35 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
 /* ---------- domande ---------- */
 (function domande() {
   const chip = (p) => `<span class="chip ${p === 'P0' ? 'c-no' : p === 'P1' ? 'c-wait' : 'c-ass'}">${p === 'P0' ? 'Bloccante' : p === 'P1' ? 'Alta' : p === 'P2' ? 'Media' : 'Bassa'}</span>`;
+  // Priorità, domanda, spiegazione, codice dell'analisi e numero nel documento «Domande al cliente in vista del SAL 1» del 4 novembre.
   const cli = [
-    ['P0', 'Come contate visitatori e presenze?', 'Nel brief le presenze 2025 sono 54.600. Noi contiamo 51.259 persone con biglietto, 49.441 entrate almeno una volta, 55.498 presenze giornaliere.'],
-    ['P0', 'Esistono le uscite? Qual è la capienza di ogni padiglione?', 'Senza uscite le persone dentro sono una stima con permanenza media (proponiamo 4 ore). Chi riceve l\'avviso di soglia?'],
-    ['P1', 'Confermate l\'edizione del 18-20 dicembre 2026?', 'Il brief dice dicembre, la descrizione della commessa «fine novembre». Servono anche gli orari.'],
-    ['P1', 'Costo per contatto: costo = contratto dello stand, contatto = visita?', 'Il nostro proposto. Con i contatti con email del 2025 non confrontabile.'],
-    ['P1', 'Ricavo per m² senza sponsorizzazioni, saturazione in m²?', 'Le sponsorizzazioni non dipendono dai metri quadri.'],
-    ['P1', 'Rinnovo e prelazione: per il 2026 o il 2027?', 'La prelazione a listino scade il 31 marzo 2026. Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?'],
-    ['P1', 'Qual è la regola degli sconti? Chi approva sopra il 5%?', 'Nel 51% dei contratti 2025 c\'è uno sconto fino al 20%. Vale anche su extra e sponsor?'],
-    ['P1', 'Acconto alla firma o dopo 15 giorni? Registrate gli importi?', 'Il listino dice alla firma, i contratti firma più 15 giorni. Otto saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti?'],
-    ['P1', 'Il biglietto 2026 ha un QR leggibile dal telefono? Il Family ne ha uno per persona?', 'Serve alla pagina di scansione e all\'app.'],
-    ['P1', 'Siete d\'accordo con le proposte?', 'QR e punti, premi e sorteggio, classifica con sconto, sconti per rinnovo e più stand, percentuale sugli stand migliori, app visitatore.'],
-    ['P2', 'Esiste una pianta grafica degli stand?', 'La planimetria ha solo codici e metri quadri.'],
-    ['P2', 'I contratti 2024 hanno una chiave verso l\'anagrafica?', 'Mancano id espositore e partita IVA in tutti gli 88.'],
-    ['P2', 'Perché 26 stand e 230 e 256 letture non hanno dati regolari?', 'E la riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore?'],
-    ['P3', 'Riferimenti e-mail per lo stato settimanale', 'Dal 16 novembre.'],
+    ['P0', 'Come contate visitatori e presenze?', 'Nel brief le presenze 2025 sono 54.600. Noi contiamo 51.259 persone con biglietto, 49.441 entrate almeno una volta, 55.498 presenze giornaliere. I passaggi ai varchi senza doppie letture sono 54.619: è il vostro numero?', 'C1', 6],
+    ['P0', 'Esistono le uscite? Qual è la capienza di ogni padiglione?', 'Senza uscite le persone dentro sono una stima con permanenza media (proponiamo 4 ore). Chi riceve l\'avviso di soglia?', 'C2', 7],
+    ['P1', 'Confermate l\'edizione del 18-20 dicembre 2026?', 'Il brief dice dicembre, la descrizione della commessa «fine novembre». Servono anche gli orari.', 'C3', 3],
+    ['P1', 'Costo per contatto: costo = contratto dello stand, contatto = visita?', 'Il nostro proposto: 18,90 € per visita, 18,43 € con la riga da 912 scansioni. Con i contatti con email del 2025 non confrontabile.', 'C4', 8],
+    ['P1', 'Ricavo per m² senza sponsorizzazioni, saturazione in m²?', 'Le sponsorizzazioni non dipendono dai metri quadri.', 'C5', 9],
+    ['P1', 'Rinnovo e prelazione: per il 2026 o il 2027?', 'La prelazione a listino scade il 31 marzo 2026. Nei contratti `rinnovo = 1` significa «ha già esposto nel 2024»?', 'C6', 13],
+    ['P1', 'Qual è la regola degli sconti? Chi approva sopra il 5%?', 'Nel 51% dei contratti 2025 c\'è uno sconto fino al 20%. Vale anche su extra e sponsor?', 'C7', 10],
+    ['P1', 'Acconto alla firma o dopo 15 giorni? Registrate gli importi?', 'Il listino dice alla firma, i contratti firma più 15 giorni. Otto saldi senza data (3 nel 2024, 5 nel 2025) sono crediti aperti? C\'è una data oltre la quale non si vendono più stand?', 'C8', 11],
+    ['P1', 'Il biglietto 2026 ha un QR leggibile dal telefono? Il Family ne ha uno per persona?', 'Serve alla pagina di scansione e al passaporto.', 'C9', 5],
+    ['P2', 'Esiste una pianta grafica degli stand?', 'La planimetria ha solo codici e metri quadri.', 'C10', 22],
+    ['P2', 'I contratti 2024 hanno una chiave verso l\'anagrafica?', 'Mancano id espositore e partita IVA in tutti gli 88.', 'C11', 18],
+    ['P2', 'Perché 26 stand e 230 e 256 letture non hanno dati regolari?', 'La riga con 912 scansioni alle 08:00 del 19/12/2025 è un errore? Confermate la corrispondenza dei tipi di biglietto tra 2024 e 2025 e il significato dei codici SCUOLA e STUDENTI.', 'C12', 19],
+    ['P1', 'Siete d\'accordo con il passaporto ARCADE?', 'Al posto di punti, premi, sorteggio e app: un QR per stand, il codice del biglietto, un timbro per stand e per giorno, sconto sul biglietto 2027 a scalini. E le altre proposte: classifica, sconti per rinnovo e più stand, percentuale sugli stand migliori.', 'C13', 16],
+    ['P3', 'Riferimenti e-mail per lo stato settimanale', 'Dal 16 novembre.', 'C14', 24],
   ];
   const doc = [
-    ['P0', 'Conferma del collegamento tra Power Apps e database', 'Power Apps → custom connector → API Spring Boot → PostgreSQL.'],
-    ['P0', 'Il brief completo non esiste: possiamo definire noi endpoint e criteri?', 'Lo dichiariamo al SAL 1.'],
-    ['P1', 'La pagina di scansione la costruisce il BID, non il BAD', 'La descrizione della commessa la assegna al BAD.'],
-    ['P1', 'Dove deve vivere la soluzione dopo il 15 dicembre?', 'Gli ambienti Developer non gestiti vengono sospesi.'],
-    ['P1', 'Dove ospitiamo l\'API in HTTPS?', 'Deve essere raggiungibile da internet.'],
-    ['P1', 'OpenAPI 3 contro 2.0 per il custom connector', 'Convertiamo la specifica o la scriviamo a mano?'],
-    ['P1', 'Minori: soglia dei 14 o dei 18 anni?', 'Registrazione con data di nascita e consenso dei genitori: parere del docente di Copyright.'],
-    ['P2', 'Sorteggio finale: ci sono regole da rispettare?', 'Concorsi a premio e minori.'],
-    ['P2', 'Licenza per chi guarda i report Power BI', 'Pro oppure capacità Fabric.'],
+    ['P0', 'Conferma del collegamento tra Power Apps e database', 'Power Apps → custom connector → API Spring Boot → PostgreSQL.', 'D1'],
+    ['P0', 'Il brief completo non esiste: possiamo definire noi endpoint e criteri?', 'Lo dichiariamo al SAL 1.', 'D2'],
+    ['P1', 'La pagina di scansione la costruisce il BID, non il BAD', 'La descrizione della commessa la assegna al BAD.', 'D3'],
+    ['P1', 'Dove deve vivere la soluzione dopo il 15 dicembre?', 'Gli ambienti Developer non gestiti vengono sospesi.', 'D4'],
+    ['P1', 'Dove ospitiamo l\'API in HTTPS?', 'Deve essere raggiungibile da internet.', 'D5'],
+    ['P1', 'OpenAPI 3 contro 2.0 per il custom connector', 'La specifica 2.0 l\'abbiamo scritta a mano (decisione del 3/11): va bene?', 'D6'],
+    ['P1', 'Minori: nel passaporto basta il codice del biglietto?', 'Senza registrazione, data di nascita né consenso dei genitori: serve il parere del docente di Copyright.', 'D7'],
+    ['P2', 'Sconto sul biglietto 2027 in base agli stand visitati: rientra nelle esclusioni dell\'art. 6 del DPR 430/2001?', 'Lettera c o c-bis: dipende dalle visite e non da un nuovo acquisto.', 'D8'],
+    ['P2', 'Licenza per chi guarda i report Power BI', 'Pro oppure capacità Fabric.', 'D9'],
   ];
-  // numerate di seguito: 1, 2, 3...
-  const rend = (l) => l.map((q, i) => `<li><span class="id">${i + 1}</span><div><b>${q[1]}</b><span>${q[2].replace(/`([^`]+)`/g, '<code>$1</code>')}</span></div>${chip(q[0])}</li>`).join('');
+  const rend = (l) => l.map((q) => `<li><span class="id">${q[3]}</span><div><b>${q[1]}</b><span>${q[2].replace(/`([^`]+)`/g, '<code>$1</code>')}</span>${q[4] ? `<span class="note">Nel documento: domanda ${q[4]}</span>` : ''}</div>${chip(q[0])}</li>`).join('');
   $('#qCli').innerHTML = rend(cli);
   $('#qDoc').innerHTML = rend(doc);
 })();
