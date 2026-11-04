@@ -756,14 +756,14 @@ Il foglio non contiene dati: descrive gli altri cinque. Si copia nel grezzo come
 3. **`pulito.ingresso` richiama il varco con una chiave esterna composta** (`codice_varco`, `codice_padiglione`), così il padiglione dell'ingresso non può contraddire il varco.
 4. **Un contratto per stand ed edizione** è un indice univoco parziale (`WHERE stato <> 'annullato'`): un contratto annullato libera lo stand.
 5. **`partita_iva` dell'espositore è facoltativa** (M2 - T2) ma, se c'è, è di 11 cifre e unica.
-6. **Nessuna riga nelle tabelle**, nemmeno i quattro ruoli di `accesso.ruolo` o le 62 regole di `qualita.regola`: la task chiede solo struttura. Le inserisce chi carica i dati (M2 - T9, M2 - T10, M8 - T11).
+6. **Nessuna riga nelle tabelle**, nemmeno i quattro ruoli di `accesso.ruolo` o le 62 regole di `qualita.regola`: la task chiede solo struttura. Le regole di qualità le inserisce M2 - T10; i quattro ruoli di `accesso.ruolo` una migrazione nuova di M2 - T4 (decisione del 4/11).
 7. **Grant dell'API proposti da me**, dalla matrice ruolo × dato e dall'elenco delle operazioni (M1 - T5): vanno guardati al SAL 1.
 8. **Tolleranza di 0,005 € nel ricalcolo del contratto** (imponibile = listino × (1 − sconto)): Excel e PostgreSQL possono arrotondare in modo diverso un caso al centesimo.
 
 ### Cosa resta aperto
 
-- **Quattro righe di `accesso.ruolo`**: non sono nelle migrazioni. Da chiedere a Firas se vanno in una migrazione o in uno script di avvio.
-- **Ruolo `direzione`**: la matrice ruolo × dato lo cita, ma il modello ha quattro ruoli (M1 - T5). Da decidere.
+- **Quattro righe di `accesso.ruolo`**: non sono nelle migrazioni v0. Decisione del 4/11: le scrive M2 - T4 in una migrazione nuova, prima dei primi utenti (M2 - T14, M7 - T3, M8 - T11).
+- **Ruolo `direzione`**: non è un ruolo (decisione del 4/11). La direzione guarda il report Power BI e non ha un utente nell'API; il modello ha quattro ruoli (M1 - T5) e la matrice è stata corretta.
 - **Vincoli che guardano più tabelle** e quindi non sono in SQL, da mettere nell'API o in un controllo: lo stand deve essere attivo (`attivo_dal`) non dopo l'edizione del contratto (Q-COM-16); la somma delle sponsorizzazioni non supera la disponibilità del listino; un pagamento solo per un contratto firmato; acconto più saldo uguale all'imponibile; `giorno_valido` del biglietto compatibile con la validità del tipo.
 - **Docker e PostgreSQL 18** non provati (vedi sopra).
 - **Date e orari del congelamento** del 6/11: la v0 si discute al SAL 1 e si corregge in M2 - T4.

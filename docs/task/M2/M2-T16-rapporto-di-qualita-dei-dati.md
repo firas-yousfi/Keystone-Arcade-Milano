@@ -35,7 +35,7 @@ Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, qu
 ## Cosa produrre
 
 - Una vista `qualita.rapporto` (fonte, regola, righe viste, corrette, in quarantena, escluse, prima, dopo).
-- Una vista `kpi.rinnovi` in una migrazione nuova (`V008__vista_rinnovi.sql`; il sì di Firas è la decisione del 2/11): per ogni espositore se è tornato (contratto 2024 e 2025), perso (solo 2024, con il valore del contratto) o nuovo (solo 2025, con il valore del contratto), e `docs/lavoro-svolto/M2/vista-rinnovi.md` con definizione, colonne e valori attesi.
+- Una vista `kpi.rinnovi` in una migrazione nuova (`V008__vista_rinnovi.sql` o il numero successivo; il sì di Firas è la decisione del 2/11): per ogni espositore se è tornato (contratto 2024 e 2025), perso (solo 2024, con il valore del contratto) o nuovo (solo 2025, con il valore del contratto), e `docs/lavoro-svolto/M2/vista-rinnovi.md` con definizione, colonne e valori attesi.
 - Uno script che produce `docs/lavoro-svolto/M2/rapporto-qualita.md` dalla vista, ripetibile (non si compila a mano).
 - `docs/lavoro-svolto/M2/rapporto-qualita.md`: tabella per fonte e regola, riepilogo per fonte (grezzo, pulito, quarantena, escluse) e le anomalie ancora da gestire.
 

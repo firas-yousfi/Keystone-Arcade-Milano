@@ -23,6 +23,7 @@ Costruire nell'app la schermata del preventivo: stand dalla planimetria, maggior
 - Sconti: fino al 5% nessuna approvazione; oltre il 5% e fino al 20% un approvatore (flusso M5 - T1); oltre il 20% non ammesso (PROPOSTA, C7).
 - Regole di prezzo (M1 - T1): area = metri quadri × prezzo del padiglione; maggiorazione sul solo costo dell'area (angolo 10%, penisola 15%, isola 25%); extra del listino (arredo base 25 € al m²).
 - Il connector è disponibile dal 9/11 contro l'API finta; l'API vera arriva l'11/11 (M3 - T9) e il connector definitivo il 12/11 (M3 - T10): sviluppa contro il connector e fai la prova di salvataggio vero quando è pronto.
+- **Novità del 4/11 per Andrea Asselle** (specifica corretta, `docs/decisioni/2026-11-04-correzioni-dopo-il-controllo-di-m2-t3-m1-t7-m3-t4.md`). In `creaPreventivo` la `quantita` di ogni riga è un numero intero, almeno 1. Lo sconto (`sconto_pct`) è una frazione, non una percentuale: 0,10 vale 10%, massimo 0,20; l'app mostra 10% e manda 0,10. Il preventivo salvato nasce con `stato` `in approvazione` o `da firmare`.
 - L'app vive nella soluzione ARCADE dell'ambiente Developer comune (M3 - T3). Power Apps usa connettori premium: serve la licenza Power Apps o il Developer Plan, per sviluppo e test (analisi §5.4).
 
 ## Input
