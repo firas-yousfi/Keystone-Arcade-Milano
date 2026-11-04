@@ -1,0 +1,23 @@
+# Database dell'Arcade: PostgreSQL 18 in locale.
+# Le credenziali arrivano da db/.env (copia di .env.example, non va nel repository).
+services:
+  db:
+    image: postgres:18
+    container_name: arcade-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_AMMINISTRATORE}
+      POSTGRES_PASSWORD: ${DB_PASSWORD_AMMINISTRATORE}
+      POSTGRES_DB: ${DB_NOME}
+    ports:
+      - "127.0.0.1:${DB_PORTA:-5432}:5432"
+    volumes:
+      - arcade-dati:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_AMMINISTRATORE} -d ${DB_NOME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  arcade-dati:
