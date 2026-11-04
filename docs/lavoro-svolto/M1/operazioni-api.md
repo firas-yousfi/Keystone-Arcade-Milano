@@ -382,7 +382,7 @@ L'acconto scade alla firma più 15 giorni (27/11) ma mai dopo il saldo (18/11): 
     "fonte": "visite_stand_2025",
     "riga_grezza": "P1-A02,2025-12-19,08:00,912",
     "regola": "Q-VIS-01",
-    "motivo": "912 scansioni alle 08:00, prima dell'apertura e circa 10 volte sopra il resto dello stand.",
+    "motivo": "912 scansioni alle 08:00, prima dell'apertura e 63 volte la media delle altre righe dello stand.",
     "proposta": "Escludere la riga.",
     "stato": "da_gestire",
     "gestita_da": null,

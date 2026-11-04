@@ -1,4 +1,4 @@
-﻿# Specifica OpenAPI 2.0 – ARCADE Milano
+# Specifica OpenAPI 2.0 – ARCADE Milano
 
 ## Contenuto
 

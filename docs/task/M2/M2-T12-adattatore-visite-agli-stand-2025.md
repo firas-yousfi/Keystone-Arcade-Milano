@@ -19,7 +19,7 @@ Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena
 ## Contesto
 
 - Il file ha 2.451 righe di conteggi orari (`codice_stand,data,ora,scansioni`) per 84 stand, nei giorni 19, 20 e 21 dicembre 2025, dalle 09:00 alle 18:00: 30 fasce per stand, quindi 2.520 attese. Delle 2.451 righe una è fuori griglia (le 08:00 di cui sotto), le altre 2.450 sono nella griglia: le fasce mancanti sono 70 (analisi §9.3 scrive 69, perché conta anche la riga delle 08:00; M1 - T4 lo segnala).
-- Una sola riga è anomala: 912 scansioni alle 08:00 del 19/12/2025 sullo stand `P1-A02` (prima dell'apertura e circa 10 volte sopra il resto). Il totale del file è 36.213 scansioni, 35.301 senza quella riga.
+- Una sola riga è anomala: 912 scansioni alle 08:00 del 19/12/2025 sullo stand `P1-A02` (prima dell'apertura e 63 volte la media delle altre righe dello stand, 14,6 scansioni). Il totale del file è 36.213 scansioni, 35.301 senza quella riga.
 - 26 stand venduti nel 2025 su 110 non hanno nessun dato (10 in P1, 5 in P2, 11 in P3). Nessun dato non vuol dire zero visite (analisi §9.4).
 - Dal 2026 le visite saranno una riga per scansione, con visite uniche: i due insiemi non sono confrontabili senza una regola (analisi §9.5). Il modello deve distinguere la granularità.
 - Il linguaggio degli adattatori è deciso una volta sola, per tutti, in M3 - T1 (`docs/decisioni/*linguaggio-degli-adattatori.md`): leggilo prima di cominciare.
@@ -86,7 +86,7 @@ Grezzo e pulito. Parti dal grezzo (copia fedele del file) e produci pulito e qua
 
 | Fonte | Anomalia | Come si tratta |
 |---|---|---|
-| Visite | 912 scansioni alle 08:00 del 19/12/2025 su `P1-A02` | Quarantena (fuori orario e circa 10 volte sopra la media) |
+| Visite | 912 scansioni alle 08:00 del 19/12/2025 su `P1-A02` | Quarantena (fuori orario e 63 volte la media) |
 | Visite | 70 fasce orarie mancanti su 2.520 (69 se si conta anche la riga delle 08:00) | «Nessun dato» per quella fascia, non zero (ASSUNZIONE) |
 | Visite | 26 stand venduti nel 2025 senza scansioni | «Nessun dato», mai zero |
 | Visite | Conteggi orari nel 2025, una riga per scansione dal 2026 | Colonna di granularità |
