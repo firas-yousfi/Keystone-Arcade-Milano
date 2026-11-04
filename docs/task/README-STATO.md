@@ -144,7 +144,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M4 — Back-office Power Apps
 
-- [ ] **M4 - T1** App, ruoli, listino e planimetria · Andrea Asselle (BAD) · 4 h · entro 6/11
+- [x] **M4 - T1** App, ruoli, listino e planimetria · Andrea Asselle (BAD) · 4 h · entro 6/11 · fatto il 5/11
   - Cosa fare: Creare l'app canvas del back-office nell'ambiente Developer, con la struttura delle schermate, i pulsanti diversi per ruolo, la schermata del listino e quella della planimetria, con dati d'esempio pronti per essere sostituiti dal connector.
 - [ ] **M4 - T2** Preventivo · Andrea Asselle (BAD) · 6 h · entro 12/11
   - Cosa fare: Costruire nell'app la schermata del preventivo: stand dalla planimetria, maggiorazione, extra, sponsorizzazioni, sconto e totale in anteprima.
