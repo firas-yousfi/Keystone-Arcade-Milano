@@ -56,7 +56,7 @@ Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le pr
 ## Fatto quando
 
 - `./mvnw test` passa.
-- `GET /api/listino` restituisce 20 voci; `GET /api/stand` restituisce 130 stand, tutti liberi nel 2026 prima dei contratti nuovi. `GET /api/espositori` restituisce 135 espositori, senza referenti né indirizzi. Se M2 - T9 (che carica planimetria e listino) non è ancora pronta, prova con i due fogli caricati a mano nel database di sviluppo, solo per la prova e non nel repository, e scrivilo nel documento.
+- `GET /api/listino` restituisce 18 voci e 2 condizioni; `GET /api/stand` restituisce 130 stand, tutti liberi nel 2026 prima dei contratti nuovi. `GET /api/espositori` restituisce 135 espositori, senza referenti né indirizzi. Se M2 - T9 (che carica planimetria e listino) non è ancora pronta, prova con i due fogli caricati a mano nel database di sviluppo, solo per la prova e non nel repository, e scrivilo nel documento.
 - Senza chiave la risposta è 401; con utente sconosciuto 403.
 - I campi delle risposte coincidono con la specifica 1.0.0.
 - Nel repository non ci sono password né chiavi.
