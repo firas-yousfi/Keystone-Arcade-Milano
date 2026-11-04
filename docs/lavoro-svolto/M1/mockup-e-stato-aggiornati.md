@@ -6,7 +6,7 @@ Il mockup per il SAL 1 di venerdì 6/11 (pagina HTML e PowerPoint) ha le date gi
 
 ## Cosa ho fatto
 
-- **Date.** «SAL 1, 6 novembre 2026» nella testata, in «Dove siamo», nel piè di pagina di ogni slide e nella copertina; in fondo non c'è più «Bozza». «Oggi» nella linea del tempo è al 4/11. La roadmap ha le date di `README-STATO.md` (prima aveva ancora quelle del piano del 28/10). «Sviluppo» dice già «da lunedì 2 novembre, SAL 2 il 13/11, finale il 4/12».
+- **Date.** «SAL 1, 6 novembre 2026» nella testata, in «Dove siamo», nel piè di pagina di ogni slide e nella copertina; in fondo non c'è più «Bozza». La linea di oggi nella roadmap è al 6/11 (SAL 1). La roadmap ha le date di `README-STATO.md` (prima aveva ancora quelle del piano del 28/10). «Sviluppo» dice già «da lunedì 2 novembre, SAL 2 il 13/11, finale il 4/12».
 - **Scaletta da 15 a 20 minuti.** Ogni parte ha un minimo e un massimo (1, 1, 1–2, 2, 3–4, 2–3, 2, 1–2, 2–3: somma 15–20), nell'HTML, nel PowerPoint e in `scheda-sal1.md`. In quella scheda «Chi parla» è compilato con una proposta, con tutti e sette i nomi.
 - **Domande al cliente.** Ordine C1–C14, con il codice C al posto del numero d'ordine e «Nel documento: domanda N», perché le domande sono già nel documento «Domande al cliente in vista del SAL 1» del 4/11 (24 domande, risposte in attesa). Sopra la lista c'è una frase che lo dice. C12 ha la corrispondenza dei tipi di biglietto e i codici SCUOLA e STUDENTI. Nella scheda del SAL le righe sono nello stesso ordine.
 - **Valori di M1 - T7.** Costo per contatto 18,90 € come proposta al cliente, con 18,43 € in nota (prima: 18,43 € «Confermato»). Accanto ai 54.600 del brief ci sono i passaggi ai varchi senza doppie letture (54.619), segnati come ipotesi. La riga da 912 scansioni è «63 volte la media dello stand» nella coda anomalie e nell'evento della simulazione.
@@ -37,3 +37,14 @@ Il mockup per il SAL 1 di venerdì 6/11 (pagina HTML e PowerPoint) ha le date gi
 - **Il documento Word già mandato** dice 18,43 € per il costo per contatto (con 18,90 € in parentesi). Non è nel repository.
 - La copia con foto usa i caratteri di Google Fonts: senza internet si vede con quelli di riserva.
 - Le risposte del cliente alle domande (C1–C14) sono in attesa.
+
+## Correzioni dello stesso giorno (sera del 4/11)
+
+Scrivendo il testo della presentazione (`mockup/testo-presentazione-sal1.docx`) sono usciti due punti vecchi nel mockup, corretti nel ramo `m1-t9-correzioni-del-mockup`:
+
+- **Operazioni dell'API.** La frase diceva «Dodici operazioni, nove nel connector». Per la decisione del 2/11 (`docs/decisioni/2026-11-02-connector-a-12-operazioni.md`) le chiamate sono 17 e 12 passano dal connector. Ora la frase dice «Diciassette chiamate, dodici nel connector» e la tabella ha 16 righe (17 chiamate, perché le anomalie sono due): sono nuove l'elenco degli espositori, l'elenco dei contratti, l'esito dell'approvazione di uno sconto e il passaporto (proposta). Nel PowerPoint la tabella ha righe più basse per stare nella slide.
+- **«Oggi» nella roadmap.** Il traguardo «Oggi» al 4/11 non c'è più: il SAL 1 è già segnato al 6/11 e la linea verticale ora sta lì. Nel PowerPoint la linea era rimasta al 28/10 (non l'avevo spostata): ora è al 6/11.
+- **Il testo della presentazione** è `mockup/testo-presentazione-sal1.docx`: una persona per pagina, 15–20 minuti, con cosa mostrare e cliccare tra parentesi e blocchi «Se avete tempo». Non ha il logo, perché sta nel repository. Il testo base è circa 1.900 parole, cioè circa 15 minuti di parlato.
+- **Lo script del PowerPoint** ora legge l'HTML anche con i «a capo» di Windows: con quelli non trovava i dati e si fermava.
+
+Controllo: lo stesso script di prima ora verifica anche le 17 chiamate e le 12 nel connector, la roadmap senza «Oggi» e la linea al 6/11. Sul mockup unito il 4/11 dà 9 problemi, sul nuovo 0; con una riga tolta dalla tabella e «Oggi» rimesso, li trova.
