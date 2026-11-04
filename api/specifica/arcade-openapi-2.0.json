@@ -1,0 +1,850 @@
+﻿{
+  "swagger": "2.0",
+  "info": {
+    "title": "ARCADE Milano API",
+    "description": "Specifica delle dodici operazioni API previste per il connector ARCADE Milano. Alcuni valori e comportamenti sono provvisori e soggetti a conferma.",
+    "version": "1.0.0"
+  },
+  "host": "api.example.invalid",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "ApiKey": {
+      "type": "apiKey",
+      "name": "X-Api-Key",
+      "in": "header",
+      "description": "Chiave API fornita in fase di configurazione."
+    },
+    "UtenteEmail": {
+      "type": "apiKey",
+      "name": "X-Utente-Email",
+      "in": "header",
+      "description": "Email dell'utente autenticato."
+    }
+  },
+  "security": [
+    {
+      "ApiKey": [],
+      "UtenteEmail": []
+    }
+  ],
+  "paths": {
+    "/api/io": {
+      "get": {
+        "operationId": "chiSonoIo",
+        "summary": "Identifica l'utente corrente",
+        "description": "Restituisce le informazioni dell'utente identificato dagli header di autenticazione.",
+        "responses": {
+          "200": {
+            "description": "Utente identificato.",
+            "schema": {
+              "$ref": "#/definitions/Utente"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          }
+        }
+      }
+    },
+    "/api/listino": {
+      "get": {
+        "operationId": "leggiListino",
+        "summary": "Legge il listino",
+        "description": "Restituisce parametri, voci e condizioni del listino per l'edizione richiesta.",
+        "parameters": [
+          {
+            "name": "edizione",
+            "in": "query",
+            "description": "Anno dell'edizione. Se omesso, viene utilizzato 2026.",
+            "required": false,
+            "type": "integer",
+            "default": 2026
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listino restituito.",
+            "schema": {
+              "$ref": "#/definitions/Listino"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          }
+        }
+      }
+    },
+    "/api/stand": {
+      "get": {
+        "operationId": "elencoStand",
+        "summary": "Elenca gli stand",
+        "description": "Restituisce gli stand disponibili per l'edizione e l'eventuale padiglione indicati.",
+        "parameters": [
+          {
+            "name": "edizione",
+            "in": "query",
+            "description": "Anno dell'edizione. Se omesso, viene utilizzato 2026.",
+            "required": false,
+            "type": "integer",
+            "default": 2026
+          },
+          {
+            "name": "padiglione",
+            "in": "query",
+            "description": "Codice del padiglione.",
+            "required": false,
+            "type": "string",
+            "enum": ["P1", "P2", "P3"]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Elenco degli stand.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Stand"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          }
+        }
+      }
+    },
+    "/api/espositori": {
+      "get": {
+        "operationId": "elencoEspositori",
+        "summary": "Elenca gli espositori",
+        "description": "Restituisce l'elenco degli espositori con i relativi dati anagrafici non personali previsti dall'operazione.",
+        "responses": {
+          "200": {
+            "description": "Elenco degli espositori.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Espositore"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          }
+        }
+      }
+    },
+    "/api/preventivi": {
+      "post": {
+        "operationId": "creaPreventivo",
+        "summary": "Crea un preventivo",
+        "description": "Crea un contratto in stato iniziale di preventivo. Il server calcola gli importi a partire dalle righe inviate.",
+        "parameters": [
+          {
+            "name": "preventivo",
+            "in": "body",
+            "description": "Dati del preventivo e relative righe.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NuovoPreventivo"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Preventivo creato.",
+            "schema": {
+              "$ref": "#/definitions/Contratto"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "409": {
+            "$ref": "#/responses/Conflitto"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/contratti": {
+      "get": {
+        "operationId": "elencoContratti",
+        "summary": "Elenca i contratti",
+        "description": "Restituisce i contratti applicando gli eventuali filtri indicati.",
+        "parameters": [
+          {
+            "name": "edizione",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "Filtra per anno dell'edizione."
+          },
+          {
+            "name": "stato",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtra per stato del contratto."
+          },
+          {
+            "name": "id_espositore",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtra per identificativo dell'espositore."
+          },
+          {
+            "name": "codice_stand",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtra per codice dello stand."
+          },
+          {
+            "name": "id_contratto",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Restituisce il contratto con l'identificativo indicato."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Elenco dei contratti.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Contratto"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          }
+        }
+      }
+    },
+    "/api/contratti/{id_contratto}/approvazione": {
+      "post": {
+        "operationId": "registraEsitoApprovazione",
+        "summary": "Registra l'esito dell'approvazione",
+        "description": "Registra l'approvazione o il rifiuto di un contratto.",
+        "parameters": [
+          {
+            "name": "id_contratto",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identificativo del contratto."
+          },
+          {
+            "name": "approvazione",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EsitoApprovazione"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Esito registrato.",
+            "schema": {
+              "$ref": "#/definitions/Contratto"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "409": {
+            "$ref": "#/responses/Conflitto"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/contratti/{id_contratto}/firma": {
+      "post": {
+        "operationId": "firmaContratto",
+        "summary": "Registra la firma del contratto",
+        "description": "Registra la data di firma del contratto. Se non indicata, la data viene impostata dal sistema.",
+        "parameters": [
+          {
+            "name": "id_contratto",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identificativo del contratto."
+          },
+          {
+            "name": "firma",
+            "in": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/DatiFirma"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Firma registrata.",
+            "schema": {
+              "$ref": "#/definitions/Contratto"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "409": {
+            "$ref": "#/responses/Conflitto"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/contratti/{id_contratto}/pagamenti": {
+      "post": {
+        "operationId": "registraPagamento",
+        "summary": "Registra un pagamento",
+        "description": "Registra il pagamento di un acconto o di un saldo relativo al contratto.",
+        "parameters": [
+          {
+            "name": "id_contratto",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Identificativo del contratto."
+          },
+          {
+            "name": "pagamento",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NuovoPagamento"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Pagamento registrato.",
+            "schema": {
+              "$ref": "#/definitions/EsitoPagamento"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "409": {
+            "$ref": "#/responses/Conflitto"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/anomalie": {
+      "get": {
+        "operationId": "elencoAnomalie",
+        "summary": "Elenca le anomalie",
+        "description": "Restituisce le anomalie in quarantena, con eventuali filtri per stato e fonte.",
+        "parameters": [
+          {
+            "name": "stato",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": ["da_gestire", "corretta", "esclusa"],
+            "description": "Filtra per stato dell'anomalia."
+          },
+          {
+            "name": "fonte",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Filtra per fonte dell'anomalia."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Elenco delle anomalie.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Anomalia"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/anomalie/{id}": {
+      "patch": {
+        "operationId": "aggiornaAnomalia",
+        "summary": "Aggiorna un'anomalia",
+        "description": "Registra la gestione di un'anomalia impostandola come corretta o esclusa.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "description": "Identificativo dell'anomalia."
+          },
+          {
+            "name": "aggiornamento",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AggiornamentoAnomalia"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Anomalia aggiornata.",
+            "schema": {
+              "$ref": "#/definitions/Anomalia"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "409": {
+            "$ref": "#/responses/Conflitto"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    },
+    "/api/presenze": {
+      "get": {
+        "operationId": "leggiPresenze",
+        "summary": "Legge le presenze",
+        "description": "Restituisce i dati giornalieri delle presenze, distinguendo i dati reali da quelli del simulatore.",
+        "parameters": [
+          {
+            "name": "giorno",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "format": "date",
+            "description": "Giorno di riferimento nel formato AAAA-MM-GG."
+          },
+          {
+            "name": "origine",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": ["reale", "simulatore"],
+            "default": "reale",
+            "description": "Origine dei dati. Se omessa, viene utilizzato reale."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dati delle presenze.",
+            "schema": {
+              "$ref": "#/definitions/Presenze"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/NonAutenticato"
+          },
+          "403": {
+            "$ref": "#/responses/AccessoNegato"
+          },
+          "404": {
+            "$ref": "#/responses/NonTrovato"
+          },
+          "422": {
+            "$ref": "#/responses/DatiNonValidi"
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "NonAutenticato": {
+      "description": "Autenticazione mancante o non valida.",
+      "schema": {
+        "$ref": "#/definitions/Errore"
+      }
+    },
+    "AccessoNegato": {
+      "description": "Utente non riconosciuto o privo dei permessi richiesti.",
+      "schema": {
+        "$ref": "#/definitions/Errore"
+      }
+    },
+    "NonTrovato": {
+      "description": "Risorsa o dato richiesto non trovato.",
+      "schema": {
+        "$ref": "#/definitions/Errore"
+      }
+    },
+    "Conflitto": {
+      "description": "Operazione in conflitto con lo stato attuale della risorsa.",
+      "schema": {
+        "$ref": "#/definitions/Errore"
+      }
+    },
+    "DatiNonValidi": {
+      "description": "Dati della richiesta non validi.",
+      "schema": {
+        "$ref": "#/definitions/Errore"
+      }
+    }
+  },
+  "definitions": {
+    "Errore": {
+      "type": "object",
+      "required": ["errore"],
+      "properties": {
+        "errore": {
+          "type": "string",
+          "description": "Messaggio di errore in italiano."
+        }
+      }
+    },
+    "Utente": {
+      "type": "object",
+      "properties": {
+        "nome": {"type": "string"},
+        "email": {"type": "string", "format": "email"},
+        "ruolo": {
+          "type": "string",
+          "enum": ["amministratore", "commerciale", "staff", "espositore"]
+        },
+        "id_espositore": {"type": "string"}
+      }
+    },
+    "VoceListino": {
+      "type": "object",
+      "properties": {
+        "codice": {"type": "string"},
+        "voce": {"type": "string"},
+        "unita": {"type": "string"},
+        "prezzo_unitario_eur": {"type": "number", "format": "double"},
+        "disponibilita": {"type": "integer"},
+        "venduti": {"type": "integer"},
+        "disponibili": {"type": "integer"}
+      }
+    },
+    "CondizioneListino": {
+      "type": "object",
+      "properties": {
+        "codice": {"type": "string"},
+        "valore": {"type": "number", "format": "double"},
+        "nota": {"type": "string"}
+      }
+    },
+    "Listino": {
+      "type": "object",
+      "properties": {
+        "edizione": {"type": "integer"},
+        "parametri_edizione": {
+          "type": "object",
+          "properties": {
+            "primo_giorno": {"type": "string", "format": "date"},
+            "scadenza_saldo": {"type": "string", "format": "date"},
+            "data_limite_vendite": {"type": "string", "format": "date"},
+            "scadenza_prelazione": {"type": "string", "format": "date"}
+          }
+        },
+        "voci": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/VoceListino"}
+        },
+        "condizioni": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/CondizioneListino"}
+        }
+      }
+    },
+    "Stand": {
+      "type": "object",
+      "properties": {
+        "codice_stand": {"type": "string"},
+        "padiglione": {"type": "string", "enum": ["P1", "P2", "P3"]},
+        "nome_padiglione": {"type": "string"},
+        "mq": {"type": "number", "format": "double"},
+        "posizione": {"type": "string"},
+        "attivo_dal": {"type": "integer"},
+        "stato": {"type": "string", "enum": ["libero", "in preventivo", "venduto"]},
+        "id_contratto": {"type": "string"}
+      }
+    },
+    "Espositore": {
+      "type": "object",
+      "properties": {
+        "id_espositore": {"type": "string"},
+        "ragione_sociale": {"type": "string"},
+        "partita_iva": {"type": "string"},
+        "settore": {"type": "string"},
+        "citta": {"type": "string"}
+      }
+    },
+    "RigaPreventivo": {
+      "type": "object",
+      "required": ["codice_voce", "quantita"],
+      "properties": {
+        "codice_voce": {"type": "string"},
+        "quantita": {"type": "number", "format": "double"}
+      }
+    },
+    "NuovoPreventivo": {
+      "type": "object",
+      "required": ["edizione", "codice_stand", "id_espositore"],
+      "properties": {
+        "edizione": {"type": "integer", "default": 2026},
+        "codice_stand": {"type": "string"},
+        "id_espositore": {"type": "string"},
+        "sconto_pct": {
+          "type": "number",
+          "format": "double",
+          "minimum": 0,
+          "maximum": 0.2,
+          "default": 0,
+          "description": "Sconto espresso come frazione: 0.10 equivale al 10%. Limite provvisorio."
+        },
+        "righe": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/RigaPreventivo"}
+        }
+      }
+    },
+    "RigaContratto": {
+      "type": "object",
+      "properties": {
+        "riga": {"type": "integer"},
+        "codice_voce": {"type": "string"},
+        "descrizione": {"type": "string"},
+        "quantita": {"type": "number", "format": "double"},
+        "prezzo_unitario_eur": {"type": "number", "format": "double"},
+        "importo_eur": {"type": "number", "format": "double"}
+      }
+    },
+    "Pagamento": {
+      "type": "object",
+      "properties": {
+        "tipo": {"type": "string", "enum": ["acconto", "saldo"]},
+        "scadenza": {"type": "string", "format": "date"},
+        "pagato_il": {"type": "string", "format": "date"},
+        "importo_eur": {"type": "number", "format": "double"},
+        "importo_previsto_eur": {"type": "number", "format": "double"},
+        "in_ritardo": {"type": "boolean"},
+        "giorni_di_ritardo": {"type": "integer"}
+      }
+    },
+    "Contratto": {
+      "type": "object",
+      "properties": {
+        "id_contratto": {"type": "string"},
+        "edizione": {"type": "integer"},
+        "stato": {"type": "string"},
+        "codice_stand": {"type": "string"},
+        "id_espositore": {"type": "string"},
+        "espositore": {
+          "type": "object",
+          "properties": {
+            "id_espositore": {"type": "string"},
+            "ragione_sociale": {"type": "string"},
+            "email_referente": {"type": "string", "format": "email"}
+          }
+        },
+        "sconto_pct": {"type": "number", "format": "double"},
+        "imponibile_listino_eur": {"type": "number", "format": "double"},
+        "imponibile_eur": {"type": "number", "format": "double"},
+        "data_firma": {"type": "string", "format": "date"},
+        "chiusore": {"type": "integer"},
+        "rinnovo": {"type": "boolean"},
+        "righe": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/RigaContratto"}
+        },
+        "pagamenti": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/Pagamento"}
+        }
+      }
+    },
+    "EsitoApprovazione": {
+      "type": "object",
+      "required": ["esito"],
+      "properties": {
+        "esito": {"type": "string", "enum": ["approvato", "rifiutato"]},
+        "commento": {
+          "type": "string",
+          "description": "Obbligatorio se l'esito è rifiutato."
+        },
+        "approvato_da": {"type": "string"}
+      }
+    },
+    "DatiFirma": {
+      "type": "object",
+      "properties": {
+        "data_firma": {
+          "type": "string",
+          "format": "date",
+          "description": "Data della firma. Se omessa, viene utilizzata la data corrente."
+        }
+      }
+    },
+    "NuovoPagamento": {
+      "type": "object",
+      "required": ["tipo", "pagato_il"],
+      "properties": {
+        "tipo": {"type": "string", "enum": ["acconto", "saldo"]},
+        "pagato_il": {"type": "string", "format": "date"},
+        "importo_eur": {
+          "type": "number",
+          "format": "double",
+          "description": "Importo effettivamente pagato; facoltativo in attesa della conferma C8."
+        }
+      }
+    },
+    "EsitoPagamento": {
+      "type": "object",
+      "properties": {
+        "pagamento": {"$ref": "#/definitions/Pagamento"},
+        "contratto": {"$ref": "#/definitions/Contratto"}
+      }
+    },
+    "Anomalia": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "integer", "format": "int64"},
+        "fonte": {"type": "string"},
+        "riga_grezza": {"type": "string"},
+        "regola": {"type": "string"},
+        "motivo": {"type": "string"},
+        "proposta": {"type": "string"},
+        "stato": {"type": "string", "enum": ["da_gestire", "corretta", "esclusa"]},
+        "gestita_da": {"type": "integer"},
+        "gestita_il": {"type": "string", "format": "date-time"}
+      }
+    },
+    "AggiornamentoAnomalia": {
+      "type": "object",
+      "required": ["stato"],
+      "properties": {
+        "stato": {"type": "string", "enum": ["corretta", "esclusa"]},
+        "nota": {"type": "string"}
+      }
+    },
+    "Presenze": {
+      "type": "object",
+      "properties": {
+        "giorno": {"type": "string", "format": "date"},
+        "origine": {"type": "string", "enum": ["reale", "simulatore"]},
+        "permanenza_ore": {"type": "number", "format": "double"},
+        "per_padiglione": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "padiglione": {"type": "string"},
+              "presenti": {"type": "integer"},
+              "capienza": {"type": "integer"},
+              "percentuale": {"type": "number", "format": "double"},
+              "soglia_superata": {"type": "boolean"}
+            }
+          }
+        },
+        "capienze_provvisorie": {"type": "boolean"},
+        "soglia_pct": {"type": "number", "format": "double"},
+        "picco": {
+          "type": "object",
+          "properties": {
+            "istante": {"type": "string", "format": "date-time"},
+            "presenti": {"type": "integer"}
+          }
+        },
+        "picco_persone_ora": {
+          "type": "object",
+          "properties": {
+            "ora": {"type": "string"},
+            "persone": {"type": "integer"}
+          }
+        }
+      }
+    }
+  }
+}
