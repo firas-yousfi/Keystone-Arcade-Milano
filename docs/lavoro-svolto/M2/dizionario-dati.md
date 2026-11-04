@@ -1,11 +1,11 @@
-# M2 - T1 · Dizionario dati v0
+# M2 - T1 e M2 - T3 · Dizionario dati v0
 
-Autore: Alessio Bonina (BID) · fatto il 2/11/2026 · ramo `m2-t1-diagramma-er-e-dizionario-dati-v0`
+Autore: Alessio Bonina (BID) · scritto il 2/11/2026 (M2 - T1), completato con le tabelle commerciali e l'accesso il 4/11/2026 (M2 - T3, ramo `m2-t3-ddl-dello-schema-v0`)
 
 Il dizionario del modello dati condiviso di ARCADE Milano: ogni tabella, ogni colonna, il tipo PostgreSQL, la chiave,
 se è obbligatoria, cosa vuol dire e da quale colonna di quale file del cliente arriva. I diagrammi, le scelte e le
-prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È la versione v0: lo schema SQL lo scrive M2 - T3 (5/11) e
-si congela in M2 - T4 (6/11).
+prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È la versione v0: lo schema SQL è in `db/migrazioni/` (M2 - T3) e
+si congela in M2 - T4 (6/11). Ogni tabella e colonna di questo file esiste nelle migrazioni, con lo stesso nome.
 
 ## Come si legge
 
@@ -382,7 +382,7 @@ Una riga per scansione: le visite dal 2026 (pagina di scansione) e quelle del si
 
 Unisce le due tabelle in una lettura unica: per `pulito.visita_oraria` le righe come sono, per `pulito.visita` il
 conteggio delle scansioni per stand, giorno e ora. È quella che usano il portale (`GET /api/espositori/me/visite`, che
-mostra «per ora» in tutti e due i casi) e le viste KPI. Si scrive con lo schema in M2 - T3.
+mostra «per ora» in tutti e due i casi) e le viste KPI. È scritta in `db/migrazioni/V003__pulito.sql`.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
@@ -394,72 +394,151 @@ mostra «per ora» in tutti e due i casi) e le viste KPI. Si scrive con lo schem
 | `granularita` | `text` | | sì | `ora` (dato nato orario, 2025) oppure `scansione` (dato nato per scansione, dal 2026): dice che i due insiemi non si confrontano senza una regola (Q-VIS-06) | nuova |
 | `origine` | `text` | | sì | `reale` o `simulatore` | dalle due tabelle |
 
-## 5. Commerciale (solo nomi e chiavi)
+## 5. Commerciale
 
-Le colonne di queste tabelle le descrive Andrea Asselle in M2 - T2 (`docs/lavoro-svolto/M2/tabelle-commerciali.md`) e
-si uniscono qui in M2 - T3. Qui ci sono solo le chiavi, perché le tabelle della fiera e dell'accesso le richiamano.
+Le otto tabelle della vendita degli stand. Le colonne le ha descritte Andrea Asselle in M2 - T2 (`docs/lavoro-svolto/M2/tabelle-commerciali.md`) e sono state unite qui in M2 - T3. Le migrazioni sono in `db/migrazioni/V005__commerciale.sql`. Le chiavi esterne verso `accesso.utente` sono aggiunte in `V006__accesso.sql`, perché l'accesso nasce dopo.
+
+### commerciale.espositore
+
+Le aziende che espongono o sono in trattativa. Le colonne sono quelle di M2 - T2.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
-| `commerciale.espositore.id_espositore` | `text` | PK | sì | Codice dell'espositore (`ESP001`) | `id_espositore` · foglio `Espositori` |
-| `commerciale.espositore.partita_iva` | `text` | UQ | sì | Partita IVA: unica nei 135 espositori | `partita_iva` · foglio `Espositori` |
-| `commerciale.stand.codice_stand` | `text` | PK | sì | Codice dello stand | `codice_stand` · foglio `Planimetria` |
-| `commerciale.stand.codice_padiglione` | `text` | FK → `pulito.padiglione.codice` | sì | Padiglione dello stand | `padiglione` · foglio `Planimetria` |
-| `commerciale.stand.attivo_dal` | `smallint` | FK → `pulito.edizione.anno` | sì | Prima edizione dello stand | `attivo_dal` · foglio `Planimetria` |
-| `commerciale.voce_listino.edizione` | `smallint` | PK; FK → `pulito.edizione.anno` | sì | Edizione del listino (oggi solo 2026). Chiave proposta, da confermare in M2 - T2 | nuova |
-| `commerciale.voce_listino.codice` | `text` | PK | sì | Codice della voce (`SPAZIO-P1`…) | `codice` · foglio `Listino_2026` |
-| `commerciale.contratto.id_contratto` | `text` | PK | sì | Codice del contratto; il preventivo è un contratto in uno stato (M1 - T5) | `id_contratto` · foglio `Contratti` |
-| `commerciale.contratto.edizione` | `smallint` | FK → `pulito.edizione.anno`; UQ (`edizione`, `codice_stand`) | sì | Edizione | `edizione` · foglio `Contratti` |
-| `commerciale.contratto.codice_stand` | `text` | FK → `commerciale.stand.codice_stand`; UQ (`edizione`, `codice_stand`) | sì | Stand: un solo contratto per stand ed edizione | `codice_stand` · foglio `Contratti` |
-| `commerciale.contratto.id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | no | Espositore; vuoto finché un contratto 2024 non è agganciato (M2 - T8) | `id_espositore` · foglio `Contratti` |
-| `commerciale.contratto.chiusore` | `integer` | FK → `accesso.utente.id_utente` | no | Chi ha chiuso la vendita (un campo, non un ruolo); vuoto per i contratti 2024 e 2025 | nuova |
-| `commerciale.riga_contratto.id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Contratto della riga | `id_contratto` · foglio `Righe_contratto` |
-| `commerciale.riga_contratto.riga` | `smallint` | PK | sì | Numero della riga nel contratto | `riga` · foglio `Righe_contratto` |
-| `commerciale.riga_contratto.codice_voce` | `text` | | sì | Codice del listino, ricavato per `SPAZIO` e `MAGG` (Q-COM-08, Q-COM-09). Il collegamento a `voce_listino` lo decide M2 - T2: il listino esiste solo per il 2026 | `codice_voce` · foglio `Righe_contratto` |
-| `commerciale.pagamento.id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Contratto del pagamento | nuova (da `Contratti`) |
-| `commerciale.pagamento.tipo` | `text` | PK | sì | `acconto` o `saldo`: una riga ciascuno | nuova (dalle colonne `acconto_…` e `saldo_…` di `Contratti`) |
-| `commerciale.prelazione.edizione` | `smallint` | PK; FK → `pulito.edizione.anno` | sì | Edizione per cui vale la prelazione (C6, IN ATTESA). Chiave proposta, da confermare in M2 - T2 | nuova |
-| `commerciale.prelazione.codice_stand` | `text` | PK; FK → `commerciale.stand.codice_stand` | sì | Stand in prelazione | nuova |
-| `commerciale.prelazione.id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | sì | Espositore che ha la prelazione | nuova |
+| `id_espositore` | `text` | PK | sì | Codice dell'espositore, formato `ESP001` | `id_espositore` · foglio `Espositori` |
+| `ragione_sociale` | `text` |  | sì | Nome dell'azienda. Nei contratti 2024 il nome è l'unico legame con l'espositore (M2 - T8) | `ragione_sociale` · foglio `Espositori` |
+| `partita_iva` | `text` | UQ | no | 11 cifre, unica se presente. È testo perché 4 partite IVA su 135 cominciano con uno zero. Facoltativa (M2 - T2): un'azienda può non averla | `partita_iva` · foglio `Espositori` |
+| `settore` | `text` |  | no | Settore dell'azienda (10 valori nel foglio) | `settore` · foglio `Espositori` |
+| `citta` | `text` |  | no | Città (14 valori nel foglio) | `citta` · foglio `Espositori` |
+| `referente` | `text` |  | no | Persona di contatto. Dato personale | `referente` · foglio `Espositori` |
+| `email_referente` | `text` |  | sì | Indirizzo del referente. Dato personale. Serve ai flussi che scrivono all'espositore (M5) | `email_referente` · foglio `Espositori` |
+
+### commerciale.stand
+
+La planimetria: gli stand che si possono vendere. Lo stand è lo stesso in ogni edizione; se sia libero, in preventivo o venduto dipende dall'edizione e si ricava dal contratto, quindi non è una colonna.
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `codice_stand` | `text` | PK | sì | Codice dello stand, formato `P1-A01` | `codice_stand` · foglio `Planimetria` |
+| `codice_padiglione` | `text` | FK → `pulito.padiglione.codice` | sì | `P1`, `P2` o `P3`: è l'inizio del codice dello stand | `padiglione` · foglio `Planimetria` (nome del dizionario) |
+| `mq` | `numeric(8,2)` |  | sì | Metri quadri, maggiori di 0. Nei dati sempre interi, da 4 a 144 | `mq` · foglio `Planimetria` |
+| `posizione` | `text` |  | sì | `linea`, `angolo`, `penisola` o `isola` | `posizione` · foglio `Planimetria` |
+| `attivo_dal` | `smallint` | FK → `pulito.edizione.anno` | sì | Primo anno in cui lo stand è disponibile (2024 o 2025). È un anno e non una data | `attivo_dal` · foglio `Planimetria` |
+
+### commerciale.voce_listino
+
+Il listino: le 18 voci vendibili (area, maggiorazioni, extra, sponsorizzazioni) e le 2 condizioni (`COND-ACCONTO`, `COND-PRELAZ`). Nei file esiste solo il listino 2026.
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `edizione` | `smallint` | PK; FK → `pulito.edizione.anno` | sì | Edizione del listino. Oggi solo 2026. Fa parte della chiave, come propone il dizionario | nuova |
+| `codice` | `text` | PK | sì | Codice della voce, per esempio `SPAZIO-P1`, `MAGG-ANGOLO`, `EX-EL3`, `SP-TORNEO` | `codice` · foglio `Listino_2026` |
+| `voce` | `text` |  | sì | Nome leggibile della voce, per esempio «Naming Main Stage». È l'unico nome che capisce chi vende | `voce` · foglio `Listino_2026` |
+| `unita` | `text` |  | no | `m²`, `% su area`, `cad.`, `pacchetto` o `%`. Vuota per `COND-PRELAZ` | `unita` · foglio `Listino_2026` |
+| `prezzo_unitario_eur` | `numeric(12,2)` |  | no | Prezzo in euro. Vuoto per le voci a percentuale (che vanno in `percentuale`) e per `COND-PRELAZ` | `prezzo_unitario_eur` · foglio `Listino_2026` |
+| `disponibilita` | `integer` |  | no | Quanti pacchetti si possono vendere per edizione. Solo i 6 codici `SP-…` hanno un numero. Vuota vuol dire nessun limite e mai 0 | `disponibilita` · foglio `Listino_2026` |
+| `note` | `text` |  | no | Nota del listino (per `COND-PRELAZ`: «fino al 31 marzo 2026 sullo stesso stand») | `note` · foglio `Listino_2026` |
+| `categoria` | `text` |  | sì | `area` (3 voci), `maggiorazione` (3), `extra` (6), `sponsorizzazione` (6), `condizione` (2). Si ricava dall'inizio del codice | nuova |
+| `percentuale` | `numeric(5,4)` |  | no | Valore tra 0 e 1 delle voci a percentuale: 0,10 / 0,15 / 0,25 per le maggiorazioni e 0,30 per `COND-ACCONTO`. Nel foglio stanno in `prezzo_unitario_eur`, che non sono euro | nuova, da `prezzo_unitario_eur` · foglio `Listino_2026` |
+
+### commerciale.contratto
+
+La vendita di uno stand a un espositore in un'edizione. Il preventivo è un contratto in uno stato (M1 - T5): non esiste una tabella a parte. `acconto pagato` e `saldato` non si salvano: l'API li calcola dalle date di `pagamento`.
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `id_contratto` | `text` | PK | sì | Codice del contratto, formato `C2025-0089`. Le quattro cifre dopo `C` sono l'edizione | `id_contratto` · foglio `Contratti` |
+| `edizione` | `smallint` | FK → `pulito.edizione.anno` | sì | 2024, 2025 o 2026 | `edizione` · foglio `Contratti` |
+| `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | no | Chi compra. Vuoto nei 88 contratti 2024 finché M2 - T8 non li aggancia; resta vuoto per i 3 «da collegare». IN ATTESA (C11) | `id_espositore` · foglio `Contratti` |
+| `partita_iva` | `text` |  | no | Vuota nel foglio per i 88 contratti 2024; dopo l'aggancio la riempie l'anagrafica (Q-COM-03). IN ATTESA (C11) | `partita_iva` · foglio `Contratti` |
+| `codice_stand` | `text` | FK → `commerciale.stand.codice_stand` | sì | Lo stand venduto | `codice_stand` · foglio `Contratti` |
+| `data_firma` | `date` |  | no | Giorno della firma. Vuota finché il contratto non è firmato | `data_firma` · foglio `Contratti` |
+| `imponibile_listino_eur` | `numeric(12,2)` |  | sì | Totale a listino: area, maggiorazione, extra e sponsorizzazioni | `imponibile_listino_eur` · foglio `Contratti` |
+| `sconto_pct` | `numeric(5,4)` |  | sì | Sconto tra 0 e 0,20; nei dati 0, 0,05, 0,10, 0,15 o 0,20. Vale sul totale intero, extra e sponsorizzazioni compresi. IN ATTESA (C7) | `sconto_pct` · foglio `Contratti` |
+| `imponibile_eur` | `numeric(12,2)` |  | sì | Importo dopo lo sconto | `imponibile_eur` · foglio `Contratti` |
+| `rinnovo` | `boolean` |  | sì | L'espositore ha già esposto nell'edizione precedente. Per il 2026 l'edizione precedente sarebbe il 2025: non confermato, IN ATTESA (C6) | `rinnovo` · foglio `Contratti` |
+| `stato` | `text` |  | sì | `bozza`, `in approvazione`, `da firmare`, `firmato`, `annullato`. I 198 contratti storici sono tutti `firmato` | nuova |
+| `chiusore` | `integer` | FK → `accesso.utente.id_utente` | no | Chi ha chiuso la vendita: un utente, non un ruolo. Vuoto nei 198 contratti storici | nuova |
+| `approvato_da` | `text` |  | no | Email dell'approvatore dello sconto oltre il 5%, come nel corpo dell'approvazione (M1 - T5): è un parametro del flusso e può non essere un utente dell'app. IN ATTESA (C7) | nuova |
+| `commento_approvazione` | `text` |  | no | Commento dell'approvatore (nell'API si chiama `commento`); obbligatorio se lo sconto è rifiutato | nuova |
+
+### commerciale.riga_contratto
+
+Le voci vendute in un contratto, una per riga: area, maggiorazione, extra e sponsorizzazioni (le sponsorizzazioni non hanno una tabella: sono righe con codice `SP-…`). `codice_voce` non è un riferimento a `voce_listino`: è una regola (Q-COM-18).
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Il contratto della riga | `id_contratto` · foglio `Righe_contratto` |
+| `riga` | `smallint` | PK | sì | Numero della riga nel contratto, da 1 a 8 nei dati | `riga` · foglio `Righe_contratto` |
+| `codice_voce` | `text` |  | sì | Il codice del listino. Per `SPAZIO` e `MAGG` il foglio non lo dice: si ricava (Q-COM-08, Q-COM-09). Non è un riferimento a `voce_listino`: i listini 2024 e 2025 non esistono nei file | `codice_voce` · foglio `Righe_contratto`, corretto |
+| `descrizione` | `text` |  | no | Etichetta stampata sul contratto. Non serve al calcolo | `descrizione` · foglio `Righe_contratto` |
+| `quantita` | `numeric(10,2)` |  | sì | Quante unità, maggiore di 0. m² per l'area e per `EX-ARR`, cad. per `EX-PASS` ed `EX-PARK`; per le maggiorazioni e le sponsorizzazioni è sempre 1 | `quantita` · foglio `Righe_contratto` |
+| `prezzo_unitario_eur` | `numeric(12,2)` |  | sì | Prezzo di quell'edizione: il contratto conserva i prezzi con cui è stato firmato. Per la maggiorazione è l'importo in euro e non la percentuale | `prezzo_unitario_eur` · foglio `Righe_contratto` |
+| `importo_eur` | `numeric(12,2)` |  | sì | Quantità per prezzo | `importo_eur` · foglio `Righe_contratto` |
+
+### commerciale.pagamento
+
+Acconto e saldo di un contratto firmato: quando scadono, quanto vanno pagati e quando sono stati pagati. Non ha un foglio: nasce dalle quattro date di `Contratti`. Non c'è nessun vincolo d'ordine fra le due scadenze né fra le due date di pagamento (nel 2025 c'è un acconto che scade dopo il saldo: `C2025-0120`).
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Il contratto | nuova (da `Contratti.id_contratto`) |
+| `tipo` | `text` | PK | sì | `acconto` oppure `saldo`: una riga ciascuno | nuova (dalle colonne `acconto_…` e `saldo_…` di `Contratti`) |
+| `scadenza` | `date` |  | sì | Quando va pagato. Nei dati: acconto = firma + 15 giorni, saldo = primo giorno di fiera − 30 giorni. Se l'acconto sia «alla firma» o 15 giorni dopo: IN ATTESA (C8) | `acconto_scadenza`, `saldo_scadenza` · foglio `Contratti` |
+| `importo_previsto_eur` | `numeric(12,2)` |  | sì | Quanto va pagato, scritto alla firma e poi invariato: acconto = 30% di `imponibile_eur` arrotondato al centesimo, saldo = imponibile − acconto. ASSUNZIONE, da confermare con Firas | nuova |
+| `pagato_il` | `date` |  | no | Quando è stato pagato. Vuota solo se non è ancora pagato | `acconto_pagato_il`, `saldo_pagato_il` · foglio `Contratti` |
+| `importo_eur` | `numeric(12,2)` |  | no | L'importo pagato, nome come nell'API. Vuoto finché il cliente non decide se registra gli importi: IN ATTESA (C8). Nei file i pagamenti hanno solo le date | nuova |
+
+### commerciale.prelazione
+
+Il diritto dell'espositore di un'edizione di tenere lo stesso stand nell'edizione successiva (listino: `COND-PRELAZ`). I fogli non hanno nessuna riga di prelazione: la tabella nasce vuota. «Valida», «scaduta» ed «esercitata» si calcolano da `id_contratto_nuovo` e da `pulito.edizione.scadenza_prelazione`.
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `edizione` | `smallint` | PK; FK → `pulito.edizione.anno` | sì | Per quale edizione vale il diritto: 2026 o 2027. IN ATTESA (C6) | nuova |
+| `codice_stand` | `text` | PK; FK → `commerciale.stand.codice_stand` | sì | Lo stand, lo stesso dell'edizione precedente | nuova |
+| `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | sì | Chi ha il diritto: l'espositore che aveva lo stand nell'edizione precedente | nuova |
+| `id_contratto_nuovo` | `text` | FK → `commerciale.contratto.id_contratto` | no | Il contratto nato dall'esercizio della prelazione. Se vuoto, la prelazione è «valida» o «scaduta»; se c'è, è «esercitata». ASSUNZIONE | nuova |
 
 ### commerciale.aggancio_contratto_2024
 
-Il collegamento fra gli 88 contratti 2024 (senza `id_espositore` né `partita_iva`) e l'anagrafica, che si costruisce
-in M2 - T8. Sta in una tabella a sé così si vede come è stato fatto ogni aggancio, e il contratto non va mai in
-quarantena (Q-COM-06): finisce in quarantena solo il collegamento.
+Il collegamento fra gli 88 contratti 2024 (senza `id_espositore` né `partita_iva`) e l'anagrafica, che si costruisce in M2 - T8. Sta in una tabella a sé così si vede come è stato fatto ogni aggancio, e il contratto non va mai in quarantena (Q-COM-06): finisce in quarantena solo il collegamento.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
 | `id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Contratto 2024 | `id_contratto` · foglio `Contratti` |
 | `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | no | Espositore trovato; vuoto se «da collegare» | nuova |
-| `metodo` | `text` | | sì | `nome_uguale` (Q-COM-04), `senza_forma_giuridica` (Q-COM-05), `stesso_stand_2025` (decisione del 2/11, punto 5), `da_collegare` (Q-COM-06) | nuova |
+| `metodo` | `text` |  | sì | `nome_uguale` (Q-COM-04), `senza_forma_giuridica` (Q-COM-05), `stesso_stand_2025` (decisione del 2/11, punto 5), `da_collegare` (Q-COM-06) | nuova |
 | `codice_regola` | `text` | FK → `qualita.regola.codice` | sì | Regola che ha deciso l'aggancio | nuova |
-| `verificato` | `boolean` | | sì | Vero se è nel campione verificato a mano (M2 - T8) | nuova |
+| `verificato` | `boolean` |  | sì | Vero se è nel campione verificato a mano (M2 - T8) (predefinito false) | nuova |
 
 ## 6. Accesso
 
-I ruoli sono i quattro di M1 - T5 (`amministratore`, `commerciale`, `staff`, `espositore`). La matrice ruolo × dato
-(M1 - T3) è ancora in lavorazione e può cambiarli. Come si autenticano staff ed espositori sul web lo decide M7 - T1:
-qui non ci sono colonne per password o chiavi.
+I ruoli sono i quattro di M1 - T5 (`amministratore`, `commerciale`, `staff`, `espositore`). La matrice ruolo × dato (M1 - T3) è nel repository. Staff ed espositori entrano dal web con email e password (decisione del 3/11/2026): per questo `accesso.utente` ha `password_hash` e `deve_cambiare_password`. Le migrazioni sono in `db/migrazioni/V006__accesso.sql`.
 
 ### accesso.ruolo
+
+I ruoli dell'applicazione (M1 - T3, M1 - T5): `amministratore`, `commerciale`, `staff`, `espositore`. Il ruolo lo decide l'API da qui, mai l'app. Le righe non sono nelle migrazioni: le inserisce chi carica gli utenti.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
 | `codice` | `text` | PK | sì | `amministratore`, `commerciale`, `staff`, `espositore` | nuova |
-| `descrizione` | `text` | | sì | Cosa fa il ruolo | nuova |
+| `descrizione` | `text` |  | sì | Cosa fa il ruolo | nuova |
 
 ### accesso.utente
+
+Gli utenti dell'applicazione. Amministratore e commerciale entrano da Power Apps con la chiave condivisa e l'email (nessuna password qui); staff ed espositori entrano dal web con email e password (decisione del 3/11/2026, `docs/decisioni/2026-11-03-autenticazione-staff-ed-espositori.md`): in questa tabella c'è solo l'impronta della password, mai la password.
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
 | `id_utente` | `integer` | PK | sì | Numero progressivo dell'utente | nuova |
-| `email` | `text` | UQ | sì | Email dell'utente, in minuscolo: è quella dell'header `X-Utente-Email` con cui il connector dice chi è (M1 - T5) | nuova |
-| `nome` | `text` | | sì | Nome da mostrare | nuova |
+| `email` | `text` | UQ | sì | Email dell'utente, in minuscolo: è quella dell'header `X-Utente-Email` con cui il connector dice chi è (M1 - T5), e quella del login web | nuova |
+| `nome` | `text` |  | sì | Nome da mostrare | nuova |
 | `codice_ruolo` | `text` | FK → `accesso.ruolo.codice` | sì | Ruolo: lo decide l'API da qui, mai l'app | nuova |
 | `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | no | Espositore dell'utente: obbligatorio se il ruolo è `espositore`, vuoto altrimenti. È ciò che fa vedere a ogni espositore solo il suo stand (M2 - T14) | nuova |
-| `attivo` | `boolean` | | sì | Falso per un utente disattivato | nuova |
-| `creato_il` | `timestamptz` | | sì | Quando è stato creato | nuova |
+| `attivo` | `boolean` |  | sì | Falso per un utente disattivato (predefinito true) | nuova |
+| `creato_il` | `timestamptz` |  | sì | Quando è stato creato | nuova |
+| `password_hash` | `text` |  | no | Impronta della password (bcrypt, con il codificatore di Spring Security): mai la password in chiaro. Obbligatoria per `staff` ed `espositore`, vuota per `amministratore` e `commerciale` | nuova |
+| `deve_cambiare_password` | `boolean` |  | sì | Vero alla creazione: la password temporanea va cambiata al primo accesso (predefinito true) | nuova |
 
 ## 7. Qualità e quarantena
 
@@ -567,18 +646,17 @@ Non si carica finché M2 - T15 non decide: nel pulito non c'è niente.
 
 ### ARCADE_Commerciale.xlsx, foglio Espositori (7 colonne)
 
-Le colonne pulite del commerciale le scrive M2 - T2: «M2 - T2» vuol dire che la colonna va nella tabella indicata, con
-il nome che decide M2 - T2.
+Le colonne del commerciale hanno ora un nome: stanno nelle tabelle di `commerciale` descritte nel §5.
 
 | Colonna del file | Grezzo | Pulito |
 |---|---|---|
 | `id_espositore` | `grezzo.espositori.id_espositore` | `commerciale.espositore.id_espositore` |
-| `ragione_sociale` | `grezzo.espositori.ragione_sociale` | `commerciale.espositore` (M2 - T2) |
+| `ragione_sociale` | `grezzo.espositori.ragione_sociale` | `commerciale.espositore` |
 | `partita_iva` | `grezzo.espositori.partita_iva` | `commerciale.espositore.partita_iva` |
-| `settore` | `grezzo.espositori.settore` | `commerciale.espositore` (M2 - T2) |
-| `citta` | `grezzo.espositori.citta` | `commerciale.espositore` (M2 - T2) |
-| `referente` | `grezzo.espositori.referente` | `commerciale.espositore` (M2 - T2) |
-| `email_referente` | `grezzo.espositori.email_referente` | `commerciale.espositore` (M2 - T2) |
+| `settore` | `grezzo.espositori.settore` | `commerciale.espositore` |
+| `citta` | `grezzo.espositori.citta` | `commerciale.espositore` |
+| `referente` | `grezzo.espositori.referente` | `commerciale.espositore` |
+| `email_referente` | `grezzo.espositori.email_referente` | `commerciale.espositore` |
 
 ### ARCADE_Commerciale.xlsx, foglio Planimetria (6 colonne)
 
@@ -587,8 +665,8 @@ il nome che decide M2 - T2.
 | `codice_stand` | `grezzo.planimetria.codice_stand` | `commerciale.stand.codice_stand` |
 | `padiglione` | `grezzo.planimetria.padiglione` | `commerciale.stand.codice_padiglione`, `pulito.padiglione.codice` |
 | `nome_padiglione` | `grezzo.planimetria.nome_padiglione` | `pulito.padiglione.nome` |
-| `mq` | `grezzo.planimetria.mq` | `commerciale.stand` (M2 - T2) |
-| `posizione` | `grezzo.planimetria.posizione` | `commerciale.stand` (M2 - T2) |
+| `mq` | `grezzo.planimetria.mq` | `commerciale.stand` |
+| `posizione` | `grezzo.planimetria.posizione` | `commerciale.stand` |
 | `attivo_dal` | `grezzo.planimetria.attivo_dal` | `commerciale.stand.attivo_dal` |
 
 ### ARCADE_Commerciale.xlsx, foglio Listino_2026 (6 colonne)
@@ -596,11 +674,11 @@ il nome che decide M2 - T2.
 | Colonna del file | Grezzo | Pulito |
 |---|---|---|
 | `codice` | `grezzo.listino_2026.codice` | `commerciale.voce_listino.codice` |
-| `voce` | `grezzo.listino_2026.voce` | `commerciale.voce_listino` (M2 - T2) |
-| `unita` | `grezzo.listino_2026.unita` | `commerciale.voce_listino` (M2 - T2) |
-| `prezzo_unitario_eur` | `grezzo.listino_2026.prezzo_unitario_eur` | `commerciale.voce_listino` (M2 - T2) |
-| `disponibilita` | `grezzo.listino_2026.disponibilita` | `commerciale.voce_listino` (M2 - T2) |
-| `note` | `grezzo.listino_2026.note` | `commerciale.voce_listino` (M2 - T2); per `COND-PRELAZ` anche `pulito.edizione.scadenza_prelazione` |
+| `voce` | `grezzo.listino_2026.voce` | `commerciale.voce_listino` |
+| `unita` | `grezzo.listino_2026.unita` | `commerciale.voce_listino` |
+| `prezzo_unitario_eur` | `grezzo.listino_2026.prezzo_unitario_eur` | `commerciale.voce_listino` |
+| `disponibilita` | `grezzo.listino_2026.disponibilita` | `commerciale.voce_listino` |
+| `note` | `grezzo.listino_2026.note` | `commerciale.voce_listino`; per `COND-PRELAZ` anche `pulito.edizione.scadenza_prelazione` |
 
 ### ARCADE_Commerciale.xlsx, foglio Contratti (15 colonne)
 
@@ -610,17 +688,17 @@ il nome che decide M2 - T2.
 | `edizione` | `grezzo.contratti.edizione` | `commerciale.contratto.edizione` |
 | `id_espositore` | `grezzo.contratti.id_espositore` | `commerciale.contratto.id_espositore` (per il 2024 da `commerciale.aggancio_contratto_2024`) |
 | `ragione_sociale` | `grezzo.contratti.ragione_sociale` | serve all'aggancio 2024 (M2 - T8); nel pulito si mostra il nome dell'anagrafica (Q-COM-07) |
-| `partita_iva` | `grezzo.contratti.partita_iva` | `commerciale.contratto` (M2 - T2); per il 2024 dall'anagrafica (Q-COM-03) |
+| `partita_iva` | `grezzo.contratti.partita_iva` | `commerciale.contratto`; per il 2024 dall'anagrafica (Q-COM-03) |
 | `codice_stand` | `grezzo.contratti.codice_stand` | `commerciale.contratto.codice_stand` |
-| `data_firma` | `grezzo.contratti.data_firma` | `commerciale.contratto` (M2 - T2) |
-| `imponibile_listino_eur` | `grezzo.contratti.imponibile_listino_eur` | `commerciale.contratto` (M2 - T2) |
-| `sconto_pct` | `grezzo.contratti.sconto_pct` | `commerciale.contratto` (M2 - T2) |
-| `imponibile_eur` | `grezzo.contratti.imponibile_eur` | `commerciale.contratto` (M2 - T2) |
-| `acconto_scadenza` | `grezzo.contratti.acconto_scadenza` | `commerciale.pagamento` riga `acconto` (M2 - T2) |
-| `acconto_pagato_il` | `grezzo.contratti.acconto_pagato_il` | `commerciale.pagamento` riga `acconto` (M2 - T2) |
-| `saldo_scadenza` | `grezzo.contratti.saldo_scadenza` | `commerciale.pagamento` riga `saldo` (M2 - T2) |
-| `saldo_pagato_il` | `grezzo.contratti.saldo_pagato_il` | `commerciale.pagamento` riga `saldo` (M2 - T2) |
-| `rinnovo` | `grezzo.contratti.rinnovo` | `commerciale.contratto` (M2 - T2) |
+| `data_firma` | `grezzo.contratti.data_firma` | `commerciale.contratto` |
+| `imponibile_listino_eur` | `grezzo.contratti.imponibile_listino_eur` | `commerciale.contratto` |
+| `sconto_pct` | `grezzo.contratti.sconto_pct` | `commerciale.contratto` |
+| `imponibile_eur` | `grezzo.contratti.imponibile_eur` | `commerciale.contratto` |
+| `acconto_scadenza` | `grezzo.contratti.acconto_scadenza` | `commerciale.pagamento` riga `acconto` |
+| `acconto_pagato_il` | `grezzo.contratti.acconto_pagato_il` | `commerciale.pagamento` riga `acconto` |
+| `saldo_scadenza` | `grezzo.contratti.saldo_scadenza` | `commerciale.pagamento` riga `saldo` |
+| `saldo_pagato_il` | `grezzo.contratti.saldo_pagato_il` | `commerciale.pagamento` riga `saldo` |
+| `rinnovo` | `grezzo.contratti.rinnovo` | `commerciale.contratto` |
 
 ### ARCADE_Commerciale.xlsx, foglio Righe_contratto (7 colonne)
 
@@ -629,10 +707,10 @@ il nome che decide M2 - T2.
 | `id_contratto` | `grezzo.righe_contratto.id_contratto` | `commerciale.riga_contratto.id_contratto` |
 | `riga` | `grezzo.righe_contratto.riga` | `commerciale.riga_contratto.riga` |
 | `codice_voce` | `grezzo.righe_contratto.codice_voce` | `commerciale.riga_contratto.codice_voce` |
-| `descrizione` | `grezzo.righe_contratto.descrizione` | `commerciale.riga_contratto` (M2 - T2) |
-| `quantita` | `grezzo.righe_contratto.quantita` | `commerciale.riga_contratto` (M2 - T2) |
-| `prezzo_unitario_eur` | `grezzo.righe_contratto.prezzo_unitario_eur` | `commerciale.riga_contratto` (M2 - T2) |
-| `importo_eur` | `grezzo.righe_contratto.importo_eur` | `commerciale.riga_contratto` (M2 - T2) |
+| `descrizione` | `grezzo.righe_contratto.descrizione` | `commerciale.riga_contratto` |
+| `quantita` | `grezzo.righe_contratto.quantita` | `commerciale.riga_contratto` |
+| `prezzo_unitario_eur` | `grezzo.righe_contratto.prezzo_unitario_eur` | `commerciale.riga_contratto` |
+| `importo_eur` | `grezzo.righe_contratto.importo_eur` | `commerciale.riga_contratto` |
 
 ### ARCADE_Commerciale.xlsx, foglio LEGGIMI (2 colonne)
 
@@ -642,3 +720,51 @@ Il foglio non contiene dati: descrive gli altri cinque. Si copia nel grezzo come
 |---|---|---|
 | `Foglio` | `grezzo.leggimi_commerciale.foglio` | nessuno: è una descrizione, non un dato |
 | `Contenuto` | `grezzo.leggimi_commerciale.contenuto` | nessuno: è una descrizione, non un dato |
+
+## M2 - T3 · Lo schema in SQL
+
+### Cosa ho fatto
+
+- Ho scritto lo schema v0 in sette migrazioni (`db/migrazioni/V001` … `V007`): 7 schemi, 34 tabelle e la vista `pulito.visite_per_ora`, con 34 chiavi primarie, 32 chiavi esterne, 12 vincoli di unicità, 104 `CHECK`, 19 indici e un `COMMENT ON` in italiano per ogni tabella.
+- Le tabelle commerciali (§5) hanno le colonne di M2 - T2; l'accesso (§6) ha `password_hash` e `deve_cambiare_password` come da decisione del 3/11.
+- Ho aggiunto `db/docker-compose.yml` (PostgreSQL 18, ascolta solo su `127.0.0.1`), `db/.env.example`, `db/applica.sh` (applica le migrazioni in ordine, ognuna in una transazione), `db/da-zero.sh` e `db/LEGGIMI.md`. `db/.env` è nel `.gitignore`.
+- I due ruoli del database sono in `V007`: `ruolo_analisi` (solo `SELECT` sullo schema `kpi`, anche per le viste future) e `ruolo_api` (`SELECT` ovunque; `INSERT` nelle tabelle che l'API riceve; `INSERT` e `UPDATE` sul commerciale; `UPDATE` della sola password in `accesso.utente`). Le password arrivano da `db/.env`.
+- Ho aggiornato questo dizionario: §5 e §6 con tutte le colonne, §4 con la vista scritta, §8 con i nomi veri delle colonne commerciali.
+
+### Come l'ho provato
+
+| Controllo | Esito |
+|---|---|
+| Tutte le migrazioni su un database vuoto, un comando | Sì, nessun errore: 34 tabelle e 1 vista |
+| Due ricreazioni da zero, `pg_dump --schema-only` prima e dopo | Identiche (4.189 righe). `pg_dump` scrive una riga `\restrict` con un valore a caso a ogni esecuzione: `db/prove/schema-uguale.sh` la ignora |
+| Un contratto doppio per lo stesso stand e la stessa edizione | Fallisce per `uq_contratto_edizione_stand`; un preventivo annullato non tiene occupato lo stand |
+| Sconto del 25% | Fallisce per `ck_contratto_sconto`; il 20% è accettato |
+| `staff` o `espositore` senza `password_hash` | Fallisce; `commerciale` e `amministratore` senza password sono accettati |
+| Il caso `C2025-0120` (acconto che scade dopo il saldo) | Accettato: nessun `CHECK` sull'ordine delle scadenze |
+| Altri vincoli | Listino, biglietti, ingressi, visite, quarantena, tipi dei dati e permessi dei due ruoli: 71 prove in `db/prove/vincoli.sql`, ognuna controlla anche **quale** vincolo scatta. Esito finale: «TUTTE LE PROVE SONO RIUSCITE» |
+| Il database dopo le prove è vuoto | Sì: la prova gira in una transazione annullata |
+| Dizionario contro database: stesse tabelle, stesse colonne, stessi tipi | 35 tabelle e 282 colonne, 0 errori. Controllato con uno script (fuori dal repository) che legge `information_schema`; con una colonna rinominata nel dizionario segnala 2 errori e esce con 1 |
+| Nel repository non ci sono password | `.env.example` ha solo `cambiami`; `db/.env` è ignorato |
+| Documentazione ufficiale | Versione 18.6 stabile (pagina delle versioni di PostgreSQL, novembre 2026); `\getenv`, `\gexec`, `--single-transaction` e `ON_ERROR_STOP` di `psql`; `docker compose up --wait` e `down -v` |
+
+**Cosa non ho potuto provare.** Non c'è Docker in questo ambiente e Docker Hub non si raggiunge: le prove sono state fatte su PostgreSQL 16.15 installato nel sistema, con gli stessi file. Non sono state provate su Docker: `docker-compose.yml`, `applica.sh` nel modo normale e `da-zero.sh`, e neppure la 18 (le funzioni usate sono tutte della 15 o successive). `applica.sh` è stato provato con la variabile `ARCADE_PSQL`, che sostituisce `docker compose exec`. Va rifatta la prova sul computer di chi ha Docker: `bash db/prove/schema-uguale.sh`, poi `prove/vincoli.sql`.
+
+### Cosa ho deciso
+
+1. **Script `psql`, non Flyway.** Le migrazioni sono file `V001__…` che anche Flyway sa leggere, ma le password dei ruoli vengono dall'ambiente con `\getenv` e non c'è niente da installare. Se M3 sceglie Flyway, i file non cambiano.
+2. **Il cappio fra gli schemi si scioglie con `ALTER TABLE`.** Visite e commerciale, contratti e utenti, quarantena e utenti si richiamano a vicenda: la chiave esterna si aggiunge nella migrazione dell'area che nasce dopo (`V005`, `V006`).
+3. **`pulito.ingresso` richiama il varco con una chiave esterna composta** (`codice_varco`, `codice_padiglione`), così il padiglione dell'ingresso non può contraddire il varco.
+4. **Un contratto per stand ed edizione** è un indice univoco parziale (`WHERE stato <> 'annullato'`): un contratto annullato libera lo stand.
+5. **`partita_iva` dell'espositore è facoltativa** (M2 - T2) ma, se c'è, è di 11 cifre e unica.
+6. **Nessuna riga nelle tabelle**, nemmeno i quattro ruoli di `accesso.ruolo` o le 62 regole di `qualita.regola`: la task chiede solo struttura. Le inserisce chi carica i dati (M2 - T9, M2 - T10, M8 - T11).
+7. **Grant dell'API proposti da me**, dalla matrice ruolo × dato e dall'elenco delle operazioni (M1 - T5): vanno guardati al SAL 1.
+8. **Tolleranza di 0,005 € nel ricalcolo del contratto** (imponibile = listino × (1 − sconto)): Excel e PostgreSQL possono arrotondare in modo diverso un caso al centesimo.
+
+### Cosa resta aperto
+
+- **Quattro righe di `accesso.ruolo`**: non sono nelle migrazioni. Da chiedere a Firas se vanno in una migrazione o in uno script di avvio.
+- **Ruolo `direzione`**: la matrice ruolo × dato lo cita, ma il modello ha quattro ruoli (M1 - T5). Da decidere.
+- **Vincoli che guardano più tabelle** e quindi non sono in SQL, da mettere nell'API o in un controllo: lo stand deve essere attivo (`attivo_dal`) non dopo l'edizione del contratto (Q-COM-16); la somma delle sponsorizzazioni non supera la disponibilità del listino; un pagamento solo per un contratto firmato; acconto più saldo uguale all'imponibile; `giorno_valido` del biglietto compatibile con la validità del tipo.
+- **Docker e PostgreSQL 18** non provati (vedi sopra).
+- **Date e orari del congelamento** del 6/11: la v0 si discute al SAL 1 e si corregge in M2 - T4.
+- **Decisioni IN ATTESA del cliente** che cambiano colonne o vincoli: C2 (capienza dei padiglioni), C3 (date 2026), C6 (prelazione), C8 (limite vendite), C11, C12.
