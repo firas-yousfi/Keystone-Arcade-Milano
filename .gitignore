@@ -14,3 +14,6 @@ node_modules/
 
 # Il Word per il cliente ha il logo dentro, che non va su GitHub: si rigenera con lo script di raccolta
 docs/lavoro-svolto/*/README-*.docx
+
+# Password del database locale: si copia da db/.env.example e non va mai su GitHub
+db/.env
