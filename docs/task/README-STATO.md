@@ -243,7 +243,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M8 - T10** Copione della demo · Babacar (BAD) · 4 h · entro 3/12
   - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
 - [ ] **M8 - T11** Dati di prova per la demo · Alessio (BID) · 2 h · entro 30/11
-  - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, osservatore, staff, due espositori) e i dati d'esempio per le tre prove della demo.
+  - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio per le tre prove della demo.
 - [ ] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12
   - Cosa fare: Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, il documento Word per il cliente.
 

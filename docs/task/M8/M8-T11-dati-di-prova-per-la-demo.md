@@ -14,7 +14,7 @@
 
 ## Obiettivo
 
-Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, osservatore, staff, due espositori) e i dati d'esempio che servono alle tre prove della demo («prima», «durante», «dopo»), così nessuno li crea a mano e tutti provano sugli stessi.
+Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio che servono alle tre prove della demo («prima», «durante», «dopo»), così nessuno li crea a mano e tutti provano sugli stessi.
 
 ## Contesto
 
@@ -39,7 +39,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 ## Passi
 
 1. Crea il ramo `m8-t11-dati-di-prova-per-la-demo` da `origin/main` e spingilo.
-2. Elenca gli utenti che servono alle prove M8 - T6, T7 e T8: commerciale, approvatore, osservatore, staff, due espositori di prova con il loro stand.
+2. Elenca gli utenti che servono alle prove M8 - T6, T7 e T8: commerciale, approvatore (ruolo `amministratore`), staff, due espositori di prova con il loro stand. L'osservatore non ha un utente: guarda il report Power BI (matrice di M1 - T3, decisione del 4/11).
 3. Scrivi lo script (nello stesso linguaggio degli adattatori) che li crea con i ruoli di M7 - T3 e li toglie. Rilanciato, non duplica niente.
 4. Aggiungi i dati d'esempio per le prove: due espositori di prova con uno stand ciascuno, e visite di prova a quegli stand.
 5. Controlla che dopo la rimozione i dati veri siano intatti (conteggi prima e dopo).

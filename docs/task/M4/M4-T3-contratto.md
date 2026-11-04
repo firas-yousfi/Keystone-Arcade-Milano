@@ -19,7 +19,7 @@ Costruire la schermata del contratto: firma con data e stato dello stand. Firmar
 ## Contesto
 
 - Il contratto è la firma di un preventivo (analisi §8.2). Il preventivo non ha un'approvazione a sé; con sconto oltre il 5% deve essere approvato prima della firma (M5 - T1).
-- Chi chiude la vendita è un campo del contratto: lo scrive l'API dall'email dell'utente (analisi §4.1 n. 9).
+- Chi chiude la vendita è un campo del contratto: lo scrive l'API dall'email dell'utente (analisi §4.1 n. 9). Nella risposta `chiusore` è quell'email, in testo; nei contratti storici è vuoto.
 - Al SAL 2 (venerdì 13/11) serve «un contratto 2026 venduto»: questa task lo produce. L'API vera arriva l'11/11 (M3 - T9) e il connector definitivo il 12/11 (M3 - T10): organizza la prova per il 12/11.
 - **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Per il 2026 c'è solo il listino: lo stand da vendere è uno qualsiasi dei 130 (tutti liberi nel 2026).
@@ -41,7 +41,7 @@ Costruire la schermata del contratto: firma con data e stato dello stand. Firmar
 ## Passi
 
 1. Crea il ramo `m4-t3-contratto` da `origin/main` e spingilo.
-2. Schermata dei contratti: elenco con stand, espositore, edizione, imponibile, stato (preventivo, in approvazione, firmato).
+2. Schermata dei contratti: elenco con stand, espositore, edizione, imponibile, stato (i sei dell'API: `in approvazione`, `da firmare`, `firmato`, `acconto pagato`, `saldato`, `annullato`).
 3. Dettaglio con pulsante «Firma» visibile solo agli utenti che possono firmare (utente commerciale e amministratore).
 4. La firma chiama `firmaContratto`; dopo la firma lo stand risulta venduto nella planimetria e il contratto riporta data e chi ha chiuso la vendita.
 5. Prova con un preventivo sullo stesso stand del controllo di M4 - T2 (`P1-A07`, arredo base, allaccio 6 kW) ma con **sconto 5%**: totale a listino 34.116,00 €, imponibile 32.410,20 €, e firmalo. Con lo sconto 10% del controllo il preventivo nasce «in approvazione» e non si può firmare finché non c'è l'approvazione di M5 - T1 (13/11, dopo questa task). Controlla che un secondo preventivo sullo stesso stand sia rifiutato.

@@ -21,6 +21,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 - Al SAL 1 del 6/11 schema e contratto API vengono congelati (commessa p. 2).
 - Questa task chiude il giorno del SAL: durante l'incontro annota le osservazioni sullo schema; l'esito completo è scritto in M1 - T10 solo il 9/11.
 - Dopo il congelamento lo schema lo usano gli adattatori (M2 - T6, T7, T9, T12), le viste (M2 - T11, T13) e l'API (M3 - T8): cambiarlo costa lavoro a tutti.
+- **Novità del 4/11 per Alessio** (`docs/decisioni/2026-11-04-ruoli-migrazioni-e-avvisi-ad-andrea-asselle.md`). `accesso.ruolo` non ha righe e nessuna task le scrive, ma `accesso.utente.codice_ruolo` ha la chiave esterna sul ruolo: il primo utente creato (M2 - T14, M7 - T3, M8 - T11) darebbe errore. I ruoli sono quattro: `amministratore`, `commerciale`, `staff`, `espositore`, con la descrizione del dizionario (§6). `direzione` non è un ruolo: la direzione guarda Power BI e non ha un utente. Scrivi le quattro righe e aggiorna il `COMMENT ON TABLE accesso.ruolo`, che oggi dice che le righe non sono nelle migrazioni. La migrazione non può chiamarsi `V007`: quel numero è già `V007__ruoli_database.sql`. Ore e data di questa task non cambiano.
 
 ## Input
 
@@ -33,7 +34,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 ## Cosa produrre
 
 - `docs/decisioni/<data>-congelamento-schema-v1.md`: cosa cambia rispetto a v0, il numero di versione (`schema v1`) e la regola di modifica.
-- Una migrazione nuova (`V007__correzioni_v1.sql`) se serve correggere: non si riscrivono le migrazioni già date agli altri.
+- Una migrazione nuova col numero successivo all'ultima di `db/migrazioni/` (oggi `V007__ruoli_database.sql`, quindi `V008__correzioni_v1.sql`), con le correzioni se servono e con le quattro righe di `accesso.ruolo`: non si riscrivono le migrazioni già date agli altri.
 - Diagramma e dizionario aggiornati.
 - `docs/lavoro-svolto/M2/congelamento-schema-v1.md`: cosa hai fatto in questa task, come l'hai provato (con l'esito dei controlli), cosa hai deciso e cosa resta aperto. Scritto in italiano, per chi lo legge dopo di te.
 
@@ -41,7 +42,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 
 1. Crea il ramo `m2-t4-congelamento-schema-v1` da `origin/main` e spingilo.
 2. Raccogli le osservazioni del SAL 1 che toccano lo schema.
-3. Per ogni correzione scrivi una migrazione nuova; non cambiare i file già pubblicati.
+3. Per ogni correzione scrivi una migrazione nuova; non cambiare i file già pubblicati. Aggiungi le quattro righe di `accesso.ruolo` (Contesto, «Novità del 4/11»).
 4. Rifai la prova da zero di M2 - T3: stesso schema su due ricreazioni.
 5. Aggiorna diagramma e dizionario. Scrivi il file della decisione: versione `schema v1`, elenco delle correzioni, regola «si cambia solo con una migrazione nuova e il sì di Firas».
 6. Scrivi `docs/lavoro-svolto/M2/congelamento-schema-v1.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
@@ -50,6 +51,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 ## Fatto quando
 
 - Lo schema v1 si applica da zero e due ricreazioni danno lo stesso schema.
+- `accesso.ruolo` ha le quattro righe e un utente `staff` o `espositore` di prova si crea senza errori di chiave esterna.
 - Diagramma e dizionario coincidono con lo schema.
 - La decisione è scritta con data, versione e regola di modifica.
 - Il file `docs/lavoro-svolto/M2/congelamento-schema-v1.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
@@ -58,6 +60,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 
 ```
 grep -c 'schema v1' docs/decisioni/*congelamento-schema-v1.md   # almeno 1
+docker exec arcade-db psql -U <DB_AMMINISTRATORE> -d <DB_NOME> -tAc "select count(*) from accesso.ruolo"   # 4
 ```
 
 ## Cosa NON fare

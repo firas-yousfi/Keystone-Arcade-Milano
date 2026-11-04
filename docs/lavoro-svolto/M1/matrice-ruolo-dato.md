@@ -20,7 +20,7 @@ Chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato. Da qui nascono l
 Il ruolo lo decide l'API dalla tabella utenti, mai l'app (decisioni del 24/10, §3 e punto 12). Non ci sono altri ruoli. Non sono ruoli, e non compaiono nella matrice come colonne:
 
 - **La chiave dei varchi**: scrive gli ingressi (`POST /api/ingressi`), non è un utente.
-- **L'account di servizio dei flussi**: ha il ruolo `amministratore`. Per la demo «approvatore» è un utente `amministratore` e «osservatore» è un utente `direzione` (ASSUNZIONE, da confermare con M8 - T11).
+- **L'account di servizio dei flussi**: ha il ruolo `amministratore`. Per la demo «approvatore» è un utente `amministratore` e «osservatore» è la direzione che guarda il report Power BI e non ha un utente nell'API, come dice la tabella sopra (decisione del 4/11).
 - **«Chi ha chiuso la vendita»**: è un campo del contratto, non un ruolo.
 
 ## 2. La matrice
@@ -137,8 +137,8 @@ Ogni regola si prova con una chiamata o una query e dice cosa deve succedere. Le
 - **C7**: chi approva oltre il 5% e se lo sconto vale su extra e sponsorizzazioni. Finché non risponde, l'approvatore è un utente `amministratore`.
 - **D7**: la soglia dei minori (14 o 18 anni) e se il codice del biglietto basta nel passaporto.
 - **C13**: classifica e passaporto (righe 13, 14, 21) esistono solo se il cliente approva.
-- **D9**: la licenza per chi guarda i report Power BI (ruolo direzione).
+- **D9**: la licenza per chi guarda i report Power BI (la direzione).
 - **M7 - T1** decide come si autenticano staff ed espositori; la matrice non cambia.
 - **M2 - T15** decide se i contatti 2025 si caricano (riga 19).
-- **M8 - T11** usa utenti «approvatore» e «osservatore»: qui sono ricondotti a `amministratore` e `direzione` (ASSUNZIONE).
+- **M8 - T11** usa «approvatore» e «osservatore»: l'approvatore è un utente `amministratore`; l'osservatore è la direzione che guarda Power BI e non ha un utente (decisione del 4/11).
 - **Listino e planimetria dall'app** (righe 1 e 2): oggi nessuna chiamata li scrive. Se servono, è una chiamata nuova e la decide Firas prima del congelamento del contratto (6/11).

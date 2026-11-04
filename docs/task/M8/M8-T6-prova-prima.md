@@ -31,6 +31,7 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
 | Criteri della fase | `docs/lavoro-svolto/M1/criteri-di-accettazione.md` (M1 - T6), scenario «prima» |
 | App, flussi, connector | `docs/lavoro-svolto/M4/` (T2–T5), `docs/lavoro-svolto/M5/` (T1–T3), `docs/lavoro-svolto/M3/connettore-prove.md` |
 | Processo | `docs/lavoro-svolto/M1/processo-di-vendita.md` |
+| Utenti e dati di prova | `docs/lavoro-svolto/M8/dati-di-prova.md` (M8 - T11) |
 
 ## Cosa produrre
 
@@ -39,7 +40,7 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
 ## Passi
 
 1. Crea il ramo `m8-t6-prova-prima` da `origin/main` e spingilo.
-2. Chiedi a Firas come si ripuliscono i dati di prova e prepara persone e utenti (venditore, approvatore, osservatore).
+2. Prepara persone e utenti con quelli di M8 - T11 (`docs/lavoro-svolto/M8/dati-di-prova.md`): chi vende è l'utente `commerciale`, chi approva un utente `amministratore`. Chi osserva non ha un utente: guarda l'app, i flussi e il report Power BI (decisione del 4/11). Come si ripuliscono i dati di prova lo dice quel documento; se non copre i contratti che crei in questa prova, chiedi a Firas.
 3. Scenario: crea il preventivo di controllo; chiedi l'approvazione; l'approvatore approva con un commento; firma il contratto; registra l'acconto; simula una scadenza e controlla il sollecito; crea il preventivo di rinnovo.
 4. Prova anche gli errori: lo stesso stand una seconda volta (409), sconto 25% (422), firma senza approvazione.
 5. Per ogni passo scrivi atteso e ottenuto. Per ogni problema apri una nota in fondo con chi lo deve risolvere.

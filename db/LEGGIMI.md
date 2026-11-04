@@ -66,5 +66,5 @@ Ogni riga dell'esito dice `ok` oppure `ERRORE`; l'ultima riga è «TUTTE LE PROV
 ## Limiti noti
 
 - Le prove sono state eseguite su PostgreSQL 16 (non su Docker e non sulla 18): `docker-compose.yml`, `applica.sh` e `da-zero.sh` vanno provati su un computer con Docker. Le migrazioni usano solo funzioni di PostgreSQL 15 o successivo (`UNIQUE NULLS NOT DISTINCT`, `\getenv`).
-- Le quattro righe di `accesso.ruolo` non sono nelle migrazioni (qui non ci sono dati): le inserisce chi carica gli utenti.
+- Le quattro righe di `accesso.ruolo` non sono nelle migrazioni v0 (qui non ci sono dati): le scrive M2 - T4 in una migrazione nuova.
 - I vincoli che guardano più tabelle insieme non sono in SQL: sono elencati nel dizionario, «Cosa resta aperto».
