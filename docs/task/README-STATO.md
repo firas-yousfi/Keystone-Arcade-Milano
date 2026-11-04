@@ -84,7 +84,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Disegnare il modello dati condiviso (edizioni 2024-26, stand, contratti, biglietti, ingressi, visite, utenti) con un diagramma ER e un dizionario dati: chiavi, tipi e cosa vuol dire ogni colonna.
 - [x] **M2 - T2** Bozza tabelle commerciali · Andrea Asselle (BAD) · 3 h · entro 4/11 · fatto il 3/11
   - Cosa fare: Scrivere la bozza delle tabelle del processo di vendita: espositore, stand, voce di listino, contratto, righe di contratto, pagamenti e prelazione. Le sponsorizzazioni sono righe di contratto, senza tabella.
-- [ ] **M2 - T3** DDL dello schema v0 · Alessio (BID) · 5 h · entro 5/11
+- [x] **M2 - T3** DDL dello schema v0 · Alessio (BID) · 5 h · entro 5/11 · fatto il 4/11
   - Cosa fare: Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno sempre lo stesso risultato: dati grezzi, puliti, quarantena, commerciale, utenti e ruoli.
 - [ ] **M2 - T4** Congelamento schema v1 · Alessio (BID) · 1 h · entro 6/11
   - Cosa fare: Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fissarne la versione v1.
