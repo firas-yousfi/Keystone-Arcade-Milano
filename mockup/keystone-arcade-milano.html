@@ -487,7 +487,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
       </div>
     </div>
   </div>
-  <p class="note">Dodici operazioni, nove nel connector. Se il cliente non approva il QR per stand, la pagina di scansione la usa il personale con il biglietto del visitatore: la chiamata e i dati sono gli stessi.</p>
+  <p class="note">Diciassette chiamate, dodici nel connector. Se il cliente non approva il QR per stand, la pagina di scansione la usa il personale con il biglietto del visitatore: la chiamata e i dati sono gli stessi.</p>
   <details class="more">
     <summary>L'elenco delle operazioni dell'API</summary>
     <table>
@@ -495,7 +495,10 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
       <tbody>
         <tr><td>Leggere il listino</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td>Elenco stand con il loro stato</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Elenco degli espositori</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td>Creare un preventivo con le righe (una transazione)</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Elenco dei contratti, con scadenze e pagamenti</td><td>Power Apps, flussi</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
+        <tr><td>Esito dell'approvazione di uno sconto</td><td>Flusso di approvazione</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td>Firmare un contratto</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td>Registrare un acconto o un saldo</td><td>Power Apps, flussi</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td>Chi sono io (il ruolo dell'utente)</td><td>Power Apps</td><td>Sì</td><td><span class="chip c-ok">Confermato</span></td></tr>
@@ -504,6 +507,7 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
         <tr><td><code>POST /api/visite</code></td><td>Pagina di scansione</td><td>No</td><td><span class="chip c-ok">Confermato</span> <span class="chip c-wait">chi scansiona: in attesa</span></td></tr>
         <tr><td><code>GET /api/espositori/me/visite</code></td><td>Portale espositori</td><td>No</td><td><span class="chip c-ok">Confermato</span></td></tr>
         <tr><td><code>GET /api/classifica</code></td><td>Cruscotto staff, portale</td><td>No</td><td><span class="chip c-prop">Proposta al cliente</span></td></tr>
+        <tr><td><code>GET /api/passaporto/{codice_biglietto}</code></td><td>Pagina del passaporto</td><td>No</td><td><span class="chip c-prop">Proposta al cliente</span></td></tr>
         <tr><td><code>GET /api/anomalie</code> e <code>PATCH /api/anomalie/{id}</code></td><td>Coda anomalie in Power Apps</td><td>Sì (2)</td><td><span class="chip c-ok">Confermato</span></td></tr>
       </tbody>
     </table>
@@ -994,7 +998,7 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
   const d0 = new Date(2026, 9, 26), TOT = 55, giorni = (a) => Math.round((new Date(2026, a[0] - 1, a[1]) - d0) / 864e5);
   const pct = (x) => (x / TOT * 100).toFixed(2) + '%';
   $('#gweeks').innerHTML = ['26 ott', '2 nov', '9 nov', '16 nov', '23 nov', '30 nov', '7 dic', '14 dic'].map(w => `<span>${w}</span>`).join('');
-  const mk = [[[11, 4], 'Oggi', 0, ''], [[11, 6], 'SAL 1', 1, ''], [[11, 13], 'SAL 2', 0, ''], [[11, 15], 'Stop ambienti', 1, 'red'], [[11, 20], 'Stato scritto', 0, ''], [[11, 27], 'Stato e funzioni congelate', 1, ''], [[12, 4], 'Finale', 0, ''], [[12, 15], 'Sospensione ambienti', 1, 'red'], [[12, 18], 'Edizione 2026', 0, '']];
+  const mk = [[[11, 6], 'SAL 1', 1, ''], [[11, 13], 'SAL 2', 0, ''], [[11, 15], 'Stop ambienti', 1, 'red'], [[11, 20], 'Stato scritto', 0, ''], [[11, 27], 'Stato e funzioni congelate', 1, ''], [[12, 4], 'Finale', 0, ''], [[12, 15], 'Sospensione ambienti', 1, 'red'], [[12, 18], 'Edizione 2026', 0, '']];
   $('#gmile').innerHTML = mk.map(m => { const fine = (giorni(m[0]) + .5) / TOT > .8; return `<div class="mk r${m[2]} ${m[3]}${fine ? ' fine' : ''}" style="left:${pct(giorni(m[0]) + .5)}"><b>${m[1]}</b>${m[0][1]}/${m[0][0]}</div>`; }).join('');
   const M = [
     ['M0 · Avvio', 't', [10, 28], [11, 3], 'bid', 'Firas Yousfi e Andrea Asselle', 'Repository creato con struttura e README, analisi in docs, mockup pronto.'],
@@ -1013,7 +1017,7 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
     const bar = `<button type="button" class="${m[4]}" data-i="${i}" aria-pressed="false" aria-label="${m[0]}" style="left:${pct(a)};width:${pct(b - a)}">${corta ? m[0].split(' · ')[0] : m[0]}</button>`;
     const lab = corta ? `<span class="gl" style="${tarda ? `right:calc(100% - ${pct(a)} + 8px)` : `left:calc(${pct(b)} + 8px)`}">${m[0].split(' · ')[1]}</span>` : '';
     return `<div class="gbar">${bar}${lab}</div>`;
-  }).join('') + `<div class="oggi" style="left:${pct(9.5)}" title="4 novembre"></div>`;
+  }).join('') + `<div class="oggi" style="left:${pct(11.5)}" title="6 novembre, SAL 1"></div>`;
   const det = (i) => { const m = M[i]; $('#gdet').innerHTML = `<h3>${m[0]}</h3><p><b>Quando:</b> dal ${m[2][1]}/${m[2][0]} al ${m[3][1]}/${m[3][0]}. <b>Chi:</b> ${m[5]}.</p><p><b>Fatto quando:</b> ${m[6]}</p><p class="note">Proposta del team: le stime orarie le rifacciamo con le persone assegnate.</p>`; $$('.gbar button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false')); };
   $$('.gbar button').forEach(b => b.addEventListener('click', () => det(+b.dataset.i)));
   det(1);

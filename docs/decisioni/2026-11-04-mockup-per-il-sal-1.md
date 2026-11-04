@@ -23,7 +23,7 @@ Il documento «Domande al cliente in vista del SAL 1» (4/11, 24 domande, rispos
 
 ## 4. Altri allineamenti del mockup
 
-- **Date:** SAL 1 il 6 novembre, piè di pagina senza «Bozza», linea del tempo con «Oggi» al 4/11. La roadmap ha le date di `docs/task/README-STATO.md` (M1 fino al 9/11, M2 fino al 20/11, M3 fino al 18/11, M4 fino al 27/11, M5 fino al 30/11, M6 dal 9/11 al 3/12, M7 fino al 30/11, M8 dal 20/11, M9 dal 13/11).
+- **Date:** SAL 1 il 6 novembre, piè di pagina senza «Bozza», linea di oggi al 6/11 (SAL 1), senza un traguardo «Oggi» a parte. La roadmap ha le date di `docs/task/README-STATO.md` (M1 fino al 9/11, M2 fino al 20/11, M3 fino al 18/11, M4 fino al 27/11, M5 fino al 30/11, M6 dal 9/11 al 3/12, M7 fino al 30/11, M8 dal 20/11, M9 dal 13/11).
 - **Costo per contatto:** 18,90 € come proposta al cliente, con 18,43 € in nota (scelta del team in M1 - T7). Prima diceva 18,43 € «Confermato».
 - **Visitatori:** accanto ai 54.600 del brief ci sono i passaggi ai varchi senza doppie letture (54.619) e la frase «è un'ipotesi».
 - **La riga da 912 scansioni** è 63 volte la media dello stand, non «circa 10 volte».
