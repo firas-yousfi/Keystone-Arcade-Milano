@@ -550,10 +550,11 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
 <!-- ============ SCHERMATE ============ -->
 <section id="schermate">
   <h2>Le schermate</h2>
-  <p class="lead">Due viste di quello che costruiremo, con i dati del 2025 o d'esempio.</p>
+  <p class="lead">Due viste di quello che costruiremo e un prototipo per il futuro, con i dati del 2025 o d'esempio.</p>
   <div class="tabs" role="tablist" aria-label="Schermate">
     <button role="tab" id="tab-bo" aria-selected="true" aria-controls="p-bo">Back-office (Power Apps)</button>
     <button role="tab" id="tab-po" aria-selected="false" aria-controls="p-po">Portale espositore</button>
+    <button role="tab" id="tab-ap" aria-selected="false" aria-controls="p-ap">App del visitatore</button>
   </div>
 
   <div class="tabp" id="p-bo" role="tabpanel" aria-labelledby="tab-bo">
@@ -584,6 +585,31 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
       <div class="hx" id="pHx"></div>
     </div>
     <p class="note">L'espositore vede solo il proprio stand, mai i dati degli altri.</p>
+  </div>
+
+  <div class="tabp" id="p-ap" role="tabpanel" aria-labelledby="tab-ap" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip c-prop">Per il futuro</span><span class="note">Prototipo: il passaporto non è in questa edizione, lo presentiamo solo se a fine progetto avanza tempo. Pagina web da telefono, senza licenze.</span></div>
+      <div class="phones" id="phones">
+        <div class="phone" aria-label="Il mio biglietto">
+          <span class="nt"></span><h4>Il mio biglietto</h4>
+          <div class="tkt"><svg viewBox="0 0 21 21" id="qr" shape-rendering="crispEdges" aria-label="QR d'esempio"></svg><b>Giornaliero intero</b><span class="note">Sabato 19 dicembre · 1 persona</span></div>
+          <button class="btn sec" type="button" disabled>Aggiungi al telefono</button>
+          <span class="note">QR d'esempio. Contiene il codice del biglietto, stampato anche in chiaro: è quello che il personale dello stand inquadra.</span>
+        </div>
+        <div class="phone" aria-label="Mappa">
+          <span class="nt"></span><h4>Mappa della fiera</h4>
+          <div class="mini" id="mini"></div>
+          <span class="note">Mappa schematica dai codici degli stand (P1-B10): la planimetria non ha coordinate.</span>
+          <span class="chip c-ok">Schema a griglia: confermato</span>
+        </div>
+        <div class="phone" aria-label="Scansione">
+          <span class="nt"></span><h4>Hai visitato uno stand</h4>
+          <div class="sc"><span>Stand P1-B10</span><span class="pt">+1</span><span>timbro</span></div>
+          <div class="prog" aria-label="3 stand timbrati"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          <span class="note">3 timbri oggi: uno per stand e per giorno.</span>
+          <span class="note">Lo stand riceve solo il conteggio delle visite.</span>
+        </div>
+      </div>
   </div>
 
   </section>
@@ -648,15 +674,6 @@ details.docente>summary{font:700 16px var(--f-disp);padding:14px 16px}
     <li><div><b>Passaporto ARCADE</b><span>Un QR per stand e un timbro per visita. Lo presentiamo come prototipo solo se a fine progetto avanza tempo.</span></div><span class="chip c-prop">Per il futuro</span></li>
     <li><div><b>Sconto sul biglietto 2027 e classifica degli stand</b><span>Decisioni di marketing, commerciali e legali che per ora non servono.</span></div><span class="chip c-prop">Per il futuro</span></li>
     <li><div><b>Sconti per rinnovo e per più stand</b><span>Una regola al posto degli sconti caso per caso: la riprendiamo dopo il 2026.</span></div><span class="chip c-prop">Per il futuro</span></li>
-  </ul>
-  <h3>Per il docente</h3>
-  <ul class="p0">
-    <li><div><b>Power Apps → connector → API Spring Boot → PostgreSQL</b><span>La strada A.</span></div><span class="chip c-wait">Conferma</span></li>
-    <li><div><b>Endpoint e criteri di accettazione definiti da noi</b><span>Il brief completo non esiste: lo dichiariamo.</span></div><span class="chip c-wait">Conferma</span></li>
-    <li><div><b>La pagina di scansione la costruisce il BID</b><span>La commessa la assegna al BAD.</span></div><span class="chip c-wait">Conferma</span></li>
-    <li><div><b>Dove vive la soluzione dopo il 15 dicembre e dove gira l'API</b><span>Azure, con l'abbonamento di uno di noi. Gli ambienti Developer non gestiti si sospendono il 15 dicembre.</span></div><span class="chip c-wait">Indicazioni</span></li>
-    <li><div><b>La specifica per il connector, scritta a mano in OpenAPI 2.0</b><span>Invece di convertirla da quella generata dall'API.</span></div><span class="chip c-wait">Conferma</span></li>
-    <li><div><b>Licenza per chi guarda i report Power BI</b><span>Poche persone, tutte interne a Factory Studios.</span></div><span class="chip c-wait">Indicazioni</span></li>
   </ul>
 </section>
 
@@ -862,6 +879,23 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
     $('#pHx').innerHTML = v.map((_, h) => `<span>${9 + h}</span>`).join('');
   }
   $('#pDay').addEventListener('change', disegna); disegna();
+})();
+
+/* ---------- app: QR d'esempio e mappa schematica ---------- */
+(function app() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let q = '';
+  const finder = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    let on;
+    if (finder(x, y)) { const lx = x % 14 > 6 ? x - 14 : x, ly = y > 13 ? y - 14 : y; on = lx === 0 || lx === 6 || ly === 0 || ly === 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4); }
+    else on = rnd() > .5;
+    if (on) q += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  $('#qr').innerHTML = `<g fill="currentColor">${q}</g>`;
+  const m = $('#mini'); let h = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) h += `<i class="${r < 2 ? 'a' : r < 4 ? 'b' : 'c'}${r === 1 && c === 4 ? ' u' : ''}"></i>`;
+  m.innerHTML = h.replace(/class="a u"/, 'class="u"');
 })();
 
 /* ---------- dati: riconciliazione e coda anomalie ---------- */
