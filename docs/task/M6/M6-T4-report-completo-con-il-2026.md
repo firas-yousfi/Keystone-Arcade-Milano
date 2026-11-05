@@ -24,6 +24,7 @@ Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a conf
 - **Vista dei rinnovi.** La scrive M2 - T16 (20/11, decisione del 2/11): leggi i rinnovi da `kpi.rinnovi`. Se a quella data non c'è, non calcolarli in Power BI: scrivilo nel documento e avvisa Firas e Vincenzo.
 - Il 2026 ha lo stesso numero di stand del 2025 (130): P1 e P3 quasi saturi, spazio solo in P2 (analisi §9.5).
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il rinnovo riguarda l'edizione **2027**; la prelazione per il 2027 vale con la stessa regola, sugli espositori 2026, con la scadenza come parametro (risposta C6 del cliente). Contratti 2026: nessuno consegnato dal cliente; l'unico è quello venduto nella demo del SAL 2.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -66,7 +67,7 @@ Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a conf
 
 - Non calcolare i rinnovi nel report se la vista manca.
 - Non mostrare dati personali degli espositori.
-- Non decidere C6: scrivi la regola usata e il marcatore IN ATTESA.
+- Non cambiare la regola del rinnovo: è quella del cliente (5/11).
 
 ## Dati
 

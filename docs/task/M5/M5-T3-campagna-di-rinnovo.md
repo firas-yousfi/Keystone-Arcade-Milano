@@ -24,6 +24,7 @@ Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con 
 - Gli espositori rinnovabili si leggono con `GET /api/contratti` sull'edizione precedente (`elencoContratti`, `docs/lavoro-svolto/M1/operazioni-api.md`). Se manca nel connector, **fermati** e avvisa Firas e Andrea Comin.
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Risposta del cliente (C6): il rinnovo riguarda l'edizione **2027**; la prelazione 2026 è scaduta il 31 marzo e per il 2027 vale la stessa regola, sugli espositori 2026, con la scadenza come parametro. L'e-mail del referente in anagrafica va bene, con copia all'ufficio commerciale; **in prova non si scrive agli indirizzi dell'anagrafica**: si usano indirizzi del team.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -46,7 +47,7 @@ Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con 
 ## Passi
 
 1. Crea il ramo `m5-t3-campagna-di-rinnovo` da `origin/main` e spingilo.
-2. Leggi C6 in `docs/decisioni/*esito-sal1.md`. Se manca, costruisci il flusso con l'edizione e la prelazione come parametri e segna IN ATTESA.
+2. Usa la risposta C6 del cliente (5/11, Contesto): edizione 2027 e scadenza della prelazione come parametri del flusso.
 3. Controlla sulla documentazione ufficiale di Power Automate le azioni che usi (approvazioni, posta, ricorrenza) e scrivi quali sono standard e quali premium.
 4. Scrivi il testo dell'invito in italiano: edizione, stato della prelazione, stand attuale, come rispondere.
 5. Costruisci il flusso: un'esecuzione manuale (non automatica) che prende gli espositori rinnovabili e invia l'invito. Un flusso lanciato per errore non deve scrivere a tutti: serve una conferma.
@@ -67,7 +68,7 @@ Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con 
 
 - Non scrivere agli indirizzi dell'anagrafica durante le prove.
 - Non avviare il flusso in automatico.
-- Non decidere C6: segna IN ATTESA se manca la risposta.
+- Non cambiare la regola della prelazione: è quella del cliente (5/11).
 
 ## Dati
 

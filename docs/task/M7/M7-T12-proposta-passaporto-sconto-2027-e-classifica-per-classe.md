@@ -27,6 +27,7 @@ Solo se il cliente approva il passaporto ARCADE: le soglie dello sconto sul bigl
 - Requisito: gli espositori non vedono i dati dei concorrenti: mostrano solo la **posizione**, mai i conteggi degli altri. Il contratto deve prevedere la pubblicazione del nome dei primi tre. Ai primi tre di ogni classe: titolo «Stand più visitato di ARCADE 2026», precedenza nella scelta dello stand 2027 e uno sconto sul rinnovo, da decidere con il cliente (C13).
 - Lo sconto sul biglietto 2027 non è un concorso a premio solo se rientra nelle esclusioni dell'art. 6 del DPR 430/2001. È una lettura nostra da far confermare al docente (D8), non un parere legale: finché il docente non risponde, lo sconto non si costruisce.
 - Minori: nessun dato personale in più; la visita è legata al codice del biglietto.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Il cliente non ha approvato il passaporto (5/11).** Per questa edizione resta la variante del personale che scansiona il biglietto: sconti sul biglietto 2027, premi e vantaggi sul rinnovo sono decisioni di marketing, commerciali e legali che oggi il cliente non può prendere, e la classifica va maneggiata con cura. Questa task **non si fa** e le sue ore non contano: resta come proposta per il futuro, anche solo come prototipo se a fine progetto avanza tempo (il cliente lo valuta volentieri).
 
 **Domande collegate** (testo intero, aggiornato il 31/10):
 

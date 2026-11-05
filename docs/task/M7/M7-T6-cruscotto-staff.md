@@ -24,6 +24,7 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
 - Il mockup ha già la «console» della giornata in fiera (sezione «Una giornata in fiera»): è il punto di partenza per grafica e colori dei padiglioni.
 - Solo il ruolo staff (e l'amministratore) vede il cruscotto (matrice di M1 - T3).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente vuole l'**avviso al 90% sullo schermo dello staff**: il cruscotto lo mostra da solo, con soglia e capienze dal database (valori provvisori, che il cliente comunicherà). Con la regola nuova delle presenze il picco di P1 a 4 ore nel 2025 è 13.406, l'89% di 15.000: per far vedere l'avviso in prova serve una capienza o una soglia più bassa. Le presenze per padiglione sono una stima e vanno presentate come tali: il varco dice da quale padiglione è entrata una persona, non dove si trova.
 
 ## Input
 
@@ -51,7 +52,7 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 
 ## Fatto quando
 
-- Sul giorno 20/12/2025 la curva delle presenze sale e il picco a 4 ore è circa 20.000 verso le 13:30.
+- Sul giorno 20/12/2025 la curva delle presenze sale e il picco a 4 ore è circa 19.200 verso le 13:30.
 - La pagina entra in 1920×1080 senza scorrimento.
 - Un espositore che apre il cruscotto riceve 403.
 - Le capienze provvisorie portano la dicitura «provvisoria».

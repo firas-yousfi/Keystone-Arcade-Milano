@@ -20,8 +20,9 @@ Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, sa
 
 - I numeri devono tornare tra le viste (commessa p. 2): ogni KPI ha una sola definizione, scritta come vista SQL (decisioni §3, principio 2). Power BI legge le viste, non le tabelle.
 - Le definizioni sono quelle di `docs/lavoro-svolto/M1/schede-kpi.md` e della scelta di Firas in M1 - T7.
-- Visitatori unici = persone entrate almeno una volta (un abbonamento conta una volta); presenze giornaliere = una per biglietto e giorno, Family = 4; saturazione = m² venduti su m² disponibili (stand con `attivo_dal` ≤ edizione); ricavo per m² = ricavo di stand dopo lo sconto, senza sponsorizzazioni, diviso i m² venduti.
+- Visitatori unici = persone entrate almeno una volta (un abbonamento conta una volta); presenze = passaggi validi (ogni lettura valida è una persona, tolte le doppie letture; il Family fino a 4 al giorno); saturazione = m² venduti su m² disponibili (stand con `attivo_dal` ≤ edizione); ricavo per m² = area e maggiorazioni di posizione dopo lo sconto, senza sponsorizzazioni né extra, diviso i m² venduti.
 - Le viste leggono il pulito: biglietti e ingressi (M2 - T6, T7) e dati commerciali (M2 - T9).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Due cambi chiesti dal cliente. **Presenze** = passaggi validi ai varchi (ogni lettura valida è una persona, tolte le doppie letture): 45.670 (2024) e 54.619 (2025), non più «una per biglietto e giorno, Family = 4» (46.425 e 55.498); i **visitatori unici** restano 41.434 e 49.441, con la riconciliazione 51.259 → 49.441 → 54.619. **Ricavo per m²** = area e maggiorazioni di posizione, dopo lo sconto, senza sponsorizzazioni **né extra**, diviso i m² venduti: 159,15 € (2024) e 170,79 € (2025); per padiglione 2025 P1 182,09 €, P2 164,59 €, P3 117,99 € (2024: 170,16 €, 142,81 €, 105,96 €). Si tengono come confronto i ricavi con gli extra (194,47 € e 209,23 €) e con tutto l'imponibile (233,26 € e 248,03 €). La saturazione non cambia.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -55,9 +56,9 @@ Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, sa
 ## Fatto quando
 
 - Visitatori unici: 41.434 (2024) e 49.441 (2025).
-- Presenze giornaliere: 46.425 e 55.498.
+- Presenze (passaggi validi): 45.670 e 54.619.
 - Saturazione: 66,1% (3.028 su 4.580 m²; stand 88 su 115) nel 2024 e 70,8% (3.313 su 4.677 m²; stand 110 su 130) nel 2025.
-- Ricavo per m² senza sponsorizzazioni: 194,47 € e 209,23 €; con tutto l'imponibile 233,26 € e 248,03 €.
+- Ricavo per m² (area e maggiorazioni, dopo lo sconto): 159,15 € e 170,79 €; a confronto, senza sponsorizzazioni 194,47 € e 209,23 € e con tutto l'imponibile 233,26 € e 248,03 €.
 - `db/prove/kpi_parte1.sql` non restituisce righe; con il difetto rimesso ne restituisce.
 - Il ruolo di sola lettura legge `kpi.*` e non legge le tabelle.
 - Il file `docs/lavoro-svolto/M2/viste-kpi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

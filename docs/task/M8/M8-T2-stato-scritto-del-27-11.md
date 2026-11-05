@@ -23,6 +23,7 @@ Scrivere in quattro righe lo stato del progetto della settimana, da mandare al c
 - Modello a quattro righe: cosa abbiamo fatto, cosa faremo la settimana dopo, cosa ci blocca, cosa chiediamo al cliente (analisi §2).
 - I riferimenti e-mail del cliente per lo stato settimanale vanno chiesti al cliente o al tutor (C14, in attesa).
 - Il testo va al cliente: niente sigle interne (M3 - T4…), niente nomi di strumenti di assistenza, niente dati personali.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Destinatari e formato.** Destinatari: i due referenti per l'organizzazione indicati nella Commessa (p. 1), con il tutor del corso in copia; il formato in quattro righe è confermato. Nomi e indirizzi non si scrivono nel repository.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

@@ -22,6 +22,7 @@ Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stat
 - Nei contratti 2025 `rinnovo = 1` significa «ha già esposto nel 2024» (70 contratti su 110); i contratti 2025 sono 110 e gli espositori del 2024 non tornati sono 18, del valore di 131.210 € (analisi §3).
 - Il flusso che invita gli espositori a rinnovare è M5 - T3: l'app mostra chi è rinnovabile e lo stato.
 - Il 2026 ha lo stesso numero di stand (130) del 2025: P1 e P3 sono quasi saturi, c'è spazio solo in P2 (analisi §9.5).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Risposta del cliente (C6): il rinnovo riguarda l'edizione **2027** (la fase «dopo» della demo apre il rinnovo per l'edizione successiva). La prelazione 2026 è scaduta il 31 marzo; per il 2027 vale la stessa regola, sugli espositori 2026, con la scadenza come parametro dell'edizione. `rinnovo = 1` vuol dire «ha già esposto nell'edizione precedente».
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -44,7 +45,7 @@ Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stat
 ## Passi
 
 1. Crea il ramo `m4-t5-prelazione-e-rinnovo` da `origin/main` e spingilo.
-2. Leggi la risposta C6 in `docs/decisioni/*esito-sal1.md`. Se non c'è, costruisci con la regola dell'analisi (prelazione scaduta il 31/03/2026) e segna IN ATTESA.
+2. Usa la risposta C6 del cliente (5/11, Contesto): rinnovo per l'edizione 2027, scadenza della prelazione come parametro dell'edizione.
 3. Costruisci l'elenco: espositori con un contratto nell'edizione precedente, con lo stand, e lo stato della prelazione calcolato sulla data.
 4. Il pulsante «Rinnova» apre il preventivo (M4 - T2) già compilato con lo stesso stand.
 5. Se per mostrare l'elenco serve un'operazione che l'API non ha, **fermati** e dillo a Firas e ad Andrea Comin (il connector cambia).
@@ -62,7 +63,7 @@ Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stat
 
 ## Cosa NON fare
 
-- Non decidere C6: segna il marcatore IN ATTESA se manca la risposta.
+- Non cambiare la regola della prelazione: è quella del cliente (5/11).
 - Non inviare messaggi agli espositori: è M5 - T3.
 - Non toccare i contratti storici.
 

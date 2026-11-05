@@ -22,7 +22,8 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 - Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), la schermata lo dice chiaramente.
 - Nei dati ci sono solo le date, non gli importi: se il cliente vuole registrare gli importi la schermata li chiede, altrimenti solo le date (C8).
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono (analisi §8.2). Il flusso dei solleciti è M5 - T2.
-- Anomalie già note nei dati storici (finiscono in quarantena in M2 - T9): acconto senza data con saldo pagato (8), saldo senza data con acconto pagato (8; forse crediti aperti, lo dice C8), acconto pagato dopo il saldo (2).
+- Anomalie già note nei dati storici (acconto senza data con saldo pagato (8) e acconto pagato dopo il saldo (2) finiscono in quarantena in M2 - T9; gli 8 saldi senza data con acconto pagato sono crediti ancora aperti, risposta del cliente del 5/11).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Risposta del cliente (C8): l'acconto scade 15 giorni dopo la firma; si registrano solo le date; se l'acconto cadrebbe dopo il saldo, acconto e saldo scadono entrambi 15 giorni dopo la firma (non più «acconto tagliato al giorno del saldo»). Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono **crediti ancora aperti**: la schermata li mostra come tali, in ritardo, e non li perde. Gli 8 acconti senza data con saldo pagato restano anomalie in quarantena.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -69,7 +70,7 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 
 ## Dati
 
-Pulito. Lavori sui pagamenti caricati e su quelli nuovi. Anomalie da gestire (analisi §9.3): acconti senza data (8), saldi senza data (8), acconto dopo il saldo (2), saldi pagati dopo l'apertura (25)
+Pulito. Lavori sui pagamenti caricati e su quelli nuovi. Anomalie da gestire (analisi §9.3): acconti senza data (8) e acconto dopo il saldo (2) in quarantena, saldi senza data (8) come crediti aperti, saldi pagati dopo l'apertura (25)
 
 ## Consegna
 

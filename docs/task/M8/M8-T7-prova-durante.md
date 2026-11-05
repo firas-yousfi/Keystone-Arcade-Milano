@@ -21,7 +21,8 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 - Fase «durante»: affluenza nei padiglioni e visite agli stand in tempo reale (commessa p. 2). La demo del 4/12 precede l'edizione (18–20/12): si usa il simulatore sui dati del 2025.
 - Un'ora di giornata a 5× dura circa 12 minuti: scegli un intervallo che parta da 09:30, perché la stima a 4 ore conta chi è entrato nelle quattro ore prima (per esempio 09:30–14:00 del 20/12/2025, circa 54 minuti).
 - L'allerta (flusso M5 - T4) si accende solo per la prova e si spegne dopo, per non consumare esecuzioni (limite 750 al mese).
-- Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 20.000; picco di persone entrate in un'ora 8.647 alle 10; stand `P1-A12` 1.005 visite.
+- Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 19.200; picco di persone entrate in un'ora 7.544 alle 10; stand `P1-A12` 1.005 visite.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Valori ricalcolati con la regola nuova delle presenze: a 13:30 con 4 ore circa 19.200 (P1 13.406, P2 3.893, P3 1.944) e picco di persone entrate in un'ora 7.544. Con la capienza provvisoria di P1 (15.000) il picco è l'89%, sotto l'avviso al 90%: per far vedere l'avviso sullo schermo dello staff serve una capienza provvisoria più bassa, con il sì di Firas.
 
 ## Input
 
@@ -47,7 +48,7 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 
 ## Fatto quando
 
-- Con il simulatore, le presenze stimate a 13:30 sono circa 20.000.
+- Con il simulatore, le presenze stimate a 13:30 sono circa 19.200.
 - L'allerta arriva una volta per padiglione.
 - Una visita registrata da telefono compare nel portale di `P1-A12` con l'ora del server.
 - Il flusso è spento e gli eventi del simulatore sono cancellati a fine prova.

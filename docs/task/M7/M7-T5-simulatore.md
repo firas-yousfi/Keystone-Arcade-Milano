@@ -49,7 +49,7 @@ Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se
 ## Fatto quando
 
 - Un'ora di giornata a 5× dura circa 12 minuti.
-- Dopo il giorno intero del 20/12/2025 le presenze stimate a 13:30 (4 ore) coincidono con la vista (circa 20.000) e il picco di persone entrate in un'ora è 8.647.
+- Dopo il giorno intero del 20/12/2025 le presenze stimate a 13:30 (4 ore) coincidono con la vista (circa 19.200) e il picco di persone entrate in un'ora è 7.544.
 - Rilanciando lo stesso intervallo i numeri non cambiano.
 - I dati veri non cambiano: con `origine = reale` presenze e picco restano quelli di prima.
 - Le visite simulate dello stand `P1-A12` sono quelle del 2025 (per esempio 90 alle 12:00 del 20/12).

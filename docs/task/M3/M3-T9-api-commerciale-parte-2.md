@@ -20,11 +20,12 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 
 - Con la strada A il preventivo intero (testata e righe) arriva in **una chiamata** e l'API lo salva in un'unica transazione: tutto o niente (analisi §5.3, decisioni §5).
 - Regole del listino 2026 (M1 - T1): area = `mq` × prezzo del padiglione (190, 170, 125 €/m²); maggiorazione sul solo costo dell'area (angolo 10%, penisola 15%, isola 25%); extra e sponsorizzazioni come da listino con le loro disponibilità; imponibile = totale a listino × (1 − sconto).
-- Sconti (analisi §8.1, PROPOSTA): fino al 5% nessuna approvazione; oltre il 5% e fino al 20% un approvatore; oltre il 20% non ammesso. L'API non accetta mai lo sconto oltre il 20% (422).
-- Pagamenti: acconto 30% dell'imponibile (ASSUNZIONE), scadenza da decidere (C8: alla firma o firma + 15 giorni); saldo 30 giorni prima dell'apertura. Gli importi si registrano se il cliente li vuole (C8, in attesa). Ipotesi di lavoro in attesa di C8: la scadenza dell'acconto è firma + 15 giorni ma mai dopo quella del saldo, e la firma dopo `data_limite_vendite` (parametro dell'edizione, M2 - T1) è rifiutata con 409 «vendite chiuse». La data limite non sta nel codice.
+- Sconti (risposta del cliente, 5/11): fino al 10% nessuna approvazione; oltre il 10% e fino al 20% l'approvazione del direttore commerciale; oltre il 20% non ammesso. L'API non accetta mai lo sconto oltre il 20% (422).
+- Pagamenti (risposta C8 del cliente, 5/11): acconto 30% dell'imponibile dopo lo sconto, con scadenza firma + 15 giorni; saldo 30 giorni prima dell'apertura e, se l'acconto cadrebbe dopo il saldo, acconto e saldo scadono entrambi 15 giorni dopo la firma. Si registrano solo le date. La firma dopo `data_limite_vendite` (apertura − 15 giorni: per il 2026 il 3/12/2026, parametro dell'edizione) è rifiutata con 409 «vendite chiuse»; la data non sta nel codice.
 - **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Controlli nell'API (decisioni §5): stand già venduto, limite di sconto, scrittura tutto o niente, registro delle modifiche. Se serve una tabella in più per il registro, migrazione nuova con il sì di Firas (schema congelato).
-- L'esito dell'approvazione di un preventivo con sconto oltre il 5% lo scrive il flusso M5 - T1 con `POST /api/contratti/{id}/approvazione` (`registraEsitoApprovazione`, `docs/lavoro-svolto/M1/operazioni-api.md`).
+- L'esito dell'approvazione di un preventivo con sconto oltre il 10% lo scrive il flusso M5 - T1 con `POST /api/contratti/{id}/approvazione` (`registraEsitoApprovazione`, `docs/lavoro-svolto/M1/operazioni-api.md`).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il preventivo ha una **validità di 30 giorni** dalla creazione (`creato_il`, `valido_fino_al` nella risposta): dopo, scade, lo stand o il pacchetto tornano liberi e la firma dà `409` «Preventivo scaduto». La bozza non blocca nulla. Mostra anche l'**IVA a parte** (`iva_eur`, `totale_con_iva_eur`, aliquota dal parametro dell'edizione: 0,22, da confermare); contratti e pagamenti restano sull'imponibile. La soglia di approvazione è un parametro dell'edizione (0,10): fino al 10% `da firmare`, oltre il 10% e fino al 20% `in approvazione`. Il preventivo di controllo (sconto 10%, imponibile 30.704,40 €) non richiede approvazione: per provare l'approvazione usa uno sconto del 15% (imponibile 28.998,60 €, acconto 8.699,58 €). La disdetta di un contratto firmato è fuori dalla prima versione.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -53,7 +54,7 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 1. Crea il ramo `m3-t9-api-commerciale-parte-2` da `origin/main` e spingilo.
 2. Preventivo: il server calcola area, maggiorazione, extra, sponsorizzazioni, totale a listino e imponibile dai dati del database, **senza fidarsi dei totali** che arrivano dal client. Testata e righe in una transazione: se una riga fallisce non si salva niente.
 3. Errori: stand già venduto nell'edizione 409; sconto oltre il 20% 422; sponsorizzazione oltre la disponibilità 409; ruolo non ammesso 403.
-4. Sconto oltre il 5%: il preventivo nasce in stato «in approvazione» e non si può firmare finché non è approvato (l'approvatore lo decide C7: in attesa).
+4. Sconto oltre il 10%: il preventivo nasce in stato «in approvazione» e non si può firmare finché non è approvato (l'approvatore è il direttore commerciale, risposta C7 del 5/11).
 5. Firma: registra la data e chi ha chiuso la vendita (l'utente dell'email), mette lo stand come venduto nell'edizione. Solo utente commerciale e amministratore.
 6. Pagamenti: acconto e saldo con scadenza calcolata e, se richiesto, importo e data.
 7. `GET /api/contratti`: contratti e preventivi con righe, pagamenti, scadenze, `in_ritardo` e `giorni_di_ritardo`, con i filtri `edizione`, `stato`, `id_espositore`, `codice_stand` e `id_contratto`. `POST /api/contratti/{id}/approvazione`: l'esito (`approvato` o `rifiutato` con commento) porta il preventivo da «in approvazione» a «da firmare» oppure lo riapre; solo amministratore; 409 se il preventivo non è in approvazione, 422 se manca il commento di un rifiuto.
@@ -70,7 +71,7 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 - Con una riga non valida non resta niente nel database (transazione).
 - La firma registra chi ha chiuso la vendita.
 - `GET /api/contratti` restituisce il contratto firmato con le righe e le due scadenze; un pagamento registrato dopo la scadenza ha `in_ritardo` vero.
-- Con l'esito `approvato` un preventivo al 10% passa da «in approvazione» a «da firmare» e si può firmare; con `rifiutato` si riapre; un rifiuto senza commento dà 422.
+- Con l'esito `approvato` un preventivo al 15% passa da «in approvazione» a «da firmare» e si può firmare; con `rifiutato` si riapre; un rifiuto senza commento dà 422.
 - Il file `docs/lavoro-svolto/M3/api-commerciale-parte-2.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
@@ -90,7 +91,7 @@ cd api/arcade && ./mvnw test
 
 ## Dati
 
-Pulito. Leggi e scrivi sul commerciale pulito. Anomalie da rispettare: acconti e saldi senza data (8 e 8) e pagamenti fuori ordine (2) sono in quarantena e non si ricreano da qui
+Pulito. Leggi e scrivi sul commerciale pulito. Anomalie da rispettare: gli acconti senza data (8) e i pagamenti fuori ordine (2) sono in quarantena e gli 8 saldi senza data sono crediti aperti nel pulito e non si ricreano da qui
 
 | Fonte | Anomalia | Come si tratta |
 |---|---|---|

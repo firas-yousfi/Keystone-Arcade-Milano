@@ -29,7 +29,7 @@ Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e
 |---|---|
 | Report | `power-bi/arcade-direzione.pbix` (M6 - T2, T3) |
 | Viste | `docs/lavoro-svolto/M2/viste-kpi.md` (M2 - T11 e T13) |
-| Valori | 41.434 e 49.441 visitatori unici; 194 € e 209 € di ricavo per m²; costo per contatto di M1 - T7 |
+| Valori | 41.434 e 49.441 visitatori unici; 159 € e 171 € di ricavo per m²; costo per contatto e costo per visita di M2 - T13 |
 
 ## Cosa produrre
 

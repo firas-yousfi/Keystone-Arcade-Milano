@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 4 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 5 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -156,7 +156,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stato della prelazione.
 - [ ] **M4 - T6** Coda anomalie · Andrea Asselle (BAD) · 5 h · entro 25/11
   - Cosa fare: Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude.
-- [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · solo se il cliente approva
+- [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progressivo e per più stand, con un tetto del 20%.
 - [ ] **M4 - T8** Raccolta M4 · Firas (BID) · 1 h · entro 27/11
   - Cosa fare: Scrivere il riepilogo di M4 e produrre `docs/lavoro-svolto/M4/README-M4.docx`, il documento Word per il cliente.
@@ -164,9 +164,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 ## M5 — Flussi Power Automate
 
 - [ ] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11
-  - Cosa fare: Costruire il flusso che fa approvare gli sconti: fino al 5% nessuna approvazione, dal 5% al 20% un solo approvatore con commento, oltre il 20% non ammesso.
+  - Cosa fare: Costruire il flusso che fa approvare gli sconti: fino al 10% nessuna approvazione, dal 10% al 20% l'approvazione del direttore commerciale con commento, oltre il 20% non ammesso.
 - [ ] **M5 - T2** Scadenze e solleciti · Babacar (BAD) · 6 h · entro 20/11
-  - Cosa fare: Costruire il flusso che manda un promemoria 3 giorni prima della scadenza di acconto e saldo e un sollecito il giorno dopo, restando sotto le 750 esecuzioni al mese.
+  - Cosa fare: Costruire il flusso che manda un promemoria 7 giorni prima della scadenza di acconto e saldo, un sollecito il giorno dopo e, dopo altri 15 giorni, passa la pratica all'amministrazione, restando sotto le 750 esecuzioni al mese.
 - [ ] **M5 - T3** Campagna di rinnovo · Babacar (BAD) · 5 h · entro 27/11
   - Cosa fare: Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con la prelazione stabilite dalla risposta del cliente (C6).
 - [ ] **M5 - T4** Allerta soglia padiglione · Babacar (BAD) · 4 h · entro 27/11
@@ -181,7 +181,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M6 - T2** Report 2024-25 · Albert (BAD) · 8 h · entro 18/11
   - Cosa fare: Costruire il report per la direzione sulle edizioni 2024 e 2025: visitatori, presenze, saturazione, ricavo per m² e confronto fra le due edizioni.
 - [ ] **M6 - T3** Report picco e costo per contatto · Albert (BAD) · 6 h · entro 24/11
-  - Cosa fare: Aggiungere al report il picco di presenza per padiglione e il costo per contatto per stand, con «nessun dato» dove manca.
+  - Cosa fare: Aggiungere al report il picco di presenza per padiglione e il costo per contatto e il costo per visita per stand, con «nessun dato» dove manca.
 - [ ] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11
   - Cosa fare: Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a confronto e i rinnovi.
 - [ ] **M6 - T5** Controllo con misura DAX · Albert (BAD) · 4 h · entro 2/12
@@ -211,11 +211,11 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la pagina web da telefono che registra una visita allo stand, nella variante scelta in M7 - T2, con l'ora del server.
 - [ ] **M7 - T10** Portale espositori · Firas (BID) · 8 h · entro 25/11
   - Cosa fare: Costruire il portale degli espositori: login, visite per ora del proprio stand, riepilogo.
-- [ ] **M7 - T11** Proposta passaporto: QR per stand e un timbro al giorno · Vincenzo (BID) · 4 h · entro 26/11 · solo se il cliente approva
+- [ ] **M7 - T11** Proposta passaporto: QR per stand e un timbro al giorno · Vincenzo (BID) · 4 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: ogni stand ha un QR con un codice che cambia ogni giorno, calcolato con l'ora del server, e il visitatore timbra lo stand con il codice del suo biglietto, un timbro per stand e per giorno.
-- [ ] **M7 - T12** Proposta passaporto: sconto 2027 a scalini e classifica per classe · Alessio (BID) · 4 h · entro 26/11 · solo se il cliente approva
+- [ ] **M7 - T12** Proposta passaporto: sconto 2027 a scalini e classifica per classe · Alessio (BID) · 4 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: le soglie dello sconto sul biglietto 2027 e la classifica per classe di dimensione.
-- [ ] **M7 - T13** Proposta passaporto: codici sconto 2027 · Alessio (BID) · 2 h · entro 26/11 · solo se il cliente approva
+- [ ] **M7 - T13** Proposta passaporto: codici sconto 2027 · Alessio (BID) · 2 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: a fine giornata assegnare a ogni biglietto che ha raggiunto una soglia il suo codice sconto per il biglietto 2027, in un formato che la biglietteria del cliente accetta.
 - [ ] **M7 - T14** Raccolta M7 · Firas (BID) · 1 h · entro 30/11
   - Cosa fare: Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, il documento Word per il cliente.

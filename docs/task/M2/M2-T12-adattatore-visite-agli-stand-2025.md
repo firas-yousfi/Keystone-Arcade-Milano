@@ -23,6 +23,7 @@ Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena
 - 26 stand venduti nel 2025 su 110 non hanno nessun dato (10 in P1, 5 in P2, 11 in P3). Nessun dato non vuol dire zero visite (analisi §9.4).
 - Dal 2026 le visite saranno una riga per scansione, con visite uniche: i due insiemi non sono confrontabili senza una regola (analisi §9.5). Il modello deve distinguere la granularità.
 - Il linguaggio degli adattatori è deciso una volta sola, per tutti, in M3 - T1 (`docs/decisioni/*linguaggio-degli-adattatori.md`): leggilo prima di cominciare.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente ha spiegato i dati delle visite. La riga da 912 scansioni alle 08:00 del 19/12/2025 è il test del dispositivo prima dell'apertura: va esclusa dai conteggi e segnalata. I 26 stand senza dati non hanno avuto zero visite: il 2025 è stato il primo anno degli scanner e non tutti gli espositori li hanno usati. Un'ora senza riga è dato mancante, non zero (di solito lo scanner era spento o senza rete). Gli stand restano aperti fino alle 19:00: la fascia 18:00 è 18–19, e la griglia 09:00–18:00 è di dieci fasce orarie.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

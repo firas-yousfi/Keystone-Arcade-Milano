@@ -24,6 +24,7 @@ Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progre
 - Esempio da discutere (numeri nostri, non del cliente): rinnovo 5% al primo anno, 7,5% al secondo, 10% dal terzo consecutivo; più stand 5% sul secondo e 10% dal terzo, solo sull'area; tetto cumulato 20%, il massimo osservato.
 - Con due sole edizioni nei dati lo sconto progressivo non è osservabile: 31 rinnovi su 70 hanno il 5% e 27 nessuno sconto. Dove si applica lo sconto (anche su extra e sponsorizzazioni) va chiesto.
 - Oggi nessun espositore ha più di uno stand.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Il cliente non ha approvato (5/11).** Sconti sul biglietto 2027, premi e vantaggi sul rinnovo sono decisioni di marketing, commerciali e legali che oggi non può prendere. Questa task **non si fa** e le sue ore non contano: resta come proposta per il futuro, anche solo come prototipo se a fine progetto avanza tempo (il cliente lo valuta volentieri). La soglia del 10% sulle approvazioni e il tetto del 20% restano quelli di M3 - T9 e M5 - T1.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -47,7 +48,7 @@ Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progre
 1. Controlla in `docs/decisioni/*esito-sal1.md` che il cliente abbia approvato P4 e con quali regole. Se non ha approvato, non iniziare: segna la task «non fatta, in attesa».
 2. Crea il ramo `m4-t7-proposta-p4-sconti-per-rinnovo-e-piu-stand` da `origin/main` e spingilo.
 3. Scrivi la regola approvata (non la bozza) nel documento, con gli esempi di calcolo.
-4. Nell'app proponi lo sconto sul preventivo di rinnovo e su più stand, rispettando il tetto del 20% e la regola di approvazione sopra il 5%.
+4. Nell'app proponi lo sconto sul preventivo di rinnovo e su più stand, rispettando il tetto del 20% e la regola di approvazione sopra il 10%.
 5. Scrivi `docs/lavoro-svolto/M4/sconti-rinnovo-e-piu-stand.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 6. Prova con un espositore al terzo anno e uno con due stand. Commit, push e pull request.
 
@@ -55,7 +56,7 @@ Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progre
 
 - L'approvazione del cliente è citata nel documento, con le regole vere.
 - Un espositore al terzo anno consecutivo vede lo sconto previsto dalla regola approvata.
-- Nessuno sconto supera il 20%; sopra il 5% il preventivo va in approvazione.
+- Nessuno sconto supera il 20%; sopra il 10% il preventivo va in approvazione.
 - Il file `docs/lavoro-svolto/M4/sconti-rinnovo-e-piu-stand.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Prova a mano:** crea un preventivo di rinnovo per un espositore al terzo anno e uno con due stand: lo sconto proposto è quello della regola approvata.

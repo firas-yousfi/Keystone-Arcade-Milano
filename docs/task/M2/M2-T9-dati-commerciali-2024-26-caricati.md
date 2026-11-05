@@ -25,6 +25,7 @@ Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, li
 - Contratti già controllati e superati (analisi §9.2): nessuno stand venduto due volte per edizione; imponibile = listino × (1 − sconto); somma delle righe = imponibile di listino; area = metri quadri della planimetria; maggiorazione coerente con la posizione. Si rifanno dopo il caricamento.
 - Il contratto `C2025-0120` ha la scadenza dell'acconto dopo quella del saldo: è un caso del processo (C8), non un'anomalia dei dati. Si carica com'è, senza quarantena.
 - Il metodo di caricamento deve essere uno script ripetibile (non clic a mano). Lo stesso linguaggio degli altri adattatori, deciso in M3 - T1 (`docs/decisioni/*linguaggio-degli-adattatori.md`).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Gli 8 saldi senza data (3 nel 2024, 5 nel 2025) sono **crediti ancora aperti** per il cliente: non vanno in quarantena e si caricano come pagamenti con `pagato_il` vuoto. Restano in quarantena gli 8 acconti senza data con saldo pagato e i 2 acconti pagati dopo il saldo. I 3 contratti 2024 «da collegare» li ha confermati il cliente: nessun collegamento in quarantena. Per il 2026 si caricano anche i parametri dell'edizione: `data_limite_vendite` = 3/12/2026 e `date_confermate` = vero (la correzione dello schema è in M2 - T4).
 
 ## Input
 
@@ -47,9 +48,9 @@ Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, li
 1. Crea il ramo `m2-t9-dati-commerciali-2024-26-caricati` da `origin/main` e spingilo.
 2. Porta ogni foglio nel grezzo così com'è (un file di testo per foglio generato da uno script, oppure lettura diretta del foglio), con il numero di riga di origine. Il foglio `LEGGIMI` non si carica.
 3. Converti le date seriali in date. Controlla con un esempio: 45558 deve diventare 23/09/2024.
-4. Applica l'aggancio del 2024 (M2 - T8): `id_espositore` degli 85 contratti agganciati dal file di aggancio; i 3 `da-collegare` restano senza espositore e il collegamento va in quarantena (Q-COM-06).
+4. Applica l'aggancio del 2024 (M2 - T8): `id_espositore` degli 88 contratti agganciati dal file di aggancio (i 3 ex `da-collegare` li ha confermati il cliente il 5/11: nessuna quarantena del collegamento).
 5. Riscrivi i codici delle righe di contratto con quelli del listino (`SPAZIO` + padiglione, `MAGG` + posizione).
-6. Manda in quarantena, con il motivo in italiano, i pagamenti anomali: acconto senza data di pagamento con saldo pagato (C2024-0006, C2025-0093, C2025-0095, C2025-0141, C2025-0157, C2025-0171, C2025-0189, C2025-0197); saldo senza data di pagamento con acconto pagato (C2024-0019, C2024-0027, C2024-0085, C2025-0099, C2025-0102, C2025-0108, C2025-0144, C2025-0169); acconto pagato dopo il saldo (C2024-0078, C2025-0116).
+6. Manda in quarantena, con il motivo in italiano, i pagamenti anomali: acconto senza data di pagamento con saldo pagato (C2024-0006, C2025-0093, C2025-0095, C2025-0141, C2025-0157, C2025-0171, C2025-0189, C2025-0197); acconto pagato dopo il saldo (C2024-0078, C2025-0116). I saldi senza data di pagamento con acconto pagato (C2024-0019, C2024-0027, C2024-0085, C2025-0099, C2025-0102, C2025-0108, C2025-0144, C2025-0169) non vanno in quarantena: per il cliente sono crediti ancora aperti (5/11) e si caricano con `pagato_il` vuoto.
 7. Rifai i controlli superati dell'analisi §9.2 sui dati caricati.
 8. Rendi lo script ripetibile e scrivi `docs/lavoro-svolto/M2/dati-commerciali-caricati.md`. Commit, push e pull request.
 
@@ -57,8 +58,8 @@ Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, li
 
 - Righe caricate: 135 espositori, 130 stand (115 attivi dal 2024 e 15 dal 2025), 20 voci di listino, 198 contratti (88 + 110), 950 righe di contratto.
 - Imponibile totale dopo lo sconto: 706.310,35 € (2024) e 821.730,60 € (2025).
-- 85 contratti 2024 su 88 hanno un `id_espositore`, i 3 `da-collegare` no; ogni codice di riga è un codice del listino.
-- Le 8 + 8 + 2 righe di pagamento anomale sono in quarantena con il motivo, e con loro i 3 collegamenti dei contratti 2024 senza prova (Q-COM-06).
+- 88 contratti 2024 su 88 hanno un `id_espositore`; ogni codice di riga è un codice del listino.
+- Le 8 + 2 righe di pagamento anomale (acconti senza data e acconti dopo il saldo) sono in quarantena con il motivo; gli 8 saldi senza data sono nel pulito come crediti aperti; nessun collegamento in quarantena (Q-COM-06 a zero).
 - I cinque controlli di analisi §9.2 danno zero eccezioni.
 - Lo script lanciato due volte dà gli stessi numeri.
 - Il file `docs/lavoro-svolto/M2/dati-commerciali-caricati.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
@@ -89,7 +90,7 @@ Grezzo e pulito. Parti dal grezzo (i fogli come sono) e produci il commerciale p
 | Commerciale | Date come numeri seriali Excel | Converti in date |
 | Commerciale | Codici `SPAZIO` e `MAGG` che non esistono nel listino | Mappa sui codici del listino |
 | Commerciale | Contratti 2024 senza `id_espositore` e `partita_iva`; 25 nomi tutti in maiuscolo | Aggancio di M2 - T8 |
-| Commerciale | 8 acconti e 8 saldi senza data di pagamento; 2 acconti pagati dopo il saldo | Quarantena con il motivo |
+| Commerciale | 8 acconti senza data di pagamento e 2 acconti pagati dopo il saldo; 8 saldi senza data | Gli acconti e i 2 fuori ordine in quarantena con il motivo; gli 8 saldi sono crediti aperti, nel pulito |
 | Commerciale | 25 saldi pagati dopo l'apertura | Si caricano; si segnano come ritardi (non sono errori di dato) |
 
 ## Consegna

@@ -55,8 +55,8 @@ Collegare Power BI al database di sviluppo, leggendo solo le viste dello schema 
 ## Fatto quando
 
 - Il modello contiene solo viste dello schema `kpi`.
-- Visitatori unici: 41.434 (2024) e 49.441 (2025); presenze giornaliere 46.425 e 55.498.
-- Saturazione 66,1% e 70,8%; ricavo per m² senza sponsorizzazioni 194 € e 209 €.
+- Visitatori unici: 41.434 (2024) e 49.441 (2025); presenze 45.670 e 54.619.
+- Saturazione 66,1% e 70,8%; ricavo per m² (area e maggiorazioni dopo lo sconto) 159 € e 171 €.
 - Con il ruolo di sola lettura le tabelle non si leggono.
 - Nel file e nel repository non c'è nessuna password.
 - Il file `docs/lavoro-svolto/M6/collegamento-power-bi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

@@ -19,10 +19,11 @@ Costruire il portale degli espositori: login, visite per ora del proprio stand, 
 ## Contesto
 
 - Gli espositori «vedono le visite al proprio stand su una pagina semplice» (brief p. 7) e vogliono sapere quanta gente è passata dal loro stand (brief p. 5). Senza quel numero è più difficile convincerli a rinnovare.
-- Requisito: gli espositori non vedono i dati dei concorrenti (commessa p. 2). Del confronto con gli altri vedono solo la posizione in classifica, se il cliente approva la proposta P3 (M7 - T12), mai i conteggi.
+- Requisito: gli espositori non vedono i dati dei concorrenti (commessa p. 2). Del confronto con gli altri non vedono nulla: la classifica (proposta P3, M7 - T12) non è stata approvata dal cliente il 5/11.
 - Le visite 2025 sono conteggi orari. Gli stand venduti senza dati (26 su 110) mostrano «nessun dato», mai zero.
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
 - Esempio per le prove (dati 2025): `P1-A12` (48 m², penisola): 1.005 visite (268 il 19/12, 412 il 20/12, 325 il 21/12), ora di punta sabato 20/12 alle 12:00 con 90 visite. Il mockup ha una vista d'esempio (sezione «Le schermate», «Portale espositore»).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** La classifica non si realizza: gli espositori vedono solo le visite del proprio stand, per ora, e il riepilogo. Il portale è l'unico posto dove vedono i loro dati: non accedono ai report Power BI.
 
 ## Input
 
