@@ -20,10 +20,10 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 
 - Power BI legge solo le viste dello schema `kpi`, mai le tabelle. La definizione di ogni KPI è nella vista (una sola), non nel report (decisioni §3, principio 2).
 - Brief p. 8: «a che ora i padiglioni sono più pieni?». I varchi registrano solo ingressi: le presenze sono una stima con una permanenza media (decisione di M2 - T5). Il picco del 2025 a 4 ore è circa 19.200, sabato 20/12 verso le 13:30 (P1 circa 13.400, P2 circa 3.900, P3 circa 1.900). Il picco di persone entrate in un'ora è 7.544, sabato 20/12 alle 10.
-- Costo per contatto (risposta C4 del cliente, 5/11): contatto = lead con e-mail utilizzabile, costo = importo del contratto dello stand; si mostra anche il costo per visita (18,43 € con tutte le scansioni o 18,90 € senza la riga da 912). Gli stand venduti senza dati (26 su 110) sono «nessun dato», mai zero.
+- Costo per contatto (risposta C4 del cliente, 5/11): contatto = lead con e-mail utilizzabile, costo = importo del contratto dello stand; si mostra anche il costo per visita (18,90 €: la riga da 912 scansioni è il test del dispositivo e il cliente chiede di escluderla; con quella riga sarebbero 18,43 €). Gli stand venduti senza dati (26 su 110) sono «nessun dato», mai zero.
 - La permanenza è un parametro del database (`kpi.parametro`): il report non la cambia. Mostra la permanenza di default; se la vista espone più valori (2, 3, 4, 5 ore), un selettore.
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
-- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Costo per contatto: il cliente chiama contatto un lead con e-mail e chiede di mostrare **entrambi** i numeri, costo per contatto e costo per visita. Sui 84 stand con dati: 400,56 € per contatto utilizzabile (1.666 persone: consenso `SI`, non minorenni, una per e-mail) e 18,43 € per visita (18,90 € senza la riga da 912). Per gli stand senza dati i due indicatori restano vuoti, mai zero. Il picco in persone è stato ricalcolato con la regola nuova delle presenze (ogni lettura valida è una persona).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Costo per contatto: il cliente chiama contatto un lead con e-mail e chiede di mostrare **entrambi** i numeri, costo per contatto e costo per visita. Sui 84 stand con dati: 400,56 € per contatto utilizzabile (1.666 persone: consenso `SI`, non minorenni, una per e-mail) e 18,90 € per visita (la riga da 912 scansioni è il test del dispositivo e il cliente chiede di escluderla; con quella riga sarebbero 18,43 €). Per gli stand senza dati i due indicatori restano vuoti, mai zero. Il picco in persone è stato ricalcolato con la regola nuova delle presenze (ogni lettura valida è una persona).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -55,7 +55,7 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 ## Fatto quando
 
 - Picco a 4 ore circa 19.200 sabato 20/12 verso le 13:30 (P1 circa 13.400, P2 circa 3.900, P3 circa 1.900); picco di persone entrate in un'ora 7.544 alle 10.
-- Costo per contatto utilizzabile (400,56 €) e costo per visita (18,43 €) del 2025 uguali ai valori delle viste di M2 - T13; 26 stand con «nessun dato» e nessuno con zero.
+- Costo per contatto utilizzabile (400,56 €) e costo per visita (18,90 €) del 2025 uguali ai valori delle viste di M2 - T13; 26 stand con «nessun dato» e nessuno con zero.
 - La permanenza usata è scritta nella pagina.
 - Ogni numero è uguale a quello della vista SQL.
 - Il file `docs/lavoro-svolto/M6/report-power-bi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

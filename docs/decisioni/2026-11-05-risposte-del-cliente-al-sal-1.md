@@ -64,6 +64,10 @@ Nei testi del cliente il numero della domanda è quello del documento (1–24); 
 - `POST /api/visite` ha `scansionato_da = stand`. `GET /api/classifica` e `GET /api/passaporto/{codice_biglietto}` non entrano nella v1.
 - Nessuna operazione nuova: il connector resta a 12.
 
+## Correzione sul costo per visita
+
+Nella tabella del punto 1 il costo per visita compare come 18,43 €, «o 18,90 € senza la riga da 912». Nella risposta alla domanda 19 (punto c) il cliente scrive che le 912 scansioni delle 08:00 su `P1-A02` sono il test del dispositivo prima dell'apertura e vanno escluse dai conteggi. Il valore da mostrare è quindi **18,90 €**, come già scelto dal team in M1 - T7 (4/11); 18,43 € resta solo come confronto, con la riga inclusa. Per questo sono corrette M2 - T13 e M6 - T3, e il mockup mostra 18,90 €.
+
 ## Task toccate
 
 M1 - T9, T10, T11; M2 - T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16; M3 - T5, T8, T9; M4 - T2, T3, T4, T5, T6, T7; M5 - T1, T2, T3, T4; M6 - T1, T2, T3, T4, T5; M7 - T2, T4, T5, T6, T7, T9, T10, T11, T12, T13, T14; M8 - T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11; M9 - T3; `docs/task/README-STATO.md` (data, obiettivi di M5 - T1, M5 - T2 e M6 - T3, e la dicitura «non approvata il 5/11» su M4 - T7, M7 - T11, T12 e T13). Persone, ore e date non cambiano.
