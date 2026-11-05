@@ -20,9 +20,10 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
 
 - Fase «prima»: vendita di uno stand, dal preventivo al contratto, fino all'incasso e al rinnovo (commessa p. 2; brief p. 6). Questa prova usa i criteri di accettazione della fase.
 - Si provano insieme: l'app (M4), i flussi (M5) e il connector con l'API vera (M3). Servono almeno tre persone: chi vende, chi approva, chi osserva.
-- Caso di controllo: stand `P1-A07` (144 m², angolo) con arredo base, allaccio 6 kW e sconto 10%: totale a listino 34.116,00 €, imponibile 30.704,40 €. Lo sconto oltre il 5% passa dall'approvazione.
+- Caso di controllo: stand `P1-A07` (144 m², angolo) con arredo base, allaccio 6 kW e sconto 10%: totale a listino 34.116,00 €, imponibile 30.704,40 €. Lo sconto oltre il 10% passa dall'approvazione.
 - I contratti di prova entrano nel database di sviluppo. Non esiste un'operazione che li cancelli: prima della demo del 4/12 si ripristina il database dagli script (migrazioni e adattatori) o si usano stand di prova dichiarati. Chiedi a Firas come farlo prima di iniziare.
 - I flussi scrivono solo a indirizzi del team durante le prove.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il preventivo di controllo (sconto 10%, imponibile 30.704,40 €) non richiede più approvazione: per la richiesta di approvazione usa un secondo preventivo con sconto 15% (imponibile 28.998,60 €). Il promemoria parte 7 giorni prima della scadenza. **Le e-mail di prova vanno a indirizzi del team, mai a quelli dell'anagrafica.**
 
 ## Input
 

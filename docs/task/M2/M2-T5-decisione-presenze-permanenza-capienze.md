@@ -22,6 +22,7 @@ Preparare per il team la scelta su come si calcolano le persone presenti nei pad
 - Picco del 2025 secondo l'analisi §7: 15.517 persone a 2 ore, 19.145 a 3, 20.038 a 4, 20.441 a 5, sempre sabato 20/12 (un ricalcolo del 4/11, istante per istante, dà 15.532–15.534, 19.146, 20.039 e 20.442: stessa giornata e stessa mezz'ora, differenze sotto lo 0,2%; i 19.954 del ricalcolo del 30/10 non si riproducono).
 - Le capienze del mockup (P1 15.000, P2 4.500, P3 2.300) sono esempi nostri, non del cliente. Servono per l'allerta di soglia (M5 - T4) e per il cruscotto (M7 - T6).
 - Se il cliente ha le uscite, la presenza è ingressi meno uscite e la permanenza non serve.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente ha risposto: le uscite non esistono; la stima con permanenza media regolabile va bene e va presentata come stima, perché il varco dice da quale padiglione è entrata una persona e non dove si trova; le capienze le comunicherà lui e fino ad allora valgono valori provvisori, che si cambiano senza toccare il sistema (P1 15.000, P2 4.500, P3 2.300, marcati «provvisori»); l'avviso al 90% va bene e compare sullo schermo dello staff (M7 - T6). **La regola delle presenze è cambiata:** ogni lettura valida (senza doppie letture) è una persona, al massimo `Persone` al giorno, non più «la prima lettura vale 4». **Sensibilità ricalcolata** per il 20/12/2025 (finestra (t − permanenza, t], passo di mezz'ora; con la regola vecchia lo stesso metodo riproduce 15.517, 19.145, 20.038 e 20.441): 2 ore 14.245 (12:00), 3 ore 18.124 (12:30), 4 ore 19.243 (13:30; P1 13.406, P2 3.893, P3 1.944), 5 ore 19.760 (14:30). Con la capienza provvisoria di 15.000 il picco di P1 è l'89%, appena sotto l'avviso al 90%: per la demo si decide in M8 - T7 e T10.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -47,7 +48,7 @@ Preparare per il team la scelta su come si calcolano le persone presenti nei pad
 1. Crea il ramo `m2-t5-decisione-presenze-permanenza-capienze` da `origin/main` e spingilo.
 2. Leggi le risposte C2 e C3 in `docs/decisioni/*esito-sal1.md`. Se non ci sono, scrivi «in attesa» e prepara le opzioni per entrambi i casi.
 3. Capienze: se il cliente le ha date, scrivi la fonte; se no, scrivi «capienze provvisorie» con il marcatore ASSUNZIONE e i valori d'esempio del mockup.
-4. Scrivi una tabella di sensibilità: picco per permanenza di 2, 3, 4 e 5 ore. Usa i valori dell'analisi e spiega la convenzione di calcolo che segui.
+4. Scrivi una tabella di sensibilità: picco per permanenza di 2, 3, 4 e 5 ore. Usa i valori ricalcolati del 5/11 (Contesto, «Novità del 5/11») e spiega la convenzione di calcolo che segui.
 5. Scrivi le opzioni con pro e contro e una raccomandazione.
 6. Porta il documento al team con la riga «Scelta: ______» vuota; il team la compila con la data.
 7. Scrivi `docs/lavoro-svolto/M2/decisione-presenze-permanenza-capienze.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
@@ -79,7 +80,7 @@ Grezzo. I valori della tabella sono calcoli in sola lettura sui tornelli 2025, c
 | Fonte | Anomalia | Come si tratta |
 |---|---|---|
 | Tornelli | Solo ingressi: nessuna uscita | La presenza è una stima: la permanenza è un parametro, non un dato |
-| Tornelli | Più letture dello stesso biglietto nello stesso giorno (i Family 3–5) | Conta la prima lettura accettata per biglietto e giorno; il Family vale 4 persone |
+| Tornelli | Più letture dello stesso biglietto nello stesso giorno (i Family 3–5) | Conta ogni lettura valida (senza doppie letture) come una persona, al massimo `Persone` al giorno: il Family vale fino a 4 persone (risposta del cliente, 5/11) |
 
 ## Consegna
 

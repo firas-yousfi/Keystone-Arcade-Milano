@@ -23,6 +23,7 @@ Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non e
 - Allo stand ci sono solo visite anonime. Dei conteggi degli altri stand l'espositore non vede niente, nemmeno aggregato; della classifica (proposta) solo la posizione.
 - Minori: nessun dato personale in più. Soglia 14 o 18 anni: ASSUNZIONE, in attesa del parere (D7).
 - **Passaporto (aggiornamento del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se il cliente approva il passaporto la visita è legata al codice del biglietto: nessun account visitatore e nessun dato in più sui minori. Della classifica l'espositore vede solo la sua posizione: provalo con due espositori.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Titolare del trattamento dei dati dei visitatori: **Factory Studios**. Le visite si contano per tutti i biglietti, accrediti stampa compresi; dai minorenni non si raccolgono contatti. Il passaporto non si realizza (risposta del cliente): resta la variante del personale che scansiona il biglietto, quindi nessun dato in più sui minori e nessuna classifica da proteggere. Gli espositori non accedono a Power BI: vedono i loro dati solo nel portale.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

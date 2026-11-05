@@ -25,6 +25,7 @@ Scrivere `POST /api/visite` (la visita a uno stand) e `GET /api/espositori/me/vi
 - Un espositore vede solo il suo stand (M2 - T14): `GET /api/espositori/me/visite` usa l'espositore del login, mai un parametro.
 - Le visite 2025 sono conteggi orari; dal 2026 una riga per scansione: la risposta deve poter mostrare per ora in tutti e due i casi.
 - Esempio per le prove (dati 2025, senza la riga da 912 scansioni): stand `P1-A12` ha 1.005 visite: 268 il 19/12, 412 il 20/12 e 325 il 21/12; l'ora di punta è sabato 20/12 alle 12:00 con 90 visite.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Variante del personale (il passaporto non è approvato): `POST /api/visite` riceve il codice dello stand e il codice del biglietto che il personale scansiona, con `scansionato_da = stand` e l'ora del server; nessun codice del giorno e nessun timbro. Le visite si contano per tutti i biglietti, accrediti stampa compresi. La biglietteria 2026 arriva a file a fine giornata: un biglietto venduto lo stesso giorno può non esserci ancora nel database, e in quel caso la visita si accetta e si segna «da verificare». Il tasso di adesione al passaporto non serve.
 
 ## Input
 

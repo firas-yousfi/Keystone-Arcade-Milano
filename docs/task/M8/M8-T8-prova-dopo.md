@@ -21,6 +21,7 @@ Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rin
 - Fase «dopo»: riepilogo all'espositore, confronto fra edizioni, rinnovo (commessa p. 2). Il riepilogo è il portale (M7 - T10), il confronto è il report di Power BI (M6), il rinnovo è la schermata dell'app e la campagna (M4 - T5, M5 - T3).
 - Valori di controllo: `P1-A12` 1.005 visite nel 2025 (268, 412, 325); rinnovi 2024→2025: 70 su 88 (79,5%), 18 persi per 131.210 €, 40 nuovi per 195.684 €; crescita 2025 su 2024: biglietti +19,1%, presenze +19,5%, imponibile +16,3%, contratti +25%.
 - La campagna di rinnovo si prova con indirizzi del team.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** La fase «dopo» riguarda il rinnovo per l'edizione **2027**. Nelle prove le e-mail vanno a indirizzi del team, non a quelli dell'anagrafica. Non c'è classifica degli stand: l'espositore vede solo le visite del proprio stand.
 
 ## Input
 

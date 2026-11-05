@@ -19,8 +19,8 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 ## Contesto
 
 - Requisito minimo trasversale: i numeri devono tornare tra le diverse viste (commessa p. 2). Ogni KPI ha una sola definizione, scritta in una vista SQL; Power BI, cruscotto e portale leggono la stessa vista (decisioni §3).
-- Riconciliazione del 2025: persone con biglietto 51.259 → entrate almeno una volta 49.441 (96,4%) → presenze giornaliere 55.498. Per il 2024: 42.979 → 41.434 → 46.425.
-- Valori di controllo (M1 - T2, M2 - T11 e T13): saturazione 66,1% e 70,8%; ricavo per m² senza sponsorizzazioni 194 € e 209 €; picco a 4 ore circa 20.000 sabato 20/12 verso le 13:30; stand `P1-A12` 1.005 visite nel 2025.
+- Riconciliazione del 2025: persone con biglietto 51.259 → entrate almeno una volta 49.441 (96,4%) → presenze 54.619. Per il 2024: 42.979 → 41.434 → 45.670.
+- Valori di controllo (M1 - T2, M2 - T11 e T13): saturazione 66,1% e 70,8%; ricavo per m² (area e maggiorazioni dopo lo sconto) 159 € e 171 €; picco a 4 ore circa 19.200 sabato 20/12 verso le 13:30; stand `P1-A12` 1.005 visite nel 2025.
 - Un numero che non torna non si «sistema» nel report: si trova la causa (vista, regola, dato) e la si corregge nel posto giusto.
 
 ## Input
@@ -50,8 +50,8 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 
 ## Fatto quando
 
-- Visitatori unici 41.434 e 49.441, presenze giornaliere 46.425 e 55.498, riconciliazione 51.259 → 49.441 → 55.498: uguali in vista, Power BI e dove compaiono altrove.
-- Saturazione 66,1% e 70,8%; ricavo per m² 194 € e 209 €: uguali in vista e Power BI.
+- Visitatori unici 41.434 e 49.441, presenze 45.670 e 54.619, riconciliazione 51.259 → 49.441 → 54.619: uguali in vista, Power BI e dove compaiono altrove.
+- Saturazione 66,1% e 70,8%; ricavo per m² 159 € e 171 €: uguali in vista e Power BI.
 - Presenze del cruscotto alle 13:30 del 20/12/2025 uguali a quelle della vista alla stessa ora.
 - `P1-A12`: 1.005 visite nel portale e nella vista.
 - Ogni differenza diversa da zero ha una causa scritta.

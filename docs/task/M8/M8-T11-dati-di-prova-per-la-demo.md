@@ -22,6 +22,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 - Il contratto 2026 dimostrativo è quello che si firma in M4 - T3: qui non si inventa un secondo contratto, si descrive come ritrovarlo e come rifarlo da capo.
 - Utenti e dati sono inventati: niente nomi, email o contatti veri, e niente dati dei minori (analisi §9.3).
 - Lo script deve poter creare e togliere i dati di prova senza toccare i dati veri del 2024-25.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Gli utenti e i dati di prova non usano mai gli indirizzi dell'anagrafica: i referenti degli espositori di prova hanno indirizzi del team. L'approvatore (ruolo `amministratore`) rappresenta il direttore commerciale. Il preventivo di approvazione ha sconto 15%, quello di controllo 10%.
 
 ## Input
 

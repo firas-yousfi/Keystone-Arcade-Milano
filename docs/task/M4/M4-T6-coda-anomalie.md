@@ -22,6 +22,7 @@ Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le es
 - Le due operazioni dell'API per la coda sono `GET /api/anomalie` e `PATCH /api/anomalie/{id}` (M7 - T8). Stati: da gestire, corretta, esclusa.
 - Il mockup ha già una tabella d'esempio (fonte, riga, motivo, proposta, azione): è il punto di partenza.
 - I motivi vanno scritti in italiano chiaro per l'ufficio (M1 - T4, M2 - T10).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** La coda ha meno righe di quelle previste: i 3 collegamenti dei contratti 2024 sono confermati dal cliente e gli 8 saldi senza data sono crediti aperti (si vedono in M4 - T4), quindi non sono in quarantena. In coda restano, fra le altre, la riga da 912 scansioni, i codici assenti nei tornelli, gli 8 acconti senza data e i 2 acconti pagati dopo il saldo.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

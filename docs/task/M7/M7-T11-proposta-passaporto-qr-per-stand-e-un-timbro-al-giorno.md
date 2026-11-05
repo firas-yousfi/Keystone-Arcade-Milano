@@ -25,6 +25,7 @@ Solo se il cliente approva il passaporto ARCADE: ogni stand ha un QR con un codi
 - Il codice del biglietto ha il formato di biglietteria e tornelli (nel 2025 `T25000001`: le 55.736 letture OK ai tornelli hanno tutte il codice in biglietteria). Il formato 2026 va confermato (C9).
 - Le visite contano solo chi partecipa: va misurato il **tasso di adesione** (biglietti con almeno un timbro diviso biglietti entrati) per non sottostimare gli stand.
 - Si costruisce solo dopo l'approvazione del cliente (C13, esito del SAL 1).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Il cliente non ha approvato il passaporto (5/11).** Per questa edizione resta la variante del personale che scansiona il biglietto: sconti sul biglietto 2027, premi e vantaggi sul rinnovo sono decisioni di marketing, commerciali e legali che oggi il cliente non può prendere, e la classifica va maneggiata con cura. Questa task **non si fa** e le sue ore non contano: resta come proposta per il futuro, anche solo come prototipo se a fine progetto avanza tempo (il cliente lo valuta volentieri).
 
 **Domande collegate** (testo intero, aggiornato il 31/10):
 

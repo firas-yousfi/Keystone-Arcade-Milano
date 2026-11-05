@@ -22,6 +22,7 @@ Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, qu
 - Ogni adattatore (M2 - T6, T7, T9, T12) scrive nelle tabelle di qualità, per ogni regola, righe viste, corrette e in quarantena. Il rapporto le somma.
 - Principio: nessuna riga si perde. Per ogni fonte righe grezze = righe pulite + righe in quarantena (le escluse sono righe della quarantena con stato `esclusa`).
 - I contatti 2025 compaiono nel rapporto solo se la decisione di M2 - T15 li carica.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Cambiano i conteggi della quarantena: i 3 collegamenti dei contratti 2024 non sono più in quarantena (`Q-COM-06` a zero) e gli 8 saldi senza data non sono in quarantena ma crediti aperti (il rapporto li conta a parte, con il motivo). Restano in quarantena gli 8 acconti senza data, i 2 acconti dopo il saldo e le righe note dei tornelli e delle visite. Entrano nel rapporto anche i contatti 2025 (utilizzabili e non). `kpi.rinnovi` non cambia: 70 su 88.
 
 ## Input
 

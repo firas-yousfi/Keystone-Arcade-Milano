@@ -25,6 +25,7 @@ Solo se il cliente approva il passaporto ARCADE: a fine giornata, ogni biglietto
 - Un solo codice per biglietto, quello della soglia più alta raggiunta. Il codice non deve poter essere indovinato e non contiene dati personali.
 - Tabella dei codici sconto 2027: codice, biglietto, percentuale, data.
 - Per i minori nessun dato in più: il codice è legato al codice del biglietto.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Il cliente non ha approvato il passaporto (5/11).** Per questa edizione resta la variante del personale che scansiona il biglietto: sconti sul biglietto 2027, premi e vantaggi sul rinnovo sono decisioni di marketing, commerciali e legali che oggi il cliente non può prendere, e la classifica va maneggiata con cura. Questa task **non si fa** e le sue ore non contano: resta come proposta per il futuro, anche solo come prototipo se a fine progetto avanza tempo (il cliente lo valuta volentieri).
 
 **Domande collegate** (testo intero, aggiornato il 31/10):
 

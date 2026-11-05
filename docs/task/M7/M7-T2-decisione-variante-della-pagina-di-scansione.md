@@ -24,6 +24,7 @@ Preparare per il team la scelta della variante della pagina di scansione: il vis
 - Dipende dalle risposte del cliente: se il biglietto 2026 ha un QR leggibile da telefono (C9) e se approva le proposte (C13).
 - Allo stand si registrano solo visite anonime: nessun modulo con email (analisi §4.1 n. 12).
 - La pagina di scansione la costruisce il BID e non il BAD come scrive la commessa (p. 3): scarto dichiarato (D3).
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente ha risposto (domande 16 e 17): per questa edizione il passaporto non si realizza e resta la variante **del personale che scansiona il biglietto** del visitatore. La scelta è quindi fatta: nel documento scrivi «Scelta: variante del personale (risposta del cliente, 5/11)» e le conseguenze su M7 - T7 e T9; M7 - T11, T12 e T13 non si fanno. Resta valido il resto: il QR del biglietto contiene il codice, stampato anche in chiaro; il Family ha un solo codice; le visite si contano per tutti i biglietti, accrediti stampa compresi; dai minorenni non si raccolgono contatti.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

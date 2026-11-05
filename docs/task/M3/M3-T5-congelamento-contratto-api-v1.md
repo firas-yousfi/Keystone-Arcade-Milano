@@ -21,6 +21,7 @@ Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 
 - Al SAL 1 del 6/11 schema e contratto API vengono congelati (commessa p. 2). Il contratto è la specifica OpenAPI 2.0 (M3 - T4).
 - Dopo il congelamento il connector (M3 - T7), l'API (M3 - T8, T9), il Power Apps (M4) e i flussi (M5) la usano: cambiarla costa lavoro a tre persone del BAD.
 - Se il docente non conferma la strada A (D1), tutta M3 e M4 cambiano: la decisione va scritta con la risposta.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il contratto v1 deve avere queste correzioni. `GET /api/listino` restituisce anche i parametri dell'edizione `data_limite_vendite` (3/12/2026 per il 2026), `validita_preventivo_giorni` (30), `soglia_sconto_senza_approvazione` (0,10) e `aliquota_iva` (0,22, da confermare). La risposta di `creaPreventivo` ha `valido_fino_al`, `iva_eur` e `totale_con_iva_eur` (contratti e pagamenti restano sull'imponibile); la firma di un preventivo scaduto dà `409` «Preventivo scaduto». Uno sconto oltre il 10% e fino al 20% nasce `in approvazione`; fino al 10% nasce `da firmare`. Le presenze usano la regola nuova (ogni lettura valida è una persona), e capienza e soglia di avviso vengono dal database. `POST /api/visite` ha `scansionato_da = stand`. `GET /api/classifica` e `GET /api/passaporto/{codice_biglietto}` non entrano nella v1 (passaporto non approvato). **Nessuna operazione nuova:** il connector resta a 12. Se la specifica di M3 - T4 non ha questi campi, si aggiungono qui, prima di fissare `1.0.0`.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -54,6 +55,7 @@ Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 
 ## Fatto quando
 
 - La specifica ha `info.version` = `1.0.0` e pesa meno di 1 MB.
+- La specifica ha i campi e gli errori del 5/11 (Contesto).
 - Il documento di congelamento ha data, versione, correzioni e regola di modifica.
 - Andrea Comin ha confermato che il file si importa.
 - Il file `docs/lavoro-svolto/M3/congelamento-contratto-api-v1.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

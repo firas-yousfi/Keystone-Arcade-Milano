@@ -22,6 +22,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 - Ogni lettura ha: codice del biglietto, varco, istante (ISO 8601 con fuso), esito, un identificatore dell'evento (per non contare due volte la stessa lettura se viene rinviata) e l'`origine` (`reale` o `simulatore`, predefinita `reale`). Le doppie letture e i rientri si cercano solo fra letture della stessa origine: così le letture del simulatore non si confondono con quelle vere del 2025 già caricate (decisione del 2/11). Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
 - `GET /api/presenze?giorno=` restituisce per padiglione le persone presenti stimate, il picco del giorno e il confronto con le soglie. È usata da cruscotto (M7 - T6) e allerta (M5 - T4); è nel connector.
 - **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11) e questa task è entro 23/11, dopo la vista (dal 31/10: prima era entro 17/11, cioè prima della vista). Se la vista non c'è ancora, **fermati** e avvisa Firas.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Per il 2026 i varchi mandano le letture **a blocchi ogni pochi minuti** (il cliente le vuole durante la giornata: lo staff guarda l'affluenza in diretta); il formato è quello del 2025. Regola nuova delle presenze: ogni lettura valida è una persona, quindi il picco di persone entrate in un'ora (20/12/2025, ore 10) è 7.544 e le presenze stimate a 13:30 con 4 ore sono 19.243. Capienze (provvisorie) e soglia di avviso (0,90) vengono dal database.
 
 ## Input
 
@@ -44,7 +45,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 2. Controlla che la vista delle presenze stimate (M2 - T13) esista. Se no, fermati e avvisa Firas.
 3. `POST /api/ingressi`: accetta una lettura o un blocco di letture (per esempio fino a 1.000), salva la riga grezza e applica le regole. Una lettura con lo stesso identificatore di evento non si conta due volte. Risposte chiare per le righe scartate.
 4. `GET /api/presenze?giorno=&origine=` (`origine` facoltativa, predefinita `reale`): restituisce le presenze stimate per padiglione, il picco e il confronto con la soglia, leggendo la vista.
-5. Prova con il caso del 20/12/2025: mandate le letture del giorno con `origine = simulatore`, le presenze stimate alle 13:30 (4 ore) sono circa 20.000 e il picco di persone entrate in un'ora è 8.647, gli stessi valori dei dati veri già caricati (`origine = reale`), che non cambiano.
+5. Prova con il caso del 20/12/2025: mandate le letture del giorno con `origine = simulatore`, le presenze stimate alle 13:30 (4 ore) sono circa 19.200 e il picco di persone entrate in un'ora è 7.544, gli stessi valori dei dati veri già caricati (`origine = reale`), che non cambiano.
 6. Scrivi i test (compresa la lettura rinviata due volte e il codice sconosciuto). Rimetti il difetto: togli il controllo dell'identificatore e verifica che il test fallisca.
 7. Scrivi `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md`. Commit, push e pull request.
 
@@ -52,7 +53,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 
 - Una lettura inviata due volte con lo stesso identificatore conta una volta.
 - Un blocco di 1.000 letture è accettato e le righe scartate sono indicate con il motivo.
-- Dopo le letture simulate del 20/12/2025: presenze stimate a 13:30 circa 20.000 (4 ore) e picco di persone entrate in un'ora 8.647; con `origine = reale` i valori sono quelli di prima.
+- Dopo le letture simulate del 20/12/2025: presenze stimate a 13:30 circa 19.200 (4 ore) e picco di persone entrate in un'ora 7.544; con `origine = reale` i valori sono quelli di prima.
 - Le regole sono quelle dell'adattatore dei tornelli (un solo codice per le regole).
 - `./mvnw test` passa.
 - Il file `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

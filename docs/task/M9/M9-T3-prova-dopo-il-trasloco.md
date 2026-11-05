@@ -19,7 +19,7 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 ## Contesto
 
 - Il trasloco (M9 - T2) cambia ambiente, indirizzi e connessioni: una funzione che funzionava può non funzionare più. Si ripetono le prove principali.
-- Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze giornaliere 46.425 e 55.498; presenze a 13:30 del 20/12/2025 circa 20.000 (simulatore); `P1-A12` 1.005 visite.
+- Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; presenze a 13:30 del 20/12/2025 circa 19.200 (simulatore); `P1-A12` 1.005 visite.
 - Si prova prima del 15/12: dopo la sospensione l'ambiente vecchio non c'è più.
 
 ## Input
@@ -37,7 +37,7 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 
 1. Crea il ramo `m9-t3-prova-dopo-il-trasloco` da `origin/main` e spingilo.
 2. App: crea il preventivo di controllo e firmalo (con un contratto di prova da togliere dopo).
-3. Flussi: approvazione di uno sconto del 10% e sollecito (verso indirizzi del team); allerta con il simulatore.
+3. Flussi: approvazione di uno sconto del 15% e sollecito (verso indirizzi del team); allerta con il simulatore.
 4. Connector: le dodici operazioni provate.
 5. Power BI: aggiorna e controlla i valori di controllo.
 6. Cruscotto, portale e pagina di scansione: controlla `P1-A12` (1.005) e la registrazione di una visita.

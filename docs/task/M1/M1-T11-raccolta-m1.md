@@ -22,6 +22,7 @@ Scrivere il riepilogo di M1 e produrre `docs/lavoro-svolto/M1/README-M1.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M1/`: per primo `riepilogo-M1.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M1: `processo-di-vendita.md`, `schede-kpi.md`, `matrice-ruolo-dato.md`, `regole-di-qualita.md`, `operazioni-api.md`, `criteri-di-accettazione.md`, `scheda-sal1.md`, `mockup-e-stato-aggiornati.md` e `esito-del-sal-1.md`.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** I documenti di `docs/lavoro-svolto/M1/` sono stati scritti prima delle risposte del cliente: nel Word metti, prima dei capitoli, una pagina «Aggiornamenti del 5/11» con le differenze principali (sconti con soglia al 10%, pagamenti, presenze, passaporto non approvato) e il rimando alla decisione.
 
 ## Input
 

@@ -22,6 +22,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 - Questa task chiude il giorno del SAL: durante l'incontro annota le osservazioni sullo schema; l'esito completo è scritto in M1 - T10 solo il 9/11.
 - Dopo il congelamento lo schema lo usano gli adattatori (M2 - T6, T7, T9, T12), le viste (M2 - T11, T13) e l'API (M3 - T8): cambiarlo costa lavoro a tutti.
 - **Novità del 4/11 per Alessio** (`docs/decisioni/2026-11-04-ruoli-migrazioni-e-avvisi-ad-andrea-asselle.md`). `accesso.ruolo` non ha righe e nessuna task le scrive, ma `accesso.utente.codice_ruolo` ha la chiave esterna sul ruolo: il primo utente creato (M2 - T14, M7 - T3, M8 - T11) darebbe errore. I ruoli sono quattro: `amministratore`, `commerciale`, `staff`, `espositore`, con la descrizione del dizionario (§6). `direzione` non è un ruolo: la direzione guarda Power BI e non ha un utente. Scrivi le quattro righe e aggiorna il `COMMENT ON TABLE accesso.ruolo`, che oggi dice che le righe non sono nelle migrazioni. La migrazione non può chiamarsi `V007`: quel numero è già `V007__ruoli_database.sql`. Ore e data di questa task non cambiano.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Queste correzioni vanno in `V008__correzioni_v1.sql` insieme alle altre. (1) `pulito.ingresso`: il vincolo `ck_ingresso_persone` obbliga `persone_contate` a zero per `componente_gruppo`; con la regola del cliente ogni lettura valida è una persona, quindi `ingresso` e `componente_gruppo` hanno `persone_contate = 1` (nuovo vincolo: `(tipo_passaggio IN ('ingresso', 'componente_gruppo')) = (persone_contate > 0)`). (2) `pulito.edizione`: per il 2026 `data_limite_vendite` = 2026-12-03 (apertura − 15 giorni) e `date_confermate` = vero; colonne nuove `validita_preventivo_giorni` (30), `soglia_sconto_senza_approvazione` (0,10), `soglia_avviso_presenze` (0,90) e `aliquota_iva` (0,22, da confermare). (3) `commerciale.contratto`: colonna `creato_il`, vuota nei 198 contratti storici, per la validità di 30 giorni del preventivo. (4) `commerciale.aggancio_contratto_2024`: `metodo` ammette `conferma_cliente`, per i tre casi che il cliente ha confermato. (5) `pulito.padiglione.capienza`: valori provvisori P1 15.000, P2 4.500, P3 2.300, che si cambiano con un aggiornamento dei dati e non con lo schema. Nessuna colonna per la disdetta. Se M2 - T15 chiede una tabella per i contatti 2025, va qui, prima del congelamento.
 
 ## Input
 
@@ -52,6 +53,7 @@ Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fi
 
 - Lo schema v1 si applica da zero e due ricreazioni danno lo stesso schema.
 - `accesso.ruolo` ha le quattro righe e un utente `staff` o `espositore` di prova si crea senza errori di chiave esterna.
+- Le correzioni di schema del 5/11 (Contesto) sono in `V008` e le prove passano.
 - Diagramma e dizionario coincidono con lo schema.
 - La decisione è scritta con data, versione e regola di modifica.
 - Il file `docs/lavoro-svolto/M2/congelamento-schema-v1.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.

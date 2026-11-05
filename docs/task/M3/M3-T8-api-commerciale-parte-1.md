@@ -24,6 +24,7 @@ Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le pr
 - Il ruolo dell'utente lo decide l'API dalla tabella utenti (`accesso.utente`): la chiave condivisa dice «sei un'app autorizzata», l'email nell'header dice chi sei (decisioni §5).
 - I dati sono piccoli (135 espositori, 130 stand, 20 voci di listino, circa 200 contratti): le liste si restituiscono intere, senza paginazione (decisioni §5).
 - Il database è quello dello schema v1 (M2 - T4), nel posto deciso in M3 - T1. Password e chiave dell'API vengono dall'ambiente, mai dal repository.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Cambia il contenuto di due risposte. `GET /api/listino` restituisce anche i parametri dell'edizione `data_limite_vendite`, `validita_preventivo_giorni` (30), `soglia_sconto_senza_approvazione` (0,10) e `aliquota_iva` (0,22, da confermare), come nel contratto v1 (M3 - T5). `GET /api/stand`: un preventivo non firmato dopo 30 giorni è scaduto e lo stand risulta libero (stato `libero`), non `in preventivo`.
 
 ## Input
 

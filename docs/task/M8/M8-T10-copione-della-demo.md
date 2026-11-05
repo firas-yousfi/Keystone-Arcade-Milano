@@ -22,6 +22,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 - La demo precede l'edizione (18–20/12): per il «durante» si usa il simulatore sui dati del 2025.
 - Il cliente valuta un prodotto che dovrà usare, non un esercizio: sistema end-to-end, numeri che tornano, anomalie gestite, isolamento degli espositori, minori tutelati, qualità del codice e collaborazione tra i team (commessa p. 4). Il copione deve far vedere questi punti.
 - Piano B senza rete: se manca la rete o un servizio, la demo continua con quello che gira in locale (database, API e pagine) o con registrazioni dello schermo fatte nelle prove.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Nel «prima» l'approvazione si mostra con uno sconto del 15% (il 10% non la richiede). Non promettere il passaporto: il cliente lo valuta come proposta per il futuro e solo se esiste un prototipo si può citare come tale. La fase «dopo» riguarda il 2027.
 
 ## Input
 
@@ -39,7 +40,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 
 1. Crea il ramo `m8-t10-copione-della-demo` da `origin/main` e spingilo.
 2. Dividi i 15 minuti: prima 5, durante 5, dopo 4, chiusura 1. Scrivi chi parla (i nomi li decidi con Firas e Andrea Asselle).
-3. Per ogni minuto scrivi cosa si clicca e il numero che il pubblico deve vedere (per esempio 30.704,40 €, circa 20.000 alle 13:30, 1.005 visite di `P1-A12`, 70 su 88). Il simulatore a 5× impiega circa 54 minuti da 09:30 a 14:00: fallo partire prima della demo, così al «durante» il cruscotto è già alle 13:30.
+3. Per ogni minuto scrivi cosa si clicca e il numero che il pubblico deve vedere (per esempio 30.704,40 €, circa 19.200 alle 13:30, 1.005 visite di `P1-A12`, 70 su 88). Il simulatore a 5× impiega circa 54 minuti da 09:30 a 14:00: fallo partire prima della demo, così al «durante» il cruscotto è già alle 13:30.
 4. Scrivi la preparazione: stato del database, simulatore da lanciare, utenti da avere pronti, flusso dell'allerta da accendere.
 5. Scrivi il piano B senza rete: cosa gira in locale e quali registrazioni dello schermo si mostrano.
 6. Aggiungi le dieci domande più probabili del cliente e del docente con la risposta (strada A, licenze, minori, perché la pagina di scansione è del BID…).

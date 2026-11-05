@@ -22,6 +22,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 - Le regole sono in M1 - T3, il database le applica (M2 - T14) e l'API e il portale le rispettano (M7). Qui si tenta di violarle.
 - Si lavora con utenti di prova, non con dati personali veri.
 - Se un tentativo **riesce** (cioè c'è una perdita di dati), è un blocco: avvisa Firas subito, non aspettare la fine della task.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il passaporto non si realizza: le prove su timbri e classifica non servono. Restano quelle sull'isolamento degli espositori e sui minori: nessun contatto raccolto dai minorenni e nessun dato dei minori che esce dal sistema. Il titolare del trattamento è Factory Studios.
 
 ## Input
 

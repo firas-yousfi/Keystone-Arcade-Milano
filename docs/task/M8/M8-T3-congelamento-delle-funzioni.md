@@ -21,6 +21,7 @@ Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa s
 - Calendario critico (analisi §10.1): venerdì 27/11 congelamento delle funzioni; da qui solo correzioni fino alla presentazione del 4/12.
 - Le proposte al cliente (passaporto con QR, timbri e sconto 2027, classifica, sconti, percentuale) si costruiscono solo se il cliente approva; quelle non approvate o non finite restano fuori e vanno dichiarate.
 - La demo del 4/12 deve coprire le tre fasi (commessa p. 2): prima, durante, dopo.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Nell'elenco di «cosa non c'è» ci sono, con il motivo del cliente: il passaporto con QR, timbri e sconto sul biglietto 2027, la classifica degli stand, gli sconti per rinnovo e per più stand (M4 - T7) e la disdetta dei contratti firmati (fuori dalla prima versione). Il cliente li vuole come proposta per il futuro, anche come prototipo se avanza tempo.
 
 ## Input
 

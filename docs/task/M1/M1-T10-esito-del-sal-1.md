@@ -22,6 +22,7 @@ Scrivere cosa hanno risposto cliente e docente al SAL 1, quali decisioni ne veng
 - Le risposte non date restano IN ATTESA, con chi deve rispondere e entro quando.
 - Le date del SAL 2 (13/11) e del finale (4/12) vanno confermate col docente.
 - Le modifiche al piano (date, ore, chi fa cosa) le decide Firas: qui si segnalano, non si fanno.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Le risposte scritte del cliente alle 24 domande sono già in `mockup/risposte-del-cliente-sal1.md` e i loro effetti sulle task in `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`: parti da lì. Al SAL scrivi solo quello che si dice a voce e le risposte del docente (D1–D9). Il comando di prova conta le righe C e D (23): le righe N1–N9 delle domande nuove si aggiungono in più.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

@@ -25,6 +25,7 @@ Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due format
 - Regole di trattamento proposte (analisi §9.4, ASSUNZIONI): le letture rifiutate si salvano e non sono ingressi; stesso biglietto e stesso giorno: la prima lettura è l'ingresso e le altre sono rientri; un abbonamento conta una presenza al giorno e un solo visitatore nell'edizione; il Family vale 4 persone alla prima lettura; codice assente o biglietto giornaliero nel giorno sbagliato: quarantena.
 - I controlli passati sui dati: nessun ingresso accettato in un giorno diverso dal giorno valido; i Business Day entrano solo il venerdì mattina. La regola per il giorno sbagliato va scritta comunque.
 - Il linguaggio degli adattatori è deciso una volta sola, per tutti, in M3 - T1 (`docs/decisioni/*linguaggio-degli-adattatori.md`): leggilo prima di cominciare.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Regola cambiata dal cliente: ogni lettura valida (le doppie letture entro 10 secondi sono confermate) è una persona, al massimo `Persone` al giorno. Nel pulito `ingresso` e `componente_gruppo` hanno `persone_contate = 1` (la correzione del vincolo è in M2 - T4, V008); `rientro` e `doppia_lettura` zero. Le presenze sono quindi **54.619** nel 2025 e **45.670** nel 2024, uguali ai passaggi validi; la misura «Family = 4» (55.498 e 46.425) non si usa più. Prova: dopo le doppie letture nessun biglietto Family ha più di quattro letture valide in un giorno (provato sui dati 2024 e 2025). Orari: il venerdì dalle 9:00 entrano solo i Business Day, il pubblico entra alle 9:30 in tutti e tre i giorni, l'ultimo ingresso è alle 17:30; il Business Day vale fino alle 12:00 (la regola `Q-TOR-08` passa da 13:00 a 12:00, minuto 12:00 compreso). Per il 2026 il formato è quello del 2025 e i varchi arrivano a blocchi ogni pochi minuti.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -60,7 +61,7 @@ Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due format
 
 - Righe nel grezzo: 46.824 (2024) e 55.992 (2025). Accettate 46.594 e 55.736; rifiutate 230 e 256.
 - Persone entrate almeno una volta (somma di `Persone` dei biglietti con almeno un ingresso accettato): 41.434 (2024) e 49.441 (2025).
-- Presenze giornaliere (una per biglietto e giorno, Family = 4): 46.425 e 55.498.
+- Presenze (ogni lettura valida è una persona, al massimo `Persone` al giorno): 45.670 e 54.619.
 - Codici assenti in biglietteria: 35 per anno, tutti rifiutati.
 - Per ogni anno: righe grezze = ingressi + doppie letture + altre letture dello stesso biglietto nello stesso giorno (i componenti dei Family) + rifiutate, senza righe perse: 2024 = 39.438 + 924 + 6.232 + 230 = 46.824; 2025 = 47.098 + 1.117 + 7.521 + 256 = 55.992. Le 35 letture per anno con codice assente sono già fra le rifiutate e vanno anche in quarantena (Q-TOR-06): non si contano due volte.
 - Due lanci danno gli stessi numeri; con il codice inventato la quarantena cresce di uno.
@@ -92,7 +93,7 @@ Grezzo e pulito. Parti dal grezzo (copia fedele dei due file) e produci pulito e
 | Tornelli | Letture rifiutate: 230 e 256 | Salvate, non sono ingressi |
 | Tornelli | Codici assenti in biglietteria: 35 per anno, tutti rifiutati | Quarantena con il motivo |
 | Tornelli | Doppie letture entro 10 secondi: 924 e 1.117 (con 6 secondi: 918 e 1.115) | Una sola lettura entro la finestra (10 secondi, parametro) |
-| Tornelli | Più letture dello stesso biglietto nello stesso giorno (i Family 3–5) | Prima lettura accettata = ingresso, le altre = rientri |
+| Tornelli | Più letture dello stesso biglietto nello stesso giorno (i Family 3–5) | Ogni lettura valida = una persona (`ingresso` o `componente_gruppo`); i rientri li respinge già il varco |
 | Tornelli | Solo ingressi, nessuna uscita | Nessun trattamento: la presenza è una stima (M2 - T13) |
 
 ## Consegna

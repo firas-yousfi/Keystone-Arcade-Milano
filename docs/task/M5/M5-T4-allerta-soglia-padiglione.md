@@ -25,6 +25,7 @@ Costruire il flusso che legge le presenze nei padiglioni e avvisa quando superan
 - **Prova senza il simulatore (correzione del 1/11, `docs/decisioni/2026-11-01-correzioni-dopo-il-controllo-delle-task.md`).** Il simulatore (M7 - T5) è consegnato il 30/11, dopo questa task e dopo il congelamento del 27/11: qui non lo si usa. Si prova su giorni già caricati: `GET /api/presenze?giorno=2025-12-20` (M7 - T4) legge le letture del 2025, che sono nel database da M2 - T7. Il giorno da leggere è un parametro del flusso. La prova in tempo reale, con le letture che arrivano durante la giornata, è la prova «durante» con il simulatore (M8 - T7, 2/12).
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Risposta del cliente (C2): l'avviso al 90% va bene e **deve comparire sullo schermo dello staff** in fiera: lo costruisce il cruscotto (M7 - T6). Questo flusso resta come avviso in più, ai destinatari che il cliente non ha ancora indicato. Le capienze le comunicherà il cliente: fino ad allora sono valori provvisori (P1 15.000, P2 4.500, P3 2.300) che si cambiano senza toccare il flusso, come la soglia (0,90). Con la regola nuova delle presenze il picco di P1 a 4 ore nel 2025 è 13.406, l'89% di 15.000: per provare l'avviso si usa una soglia bassa, come già scritto.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -68,7 +69,7 @@ Costruire il flusso che legge le presenze nei padiglioni e avvisa quando superan
 - Non lasciare il flusso acceso fuori dai giorni dell'evento.
 - Non scrivere nel flusso capienze o destinatari.
 - Non presentare come vere le capienze del mockup.
-- Non decidere C2: segna IN ATTESA.
+- Non scrivere nel flusso capienze o soglia: sono parametri e le capienze vere le dà il cliente (5/11).
 
 ## Dati
 
