@@ -36,7 +36,7 @@ pull request, quando fermarsi e chiedere.
 | `docs/decisioni/` | Le decisioni prese e il loro perché |
 | `docs/piano/` | Il piano approvato con ore e scadenze |
 | `dati/originali/` | I dati del cliente, intatti (non si modificano mai) |
-| `mockup/` | Il mockup mostrato al cliente: pagina HTML e PowerPoint con gli stessi testi (senza foto del team e logo, che non sono nel repository) |
+| `mockup/` | Il mockup mostrato al cliente: pagina HTML e PowerPoint con gli stessi testi, e la stessa pagina in un solo file con foto del team e logo dentro (`keystone-arcade-milano-con-foto.html`) |
 
 Le altre cartelle (`db/`, `caricamento/`, `api/`, `power-platform/`, `power-bi/`, `scripts/`) nascono con le task
 che le creano. Il README completo, con architettura e scelte, si scrive a fine progetto (M8 - T9).
