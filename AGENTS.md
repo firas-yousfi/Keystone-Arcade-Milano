@@ -20,7 +20,7 @@ visite agli stand). Il lavoro è diviso in macrotask `M0`–`M9`; ognuna ha le s
 | Decisioni già prese e quelle future | `docs/decisioni/` |
 | Piano approvato con ore e scadenze | `docs/piano/` |
 | Dati consegnati dal cliente | `dati/originali/` |
-| Mockup mostrato al cliente | `mockup/keystone-arcade-milano.html` (pagina interattiva, da qui si prende la grafica) e `mockup/keystone-arcade-milano.pptx` (stessi testi, per presentare). Le foto del team e il logo non sono nel repository: restano solo sul computer di Firas |
+| Mockup mostrato al cliente | `mockup/keystone-arcade-milano.html` (pagina interattiva, da qui si prende la grafica) e `mockup/keystone-arcade-milano.pptx` (stessi testi, per presentare). Le foto del team e il logo sono dentro `mockup/keystone-arcade-milano-con-foto.html` (un solo file, si apre anche su un altro computer); i loro file (`mockup/TEAM/`, `mockup/LOGO/`) non sono nel repository e restano solo sul computer di Firas |
 | Schema del database, migrazioni, prove SQL | `db/` |
 | Script di caricamento dei dati e simulatore | `caricamento/` |
 | API Spring Boot e pagine web; specifica OpenAPI; API finta | `api/arcade/`, `api/specifica/`, `api/finta/` |
