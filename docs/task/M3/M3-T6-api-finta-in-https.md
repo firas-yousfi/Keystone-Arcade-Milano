@@ -22,14 +22,14 @@ Mettere online un'API finta che risponde con dati d'esempio generati dalla speci
 - Prism (Stoplight) fa il mock server da specifiche OpenAPI 2.0 e 3.x: `prism mock -d <specifica>` genera risposte dinamiche dagli schemi; `-p` sceglie la porta, `-h` l'indirizzo (documentazione di Prism, verificata il 30/10).
 - L'API finta serve solo per sviluppo: non contiene dati veri.
 - Dove si ospita è deciso in M3 - T1. Se serve installare qualcosa sul computer, chiedi a Firas.
-- Scelto il 2/11 in M3 - T1: Azure App Service (Linux, livello gratuito F1) all'indirizzo `https://<nome>-finta.azurewebsites.net`; `<nome>` si sceglie alla creazione e si scrive nel `LEGGIMI.md`. **L'abbonamento Azure lo apre il team BAD; chi lo apre lo sceglie Andrea Asselle (vice team lead).** Prima del passo 4 controlla di poterci pubblicare; se non c'è ancora, avvisa Firas e non cercare un altro posto da solo.
+- Scelto il 2/11 in M3 - T1: Azure App Service (Linux, livello gratuito F1) all'indirizzo `https://<nome>-finta.azurewebsites.net`; `<nome>` si sceglie alla creazione e si scrive nel `LEGGIMI.md`. **L'abbonamento Azure è quello di Albert Buche Spinu (Azure for Students), con un gruppo di risorse per ARCADE su cui tu hai il ruolo Collaboratore** (decisione del 5/11, `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md`): Albert crea il gruppo, il piano App Service e il server PostgreSQL e ti invita come ospite; tu accetti l'invito e pubblichi. Prima del passo 4 controlla di poterci pubblicare; se l'invito non funziona o non ci riesci, avvisa Firas e non cercare un altro posto da solo (il piano B è Render più Neon).
 
 ## Input
 
 | Cosa | Dove |
 |---|---|
 | Specifica | `api/specifica/arcade-openapi-2.0.json` (bozza di M3 - T4) |
-| Dove ospitarla | `docs/decisioni/*hosting-dell-api-e-del-database.md` (M3 - T1) |
+| Dove ospitarla | `docs/decisioni/*hosting-dell-api-e-del-database.md` (M3 - T1) e `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md` (chi ha l'abbonamento) |
 | Documentazione | pagine ufficiali di Prism (`mock`, modalità dinamica) |
 
 ## Cosa produrre
