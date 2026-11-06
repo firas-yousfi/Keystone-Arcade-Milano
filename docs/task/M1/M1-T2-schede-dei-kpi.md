@@ -42,7 +42,7 @@ ricalcolare: le schede sono la base delle viste SQL (M2) e dei report Power BI (
 | Definizioni proposte, valori calcolati, regole di trattamento | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md`, §7 (tutto), §9.4, §9.5 |
 | Domande al cliente C1, C2, C4, C5 | stesso file, §11.1 |
 | Cosa chiede la direzione | `docs/cliente/2026-07-15-commessa-its.pdf`, p. 2; `docs/cliente/2026-10-16-brief-cliente.pdf`, p. 3 e p. 8 |
-| Come si mostrano i sei KPI | `mockup/keystone-arcade-milano.html`, sezione «I numeri e i dati» |
+| Come si mostrano i sei KPI | `SAL 1/keystone-arcade-milano.html`, sezione «I numeri e i dati» |
 | Biglietti | `dati/originali/biglietteria_2024.csv`, `biglietteria_2025.csv`. Colonne: `ID ordine`, `ID biglietto`, `Data acquisto`, `Canale`, `Tipo biglietto`, `Giorno valido`, `Prezzo`, `Persone`, `Fascia eta titolare`, `Provincia`, `Codice sconto` |
 | Passaggi ai varchi | `dati/originali/tornelli_2024.csv` (`data;ora;varco;codice;esito`, esito `1`/`0`) e `tornelli_2025.csv` (`timestamp_utc,ticket_code,gate_id,result`, risultato `OK`/`KO`, ora in UTC) |
 | Visite agli stand | `dati/originali/visite_stand_2025.csv` (`codice_stand,data,ora,scansioni`) |

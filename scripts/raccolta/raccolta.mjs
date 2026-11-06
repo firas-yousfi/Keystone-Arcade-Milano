@@ -13,7 +13,7 @@ import {
 import { estimatePageNumbersWith } from 'docx/layout';
 
 const RADICE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LOGO = path.join(RADICE, 'mockup', 'LOGO', 'keystone-logo-ritagliato.png');
+const LOGO = path.join(RADICE, '_fuori-repository', 'LOGO', 'keystone-logo-ritagliato.png');
 const AUTORE = 'Firas Yousfi';
 
 // Colori del logo e del mockup: blu notte e verde acqua.
@@ -301,7 +301,7 @@ async function main() {
   const nomeMacro = nomeMacrotask(macrotask);
   const data = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
   const haLogo = existsSync(LOGO);
-  if (!haLogo) console.log('Nota: il logo non c\'è in mockup/LOGO/keystone-logo-ritagliato.png: la copertina è senza logo.');
+  if (!haLogo) console.log('Nota: il logo non c\'è in _fuori-repository/LOGO/keystone-logo-ritagliato.png: la copertina è senza logo.');
 
   const contesto = { cartella, file: '', primoTitolo: true, elenchiNumerati: 0, tabelle: 0 };
   const capitoli = nomi.flatMap((nome) => {

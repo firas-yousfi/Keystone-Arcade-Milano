@@ -32,7 +32,7 @@ Costruire il portale degli espositori: login, visite per ora del proprio stand, 
 | Dati | `GET /api/espositori/me/visite` (M7 - T7) |
 | Accessi | `docs/lavoro-svolto/M7/login-ruoli-accessi.md` (M7 - T3) |
 | Regole | `docs/lavoro-svolto/M1/matrice-ruolo-dato.md` (M1 - T3) |
-| Grafica di partenza | `mockup/keystone-arcade-milano.html`, sezione «Le schermate», «Portale espositore» |
+| Grafica di partenza | `SAL 1/keystone-arcade-milano.html`, sezione «Le schermate», «Portale espositore» |
 
 ## Cosa produrre
 

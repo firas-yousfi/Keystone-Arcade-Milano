@@ -34,7 +34,7 @@ Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le es
 |---|---|
 | Operazioni | `docs/lavoro-svolto/M1/operazioni-api.md` (M1 - T5): `elencoAnomalie`, `aggiornaAnomalia` |
 | Quarantena e stati | `docs/lavoro-svolto/M2/regole-e-quarantena.md` (M2 - T10) |
-| Mockup | `mockup/keystone-arcade-milano.html`, sezione «I numeri e i dati», «La coda delle anomalie» |
+| Mockup | `SAL 1/keystone-arcade-milano.html`, sezione «I numeri e i dati», «La coda delle anomalie» |
 
 ## Cosa produrre
 

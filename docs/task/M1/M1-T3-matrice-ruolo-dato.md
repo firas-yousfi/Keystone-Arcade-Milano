@@ -36,7 +36,7 @@ Scrivere chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato. È la r
 | Ruoli e accessi | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §5.5, §4.2 (P1, P3), §6 (n. 11, 12, 13), §9.3 |
 | Architettura dei ruoli | `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md` §2 n. 12 e §3 |
 | Requisiti del cliente | `docs/cliente/2026-07-15-commessa-its.pdf` p. 2 e p. 4 |
-| Come appaiono ruoli e schermate | `mockup/keystone-arcade-milano.html`, sezioni «Il flusso dei dati e l'API del BID» e «Le schermate» |
+| Come appaiono ruoli e schermate | `SAL 1/keystone-arcade-milano.html`, sezioni «Il flusso dei dati e l'API del BID» e «Le schermate» |
 | Campi con dati personali | `dati/originali/ARCADE_Commerciale.xlsx` foglio `Espositori` (`referente`, `email_referente`); `dati/originali/contatti_stand_2025.csv` (`email`, `fascia_eta`, `provincia`); `dati/originali/biglietteria_2025.csv` (`Fascia eta titolare`, `Provincia`) |
 
 ## Cosa produrre

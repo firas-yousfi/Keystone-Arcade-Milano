@@ -20,11 +20,11 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 
 - Fase «durante»: lo staff guarda l'affluenza in diretta su uno schermo (brief p. 7). Il cruscotto legge `GET /api/presenze` e mostra le persone presenti per padiglione rispetto alla capienza.
 - Per la stima delle presenze vale la decisione di M2 - T5 (permanenza media regolabile, 4 ore di default, ASSUNZIONE).
-- Le capienze sono provvisorie finché il cliente non le dà (C2): il cruscotto le mostra con la dicitura «provvisoria». Quelle del mockup (P1 15.000, P2 4.500, P3 2.300) sono esempi nostri.
+- Le capienze sono provvisorie finché il cliente non le dà (C2): il cruscotto le mostra con la dicitura «provvisoria». Quelle del mockup (P1 14.000, P2 4.200, P3 2.300) sono i nostri valori provvisori.
 - Le pagine web (cruscotto, portale, pagina di scansione) stanno nella stessa applicazione Spring Boot dell'API (`api/arcade/`) e sono in italiano (decisioni §2, applicazioni). Come si costruiscono le pagine (generate dal server o pagine statiche con JavaScript che chiamano l'API) lo sceglie Firas in M7 - T3 e vale per T6, T9 e T10.
 - Il mockup ha già la «console» della giornata in fiera (sezione «Una giornata in fiera»): è il punto di partenza per grafica e colori dei padiglioni.
 - Solo il ruolo staff (e l'amministratore) vede il cruscotto (matrice di M1 - T3).
-- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente vuole l'**avviso al 90% sullo schermo dello staff**: il cruscotto lo mostra da solo, con soglia e capienze dal database (valori provvisori, che il cliente comunicherà). Con la regola nuova delle presenze il picco di P1 a 4 ore nel 2025 è 13.406, l'89% di 15.000: per far vedere l'avviso in prova serve una capienza o una soglia più bassa. Le presenze per padiglione sono una stima e vanno presentate come tali: il varco dice da quale padiglione è entrata una persona, non dove si trova.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il cliente vuole l'**avviso al 90% sullo schermo dello staff**: il cruscotto lo mostra da solo, con soglia e capienze dal database (valori provvisori, che il cliente comunicherà). Con la regola nuova delle presenze il picco di P1 a 4 ore nel 2025 è 13.406, il 95,8% di 14.000 (capienza provvisoria del mockup): l'avviso al 90% scatta in prova. Le presenze per padiglione sono una stima e vanno presentate come tali: il varco dice da quale padiglione è entrata una persona, non dove si trova.
 
 ## Input
 
@@ -32,7 +32,7 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 |---|---|
 | Dati | `GET /api/presenze` (M7 - T4) |
 | Accessi | `docs/lavoro-svolto/M7/login-ruoli-accessi.md` (M7 - T3) |
-| Grafica di partenza | `mockup/keystone-arcade-milano.html`, sezione «Una giornata in fiera» |
+| Grafica di partenza | `SAL 1/keystone-arcade-milano.html`, sezione «Una giornata in fiera» |
 | Capienze e soglie | `docs/decisioni/*presenze-permanenza-capienze.md` (M2 - T5) |
 
 ## Cosa produrre
