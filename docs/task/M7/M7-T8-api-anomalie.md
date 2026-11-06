@@ -21,6 +21,7 @@ Scrivere le due operazioni della coda delle anomalie: `GET /api/anomalie` e `PAT
 - La coda delle anomalie è il punto in cui l'ufficio gestisce le righe in quarantena (M4 - T6). Le due operazioni sono nel connector (analisi §5.3).
 - Stati: `da_gestire`, `corretta`, `esclusa`, con chi e quando (M2 - T10). Un'azione cambia lo stato nella coda, mai il file del cliente.
 - Solo amministratore e utente commerciale (matrice di M1 - T3).
+- **Novità del 6/11 per Alessio, da M7 - T3 (ruoli già scritti).** Le regole di ruolo di `GET /api/anomalie` e `PATCH /api/anomalie/{id}` ci sono già in `ConfigurazioneSicurezza`: amministratore e commerciale con la chiave del connector, staff ed espositore `403`. Tu scrivi le due operazioni. Per i test degli accessi usa `chiama(...)` di `ProvaBase` con `COMMERCIALE` e `AMMINISTRATORE` e `accedi(STAFF)`, `accedi(ESPOSITORE)` per i `403` (`api/arcade/src/test`).
 
 ## Input
 

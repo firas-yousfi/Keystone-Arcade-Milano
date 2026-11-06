@@ -1,10 +1,16 @@
 package it.keystone.arcade;
 
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
 import javax.sql.DataSource;
 
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 /**
  * Carica lo scenario di prova ({@code scenario.sql}) nel database di prova con l'utente amministratore del
@@ -12,10 +18,20 @@ import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
  *
  * Lo scenario comincia cancellando le tabelle: per questo si rifiuta di lavorare su un database il cui nome non
  * finisce con {@code _test}.
+ *
+ * Le password degli utenti web di prova non sono scritte da nessuna parte: ogni esecuzione dei test ne inventa di
+ * nuove (un identificatore casuale) e scrive nel database solo le loro impronte bcrypt.
  */
 final class FixtureDatabase {
 
+	/** Gli utenti web di prova che hanno una password nota ai test. */
+	private static final List<String> UTENTI_CON_PASSWORD = List.of("staff@esempio.test", "espositore@esempio.test",
+			"espositore2@esempio.test", "staff.nuovo@esempio.test", "staff.disattivato@esempio.test");
+
+	private static final Map<String, String> PASSWORD = new java.util.concurrent.ConcurrentHashMap<>();
+
 	private final DataSource amministratore;
+	private final JdbcTemplate jdbc;
 
 	FixtureDatabase() {
 		String url = variabile("ARCADE_TEST_ADMIN_URL", variabile("ARCADE_DB_URL", null));
@@ -25,11 +41,33 @@ final class FixtureDatabase {
 		}
 		this.amministratore = new DriverManagerDataSource(url, variabile("ARCADE_TEST_ADMIN_UTENTE", null),
 				variabile("ARCADE_TEST_ADMIN_PASSWORD", null));
+		this.jdbc = new JdbcTemplate(amministratore);
 	}
 
-	/** Cancella e riscrive lo scenario: ogni prova parte dagli stessi dati. */
+	/** Cancella e riscrive lo scenario: ogni prova parte dagli stessi dati e dalle stesse password. */
 	void ripristinaScenario() {
 		new ResourceDatabasePopulator(new ClassPathResource("scenario.sql")).execute(amministratore);
+		// Costo 4, il minimo di bcrypt: le prove restano veloci. Il formato è quello di produzione.
+		var codificatore = new BCryptPasswordEncoder(4);
+		for (String email : UTENTI_CON_PASSWORD) {
+			jdbc.update("UPDATE accesso.utente SET password_hash = ? WHERE email = ?",
+					"{bcrypt}" + codificatore.encode(passwordDi(email)), email);
+		}
+	}
+
+	/** La password di prova di questo utente, inventata per questa esecuzione dei test. */
+	static String passwordDi(String email) {
+		return PASSWORD.computeIfAbsent(email, e -> UUID.randomUUID().toString());
+	}
+
+	/** L'impronta della password che c'è ora nel database. */
+	String improntaDi(String email) {
+		return jdbc.queryForObject("SELECT password_hash FROM accesso.utente WHERE email = ?", String.class, email);
+	}
+
+	boolean deveCambiarePassword(String email) {
+		return Boolean.TRUE.equals(jdbc.queryForObject(
+				"SELECT deve_cambiare_password FROM accesso.utente WHERE email = ?", Boolean.class, email));
 	}
 
 	private static String variabile(String nome, String predefinito) {

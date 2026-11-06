@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.util.List;
 import java.util.Optional;
 
 import jakarta.servlet.FilterChain;
@@ -13,7 +12,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -22,13 +20,18 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * autorizzata», l'email dice chi sei.
  *
  * <ul>
- * <li>Manca la chiave, è sbagliata, o manca l'email: la richiesta resta senza utente e la catena di sicurezza
- * risponde 401.</li>
- * <li>La chiave è giusta ma l'email non è di un utente attivo: 403 «Utente non riconosciuto».</li>
+ * <li>Manca la chiave, è sbagliata, o manca l'email: la richiesta resta senza utente. Se non c'è nemmeno una
+ * sessione del login web, la catena di sicurezza risponde 401.</li>
+ * <li>La chiave è giusta ma l'email non è di un utente attivo del connector: 403 «Utente non riconosciuto».</li>
  * <li>Altrimenti l'utente entra con il suo ruolo, preso da {@code accesso.utente}.</li>
  * </ul>
  *
- * Con la chiave sbagliata il database non si interroga: così non si scopre quali email esistono.
+ * La chiave vale solo per {@code amministratore} e {@code commerciale}, che non hanno una password. Staff ed
+ * espositori entrano solo dal login web (decisione del 3/11): con la chiave e la loro email ricevono lo stesso 403
+ * di un'email sconosciuta, così chi ha la chiave non può spacciarsi per un espositore né scoprire chi è chi.
+ *
+ * Con la chiave sbagliata il database non si interroga: così non si scopre quali email esistono. Questo filtro
+ * non salva niente in sessione: una chiamata del connector non crea mai una sessione.
  */
 public class FiltroChiaveApi extends OncePerRequestFilter {
 
@@ -50,7 +53,7 @@ public class FiltroChiaveApi extends OncePerRequestFilter {
 		String email = richiesta.getHeader(INTESTAZIONE_EMAIL);
 
 		if (chiaveGiusta(chiave) && email != null && !email.isBlank()) {
-			Optional<UtenteAutenticato> utente = utenti.trovaAttivoPerEmail(email);
+			Optional<UtenteAutenticato> utente = utenti.trovaAttivoDelConnector(email);
 			if (utente.isEmpty()) {
 				RisposteErrore.scrivi(risposta, HttpServletResponse.SC_FORBIDDEN,
 						"Utente non riconosciuto: non ha un ruolo.");
@@ -59,10 +62,15 @@ public class FiltroChiaveApi extends OncePerRequestFilter {
 			var strategia = SecurityContextHolder.getContextHolderStrategy();
 			var contesto = strategia.createEmptyContext();
 			contesto.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(utente.get(), null,
-					List.of(new SimpleGrantedAuthority("ROLE_" + utente.get().ruolo()))));
+					utente.get().getAuthorities()));
 			strategia.setContext(contesto);
 		}
 		catena.doFilter(richiesta, risposta);
+	}
+
+	/** Vero per una chiamata che porta la chiave: chi la manda non si identifica con un cookie, quindi la CSRF non si applica. */
+	static boolean portaLaChiave(HttpServletRequest richiesta) {
+		return richiesta.getHeader(INTESTAZIONE_CHIAVE) != null;
 	}
 
 	/** Confronto a tempo costante, fra le impronte SHA-256 così le lunghezze sono uguali. */

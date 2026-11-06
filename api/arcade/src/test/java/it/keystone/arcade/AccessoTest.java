@@ -71,12 +71,15 @@ class AccessoTest extends ProvaBase {
 	}
 
 	@Test
-	void staffEdEspositoreNonLeggonoListinoStandEdEspositori_403() throws Exception {
-		for (String email : new String[] { STAFF, ESPOSITORE }) {
-			for (String percorso : new String[] { "/api/listino", "/api/stand", "/api/espositori" }) {
+	void staffEdEspositoreNonEntranoConLaChiaveDelConnector_403() throws Exception {
+		// La chiave vale solo per amministratore e commerciale: staff ed espositore entrano dal web con la password.
+		// Con la loro email e la chiave ricevono lo stesso 403 di un'email sconosciuta, così chi ha la chiave non può
+		// spacciarsi per un espositore né scoprire chi è staff.
+		for (String email : new String[] { STAFF, ESPOSITORE, ESPOSITORE_B, STAFF_NUOVO }) {
+			for (String percorso : new String[] { "/api/io", "/api/listino", "/api/stand", "/api/espositori" }) {
 				String corpo = chiama(percorso, email, 403);
 				assertThat(albero(corpo).path("errore").asString()).as("%s su %s", email, percorso)
-						.isEqualTo(MSG_RUOLO_NON_AMMESSO);
+						.isEqualTo(MSG_UTENTE_SCONOSCIUTO);
 			}
 		}
 	}

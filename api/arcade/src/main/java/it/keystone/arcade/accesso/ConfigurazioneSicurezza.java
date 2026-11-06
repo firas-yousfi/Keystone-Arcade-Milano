@@ -1,22 +1,57 @@
 package it.keystone.arcade.accesso;
 
+import java.util.Map;
+
 import it.keystone.arcade.ProprietaArcade;
 
 import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import org.springframework.security.web.context.DelegatingSecurityContextRepository;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.RequestAttributeSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.savedrequest.NullRequestCache;
+
+import tools.jackson.databind.json.JsonMapper;
 
 /**
- * La sicurezza dell'API del connector: senza sessioni, senza moduli di login, con il filtro della chiave.
- * Il login delle pagine web (staff ed espositori) si aggiunge in M7 - T3.
+ * La sicurezza dell'API. Due modi di entrare, per due gruppi di ruoli (decisione del 3/11, M7 - T1):
+ *
+ * <ul>
+ * <li><b>Connector</b> (Power Apps e Power Automate): chiave condivisa e email, a ogni richiesta, senza sessione né
+ * cookie. Solo {@code amministratore} e {@code commerciale} (vedi {@link FiltroChiaveApi}).</li>
+ * <li><b>Login web</b> (cruscotto e portale): email e password su {@code POST /web/login}, poi una sessione con un
+ * cookie. Solo {@code staff} ed {@code espositore}. Le richieste che cambiano qualcosa portano anche il token
+ * CSRF, che la pagina legge dal cookie {@code XSRF-TOKEN} e rimanda nell'intestazione {@code X-XSRF-TOKEN}.</li>
+ * </ul>
+ *
+ * Chi ha una password temporanea ({@code deve_cambiare_password}) non ha il suo ruolo ma solo l'autorità
+ * {@link UtenteAutenticato#PASSWORD_DA_CAMBIARE}: può cambiare la password, uscire e chiedere chi è.
  */
 @Configuration
 @EnableWebSecurity
@@ -24,37 +59,160 @@ class ConfigurazioneSicurezza {
 
 	static final String NON_AUTENTICATO = "Non autenticato: manca la chiave o l'utente.";
 	static final String RUOLO_NON_AMMESSO = "Il tuo ruolo non può fare questa operazione.";
+	static final String PASSWORD_DA_CAMBIARE = "Devi cambiare la password prima di continuare.";
+	static final String RICHIESTA_NON_VALIDA = "Richiesta non valida: ricarica la pagina e riprova.";
+	static final String CREDENZIALI_SBAGLIATE = "Email o password sbagliate.";
+	static final String NOME_COOKIE_SESSIONE = "ARCADE_SESSIONE";
 
 	@Bean
-	SecurityFilterChain catenaDellApi(HttpSecurity http, ProprietaArcade proprieta, RepositoryUtenti utenti)
-			throws Exception {
+	SecurityFilterChain catenaDellApi(HttpSecurity http, ProprietaArcade proprieta, RepositoryUtenti utenti,
+			SecurityContextRepository archivioContesto, AuthenticationManager gestoreAutenticazione,
+			JsonMapper json) throws Exception {
+
+		var archivioCsrf = CookieCsrfTokenRepository.withHttpOnlyFalse();
+		archivioCsrf.setCookieCustomizer(cookie -> cookie.secure(proprieta.cookieSicuro()).sameSite("Strict"));
+
 		http
-				// Nessun cookie e nessuna sessione: l'API non conserva niente fra una richiesta e l'altra.
-				.csrf(csrf -> csrf.disable())
-				.sessionManagement(sessione -> sessione.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.authenticationManager(gestoreAutenticazione)
+				.securityContext(contesto -> contesto.securityContextRepository(archivioContesto))
+				// Nessuna richiesta salvata in sessione: una risposta 401 non deve creare un cookie di sessione.
+				.requestCache(cache -> cache.requestCache(new NullRequestCache()))
+				// La CSRF protegge chi si identifica con un cookie. Non serve a chi manda la chiave del connector
+				// (un'altra pagina non può far mandare quell'intestazione al browser) né a chi non ha il cookie
+				// di sessione (non c'è niente da sfruttare). Il login invece la richiede sempre.
+				.csrf(csrf -> csrf
+						.csrfTokenRepository(archivioCsrf)
+						.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+						.ignoringRequestMatchers(
+								richiesta -> FiltroChiaveApi.portaLaChiave(richiesta) || (!haCookieDiSessione(richiesta)
+										&& !richiesta.getRequestURI().endsWith("/web/login"))))
 				.authorizeHttpRequests(regole -> regole
 						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-						// Matrice ruolo × dato (M1 - T3) e schede di operazioni-api.md: quali ruoli, quali chiamate.
-						.requestMatchers("/api/listino", "/api/stand", "/api/espositori")
+						// Le pagine statiche (cruscotto, portale, scansione) sono pubbliche: non contengono dati, che
+						// arrivano solo dalle chiamate dell'API, e queste hanno i loro controlli.
+						.requestMatchers(HttpMethod.GET, "/", "/*.html", "/css/**", "/js/**", "/immagini/**",
+								"/favicon.ico")
+						.permitAll()
+						// Il login web. Cambiare la password e chiedere chi si è vogliono una sessione; per uscire basta
+						// poter chiamare.
+						.requestMatchers(HttpMethod.POST, "/web/login", "/web/logout").permitAll()
+						.requestMatchers(HttpMethod.GET, "/web/sessione").authenticated()
+						.requestMatchers(HttpMethod.POST, "/web/password").authenticated()
+						// La matrice ruolo × dato (M1 - T3) e la colonna «Chi può chiamarla» di operazioni-api.md.
+						// Le regole ci sono anche per le operazioni che arrivano con le task successive: così quando
+						// compaiono sono già protette.
+						.requestMatchers(HttpMethod.GET, "/api/io").authenticated()
+						.requestMatchers(HttpMethod.POST, "/api/contratti/*/approvazione").hasRole("amministratore")
+						.requestMatchers("/api/listino", "/api/stand", "/api/espositori", "/api/preventivi",
+								"/api/contratti", "/api/contratti/**", "/api/anomalie", "/api/anomalie/**")
 						.hasAnyRole("amministratore", "commerciale")
+						.requestMatchers("/api/presenze").hasAnyRole("amministratore", "staff")
+						.requestMatchers("/api/espositori/me/**").hasRole("espositore")
 						.anyRequest().authenticated())
+				.formLogin(login -> login
+						.loginPage("/accedi.html")
+						.loginProcessingUrl("/web/login")
+						.usernameParameter("email")
+						.passwordParameter("password")
+						.successHandler((richiesta, risposta, autenticazione) -> {
+							// Il login cancella il token CSRF: ne nasce subito uno nuovo, così la pagina può
+							// continuare senza una richiesta in più.
+							CsrfToken token = (CsrfToken) richiesta.getAttribute(CsrfToken.class.getName());
+							if (token != null) {
+								token.getToken();
+							}
+							RisposteErrore.scriviJson(risposta, 200, json.writeValueAsString(
+									ControllerAccessoWeb.RispostaSessione.di((UtenteAutenticato) autenticazione.getPrincipal())));
+						})
+						// Password sbagliata, utente sconosciuto, disattivato o di un altro tipo: la stessa risposta.
+						.failureHandler((richiesta, risposta, eccezione) -> RisposteErrore.scrivi(risposta, 401,
+								CREDENZIALI_SBAGLIATE)))
+				.logout(logout -> logout
+						.logoutUrl("/web/logout")
+						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
+						.deleteCookies(NOME_COOKIE_SESSIONE))
 				.exceptionHandling(errori -> errori
 						.authenticationEntryPoint((richiesta, risposta, eccezione) -> RisposteErrore.scrivi(risposta,
 								401, NON_AUTENTICATO))
 						.accessDeniedHandler((richiesta, risposta, eccezione) -> RisposteErrore.scrivi(risposta, 403,
-								RUOLO_NON_AMMESSO)))
-				.addFilterBefore(new FiltroChiaveApi(proprieta.chiaveApi(), utenti), AuthorizationFilter.class);
+								eccezione instanceof CsrfException ? RICHIESTA_NON_VALIDA
+										: devePrimaCambiarePassword() ? PASSWORD_DA_CAMBIARE : RUOLO_NON_AMMESSO)))
+				.addFilterBefore(new FiltroChiaveApi(proprieta.chiaveApi(), utenti), AuthorizationFilter.class)
+				.addFilterAfter(new FiltroCookieCsrf(), BasicAuthenticationFilter.class);
 		return http.build();
 	}
 
 	/**
-	 * Questa API non ha password da controllare. Definire il gestore evita che Spring crei un utente di prova
-	 * con una password casuale scritta nel log.
+	 * Dove si salva chi è entrato dal web: nella sessione. Lo usa anche il cambio della password, che deve
+	 * aggiornare l'utente in sessione.
 	 */
 	@Bean
-	AuthenticationManager gestoreAutenticazione() {
-		return autenticazione -> {
-			throw new BadCredentialsException("L'API non accetta password.");
-		};
+	SecurityContextRepository archivioContesto() {
+		return new DelegatingSecurityContextRepository(new RequestAttributeSecurityContextRepository(),
+				new HttpSessionSecurityContextRepository());
+	}
+
+	/**
+	 * Le password si salvano solo come impronte bcrypt, nel formato {@code {bcrypt}…} di Spring Security. È l'unico
+	 * formato ammesso: un'impronta con un altro prefisso (per esempio {@code {noop}}, la password in chiaro) non
+	 * viene mai accettata, anche se qualcuno la scrivesse nel database.
+	 */
+	@Bean
+	PasswordEncoder codificatorePassword(ProprietaArcade proprieta) {
+		var codificatore = new DelegatingPasswordEncoder("bcrypt",
+				Map.of("bcrypt", new BCryptPasswordEncoder(proprieta.passwordCosto())));
+		codificatore.setDefaultPasswordEncoderForMatches(new CodificatoreCheRifiutaTutto());
+		return codificatore;
+	}
+
+	/**
+	 * Il controllo della password del login. Definire il gestore evita anche che Spring crei un utente di prova con
+	 * una password casuale scritta nel log. Con un utente sconosciuto la verifica fa comunque il lavoro di
+	 * bcrypt, così il tempo di risposta non rivela quali email esistono.
+	 */
+	@Bean
+	AuthenticationManager gestoreAutenticazione(ServizioUtentiWeb utentiWeb, PasswordEncoder codificatore) {
+		var fornitore = new DaoAuthenticationProvider(utentiWeb);
+		fornitore.setPasswordEncoder(codificatore);
+		return new ProviderManager(fornitore);
+	}
+
+	private static boolean haCookieDiSessione(HttpServletRequest richiesta) {
+		Cookie[] cookie = richiesta.getCookies();
+		if (cookie != null) {
+			for (Cookie c : cookie) {
+				if (NOME_COOKIE_SESSIONE.equals(c.getName())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean devePrimaCambiarePassword() {
+		Authentication autenticazione = SecurityContextHolder.getContext().getAuthentication();
+		if (autenticazione == null) {
+			return false;
+		}
+		for (GrantedAuthority autorita : autenticazione.getAuthorities()) {
+			if (UtenteAutenticato.PASSWORD_DA_CAMBIARE.equals(autorita.getAuthority())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Per un'impronta con un prefisso che non conosciamo: la password non corrisponde, mai un errore. */
+	private static final class CodificatoreCheRifiutaTutto implements PasswordEncoder {
+
+		@Override
+		public String encode(CharSequence password) {
+			throw new UnsupportedOperationException("Le password nuove si codificano solo con bcrypt");
+		}
+
+		@Override
+		public boolean matches(CharSequence password, String impronta) {
+			return false;
+		}
 	}
 }
