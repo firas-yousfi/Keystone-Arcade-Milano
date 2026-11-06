@@ -37,7 +37,7 @@ Scrivere l'elenco completo delle operazioni dell'API, con metodo, percorso, inpu
 |---|---|
 | Operazioni e chi le usa | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §5.3 (tabella delle operazioni), §5.5 (ruoli), §4.3 (pagina di scansione) |
 | Idee operative della strada A | `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md` §5 |
-| Elenco mostrato al cliente | `mockup/keystone-arcade-milano.html`, sezione «Il flusso dei dati e l'API del BID», «L'elenco delle operazioni dell'API» |
+| Elenco mostrato al cliente | `SAL 1/keystone-arcade-milano.html`, sezione «Il flusso dei dati e l'API del BID», «L'elenco delle operazioni dell'API» |
 | Processo di vendita | `docs/lavoro-svolto/M1/processo-di-vendita.md` (M1 - T1) |
 | Nomi dei campi | colonne dei file in `dati/originali/` (per esempio `codice_stand`, `id_contratto`, `sconto_pct`, `imponibile_listino_eur`) |
 

@@ -18,7 +18,7 @@ Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stat
 
 ## Contesto
 
-- Il listino dice «prelazione fino al 31 marzo 2026 sullo stesso stand»: è già scaduta. Il rinnovo riguarda il 2026 o il 2027 (C6, in attesa fino al SAL 1).
+- Il listino dice «prelazione fino al 31 marzo 2026 sullo stesso stand»: è già scaduta. Il cliente ha risposto il 5/11 (C6): il rinnovo riguarda il 2027, cioè l'edizione dopo la fiera di dicembre; per il 2027 vale la stessa regola della prelazione, sugli espositori 2026, con la scadenza come parametro dell'edizione.
 - Nei contratti 2025 `rinnovo = 1` significa «ha già esposto nel 2024» (70 contratti su 110); i contratti 2025 sono 110 e gli espositori del 2024 non tornati sono 18, del valore di 131.210 € (analisi §3).
 - Il flusso che invita gli espositori a rinnovare è M5 - T3: l'app mostra chi è rinnovabile e lo stato.
 - Il 2026 ha lo stesso numero di stand (130) del 2025: P1 e P3 sono quasi saturi, c'è spazio solo in P2 (analisi §9.5).
@@ -56,7 +56,7 @@ Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stat
 
 - L'elenco mostra gli espositori rinnovabili con stand e stato della prelazione.
 - Il pulsante «Rinnova» apre un preventivo sullo stesso stand.
-- Il documento dice per quale edizione vale il rinnovo (risposta C6) o che è in attesa.
+- Il documento dice che il rinnovo vale per il 2027 (risposta C6 del 5/11) e che la scadenza della prelazione è un parametro dell'edizione.
 - Il file `docs/lavoro-svolto/M4/prelazione-e-rinnovo.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Prova a mano:** apri «Rinnovi», scegli due espositori d'esempio e premi «Rinnova»: il preventivo si apre con lo stand giusto.

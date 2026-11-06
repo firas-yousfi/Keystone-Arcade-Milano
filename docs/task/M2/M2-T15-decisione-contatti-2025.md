@@ -10,7 +10,7 @@
 | **Entro** | martedì 10/11 |
 | **Ramo** | `m2-t15-decisione-contatti-2025` |
 | **Dipende da** | M1 - T3, M1 - T4 |
-| **Sblocca** | M2 - T16 |
+| **Sblocca** | M2 - T12, M2 - T16 |
 
 ## Obiettivo
 
@@ -19,10 +19,10 @@ Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciar
 ## Contesto
 
 - `contatti_stand_2025.csv` ha 1.707 contatti raccolti agli stand nel 2025, con email, fascia d'età, provincia, consenso marketing e interesse. Il brief dice che i nomi sono inventati ma vanno trattati come dati personali (brief p. 9).
-- Anomalie: 9 contatti senza consenso, 14 minori di 14-17 anni con email, 19 email ripetute (analisi §9.3). Con la definizione adottata («un contatto è una visita») il file non serve più per il KPI del costo per contatto.
+- Anomalie: 9 contatti senza consenso, 14 minori di 14-17 anni con email, 19 email ripetute (analisi §9.3). Con la definizione del cliente (5/11: un contatto è un lead con e-mail, non una visita) il file serve per il costo per contatto.
 - Il modulo contatti con email, consenso e interesse è stato tolto dal progetto: allo stand si registrano solo visite anonime (analisi §4.1 n. 12).
 - I minori vanno tutelati (commessa p. 2) e il consenso dei genitori sotto i 14 anni non è verificabile con una data di nascita autodichiarata (analisi §4.2, P6).
-- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Firas ha deciso il 5/11 di **caricare** i contatti 2025: il cliente chiede il costo per contatto con i lead e di contare solo i contatti «davvero utilizzabili». La task prepara la forma. Utilizzabile (definizione nostra, da confermare): consenso `SI`, non minorenne (fascia 14–17 esclusa, 14 righe), una persona per e-mail. Sui dati: 1.707 righe, 9 senza consenso, 1.684 righe utilizzabili e 1.666 persone distinte; sui 84 stand con dati il costo per contatto utilizzabile è 400,56 € (390,94 € su tutti i 1.707). La task dice dove stanno i contatti (le e-mail non in chiaro nel pulito, se serve una tabella la migrazione va in M2 - T4) e **chi li carica**: nessuna task li carica oggi nel grezzo, e lo dice a Firas. Le regole `Q-CON-02`…`Q-CON-04` valgono.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Firas ha deciso il 5/11 di **caricare** i contatti 2025: il cliente chiede il costo per contatto con i lead e di contare solo i contatti «davvero utilizzabili». La task prepara la forma. Utilizzabile (definizione nostra, da confermare): consenso `SI`, non minorenne (fascia 14–17 esclusa, 14 righe), una persona per e-mail. Sui dati: 1.707 righe, 9 senza consenso, 1.684 righe utilizzabili e 1.666 persone distinte; sui 84 stand con dati il costo per contatto utilizzabile è 400,56 € (390,94 € su tutti i 1.707). La task dice dove stanno i contatti (le e-mail non in chiaro nel pulito, se serve una tabella la migrazione va in M2 - T4) e **chi li carica**: nessuna task li carica oggi nel grezzo, e lo dice a Firas. Le regole `Q-CON-02`…`Q-CON-04` valgono. **Novità del 6/11:** Firas ha deciso che li carica M2 - T12 (Vincenzo), dopo la «Scelta» di questa task: qui basta dire dove stanno e in che forma.
 
 ## Input
 
@@ -52,7 +52,7 @@ Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciar
 
 - Il documento ha tre opzioni con pro e contro, il conteggio delle anomalie, una raccomandazione e le conseguenze.
 - La riga «Scelta:» è compilata dal team con la data.
-- Se la scelta è B o C, c'è una nuova task per l'adattatore (la aggiunge Firas al piano).
+- Se la scelta è B o C, il caricamento è in M2 - T12 (decisione di Firas del 6/11): non c'è una task nuova.
 - Il file `docs/lavoro-svolto/M2/decisione-contatti-2025.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):

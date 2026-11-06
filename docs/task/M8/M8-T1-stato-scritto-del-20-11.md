@@ -21,7 +21,7 @@ Scrivere in quattro righe lo stato del progetto della settimana, da mandare al c
 - Dal 16/11 al 4/12 i team lavorano in autonomia e i team leader tengono aggiornato il cliente con un breve stato scritto ogni settimana (commessa p. 2). Gli stati scritti sono venerdì 20/11 e venerdì 27/11; poi c'è la presentazione del 4/12 (analisi §10.1).
 - Chi lo scrive: Firas e Andrea Asselle (lead e vice; ASSUNZIONE, analisi §2). Questa task prepara il testo; lo invia Firas.
 - Modello a quattro righe: cosa abbiamo fatto, cosa faremo la settimana dopo, cosa ci blocca, cosa chiediamo al cliente (analisi §2).
-- I riferimenti e-mail del cliente per lo stato settimanale vanno chiesti al cliente o al tutor (C14, in attesa).
+- Destinatari dello stato settimanale (risposta C14 del cliente, 5/11): gli stessi della mail del cliente, cioè i due referenti per l'organizzazione indicati nella commessa (p. 1), con il tutor del corso in copia. Il formato in quattro righe va bene.
 - Il testo va al cliente: niente sigle interne (M3 - T4…), niente nomi di strumenti di assistenza, niente dati personali.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Destinatari e formato.** Destinatari: i due referenti per l'organizzazione indicati nella Commessa (p. 1), con il tutor del corso in copia; il formato in quattro righe è confermato. Nomi e indirizzi non si scrivono nel repository.
 

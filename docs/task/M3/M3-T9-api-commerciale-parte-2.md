@@ -87,7 +87,7 @@ cd api/arcade && ./mvnw test
 - Non salvare testata e righe in chiamate separate.
 - Non accettare sconti oltre il 20%.
 - Non cambiare lo schema o il contratto senza il sì di Firas (è anche l'autore: scrivilo comunque nella decisione).
-- Non decidere al posto del cliente le domande C7 e C8: restano in attesa.
+- Non riaprire C7 e C8: il cliente le ha decise il 5/11 (sconti al 10% e fino al 20%; acconto e saldo, data limite delle vendite). Sono in `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`.
 
 ## Dati
 

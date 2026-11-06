@@ -73,7 +73,7 @@ Costruire il flusso che fa approvare gli sconti: fino al 10% nessuna approvazion
 - Non costruire promemoria, tempi di risposta o sostituto dell'approvatore: non sono definiti (decisione del 1/11).
 - Non permettere sconti oltre il 20%.
 - Non inviare richieste a persone fuori dal team durante le prove.
-- Non decidere C7: segna IN ATTESA.
+- Non riaprire C7: il cliente ha deciso il 5/11 la soglia al 10%, l'approvazione del direttore commerciale fino al 20% e che oltre il 20% non si scende.
 
 ## Dati
 

@@ -18,7 +18,7 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 
 ## Contesto
 
-- Acconto del 30% (`COND-ACCONTO`) e saldo 30 giorni prima dell'apertura. Nei dati la scadenza dell'acconto è sempre firma + 15 giorni, nel listino «alla firma»: C8, in attesa.
+- Acconto del 30% (`COND-ACCONTO`) e saldo 30 giorni prima dell'apertura. Nei dati la scadenza dell'acconto è sempre firma + 15 giorni, nel listino «alla firma»: il cliente ha risposto il 5/11 (C8) che vale firma + 15 giorni e che «alla firma» è imprecisa.
 - Se acconto e saldo scadono lo stesso giorno (chi firma tardi, C8), la schermata lo dice chiaramente.
 - Nei dati ci sono solo le date, non gli importi: se il cliente vuole registrare gli importi la schermata li chiede, altrimenti solo le date (C8).
 - Nei dati il 61% degli acconti è pagato in ritardo (18 giorni in media, 45 al massimo): i solleciti servono (analisi §8.2). Il flusso dei solleciti è M5 - T2.
@@ -65,7 +65,7 @@ Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scaden
 ## Cosa NON fare
 
 - Non inventare una data di pagamento mancante.
-- Non decidere C8: scrivi nel documento la scelta provvisoria e il marcatore IN ATTESA.
+- Non riaprire C8: il cliente ha risposto il 5/11 (acconto entro 15 giorni dalla firma; bastano le date; i saldi senza data sono crediti aperti; se la scadenza dell'acconto cadrebbe dopo quella del saldo, scadono entrambi 15 giorni dopo la firma). Scrivile nel documento come regole confermate, senza il marcatore IN ATTESA.
 - Non modificare i pagamenti storici caricati dal cliente.
 
 ## Dati

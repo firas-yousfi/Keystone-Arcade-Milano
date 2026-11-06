@@ -54,7 +54,7 @@ Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le dom
 
 | Cosa | Dove |
 |---|---|
-| Scaletta e cosa si mostra | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §13; `mockup/keystone-arcade-milano.html` |
+| Scaletta e cosa si mostra | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §13; `SAL 1/keystone-arcade-milano.html` |
 | Domande | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §11.1 e §11.2 (testo intero qui sotto) |
 | Scelte e scarti | `docs/analisi/2026-10-28-analisi-requisiti-kpi-dati-roadmap.md` §4.1, §12.1 |
 | Risultati di M1 | `docs/lavoro-svolto/M1/schede-kpi.md`, `operazioni-api.md`, `criteri-di-accettazione.md`, `docs/decisioni/*definizioni-dei-kpi.md` |

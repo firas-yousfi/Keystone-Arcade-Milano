@@ -5,9 +5,10 @@
 # Cartella di appoggio fuori dal repository
 _fuori-repository/
 
-# Foto del team e logo: restano solo sul computer di Firas, non vanno su GitHub
-mockup/LOGO/
-mockup/TEAM/
+# Foto del team e logo: i file stanno in _fuori-repository/ (sopra); le immagini sono dentro SAL 1/keystone-arcade-milano.html.
+# Se le cartelle LOGO e TEAM finiscono per sbaglio altrove, restano ignorate.
+LOGO/
+TEAM/
 
 # Dipendenze dello script di raccolta: si rifanno con `npm install` in scripts/raccolta/
 node_modules/

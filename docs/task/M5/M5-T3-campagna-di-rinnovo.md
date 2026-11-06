@@ -18,7 +18,7 @@ Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con 
 
 ## Contesto
 
-- La prelazione a listino scade il 31/03/2026 ed è già passata. Il flusso di rinnovo può riguardare il 2026 o il 2027 (C6, in attesa fino al SAL 1; analisi §8.3).
+- La prelazione a listino scade il 31/03/2026 ed è già passata. Il cliente ha risposto il 5/11 (C6): il flusso di rinnovo riguarda il 2027, sugli espositori 2026 (analisi §8.3).
 - Nei contratti 2025 `rinnovo = 1` significa «ha già esposto nel 2024» (70 su 110).
 - I destinatari sono i referenti dell'anagrafica (`referente`, `email_referente`): dati personali, anche se i nomi sono inventati. Durante le prove si scrive solo a indirizzi del team.
 - Gli espositori rinnovabili si leggono con `GET /api/contratti` sull'edizione precedente (`elencoContratti`, `docs/lavoro-svolto/M1/operazioni-api.md`). Se manca nel connector, **fermati** e avvisa Firas e Andrea Comin.

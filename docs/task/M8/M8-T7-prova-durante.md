@@ -22,7 +22,7 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 - Un'ora di giornata a 5× dura circa 12 minuti: scegli un intervallo che parta da 09:30, perché la stima a 4 ore conta chi è entrato nelle quattro ore prima (per esempio 09:30–14:00 del 20/12/2025, circa 54 minuti).
 - L'allerta (flusso M5 - T4) si accende solo per la prova e si spegne dopo, per non consumare esecuzioni (limite 750 al mese).
 - Valori di controllo: presenze stimate a 13:30 del 20/12/2025 (4 ore) circa 19.200; picco di persone entrate in un'ora 7.544 alle 10; stand `P1-A12` 1.005 visite.
-- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Valori ricalcolati con la regola nuova delle presenze: a 13:30 con 4 ore circa 19.200 (P1 13.406, P2 3.893, P3 1.944) e picco di persone entrate in un'ora 7.544. Con la capienza provvisoria di P1 (15.000) il picco è l'89%, sotto l'avviso al 90%: per far vedere l'avviso sullo schermo dello staff serve una capienza provvisoria più bassa, con il sì di Firas.
+- **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Valori ricalcolati con la regola nuova delle presenze: a 13:30 con 4 ore circa 19.200 (P1 13.406, P2 3.893, P3 1.944) e picco di persone entrate in un'ora 7.544. Con la capienza provvisoria di P1 (14.000, quella del mockup, allineata al mockup il 6/11) il picco è il 95,8%: l'avviso al 90% sullo schermo dello staff scatta in prova.
 
 ## Input
 

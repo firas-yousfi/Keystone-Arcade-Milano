@@ -71,7 +71,7 @@ Costruire il flusso che manda un promemoria 7 giorni prima della scadenza di acc
 - Non inviare messaggi agli indirizzi dell'anagrafica durante le prove.
 - Non fare un flusso per contratto.
 - Non trattare le date mancanti come solleciti: sono anomalie.
-- Non decidere C8: segna IN ATTESA.
+- Non riaprire C8 e N4: il cliente ha deciso il 5/11 i tempi (promemoria una settimana prima, sollecito il giorno dopo, passaggio all'amministrazione dopo altri 15 giorni) e che l'e-mail del referente va bene per tutto, con copia all'ufficio commerciale.
 
 ## Dati
 
