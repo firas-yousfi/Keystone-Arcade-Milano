@@ -4,7 +4,7 @@ Autore: Alessio Bonina (BID) · fatto il 2/11/2026 · ramo `m2-t1-diagramma-er-e
 
 Il modello dati condiviso di ARCADE Milano: edizioni 2024-26, stand, contratti, biglietti, ingressi, visite, utenti,
 qualità. Qui ci sono i diagrammi per area e il resoconto della task; ogni colonna, con tipo, chiave e provenienza, è in
-`docs/lavoro-svolto/M2/dizionario-dati.md`. È la v0: lo schema SQL è M2 - T3 (5/11), il congelamento M2 - T4 (6/11).
+`docs/lavoro-svolto/M2/dizionario-dati.md`. Nato come v0 (M2 - T1, 2/11), è aggiornato allo schema v1 (M2 - T4, 6/11, Firas Yousfi): lo schema SQL è in `db/migrazioni/` e le correzioni di `V008__correzioni_v1.sql` sono nei diagrammi e nella sezione «Schema v1» in fondo.
 
 ## Gli strati e gli schemi
 
@@ -54,13 +54,17 @@ erDiagram
         smallint anno PK
         date primo_giorno
         date ultimo_giorno
-        date data_limite_vendite "vuota: C8"
+        date data_limite_vendite "2026: 3/12"
         date scadenza_prelazione "C6"
+        smallint validita_preventivo_giorni "30"
+        numeric soglia_sconto_senza_approvazione "0,10"
+        numeric soglia_avviso_presenze "0,90"
+        numeric aliquota_iva "0,22 da confermare"
     }
     padiglione {
         text codice PK "P1 P2 P3"
         text nome
-        integer capienza "vuota: C2"
+        integer capienza "provvisoria"
     }
     stand {
         text codice_stand PK
@@ -81,6 +85,7 @@ erDiagram
         text codice_stand FK
         text id_espositore FK "vuoto nel 2024"
         integer chiusore FK
+        timestamptz creato_il "vuota nei 198 storici"
     }
     riga_contratto {
         text id_contratto PK, FK
@@ -99,7 +104,7 @@ erDiagram
     aggancio_contratto_2024 {
         text id_contratto PK, FK
         text id_espositore FK "vuoto: da collegare"
-        text metodo
+        text metodo "anche conferma_cliente"
         text codice_regola FK
     }
     utente {
@@ -181,7 +186,7 @@ erDiagram
         date giorno
         boolean accettato
         text tipo_passaggio "ingresso rientro ..."
-        smallint persone_contate
+        smallint persone_contate "1 per ingresso e componente_gruppo, 0 gli altri"
         text origine "reale o simulatore"
     }
     stand {
@@ -389,3 +394,18 @@ serve un controllo che sia sempre uguale a quello di `pulito.varco`.
 - **Colonne dei file che non so dove mettere:** nessuna. L'unica scelta da confermare è il foglio `LEGGIMI` dell'xlsx,
 che ho messo nel grezzo (`grezzo.leggimi_commerciale`) ma non nel pulito, perché descrive gli altri fogli e non
 contiene dati.
+
+## Schema v1 (M2 - T4, 6/11/2026)
+
+Aggiornamento di Firas Yousfi. I diagrammi sopra mostrano lo schema v1, cioè le migrazioni V001–V008. Rispetto alla v0 sono cambiati:
+
+| Tabella | Cosa cambia |
+|---|---|
+| `edizione` | Quattro parametri nuovi: validità del preventivo, soglia dello sconto, soglia dell'avviso sulle presenze, aliquota IVA |
+| `contratto` | Colonna `creato_il` |
+| `aggancio_contratto_2024` | `metodo` ammette anche `conferma_cliente` |
+| `ingresso` | `persone_contate` vale 1 per `ingresso` e `componente_gruppo`, 0 per gli altri tipi di passaggio |
+| `padiglione` | Nessuna colonna nuova: la capienza ha valori provvisori, che sono dati |
+| `ruolo` | Le quattro righe sono scritte da V008 (non si vedono nel diagramma) |
+
+Nessuna tabella nuova, nessuna tolta, nessuna colonna rinominata: 34 tabelle e una vista. Le sezioni «Cosa ho fatto», «Come l'ho provato», «Cosa ho deciso» e «Cosa resta aperto» sopra sono il resoconto di M2 - T1 e non si riscrivono: dove dicono altro, valgono questa sezione e il dizionario. Il resoconto del congelamento è in `docs/lavoro-svolto/M2/congelamento-schema-v1.md`.

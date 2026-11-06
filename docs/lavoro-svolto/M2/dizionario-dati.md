@@ -1,11 +1,13 @@
-# M2 - T1 e M2 - T3 · Dizionario dati v0
+# M2 - T1, M2 - T3 e M2 - T4 · Dizionario dati (schema v1)
 
 Autore: Alessio Bonina (BID) · scritto il 2/11/2026 (M2 - T1), completato con le tabelle commerciali e l'accesso il 4/11/2026 (M2 - T3, ramo `m2-t3-ddl-dello-schema-v0`)
 
+Aggiornato allo schema v1 il 6/11/2026 da Firas Yousfi (M2 - T4, ramo `m2-t4-congelamento-schema-v1`): le correzioni sono in `db/migrazioni/V008__correzioni_v1.sql` e il riepilogo è nella sezione «M2 - T4 · Schema v1», in fondo.
+
 Il dizionario del modello dati condiviso di ARCADE Milano: ogni tabella, ogni colonna, il tipo PostgreSQL, la chiave,
 se è obbligatoria, cosa vuol dire e da quale colonna di quale file del cliente arriva. I diagrammi, le scelte e le
-prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È la versione v0: lo schema SQL è in `db/migrazioni/` (M2 - T3) e
-si congela in M2 - T4 (6/11). Ogni tabella e colonna di questo file esiste nelle migrazioni, con lo stesso nome.
+prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È lo schema v1: lo schema SQL è in `db/migrazioni/` (V001–V007 di M2 - T3, V008 di M2 - T4) ed è congelato dal
+6/11. Ogni tabella e colonna di questo file esiste nelle migrazioni, con lo stesso nome.
 
 ## Come si legge
 
@@ -251,17 +253,24 @@ Le visite che arrivano dalla pagina di scansione e dal simulatore con `POST /api
 
 Le tre edizioni. Il 2026 è il giorno zero del confronto. Le date del 2024 e del 2025 sono i tre giorni dei tornelli e
 della biglietteria (`data` di `tornelli_2024.csv`: 20, 21 e 22/12/2024; `data` di `visite_stand_2025.csv` e
-`Giorno valido`: 19, 20 e 21/12/2025). Quelle del 2026 (18–20/12/2026) vengono dal brief e sono da confermare (C3).
+`Giorno valido`: 19, 20 e 21/12/2025). Quelle del 2026 (18–20/12/2026) vengono dal brief e il cliente le ha confermate il 5/11 (C3).
 La scadenza del saldo non si salva: è `primo_giorno` meno 30 giorni (M1 - T5, `GET /api/listino`).
+Dallo schema v1 (V008) la tabella porta anche i parametri dell'edizione che l'API legge da qui. I valori predefiniti sono
+quelli del 2026; per il 2024 e il 2025 non servono a nessuna operazione. La tabella nasce vuota: i valori del 2026
+(`date_confermate` vero, `data_limite_vendite` 3/12/2026) li scrive il caricamento dei dati (M2 - T9).
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
 | `anno` | `smallint` | PK | sì | Anno dell'edizione: 2024, 2025, 2026 | nuova (è il valore di `edizione` del foglio `Contratti`) |
 | `primo_giorno` | `date` | | sì | Primo giorno di fiera | nuova |
 | `ultimo_giorno` | `date` | | sì | Ultimo giorno di fiera (`primo_giorno` ≤ `ultimo_giorno`) | nuova |
-| `date_confermate` | `boolean` | | sì | Falso finché il cliente non conferma le date (2026: C3) | nuova |
-| `data_limite_vendite` | `date` | | no | Oltre questa data non si firma più un contratto; vuota finché il cliente non risponde (C8, IN ATTESA) | nuova |
+| `date_confermate` | `boolean` | | sì | Falso finché il cliente non conferma le date. Per il 2026 le ha confermate il 5/11 (18–20 dicembre 2026, C3): il caricamento dei dati (M2 - T9) la mette a vero (predefinito false) | nuova |
+| `data_limite_vendite` | `date` | | no | Oltre questa data non si firma più un contratto: 15 giorni prima dell'apertura, per il 2026 il 3/12/2026 (risposta del cliente del 5/11, C8). È un parametro: la data non sta nel codice | nuova |
 | `scadenza_prelazione` | `date` | | no | Fine della prelazione sullo stesso stand per l'edizione (2026: 31/03/2026, C6 IN ATTESA) | `note` della voce `COND-PRELAZ` · foglio `Listino_2026` |
+| `validita_preventivo_giorni` | `smallint` | | sì | Giorni di validità di un preventivo non firmato, contati da `commerciale.contratto.creato_il`; dopo, il preventivo scade e lo stand o il pacchetto tornano liberi. Predefinito 30. Nuova nello schema v1 | nuova |
+| `soglia_sconto_senza_approvazione` | `numeric(5,4)` | | sì | Sconto massimo che decide chi vende, come frazione (0,10 = 10%). Oltre la soglia e fino al 20% approva il direttore commerciale con un commento. Predefinito 0,10. Nuova nello schema v1 | nuova |
+| `soglia_avviso_presenze` | `numeric(5,4)` | | sì | Quota della capienza di un padiglione oltre la quale compare l'avviso sullo schermo dello staff, come frazione (0,90 = 90%). Predefinito 0,90. Nuova nello schema v1 | nuova |
+| `aliquota_iva` | `numeric(5,4)` | | sì | Aliquota IVA che il preventivo mostra a parte, come frazione (0,22 = 22%). **Da confermare**: il cliente chiede di mostrare l'IVA ma non ha scritto l'aliquota. Predefinito 0,22. Nuova nello schema v1 | nuova |
 
 ### pulito.padiglione
 
@@ -269,7 +278,7 @@ La scadenza del saldo non si salva: è `primo_giorno` meno 30 giorni (M1 - T5, `
 |---|---|---|---|---|---|
 | `codice` | `text` | PK | sì | `P1`, `P2`, `P3` | `padiglione` · foglio `Planimetria` |
 | `nome` | `text` | | sì | Nome del padiglione (`Console & PC`…) | `nome_padiglione` · foglio `Planimetria` |
-| `capienza` | `integer` | | no | Persone ammesse insieme nel padiglione; vuota finché il cliente non risponde (C2, M2 - T5) | nuova |
+| `capienza` | `integer` | | no | Persone ammesse insieme nel padiglione. Valori provvisori nostri (decisione del 6/11/2026: P1 14.000, P2 4.200, P3 2.300): le capienze vere le comunica il cliente (C2) e si cambiano con un aggiornamento dei dati, senza toccare lo schema | nuova |
 
 ### pulito.varco
 
@@ -340,7 +349,7 @@ biglietteria vanno in quarantena (Q-TOR-06), quindi qui il codice c'è sempre.
 | `giorno` | `date` | | sì | Giorno della lettura in ora italiana: serve a «prima lettura del giorno» e alle presenze giornaliere | nuova (da `istante`) |
 | `accettato` | `boolean` | | sì | Vero se il varco ha fatto passare (Q-TOR-03) | `esito` · `tornelli_2024.csv` (`1`/`0`); `result` · `tornelli_2025.csv` (`OK`/`KO`) |
 | `tipo_passaggio` | `text` | | sì | `ingresso` (prima lettura accettata del giorno), `rientro` (Q-TOR-10), `doppia_lettura` (stesso codice e varco entro 10 s, Q-TOR-09), `componente_gruppo` (letture successive di un Family, Q-TOR-11), `rifiutato` (Q-TOR-05) | nuova |
-| `persone_contate` | `smallint` | | sì | Persone che la lettura porta nelle presenze: `persone` del biglietto per l'`ingresso` (Family = 4), 0 per tutti gli altri tipi di passaggio | nuova |
+| `persone_contate` | `smallint` | | sì | Persone che la lettura porta nelle presenze: 1 per `ingresso` e `componente_gruppo` (ogni lettura valida è una persona: un Family porta fino a quattro letture, non una lettura da quattro), 0 per `rientro`, `doppia_lettura` e `rifiutato` (schema v1, V008; nel v0 era `persone` del biglietto per l'`ingresso`) | nuova |
 | `origine` | `text` | | sì | `reale` o `simulatore`, predefinita `reale`. Le doppie letture si cercano solo dentro la stessa origine | nuova (per i file); `origine` · `grezzo.ingressi_api` |
 
 ## 4. Pulito: visite agli stand
@@ -458,8 +467,9 @@ La vendita di uno stand a un espositore in un'edizione. Il preventivo è un cont
 | `rinnovo` | `boolean` |  | sì | L'espositore ha già esposto nell'edizione precedente. Per il 2026 l'edizione precedente sarebbe il 2025: non confermato, IN ATTESA (C6) | `rinnovo` · foglio `Contratti` |
 | `stato` | `text` |  | sì | `bozza`, `in approvazione`, `da firmare`, `firmato`, `annullato`. I 198 contratti storici sono tutti `firmato` | nuova |
 | `chiusore` | `integer` | FK → `accesso.utente.id_utente` | no | Chi ha chiuso la vendita: un utente, non un ruolo. Vuoto nei 198 contratti storici | nuova |
-| `approvato_da` | `text` |  | no | Email dell'approvatore dello sconto oltre il 5%, come nel corpo dell'approvazione (M1 - T5): è un parametro del flusso e può non essere un utente dell'app. IN ATTESA (C7) | nuova |
+| `approvato_da` | `text` |  | no | Email dell'approvatore dello sconto oltre la soglia dell'edizione (`pulito.edizione.soglia_sconto_senza_approvazione`, 10%): il direttore commerciale. È quella del corpo dell'approvazione (M1 - T5), un parametro del flusso: può non essere un utente dell'app | nuova |
 | `commento_approvazione` | `text` |  | no | Commento dell'approvatore (nell'API si chiama `commento`); obbligatorio se lo sconto è rifiutato | nuova |
+| `creato_il` | `timestamptz` |  | no | Quando è stato creato il preventivo o il contratto: da qui si contano i giorni di validità del preventivo (`pulito.edizione.validita_preventivo_giorni`). Vuota nei 198 contratti storici e senza valore predefinito: la scrive l'API alla creazione. Nuova nello schema v1 | nuova |
 
 ### commerciale.riga_contratto
 
@@ -507,7 +517,7 @@ Il collegamento fra gli 88 contratti 2024 (senza `id_espositore` né `partita_iv
 |---|---|---|---|---|---|
 | `id_contratto` | `text` | PK; FK → `commerciale.contratto.id_contratto` | sì | Contratto 2024 | `id_contratto` · foglio `Contratti` |
 | `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | no | Espositore trovato; vuoto se «da collegare» | nuova |
-| `metodo` | `text` |  | sì | `nome_uguale` (Q-COM-04), `senza_forma_giuridica` (Q-COM-05), `stesso_stand_2025` (decisione del 2/11, punto 5), `da_collegare` (Q-COM-06) | nuova |
+| `metodo` | `text` |  | sì | `nome_uguale` (Q-COM-04), `senza_forma_giuridica` (Q-COM-05), `stesso_stand_2025` (decisione del 2/11, punto 5), `conferma_cliente` (l'espositore lo ha indicato il cliente il 5/11: C2024-0028, C2024-0037 e C2024-0056; schema v1), `da_collegare` (Q-COM-06) | nuova |
 | `codice_regola` | `text` | FK → `qualita.regola.codice` | sì | Regola che ha deciso l'aggancio | nuova |
 | `verificato` | `boolean` |  | sì | Vero se è nel campione verificato a mano (M2 - T8) (predefinito false) | nuova |
 
@@ -517,7 +527,14 @@ I ruoli sono i quattro di M1 - T5 (`amministratore`, `commerciale`, `staff`, `es
 
 ### accesso.ruolo
 
-I ruoli dell'applicazione (M1 - T3, M1 - T5): `amministratore`, `commerciale`, `staff`, `espositore`. Il ruolo lo decide l'API da qui, mai l'app. Le righe non sono nelle migrazioni: le inserisce chi carica gli utenti.
+I ruoli dell'applicazione (M1 - T3, M1 - T5): `amministratore`, `commerciale`, `staff`, `espositore`. Il ruolo lo decide l'API da qui, mai l'app. Le quattro righe sono scritte da `V008__correzioni_v1.sql` (decisione del 4/11), così il primo utente creato non dà errore sulla chiave esterna. `direzione` non è un ruolo: la direzione guarda Power BI e non ha un utente.
+
+| Ruolo | Descrizione (colonna `descrizione`) |
+|---|---|
+| `amministratore` | Power Apps: gestisce preventivi, contratti, pagamenti, utenti e coda delle anomalie, scrive l'esito dell'approvazione degli sconti e vede presenze, visite e KPI. È anche il ruolo dell'account di servizio dei flussi |
+| `commerciale` | Power Apps: prepara preventivi e contratti, registra i pagamenti, legge l'anagrafica e gestisce la coda delle anomalie; vede l'esito dell'approvazione di uno sconto ma non lo scrive |
+| `staff` | Cruscotto web, con email e password: vede le presenze per padiglione e le visite agli stand |
+| `espositore` | Portale web, con email e password: vede solo le visite del proprio stand |
 
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
@@ -768,3 +785,27 @@ Il foglio non contiene dati: descrive gli altri cinque. Si copia nel grezzo come
 - **Docker e PostgreSQL 18** non provati (vedi sopra).
 - **Date e orari del congelamento** del 6/11: la v0 si discute al SAL 1 e si corregge in M2 - T4.
 - **Decisioni IN ATTESA del cliente** che cambiano colonne o vincoli: C2 (capienza dei padiglioni), C3 (date 2026), C6 (prelazione), C8 (limite vendite), C11, C12.
+
+## M2 - T4 · Schema v1
+
+Scritto il 6/11/2026 da Firas Yousfi. Lo schema v1 è lo schema v0 (V001–V007) più `db/migrazioni/V008__correzioni_v1.sql`. Dal 6/11 è congelato: si cambia solo con una migrazione nuova e il sì di Firas (`docs/decisioni/2026-11-06-congelamento-schema-v1.md`). Il resoconto è in `docs/lavoro-svolto/M2/congelamento-schema-v1.md`. Il testo della sezione «M2 - T3» sopra è lo storico di M2 - T3: dove dice altro (le quattro righe di `accesso.ruolo` «non nelle migrazioni», `persone_contate` uguale a `persone` del biglietto, «Date e orari del congelamento»), vale questa sezione.
+
+### Cosa cambia rispetto a v0
+
+| Dove | Cosa | Da dove viene |
+|---|---|---|
+| `pulito.ingresso` | Il vincolo `ck_ingresso_persone` ora dice che `persone_contate` è 1 per `ingresso` e `componente_gruppo` e 0 per gli altri tipi di passaggio. Prima era `persone` del biglietto per l'`ingresso` (Family = 4) e 0 per `componente_gruppo` | Scelta di Firas del 5/11: ogni lettura valida ai varchi è una persona |
+| `pulito.edizione` | Quattro colonne nuove: `validita_preventivo_giorni` (30), `soglia_sconto_senza_approvazione` (0,10), `soglia_avviso_presenze` (0,90), `aliquota_iva` (0,22, da confermare). Sono obbligatorie e hanno il valore predefinito tra parentesi, con un vincolo sull'intervallo ciascuna | Risposte del cliente del 5/11 (sconti, preventivo, avviso, IVA) |
+| `commerciale.contratto` | Colonna `creato_il` (`timestamptz`, può restare vuota, nessun valore predefinito) | Validità di 30 giorni del preventivo, 5/11 |
+| `commerciale.aggancio_contratto_2024` | `ck_aggancio_metodo` ammette anche `conferma_cliente` | I tre contratti 2024 che il cliente ha collegato (5/11) |
+| `pulito.padiglione` | Nessuna modifica di schema: cambia solo il commento di `capienza`. I valori provvisori (P1 14.000, P2 4.200, P3 2.300) sono dati | Decisione del 6/11 |
+| `accesso.ruolo` | Quattro righe: `amministratore`, `commerciale`, `staff`, `espositore`, con la descrizione scritta nel §6 | Decisione del 4/11 |
+| Disdetta | Nessuna colonna: è fuori dalla prima versione | Risposte del cliente, 5/11 |
+
+### Cosa non è nella migrazione, perché è un dato
+
+`pulito.edizione` e `pulito.padiglione` nascono vuote e le righe le scrivono gli adattatori. I valori che spettano a quel caricamento (M2 - T9) sono: per il 2026 `date_confermate` vero e `data_limite_vendite` 3/12/2026 (apertura meno 15 giorni); per i padiglioni `capienza` 14.000 (P1), 4.200 (P2), 2.300 (P3).
+
+### I numeri dello schema v1
+
+Contati sul database ricreato da zero: 34 tabelle e una vista in sette schemi, 280 colonne nelle tabelle (287 con le 7 della vista), 34 chiavi primarie, 32 chiavi esterne, 12 vincoli di unicità e 108 `CHECK`. Nel v0 erano 275 colonne (282 con la vista) e 104 `CHECK`; chiavi primarie, esterne e di unicità non cambiano. Il controllo «dizionario contro database» (tabelle, colonne, tipi, ordine e obbligatorietà) dà 0 errori.
