@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "ARCADE Milano API",
-    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.0.0 (contratto congelato il 6/11/2026): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
-    "version": "1.0.0"
+    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.1.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
+    "version": "1.1.0"
   },
   "host": "api.example.invalid",
   "basePath": "/",
@@ -605,7 +605,8 @@
         "codice": {"type": "string"},
         "voce": {"type": "string"},
         "unita": {"type": "string"},
-        "prezzo_unitario_eur": {"type": "number", "format": "double"},
+        "prezzo_unitario_eur": {"type": "number", "format": "double", "description": "Prezzo in euro. Assente per le maggiorazioni, che hanno la percentuale."},
+        "percentuale": {"type": "number", "format": "double", "description": "Solo per le maggiorazioni (MAGG-ANGOLO, MAGG-PENISOLA, MAGG-ISOLA): la maggiorazione sul prezzo dell'area, come frazione. 0.10 equivale al 10%. Aggiunto nella 1.1.0."},
         "disponibilita": {"type": "integer"},
         "venduti": {"type": "integer"},
         "disponibili": {"type": "integer"}

@@ -8,7 +8,7 @@ La specifica utilizza OpenAPI 2.0 (Swagger) ed è predisposta per l'importazione
 
 ## Versione e regola di modifica
 
-La versione è la `1.0.0` (`info.version`), congelata il 6/11/2026 dopo il SAL 1 (M3 - T5; decisione in `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`). Da qui si cambia solo con il sì di Firas Yousfi e aumentando la versione: `1.0.1` se cambiano solo le descrizioni, `1.1.0` se si aggiungono campi o parametri facoltativi, `2.0.0` se cambia o sparisce qualcosa che già funziona. Ogni cambio va riportato nel connector, nell'API, in Power Apps e nei flussi.
+La versione è la `1.1.0` (`info.version`). La 1.0.0 è stata congelata il 6/11/2026 dopo il SAL 1 (M3 - T5; decisione in `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`); la 1.1.0, dello stesso giorno, aggiunge il campo facoltativo `percentuale` alle voci del listino, per le maggiorazioni (decisione in `docs/decisioni/2026-11-06-contratto-api-1-1-0-percentuale-delle-maggiorazioni.md`). Da qui si cambia solo con il sì di Firas Yousfi e aumentando la versione: `1.0.1` se cambiano solo le descrizioni, `1.1.0` se si aggiungono campi o parametri facoltativi, `2.0.0` se cambia o sparisce qualcosa che già funziona. Ogni cambio va riportato nel connector, nell'API, in Power Apps e nei flussi.
 
 Questo file descrive solo le dodici operazioni del connector. Le altre chiamate dell'API (ingressi ai varchi, visite agli stand, visite dell'espositore, login delle pagine web) non passano dal connector e non sono qui: la loro forma è in `docs/lavoro-svolto/M1/operazioni-api.md`.
 

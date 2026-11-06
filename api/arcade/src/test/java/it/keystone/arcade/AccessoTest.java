@@ -1,0 +1,114 @@
+package it.keystone.arcade;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import java.nio.charset.StandardCharsets;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.MvcResult;
+
+/**
+ * Il controllo dell'accesso: senza chiave 401, con la chiave ma senza un utente noto 403, e ogni ruolo vede solo
+ * le operazioni che la matrice ruolo × dato (M1 - T3) gli concede.
+ */
+class AccessoTest extends ProvaBase {
+
+	@Test
+	void senzaChiaveNeEmail_401() throws Exception {
+		String corpo = chiama("/api/io", null, null, 401);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_NON_AUTENTICATO);
+	}
+
+	@Test
+	void senzaChiaveMaConEmailGiusta_401() throws Exception {
+		String corpo = chiama("/api/io", null, COMMERCIALE, 401);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_NON_AUTENTICATO);
+	}
+
+	@Test
+	void conChiaveSbagliata_401_ancheConUnUtenteVero() throws Exception {
+		String corpo = chiama("/api/io", chiaveGiusta + "x", COMMERCIALE, 401);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_NON_AUTENTICATO);
+	}
+
+	@Test
+	void conChiaveSbagliata_laRispostaNonDiceSeLUtenteEsiste() throws Exception {
+		// Con la chiave sbagliata un'email vera e una inventata hanno la stessa risposta: il database non si interroga.
+		String conUtenteVero = chiama("/api/io", "chiave-sbagliata", COMMERCIALE, 401);
+		String conUtenteFinto = chiama("/api/io", "chiave-sbagliata", "nessuno@esempio.test", 401);
+		assertThat(conUtenteVero).isEqualTo(conUtenteFinto);
+	}
+
+	@Test
+	void conChiaveGiustaSenzaEmail_401() throws Exception {
+		String corpo = chiama("/api/io", chiaveGiusta, null, 401);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_NON_AUTENTICATO);
+	}
+
+	@Test
+	void conChiaveGiustaEEmailSoloDiSpazi_401() throws Exception {
+		chiama("/api/io", chiaveGiusta, "   ", 401);
+	}
+
+	@Test
+	void utenteSconosciuto_403() throws Exception {
+		String corpo = chiama("/api/io", "nessuno@esempio.test", 403);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_UTENTE_SCONOSCIUTO);
+	}
+
+	@Test
+	void utenteDisattivato_403() throws Exception {
+		String corpo = chiama("/api/io", DISATTIVATO, 403);
+		assertThat(albero(corpo).path("errore").asString()).isEqualTo(MSG_UTENTE_SCONOSCIUTO);
+	}
+
+	@Test
+	void l_emailSiRiconoscePurcheDifferisceSoloPerLeMaiuscole() throws Exception {
+		String corpo = chiama("/api/io", "Commerciale@ESEMPIO.test", 200);
+		assertThat(albero(corpo).path("email").asString()).isEqualTo(COMMERCIALE);
+	}
+
+	@Test
+	void staffEdEspositoreNonLeggonoListinoStandEdEspositori_403() throws Exception {
+		for (String email : new String[] { STAFF, ESPOSITORE }) {
+			for (String percorso : new String[] { "/api/listino", "/api/stand", "/api/espositori" }) {
+				String corpo = chiama(percorso, email, 403);
+				assertThat(albero(corpo).path("errore").asString()).as("%s su %s", email, percorso)
+						.isEqualTo(MSG_RUOLO_NON_AMMESSO);
+			}
+		}
+	}
+
+	@Test
+	void amministratoreECommercialeLeggonoLeTreOperazioni() throws Exception {
+		for (String email : new String[] { AMMINISTRATORE, COMMERCIALE }) {
+			for (String percorso : new String[] { "/api/listino", "/api/stand", "/api/espositori" }) {
+				chiama(percorso, email, 200);
+			}
+		}
+	}
+
+	@Test
+	void percorsoSconosciuto_404_conIlCorpoDellaSpecifica() throws Exception {
+		MvcResult esito = chiamaLibera(get("/api/non-esiste"));
+		assertThat(esito.getResponse().getStatus()).isEqualTo(404);
+		assertThat(albero(esito.getResponse().getContentAsString(StandardCharsets.UTF_8)).path("errore").asString())
+				.isEqualTo("Risorsa non trovata.");
+	}
+
+	@Test
+	void metodoNonAmmesso_405_conIlCorpoDellaSpecifica() throws Exception {
+		MvcResult esito = chiamaLibera(post("/api/io"));
+		assertThat(esito.getResponse().getStatus()).isEqualTo(405);
+		assertThat(albero(esito.getResponse().getContentAsString(StandardCharsets.UTF_8)).path("errore").asString())
+				.isEqualTo("Metodo non consentito per questo percorso.");
+	}
+
+	@Test
+	void unaChiamataSenzaChiaveNonDiceSeIlPercorsoEsiste_401() throws Exception {
+		MvcResult esito = mvc.perform(get("/api/non-esiste")).andReturn();
+		assertThat(esito.getResponse().getStatus()).isEqualTo(401);
+	}
+}

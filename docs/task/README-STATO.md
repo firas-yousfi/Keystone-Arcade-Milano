@@ -131,7 +131,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
 - [ ] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11
   - Cosa fare: Creare il custom connector con le dodici operazioni, collegato all'API finta, provando ogni operazione.
-- [ ] **M3 - T8** API commerciale, parte 1 · Firas (BID) · 5 h · entro 10/11
+- [x] **M3 - T8** API commerciale, parte 1 · Firas (BID) · 5 h · entro 10/11 · fatto il 6/11
   - Cosa fare: Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime quattro operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato e anagrafica degli espositori.
 - [ ] **M3 - T9** API commerciale, parte 2 · Firas (BID) · 8 h · entro 11/11
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.

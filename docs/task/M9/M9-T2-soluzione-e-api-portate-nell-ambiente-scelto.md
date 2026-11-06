@@ -22,6 +22,7 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 - Dopo l'import in un altro ambiente le connessioni vanno rifatte (decisioni §5). Il connector contiene l'indirizzo dell'API: va aggiornato se l'API cambia posto.
 - La soluzione è già nel repository in formato scompattato (M3 - T11): si può ricomporre e importare.
 - L'edizione 2026 è il 18–20/12 (da confermare, C3): il sistema deve funzionare in quei giorni.
+- **Novità del 6/11 per Andrea Comin, da M3 - T8 (Java 25).** L'API è in Java 25 (LTS) con Spring Boot 4.1.2 (`api/arcade/LEGGIMI.md`). Prima di portarla nell'ambiente scelto in M9 - T1, controlla che l'hosting offra Java 25; se no, si scende alla 21 cambiando `java.version` in `api/arcade/pom.xml` e l'immagine `eclipse-temurin:25-jdk` in `prova.sh` e `avvia.sh`, e si rifanno i test.
 
 ## Input
 
