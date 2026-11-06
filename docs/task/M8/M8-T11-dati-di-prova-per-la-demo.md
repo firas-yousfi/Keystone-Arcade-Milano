@@ -23,6 +23,7 @@ Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, 
 - Utenti e dati sono inventati: niente nomi, email o contatti veri, e niente dati dei minori (analisi §9.3).
 - Lo script deve poter creare e togliere i dati di prova senza toccare i dati veri del 2024-25.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Gli utenti e i dati di prova non usano mai gli indirizzi dell'anagrafica: i referenti degli espositori di prova hanno indirizzi del team. L'approvatore (ruolo `amministratore`) rappresenta il direttore commerciale. Il preventivo di approvazione ha sconto 15%, quello di controllo 10%.
+- **Novità del 6/11, da M7 - T3 (creare gli utenti).** Per staff ed espositori c'è già `api/arcade/crea-utente.sh` (password casuale, impronta bcrypt, obbligo di cambiarla al primo accesso) con `api/arcade/strumenti/Impronta.java`: puoi basarti su quello. Con `ARCADE_PASSWORD_UTENTE=...` in ambiente la password iniziale è quella che scegli, per le password di demo scritte nel file di esempio con valori finti; l'obbligo di cambiarla si toglie con `UPDATE accesso.utente SET deve_cambiare_password = false` (solo per i dati di demo). Amministratore e commerciale non hanno password (vincolo `ck_utente_password_assente`): si inseriscono senza `password_hash` e usano il connector. Nessuna password o impronta vera nel repository.
 
 ## Input
 

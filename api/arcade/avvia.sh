@@ -26,4 +26,5 @@ export ARCADE_DB_PASSWORD="$DB_PASSWORD_API"
 exec docker run --rm --name arcade-api --network "$RETE" -p 127.0.0.1:8080:8080 \
   -v "$(pwd -W 2>/dev/null || pwd):/lavoro/arcade" -v arcade-m2:/root/.m2 -w /lavoro/arcade \
   -e ARCADE_DB_URL -e ARCADE_DB_UTENTE -e ARCADE_DB_PASSWORD -e ARCADE_CHIAVE_API \
+  -e ARCADE_COOKIE_SICURO -e ARCADE_PASSWORD_COSTO -e ARCADE_SESSIONE_DURATA \
   eclipse-temurin:25-jdk ./mvnw -B spring-boot:run

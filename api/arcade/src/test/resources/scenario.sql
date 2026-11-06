@@ -30,12 +30,18 @@ INSERT INTO commerciale.espositore (id_espositore, ragione_sociale, partita_iva,
     ('ESP003', 'Azienda di prova 3', NULL, NULL, NULL, 'Referente di prova 3', 'referente3@esempio.test');
 
 -- Un utente per ruolo e uno disattivato. Le impronte delle password sono finte (qui l'API non le legge).
-INSERT INTO accesso.utente (email, nome, codice_ruolo, id_espositore, attivo, password_hash) VALUES
-    ('amministratore@esempio.test', 'Amministratore di prova', 'amministratore', NULL, true, NULL),
-    ('commerciale@esempio.test', 'Commerciale di prova', 'commerciale', NULL, true, NULL),
-    ('staff@esempio.test', 'Staff di prova', 'staff', NULL, true, '{bcrypt}$2a$10$impronta.finta.non.una.password'),
-    ('espositore@esempio.test', 'Espositore di prova', 'espositore', 'ESP001', true, '{bcrypt}$2a$10$impronta.finta.non.una.password'),
-    ('disattivato@esempio.test', 'Commerciale disattivato', 'commerciale', NULL, false, NULL);
+INSERT INTO accesso.utente (email, nome, codice_ruolo, id_espositore, attivo, password_hash, deve_cambiare_password) VALUES
+    ('amministratore@esempio.test', 'Amministratore di prova', 'amministratore', NULL, true, NULL, false),
+    ('commerciale@esempio.test', 'Commerciale di prova', 'commerciale', NULL, true, NULL, false),
+    ('disattivato@esempio.test', 'Commerciale disattivato', 'commerciale', NULL, false, NULL, false),
+    ('staff@esempio.test', 'Staff di prova', 'staff', NULL, true, '{bcrypt}da-sostituire', false),
+    ('espositore@esempio.test', 'Espositore di prova A', 'espositore', 'ESP001', true, '{bcrypt}da-sostituire', false),
+    ('espositore2@esempio.test', 'Espositore di prova B', 'espositore', 'ESP002', true, '{bcrypt}da-sostituire', false),
+    ('staff.nuovo@esempio.test', 'Staff con password temporanea', 'staff', NULL, true, '{bcrypt}da-sostituire', true),
+    ('staff.disattivato@esempio.test', 'Staff disattivato', 'staff', NULL, false, '{bcrypt}da-sostituire', false),
+    -- Un'impronta senza bcrypt (la password in chiaro): l'API non deve mai accettarla.
+    ('staff.inchiaro@esempio.test', 'Staff con la password in chiaro', 'staff', NULL, true, '{noop}in-chiaro-di-prova', false);
+-- Le impronte «da-sostituire» le scrive FixtureDatabase, con una password diversa a ogni esecuzione dei test.
 
 -- Il listino 2026: area, maggiorazione (una percentuale, senza prezzo in euro), extra, due sponsorizzazioni,
 -- le due condizioni. Il 2024 e il 2025 non hanno listino.
