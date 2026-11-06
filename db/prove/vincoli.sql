@@ -1,7 +1,8 @@
--- Prova dei vincoli dello schema v0 (M2 - T3, passo 7).
+-- Prova dei vincoli dello schema v1 (M2 - T3, passo 7; aggiornata in M2 - T4 per V008).
 --
 -- Si lancia dopo le migrazioni (come nel LEGGIMI.md). Mette qualche riga di prova dentro una
--- transazione e alla fine la annulla: il database resta vuoto (la task chiede solo la struttura).
+-- transazione e alla fine la annulla: nel database restano solo le quattro righe di `accesso.ruolo`,
+-- scritte da V008 (le altre tabelle restano vuote: i dati li caricano gli adattatori).
 --
 -- Ogni caso che deve fallire dice anche QUALE vincolo deve scattare: se la riga viene rifiutata
 -- da un altro vincolo, la prova si ferma. Ogni caso che deve riuscire dice perché.
@@ -54,9 +55,11 @@ END $f$;
 
 INSERT INTO pulito.edizione (anno, primo_giorno, ultimo_giorno, date_confermate) VALUES
     (2024, '2024-12-20', '2024-12-22', true),
-    (2025, '2025-12-19', '2025-12-21', true),
-    (2026, '2026-12-18', '2026-12-20', false);
-INSERT INTO pulito.padiglione (codice, nome) VALUES ('P1', 'Padiglione di prova 1'), ('P2', 'Padiglione di prova 2');
+    (2025, '2025-12-19', '2025-12-21', true);
+INSERT INTO pulito.edizione (anno, primo_giorno, ultimo_giorno, date_confermate, data_limite_vendite) VALUES
+    (2026, '2026-12-18', '2026-12-20', true, '2026-12-03');
+INSERT INTO pulito.padiglione (codice, nome, capienza) VALUES
+    ('P1', 'Padiglione di prova 1', 14000), ('P2', 'Padiglione di prova 2', 4200), ('P3', 'Padiglione di prova 3', 2300);
 INSERT INTO pulito.varco (codice, nome_2024, codice_padiglione) VALUES ('P1-Nord', 'P1 Nord', 'P1'), ('P2-Ovest', 'P2 Ovest', 'P2');
 INSERT INTO pulito.tipo_biglietto (codice, nome, nome_2024, persone, validita, titolare_adulto)
     VALUES ('intero', 'Giornaliero intero', 'Intero', 1, 'giorno', false);
@@ -72,8 +75,82 @@ INSERT INTO commerciale.stand (codice_stand, codice_padiglione, mq, posizione, a
 INSERT INTO commerciale.espositore (id_espositore, ragione_sociale, partita_iva, email_referente) VALUES
     ('ESP001', 'Azienda di prova 1', '00000000001', 'prova1@esempio.test'),
     ('ESP002', 'Azienda di prova 2', NULL, 'prova2@esempio.test');
-INSERT INTO accesso.ruolo (codice, descrizione) VALUES
-    ('amministratore', 'prova'), ('commerciale', 'prova'), ('staff', 'prova'), ('espositore', 'prova');
+-- I quattro ruoli non si inseriscono qui: li scrive V008.
+
+-- ---------------------------------------------------------------- v1: le correzioni di V008
+
+-- Ruoli: sono quattro, senza `direzione`, e un utente si crea senza errori di chiave esterna.
+DO $q$
+BEGIN
+    IF (SELECT string_agg(codice, ',' ORDER BY codice) FROM accesso.ruolo) IS DISTINCT FROM 'amministratore,commerciale,espositore,staff' THEN
+        RAISE EXCEPTION 'accesso.ruolo doveva avere i quattro ruoli di V008';
+    END IF;
+    IF EXISTS (SELECT 1 FROM accesso.ruolo WHERE descrizione IS NULL OR descrizione = '') THEN
+        RAISE EXCEPTION 'ogni ruolo doveva avere la descrizione';
+    END IF;
+    RAISE NOTICE 'ok   accesso.ruolo ha i quattro ruoli di V008, ognuno con la descrizione';
+END $q$;
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO accesso.utente (email, nome, codice_ruolo) VALUES ('direzione1@esempio.test', 'Direzione di prova', 'direzione')
+$q$, 'fk_utente_ruolo');
+
+-- Parametri dell'edizione: valori predefiniti, limite delle vendite e date confermate del 2026.
+DO $q$
+DECLARE
+    e pulito.edizione;
+BEGIN
+    SELECT * INTO e FROM pulito.edizione WHERE anno = 2026;
+    IF e.data_limite_vendite IS DISTINCT FROM DATE '2026-12-03' OR e.date_confermate IS NOT TRUE THEN
+        RAISE EXCEPTION 'il 2026 doveva avere il limite delle vendite al 3/12/2026 e le date confermate';
+    END IF;
+    IF e.validita_preventivo_giorni <> 30 OR e.soglia_sconto_senza_approvazione <> 0.10
+       OR e.soglia_avviso_presenze <> 0.90 OR e.aliquota_iva <> 0.22 THEN
+        RAISE EXCEPTION 'i parametri dell''edizione non hanno i valori predefiniti (30, 0,10, 0,90, 0,22)';
+    END IF;
+    RAISE NOTICE 'ok   il 2026 accetta il limite delle vendite al 3/12/2026 e le date confermate; i parametri valgono 30, 0,10, 0,90, 0,22 se non li scrivo';
+END $q$;
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.edizione SET validita_preventivo_giorni = 0 WHERE anno = 2026$q$, 'ck_edizione_validita_preventivo');
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.edizione SET soglia_sconto_senza_approvazione = 0.25 WHERE anno = 2026$q$, 'ck_edizione_soglia_sconto');
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.edizione SET soglia_avviso_presenze = 1.5 WHERE anno = 2026$q$, 'ck_edizione_soglia_presenze');
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.edizione SET aliquota_iva = 1.5 WHERE anno = 2026$q$, 'ck_edizione_aliquota_iva');
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.edizione SET aliquota_iva = NULL WHERE anno = 2026$q$, 'NOT NULL aliquota_iva');
+SELECT pg_temp.deve_riuscire($q$
+    UPDATE pulito.edizione SET soglia_sconto_senza_approvazione = 0.20, soglia_avviso_presenze = 1, aliquota_iva = 0.10 WHERE anno = 2026
+$q$, 'i parametri si cambiano con un aggiornamento dei dati, dentro i limiti');
+
+-- Capienze provvisorie (6/11): P1 14.000, P2 4.200, P3 2.300. Sono dati: l'aggiornamento riesce, lo zero no.
+DO $q$
+BEGIN
+    IF (SELECT string_agg(codice || '=' || capienza, ',' ORDER BY codice) FROM pulito.padiglione) <> 'P1=14000,P2=4200,P3=2300' THEN
+        RAISE EXCEPTION 'le capienze provvisorie dovevano essere P1 14.000, P2 4.200, P3 2.300';
+    END IF;
+    RAISE NOTICE 'ok   le capienze provvisorie P1 14.000, P2 4.200, P3 2.300 sono accettate';
+END $q$;
+SELECT pg_temp.deve_riuscire($q$UPDATE pulito.padiglione SET capienza = 15000 WHERE codice = 'P1'$q$, 'la capienza si cambia con un aggiornamento dei dati');
+SELECT pg_temp.deve_fallire($q$UPDATE pulito.padiglione SET capienza = 0 WHERE codice = 'P1'$q$, 'ck_padiglione_capienza');
+
+-- Il commento di `approvato_da` non parla più della soglia del 5%: la soglia è un parametro dell'edizione.
+DO $q$
+DECLARE
+    commento text := col_description('commerciale.contratto'::regclass,
+        (SELECT attnum FROM pg_attribute WHERE attrelid = 'commerciale.contratto'::regclass AND attname = 'approvato_da'));
+BEGIN
+    IF commento ~ '(^|[^0-9])5 ?%' OR commento NOT LIKE '%soglia_sconto_senza_approvazione%' THEN
+        RAISE EXCEPTION 'il commento di approvato_da doveva rimandare alla soglia dell''edizione e non al 5%%: %', commento;
+    END IF;
+    RAISE NOTICE 'ok   il commento di contratto.approvato_da rimanda alla soglia dell''edizione e non al 5%%';
+END $q$;
+
+-- Contratto: `creato_il` c'è, può restare vuota e non ha un valore predefinito (gli storici restano vuoti).
+DO $q$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                    WHERE table_schema = 'commerciale' AND table_name = 'contratto' AND column_name = 'creato_il'
+                      AND data_type = 'timestamp with time zone' AND is_nullable = 'YES' AND column_default IS NULL) THEN
+        RAISE EXCEPTION 'commerciale.contratto.creato_il doveva essere timestamptz, vuota ammessa e senza valore predefinito';
+    END IF;
+    RAISE NOTICE 'ok   commerciale.contratto.creato_il è timestamptz, può restare vuota e non ha un valore predefinito';
+END $q$;
 
 -- ---------------------------------------------------------------- contratti
 
@@ -312,6 +389,48 @@ SELECT pg_temp.deve_fallire($q$
     VALUES ('api', 9, 'EVT-1', 'T25-0001', 'P1-Nord', 'P1', '2025-12-19 09:10:00+01', '2025-12-19', true, 'doppia_lettura', 0)
 $q$, 'uq_ingresso_id_evento');
 
+-- v1 (V008): ogni lettura valida è una persona. `ingresso` e `componente_gruppo` valgono 1, gli altri tipi 0.
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 10, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:00:00+01', '2025-12-20', true, 'ingresso', 4)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 11, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:00:00+01', '2025-12-20', true, 'ingresso', 0)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 12, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:01:00+01', '2025-12-20', true, 'componente_gruppo', 1)
+$q$, 'un componente di gruppo vale una persona');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 13, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:02:00+01', '2025-12-20', true, 'componente_gruppo', 0)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 14, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:03:00+01', '2025-12-20', true, 'rientro', 1)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 15, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:04:00+01', '2025-12-20', true, 'doppia_lettura', 1)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 16, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:05:00+01', '2025-12-20', false, 'rifiutato', 1)
+$q$, 'ck_ingresso_persone');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
+                                 accettato, tipo_passaggio, persone_contate)
+    VALUES ('tornelli_2025', 17, 'T25-0001', 'P1-Nord', 'P1', '2025-12-20 09:06:00+01', '2025-12-20', false, 'rifiutato', 0)
+$q$, 'una lettura rifiutata non porta nessuna persona');
+
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO pulito.biglietto (id_biglietto, id_ordine, codice_tipo, giorno_valido, prezzo_eur, persone, fascia_eta, trattato_come_minore)
     VALUES ('T25-0002', 'O25-0001', 'intero', '2025-12-19', 10.00, 1, '8-13', false)
@@ -440,6 +559,36 @@ SELECT pg_temp.deve_riuscire($q$
     VALUES ('C2024-0001', NULL, 'da_collegare', 'Q-VIS-01')
 $q$, 'un contratto «da collegare» senza espositore');
 
+-- v1 (V008): il metodo `conferma_cliente` per i tre contratti 2024 che ha indicato il cliente.
+INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, data_firma,
+    imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato)
+VALUES ('C2024-0002', 2024, NULL, 'P1-A02', '2024-07-02', 1000.00, 0, 1000.00, false, 'firmato');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO commerciale.aggancio_contratto_2024 (id_contratto, id_espositore, metodo, codice_regola)
+    VALUES ('C2024-0002', 'ESP001', 'conferma_cliente', 'Q-VIS-01')
+$q$, 'un aggancio con il metodo conferma_cliente e l''espositore indicato dal cliente');
+SELECT pg_temp.deve_fallire($q$
+    UPDATE commerciale.aggancio_contratto_2024 SET id_espositore = NULL WHERE id_contratto = 'C2024-0002'
+$q$, 'ck_aggancio_da_collegare');
+SELECT pg_temp.deve_fallire($q$
+    UPDATE commerciale.aggancio_contratto_2024 SET metodo = 'a_occhio' WHERE id_contratto = 'C2024-0002'
+$q$, 'ck_aggancio_metodo');
+
+-- v1 (V008): `creato_il` si scrive e si legge, e senza valore resta vuota.
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, creato_il,
+        imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato)
+    VALUES ('C2026-0011', 2026, 'ESP002', 'P1-B01', '2026-11-06 10:00:00+01', 1000.00, 0, 1000.00, false, 'da firmare')
+$q$, 'un preventivo con la data di creazione');
+DO $q$
+BEGIN
+    IF (SELECT creato_il FROM commerciale.contratto WHERE id_contratto = 'C2025-0001') IS NOT NULL
+       OR (SELECT creato_il FROM commerciale.contratto WHERE id_contratto = 'C2026-0011') IS NULL THEN
+        RAISE EXCEPTION 'creato_il doveva restare vuota se non scritta e valere la data scritta';
+    END IF;
+    RAISE NOTICE 'ok   creato_il resta vuota nei contratti storici e vale la data scritta nel preventivo';
+END $q$;
+
 -- ---------------------------------------------------------------- tipi dei dati
 
 DO $q$
@@ -543,6 +692,9 @@ BEGIN
     IF righe <> 0 THEN
         RAISE EXCEPTION 'dopo l''annullamento nel database ci sono % righe', righe;
     END IF;
-    RAISE NOTICE 'ok   dopo la prova il database è vuoto: solo struttura';
+    IF (SELECT count(*) FROM accesso.ruolo) <> 4 THEN
+        RAISE EXCEPTION 'dopo la prova accesso.ruolo doveva avere ancora le quattro righe di V008';
+    END IF;
+    RAISE NOTICE 'ok   dopo la prova nel database restano solo le quattro righe di accesso.ruolo (V008)';
     RAISE NOTICE 'TUTTE LE PROVE SONO RIUSCITE';
 END $q$;

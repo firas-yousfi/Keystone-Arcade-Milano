@@ -1,6 +1,6 @@
 # Database di ARCADE Milano
 
-PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi`. Qui c'è solo la struttura: nessun dato.
+PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi`. Qui ci sono la struttura e le quattro righe di `accesso.ruolo` (V008): gli altri dati li caricano gli adattatori. Dal 6/11/2026 lo schema è congelato alla **versione schema v1** (V001–V008).
 
 ## Come si avvia
 
@@ -35,8 +35,9 @@ bash applica.sh
 | `V005__commerciale.sql` | Espositori, stand, listino, contratti, righe, pagamenti, prelazione e aggancio 2024 |
 | `V006__accesso.sql` | Ruoli e utenti (con `password_hash` e `deve_cambiare_password`) |
 | `V007__ruoli_database.sql` | `ruolo_analisi` e `ruolo_api`, con le password prese da `DB_PASSWORD_ANALISI` e `DB_PASSWORD_API` |
+| `V008__correzioni_v1.sql` | Le correzioni dopo il SAL 1 (schema v1): `persone_contate` a 1 per `ingresso` e `componente_gruppo`, i parametri dell'edizione (validità del preventivo, soglia dello sconto, soglia dell'avviso, aliquota IVA), `contratto.creato_il`, il metodo `conferma_cliente` dell'aggancio, e le quattro righe di `accesso.ruolo` |
 
-Non si modifica mai una migrazione già unita: una correzione è una migrazione nuova (`V008__…`). Fino al congelamento del 6/11 (M2 - T4) le correzioni dello schema v0 si fanno nelle migrazioni stesse, da zero.
+Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V009__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
 ## Come si riparte da zero
 
@@ -48,8 +49,8 @@ Cancella il contenitore **e i dati** (`docker compose down -v`), lo ricrea e app
 
 ## Provarle
 
-- `bash prove/schema-uguale.sh`: ricrea il database da zero due volte e confronta lo schema (`pg_dump --schema-only`); deve essere identico.
-- `prove/vincoli.sql`: prova che i vincoli scattano e quali permessi hanno i ruoli. Gira dentro una transazione che alla fine viene annullata, quindi non lascia dati. Si lancia su un database con le migrazioni già applicate:
+- `bash prove/schema-uguale.sh`: ricrea il database da zero due volte e confronta lo schema (`pg_dump --schema-only`); deve essere identico. Dopo ogni ricreazione controlla anche che `accesso.ruolo` abbia 4 righe (il confronto dello schema non vede i dati).
+- `prove/vincoli.sql`: prova che i vincoli scattano, che le correzioni di V008 valgono e quali permessi hanno i ruoli. Gira dentro una transazione che alla fine viene annullata: restano solo le quattro righe di `accesso.ruolo`. Si lancia su un database con le migrazioni già applicate:
 
 ```
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/vincoli.sql
@@ -65,6 +66,6 @@ Ogni riga dell'esito dice `ok` oppure `ERRORE`; l'ultima riga è «TUTTE LE PROV
 
 ## Limiti noti
 
-- Le prove sono state eseguite su PostgreSQL 16 (non su Docker e non sulla 18): `docker-compose.yml`, `applica.sh` e `da-zero.sh` vanno provati su un computer con Docker. Le migrazioni usano solo funzioni di PostgreSQL 15 o successivo (`UNIQUE NULLS NOT DISTINCT`, `\getenv`).
-- Le quattro righe di `accesso.ruolo` non sono nelle migrazioni v0 (qui non ci sono dati): le scrive M2 - T4 in una migrazione nuova.
+- Le prove dello schema v1 sono state eseguite il 6/11/2026 con `docker-compose.yml`, `applica.sh` e `da-zero.sh` su PostgreSQL 18.6 in Docker (Docker 29.9.2, Windows). Le migrazioni usano solo funzioni di PostgreSQL 15 o successivo (`UNIQUE NULLS NOT DISTINCT`, `\getenv`).
+- La tabella dei contatti 2025 nel pulito non c'è: la forma la sceglie M2 - T15 e, se serve, è una migrazione nuova (`V009`) con il sì di Firas.
 - I vincoli che guardano più tabelle insieme non sono in SQL: sono elencati nel dizionario, «Cosa resta aperto».
