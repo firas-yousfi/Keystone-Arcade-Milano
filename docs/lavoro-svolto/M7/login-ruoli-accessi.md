@@ -44,7 +44,7 @@ Staff ed espositori: `bash api/arcade/crea-utente.sh staff@esempio.test "Staff d
 - **Password temporanea.** Chi ha `deve_cambiare_password` vero non ha il suo ruolo ma solo l'autorità `PASSWORD_DA_CAMBIARE`: può chiedere chi è, cambiare la password e uscire; il resto è `403` «Devi cambiare la password prima di continuare.».
 - **Cambio della password:** serve la password attuale; la nuova ha da 10 caratteri a 72 byte ed è diversa dall'attuale; la sessione prende un identificatore nuovo.
 - **La matrice dei ruoli** per tutte le operazioni (anche quelle che arrivano dopo) in `ConfigurazioneSicurezza`; pagine statiche pubbliche (solo `GET`).
-- **Decisione sulle pagine web** (`docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`): pagine statiche con JavaScript (opzione B), **proposta in attesa della conferma di Firas**.
+- **Decisione sulle pagine web** (`docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`): pagine statiche con JavaScript (opzione B), **scelta confermata da Firas il 6/11/2026**.
 - **Test.** 84 test (erano 40): `LoginWebTest` (18), `PasswordWebTest` (11), `RuoliWebTest` (10), `PagineStaticheTest` (3) e quelli già esistenti, aggiornati. `SessioneWeb` è un browser finto con cookie, sessione e token.
 - **Script:** `api/arcade/crea-utente.sh` e `api/arcade/strumenti/Impronta.java`.
 - **Note «Novità del 6/11»** in M7 - T4, T6, T7, T8, T9, T10 e M8 - T11.
@@ -70,7 +70,7 @@ Su Docker, PostgreSQL 18.6, `eclipse-temurin:25-jdk`.
 
 ## Cosa ho deciso
 
-1. **Pagine statiche con JavaScript (B)**, proposta nella decisione dedicata: le tre pagine mostrano dati che arrivano dall'API, la grafica del mockup si riusa, non serve nessuno strumento in più. Resta da confermare.
+1. **Pagine statiche con JavaScript (B)**, nella decisione dedicata: le tre pagine mostrano dati che arrivano dall'API, la grafica del mockup si riusa, non serve nessuno strumento in più. Confermata da Firas il 6/11/2026.
 2. **La chiave del connector vale solo per amministratore e commerciale.** Prima (M3 - T8) valeva per ogni utente attivo. Staff ed espositori hanno una password: lasciare la chiave valida per loro sarebbe stata una porta aperta intorno al login.
 3. **Il «403» di «l'espositore A chiede lo stand di B»** vale per le chiamate che lasciano chiedere uno stand, che sono dei ruoli commerciali. Per le visite del proprio stand l'espositore non ha un parametro (CA-42 e `operazioni-api.md`): nessuno stand diverso dal suo si può nemmeno chiedere. Le due fonti (la task e i criteri di accettazione) si conciliano così; M7 - T7 la rispetta.
 4. **Una sola catena di sicurezza** per connector e web, invece di due: la differenza sta nel modo di identificarsi e nella CSRF. Un solo posto con la matrice dei ruoli.
@@ -82,7 +82,6 @@ Su Docker, PostgreSQL 18.6, `eclipse-temurin:25-jdk`.
 
 ## Cosa resta aperto
 
-- **Conferma di Firas sulle pagine web** (A, B o C): la decisione è `[PROPOSTO]` con la raccomandazione B.
 - **L'amministratore non apre le pagine web.** Non ha una password (vincolo `ck_utente_password_assente` di V006) e il login web è di staff ed espositori. Il cruscotto e il portale sono quindi di staff ed espositori; l'amministratore legge le presenze dal connector e dai report. M7 - T6 scrive «solo il ruolo staff (e l'amministratore) vede il cruscotto» (matrice di M1 - T3): se serve che l'amministratore apra il cruscotto, serve una password per lui, cioè una migrazione nuova (`V009`) con il sì di Firas.
 - **Recupero della password manuale** e **nessun blocco dopo i tentativi sbagliati** (limiti noti della decisione del 3/11).
 - **Il login non è stato provato con HTTPS vero:** i cookie sono `Secure`; in locale su `http` servono `ARCADE_COOKIE_SICURO=false`. L'hosting in HTTPS è M3 - T1/M9.

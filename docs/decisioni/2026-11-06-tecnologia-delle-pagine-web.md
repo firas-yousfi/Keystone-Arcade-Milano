@@ -1,6 +1,6 @@
 # Come si costruiscono le pagine web (M7 - T3)
 
-Preparata il 6/11/2026 per Firas Yousfi, scrivendo M7 - T3. Stato: `[PROPOSTO]`: la scelta è di Firas (task M7 - T3, «lo sceglie Firas») e vale per M7 - T6 (cruscotto), M7 - T9 (pagina di scansione) e M7 - T10 (portale). Raccomando la **B**. Persone, ore e date delle task non cambiano.
+Preparata il 6/11/2026 per Firas Yousfi, scrivendo M7 - T3. Stato: `[DECISO]` il 6/11/2026: Firas ha scelto la **B** (sezione «Scelta»), come raccomandato. La scelta è di Firas (task M7 - T3, «lo sceglie Firas») e vale per M7 - T6 (cruscotto), M7 - T9 (pagina di scansione) e M7 - T10 (portale). Persone, ore e date delle task non cambiano.
 
 ## 1. La domanda
 
@@ -49,6 +49,6 @@ Le tre pagine, cioè, chiamano già l'API con JavaScript. La grafica di partenza
 
 ## Scelta
 
-**Scelta:** ______ (A, B o C) · Firas Yousfi, ___/11/2026.
+**Scelta:** B. Pagine statiche con JavaScript, servite dall'applicazione `api/arcade/` (Firas Yousfi, 6/11/2026).
 
-La raccomandazione è B. Finché la riga non è compilata, T6, T9 e T10 non partono dalle pagine statiche.
+Da fare dopo la scelta: M7 - T6, M7 - T9 e M7 - T10 costruiscono le loro pagine in `api/arcade/src/main/resources/static/`, come nella sezione 5. Le note «Novità del 6/11» nelle tre task lo dicono.
