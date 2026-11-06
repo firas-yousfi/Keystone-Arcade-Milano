@@ -125,7 +125,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Creare (o verificare) l'ambiente Developer comune della Power Platform, con due amministratori e gli altri cinque come maker, e scrivere come si entra.
 - [x] **M3 - T4** Specifica OpenAPI 2.0 (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 5/11 · fatto il 4/11
   - Cosa fare: Scrivere la specifica OpenAPI 2.0 delle dodici operazioni che la Power Platform usa, sotto 1 MB e validata.
-- [ ] **M3 - T5** Congelamento contratto API v1 · Firas (BID) · 1 h · entro 6/11
+- [x] **M3 - T5** Congelamento contratto API v1 · Firas (BID) · 1 h · entro 6/11 · fatto il 6/11
   - Cosa fare: Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 con le correzioni del SAL e il numero di versione.
 - [ ] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11
   - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.

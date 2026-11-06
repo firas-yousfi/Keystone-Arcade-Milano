@@ -26,6 +26,7 @@ Costruire il flusso che fa approvare gli sconti: fino al 10% nessuna approvazion
 - I flussi stanno nell'ambiente Developer comune (M3 - T3), nella soluzione ARCADE, e usano il custom connector (premium). Nell'ambiente Developer il limite è di 750 esecuzioni di flusso al mese (analisi §5.1): tutti i flussi insieme devono starci.
 - Chi possiede i flussi dovrebbe essere un account di servizio del progetto, non una persona (decisioni §5): chiedi a Firas quale account usare.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Soglia e approvatore decisi dal cliente (C7): fino al 10% decide chi vende; dal 10% al 20% approva il **direttore commerciale**, con un commento; oltre il 20% non si scende. L'approvatore resta un parametro del flusso, il suo indirizzo non si scrive nel flusso e in prova è una persona del team. Vale ancora la decisione dell'1/11: nessun tempo di risposta, promemoria o sostituto.
+- **Novità del 6/11 (contratto API v1 congelato in M3 - T5).** Il commento è obbligatorio **sempre**, anche quando il direttore commerciale approva: `registraEsitoApprovazione` risponde `422` senza commento, sia con `approvato` sia con `rifiutato` (`docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`, sezione 6). Il flusso deve quindi chiedere il commento all'approvatore in entrambi i casi e mandarlo nella chiamata.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

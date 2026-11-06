@@ -71,7 +71,7 @@ Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola
 - Con una riga non valida non resta niente nel database (transazione).
 - La firma registra chi ha chiuso la vendita.
 - `GET /api/contratti` restituisce il contratto firmato con le righe e le due scadenze; un pagamento registrato dopo la scadenza ha `in_ritardo` vero.
-- Con l'esito `approvato` un preventivo al 15% passa da «in approvazione» a «da firmare» e si può firmare; con `rifiutato` si riapre; un rifiuto senza commento dà 422.
+- Con l'esito `approvato` un preventivo al 15% passa da «in approvazione» a «da firmare» e si può firmare; con `rifiutato` si riapre; senza commento dà 422, sia con `approvato` sia con `rifiutato` (decisione del 6/11: il direttore commerciale approva o rifiuta sempre con un commento).
 - Il file `docs/lavoro-svolto/M3/api-commerciale-parte-2.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 
 **Comando di prova** (Git Bash, dalla cartella del repository):

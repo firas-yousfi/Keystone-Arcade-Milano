@@ -6,6 +6,12 @@ Il file `arcade-openapi-2.0.json` descrive le dodici operazioni previste per l'A
 
 La specifica utilizza OpenAPI 2.0 (Swagger) ed è predisposta per l'importazione in un custom connector di Microsoft Power Platform.
 
+## Versione e regola di modifica
+
+La versione è la `1.0.0` (`info.version`), congelata il 6/11/2026 dopo il SAL 1 (M3 - T5; decisione in `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`). Da qui si cambia solo con il sì di Firas Yousfi e aumentando la versione: `1.0.1` se cambiano solo le descrizioni, `1.1.0` se si aggiungono campi o parametri facoltativi, `2.0.0` se cambia o sparisce qualcosa che già funziona. Ogni cambio va riportato nel connector, nell'API, in Power Apps e nei flussi.
+
+Questo file descrive solo le dodici operazioni del connector. Le altre chiamate dell'API (ingressi ai varchi, visite agli stand, visite dell'espositore, login delle pagine web) non passano dal connector e non sono qui: la loro forma è in `docs/lavoro-svolto/M1/operazioni-api.md`.
+
 ## Autenticazione
 
 Le operazioni utilizzano due header HTTP:
@@ -24,7 +30,9 @@ La sintassi JSON è stata verificata con PowerShell tramite `ConvertFrom-Json`.
 - il documento dichiari `swagger: "2.0"`;
 - siano presenti esattamente dodici operazioni;
 - gli identificativi `operationId` corrispondano alle operazioni concordate;
-- la dimensione del file sia inferiore a 1 MB.
+- la dimensione del file sia inferiore a 1 MB;
+- tutti i riferimenti `$ref` si risolvano, gli `operationId` siano unici e non ci siano definizioni inutilizzate;
+- ci siano i campi delle risposte del cliente del 5/11: parametri dell'edizione nel listino, scadenza, IVA e totale con IVA nel preventivo, errore `409` «Preventivo scaduto» alla firma.
 
 La verifica di importazione nel custom connector Power Platform è prevista nell'attività M3-T7. La validazione sintattica JSON non sostituisce tale verifica.
 
