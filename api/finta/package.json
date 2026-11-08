@@ -1,0 +1,19 @@
+{
+  "name": "arcade-api-finta",
+  "version": "1.0.0",
+  "description": "API finta di ARCADE Milano: Prism risponde con dati d'esempio generati dalla specifica OpenAPI 2.0 (api/specifica/). Solo per sviluppo, senza dati veri.",
+  "private": true,
+  "author": "Firas Yousfi",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "start": "node avvia.mjs",
+    "prova": "node prova.mjs"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "devDependencies": {
+    "@stoplight/prism-cli": "5.16.0"
+  }
+}

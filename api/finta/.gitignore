@@ -1,0 +1,3 @@
+# Il pacchetto per Azure si rifà con «bash pubblica.sh pacchetto» (ha dentro node_modules e una copia della specifica)
+dist/
+node_modules/
