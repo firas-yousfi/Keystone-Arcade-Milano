@@ -6,7 +6,7 @@ Aggiornato allo schema v1 il 6/11/2026 da Firas Yousfi (M2 - T4, ramo `m2-t4-con
 
 Il dizionario del modello dati condiviso di ARCADE Milano: ogni tabella, ogni colonna, il tipo PostgreSQL, la chiave,
 se è obbligatoria, cosa vuol dire e da quale colonna di quale file del cliente arriva. I diagrammi, le scelte e le
-prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È lo schema v1: lo schema SQL è in `db/migrazioni/` (V001–V007 di M2 - T3, V008 di M2 - T4) ed è congelato dal
+prove sono in `docs/lavoro-svolto/M2/diagramma-er.md`. È lo schema v1: lo schema SQL è in `db/migrazioni/` (V001–V007 di M2 - T3, V008 di M2 - T4, V009 di M2 - T6) ed è congelato dal
 6/11. Ogni tabella e colonna di questo file esiste nelle migrazioni, con lo stesso nome.
 
 ## Come si legge
@@ -583,9 +583,9 @@ sono righe di questa tabella con stato `esclusa` (decisione del 2/11, punto 7).
 | Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
 |---|---|---|---|---|---|
 | `id` | `bigint` | PK | sì | Numero progressivo dell'anomalia (`id` di `GET /api/anomalie`) | nuova |
-| `fonte` | `text` | | sì | Fonte della riga (`visite_stand_2025`, `tornelli_2025`, `commerciale`, `api`…) | nuova |
-| `tabella_grezza` | `text` | UQ (`tabella_grezza`, `riga_grezza`, `parte`, `codice_regola`) | sì | Tabella del grezzo da cui viene (`grezzo.visite_stand_2025`) | nuova |
-| `riga_grezza` | `bigint` | UQ (stessa) | sì | `numero_riga` o `id_ricezione` della riga nel grezzo | nuova |
+| `fonte` | `text` | UQ (`fonte`, `tabella_grezza`, `riga_grezza`, `parte`, `codice_regola`) | sì | Fonte della riga: il file senza estensione, con l'anno quando i file sono più d'uno (`biglietteria_2024`, `tornelli_2025`, `visite_stand_2025`; `commerciale`, `api`…). Dalla V009 fa parte della chiave unica | nuova |
+| `tabella_grezza` | `text` | UQ (stessa) | sì | Tabella del grezzo da cui viene (`grezzo.visite_stand_2025`) | nuova |
+| `riga_grezza` | `bigint` | UQ (stessa) | sì | `numero_riga` o `id_ricezione` della riga nel grezzo. In una tabella del grezzo che tiene più file (`grezzo.biglietteria`) il numero ricomincia da 1 in ogni file: il file lo dice `fonte` | nuova |
 | `parte` | `text` | UQ (stessa) | no | Quale parte della riga è in quarantena quando non è tutta la riga: `acconto`, `saldo` (Q-COM-10…12), `aggancio` (Q-COM-06). Vuota = tutta la riga | nuova |
 | `contenuto_grezzo` | `text` | | sì | La riga com'era nel file o nella chiamata (`P1-A02,2025-12-19,08:00,912`) | la riga del file |
 | `codice_regola` | `text` | FK → `qualita.regola.codice`; UQ (stessa) | sì | Regola che l'ha mandata qui | nuova |
@@ -596,6 +596,25 @@ sono righe di questa tabella con stato `esclusa` (decisione del 2/11, punto 7).
 | `gestita_da` | `integer` | FK → `accesso.utente.id_utente` | no | Chi l'ha gestita; vuoto se `da_gestire` | nuova |
 | `gestita_il` | `timestamptz` | | no | Quando è stata gestita; vuoto se `da_gestire` | nuova |
 | `nota` | `text` | | no | Cosa ha fatto l'ufficio | nuova |
+
+### qualita.conteggio_regola
+
+Aggiunta dalla V009 (M2 - T6, con il sì di Firas dell'8/11/2026). Per ogni fonte e per ogni regola, quante righe
+l'adattatore ha visto, corretto e mandato in quarantena nell'ultimo caricamento. L'adattatore ricalcola le righe della
+sua fonte a ogni lancio; la somma per il rapporto «anomalie trovate e gestite» è la vista di M2 - T16.
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `fonte` | `text` | PK (`fonte`, `codice_regola`) | sì | Il file senza estensione, con l'anno (`biglietteria_2024`, `biglietteria_2025`). Lo stesso valore di `quarantena.riga_quarantena.fonte` | nuova |
+| `codice_regola` | `text` | PK (stessa); FK → `qualita.regola.codice` | sì | Regola (`Q-BIG-07`) | nuova |
+| `righe_viste` | `integer` | | sì | Righe del file per cui la condizione della regola è vera (la colonna «Righe osservate» di M1 - T4). Una riga conta in ogni regola che la riguarda | nuova |
+| `righe_corrette` | `integer` | | sì | Fra le viste, quelle in cui la regola ha cambiato un valore o ha scritto una decisione nel pulito. Zero per le regole che confermano soltanto un valore (il prezzo già netto di `EARLY10`) | nuova |
+| `righe_in_quarantena` | `integer` | | sì | Fra le viste, quelle mandate in quarantena da questa regola. Una riga in quarantena per più regole conta in ognuna, ma una volta sola nelle righe che mancano dal pulito | nuova |
+| `calcolato_il` | `timestamptz` | | sì | Quando l'adattatore ha scritto il contatore (predefinito: adesso) | nuova |
+
+Vincoli: `righe_viste`, `righe_corrette` e `righe_in_quarantena` non sono negativi, e `righe_corrette` più
+`righe_in_quarantena` non supera `righe_viste` (`ck_conteggio_regola_valori`); `fonte` non è vuota
+(`ck_conteggio_regola_fonte`). L'API (`ruolo_api`) la legge; `ruolo_analisi` no.
 
 ## 8. Prova inversa: ogni colonna dei file ha un posto
 
@@ -809,3 +828,14 @@ Scritto il 6/11/2026 da Firas Yousfi. Lo schema v1 è lo schema v0 (V001–V007)
 ### I numeri dello schema v1
 
 Contati sul database ricreato da zero: 34 tabelle e una vista in sette schemi, 280 colonne nelle tabelle (287 con le 7 della vista), 34 chiavi primarie, 32 chiavi esterne, 12 vincoli di unicità e 108 `CHECK`. Nel v0 erano 275 colonne (282 con la vista) e 104 `CHECK`; chiavi primarie, esterne e di unicità non cambiano. Il controllo «dizionario contro database» (tabelle, colonne, tipi, ordine e obbligatorietà) dà 0 errori.
+
+## M2 - T6 · V009
+
+Scritta l'8/11/2026 per l'adattatore della biglietteria, con il sì di Firas (`docs/decisioni/2026-11-08-contatori-e-chiave-di-quarantena.md`). Aggiunge allo schema v1 due cose, in `db/migrazioni/V009__contatori_e_chiave_quarantena.sql`:
+
+| Dove | Cosa | Perché |
+|---|---|---|
+| `qualita.conteggio_regola` | Tabella nuova (§7): per fonte e regola, righe viste, corrette e in quarantena | La task chiede un contatore per regola e M2 - T16 lo somma nel rapporto; nello schema v1 non c'era dove scriverlo |
+| `quarantena.riga_quarantena` | La chiave unica `uq_riga_quarantena_riga_parte_regola` diventa `uq_riga_quarantena_fonte_riga_parte_regola`: comprende anche `fonte` | `grezzo.biglietteria` tiene due file con gli stessi numeri di riga: senza la fonte la riga 5 del 2024 e la riga 5 del 2025, in quarantena per la stessa regola, si scontravano (provato: con la chiave vecchia il secondo inserimento dà «duplicate key») |
+
+Numeri dello schema con la V009, contati sul database ricreato da zero: 35 tabelle e una vista in sette schemi, 286 colonne nelle tabelle, 35 chiavi primarie, 33 chiavi esterne, 12 vincoli di unicità e 110 `CHECK` (la nuova tabella porta una chiave primaria, una chiave esterna e due `CHECK`; la chiave unica della quarantena cambia ma resta una). Colonne della nuova tabella controllate contro `information_schema`: sei, con tipo e obbligatorietà del §7.

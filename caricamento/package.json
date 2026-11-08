@@ -1,0 +1,18 @@
+{
+  "name": "caricamento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adattatori che portano i file del cliente nel database di ARCADE Milano (grezzo, pulito, quarantena)",
+  "author": "Firas Yousfi",
+  "type": "module",
+  "scripts": {
+    "biglietteria": "node biglietteria/carica.mjs",
+    "biglietteria:prova": "node biglietteria/prova.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
