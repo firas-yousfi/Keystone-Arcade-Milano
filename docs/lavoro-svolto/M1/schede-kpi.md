@@ -1,5 +1,8 @@
 Definizioni proposte, da far confermare al cliente · 3/11/2026 · aggiornate il 4/11/2026 con la scelta del team (M1 - T7, `docs/decisioni/2026-11-04-definizioni-dei-kpi.md`)
 
+# M1 - T2 · Schede dei sei KPI
+
+
 ### 1. Visitatori unici
 - **Domanda del cliente**: Quante persone diverse hanno visitato la fiera in ogni edizione (il Brief parla di «più di cinquantamila visitatori»).
 - **Definizione**: I visitatori unici sono le persone entrate almeno una volta nell'edizione: un abbonamento di tre giorni conta una sola volta e un biglietto Family conta 4 persone.

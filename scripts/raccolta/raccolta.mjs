@@ -194,7 +194,14 @@ function larghezzeColonne(t) {
     return Math.min(Math.max(...lunghezze, 6), 48);
   });
   const somma = pesi.reduce((a, b) => a + b, 0);
-  const larghezze = pesi.map((p) => Math.max(900, Math.floor((LARGHEZZA_TESTO * p) / somma)));
+  const minimo = Math.min(900, Math.floor(LARGHEZZA_TESTO / t.header.length));
+  let larghezze = pesi.map((p) => Math.max(minimo, Math.floor((LARGHEZZA_TESTO * p) / somma)));
+  // Con tante colonne strette i minimi possono superare la larghezza del testo: l'eccesso lo tolgo alle colonne
+  // sopra il minimo, in proporzione, e non solo all'ultima (che sarebbe diventata negativa e il Word non si crea).
+  const eccesso = larghezze.reduce((a, b) => a + b, 0) - LARGHEZZA_TESTO;
+  const sopra = larghezze.map((l) => l - minimo);
+  const margine = sopra.reduce((a, b) => a + b, 0);
+  if (eccesso > 0 && margine > 0) larghezze = larghezze.map((l, i) => l - Math.floor((eccesso * sopra[i]) / margine));
   larghezze[larghezze.length - 1] += LARGHEZZA_TESTO - larghezze.reduce((a, b) => a + b, 0);
   return larghezze;
 }
@@ -308,7 +315,14 @@ async function main() {
     contesto.file = nome;
     contesto.primoTitolo = true;
     const sorgente = readFileSync(path.join(cartella, nome), 'utf8');
-    const elementi = blocchi(marked.lexer(sorgente), contesto);
+    const blocchiMarkdown = marked.lexer(sorgente);
+    // Se prima del titolo di primo livello c'è solo qualche riga (per esempio «Autore: …»), il titolo passa avanti:
+    // la pagina nuova comincia dal titolo e quelle righe non restano in fondo al capitolo precedente.
+    const posizioneTitolo = blocchiMarkdown.findIndex((t) => t.type === 'heading' && t.depth === 1);
+    if (posizioneTitolo > 0 && blocchiMarkdown.slice(0, posizioneTitolo).every((t) => t.type === 'paragraph' || t.type === 'space')) {
+      blocchiMarkdown.unshift(...blocchiMarkdown.splice(posizioneTitolo, 1));
+    }
+    const elementi = blocchi(blocchiMarkdown, contesto);
     if (contesto.primoTitolo) { // il file non ha un titolo di primo livello: ne uso il nome
       elementi.unshift(...titolo({ depth: 1, tokens: [{ type: 'text', text: path.basename(nome, '.md') }] }, contesto));
     }

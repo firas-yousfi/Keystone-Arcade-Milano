@@ -36,6 +36,10 @@ La sintassi JSON è stata verificata con PowerShell tramite `ConvertFrom-Json`.
 
 La verifica di importazione nel custom connector Power Platform è prevista nell'attività M3-T7. La validazione sintattica JSON non sostituisce tale verifica.
 
+## Validazione con uno strumento
+
+`bash valida.sh` valida la specifica con openapi-generator-cli (versione 7.21.0) dentro Docker: sul computer non si installa niente. Deve finire con «ok: la specifica è valida». Lo strumento segnala come errore, per esempio, un parametro di percorso non dichiarato; un riferimento `$ref` rotto lo segnala invece solo come avviso («Unused model») e finirebbe con uscita 0: per questo lo script pretende la frase «No validation issues detected.» e non si fida dell'uscita da sola. Provata l'8/11/2026 sulla versione 1.1.0: nessun problema.
+
 ## Importazione nel custom connector
 
 1. Aprire Power Apps e accedere alla sezione relativa ai custom connector.
