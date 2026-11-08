@@ -1,0 +1,17 @@
+# Aggiornamenti del 5/11
+
+I capitoli che seguono sono stati scritti prima delle risposte scritte del cliente al documento di 24 domande, arrivate il 5/11, e prima del SAL 1 del 6/11. Dove un capitolo dice una cosa diversa da questa pagina, vale questa pagina. Le scelte complete, con il perché, sono in `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`.
+
+| Tema | Nei capitoli | Dal 5/11 |
+|---|---|---|
+| Sconti | Fino al 5% decide chi vende; oltre il 5% e fino al 20% approva un approvatore ancora da indicare | Soglia al **10%**. Fino al 10% decide chi vende; dal 10% al 20% approva il direttore commerciale, con un commento; oltre il 20% non si scende. Lo sconto vale sul totale, extra e sponsorizzazioni compresi |
+| Pagamenti | Data limite delle vendite non definita; scadenza dell'acconto a 15 giorni dalla firma come ipotesi; gli 8 saldi senza data trattati come date mancanti | Acconto entro 15 giorni dalla firma. Le vendite chiudono 15 giorni prima dell'apertura: per il 2026 il **3 dicembre**. Se l'acconto cadrebbe dopo il saldo, acconto e saldo scadono entrambi 15 giorni dopo la firma. Gli 8 saldi senza data sono **crediti ancora aperti** |
+| Presenze | Una presenza per biglietto e giorno, con il Family a quattro persone | Ogni lettura valida ai varchi, tolte le doppie letture entro 10 secondi, è una persona, al massimo quelle del biglietto. Le **presenze** sono i passaggi validi: **54.619** nel 2025 e **45.670** nel 2024. I **visitatori unici** restano accanto: 49.441 e 41.434. Il picco di persone entrate in un'ora (20/12/2025, ore 10) passa da 8.647 a **7.544** |
+| Costo per contatto e ricavo per m² | Un solo costo per contatto; il ricavo per m² include gli extra | Due indicatori: costo per **contatto** (un contatto è un lead con e-mail utilizzabile: consenso, non minorenne, una persona per e-mail) e costo per **visita**, 18,90 € senza la riga da 912 scansioni, che è il test del dispositivo. Il ricavo per m² è senza sponsorizzazioni **né extra** |
+| Preventivo | Validità del preventivo e IVA non previste | Il preventivo vale 30 giorni; poi scade e lo stand torna libero. L'IVA si mostra a parte (aliquota 22%, da confermare). La disdetta di un contratto firmato è fuori dalla prima versione |
+| Date e orari | Edizione 18–20 dicembre da confermare; Business Day fino alle 13:00 | Edizione **18–20 dicembre 2026** confermata. Il venerdì entrano dalle 9:00 solo i Business Day, fino alle **12:00**; il pubblico entra alle 9:30; ultimo ingresso 17:30; gli stand restano aperti fino alle 19:00 |
+| Solleciti | Promemoria 3 giorni prima della scadenza | Promemoria **una settimana** prima, sollecito il giorno dopo; dopo altri 15 giorni la pratica passa all'amministrazione. In prova non si scrive agli indirizzi dell'anagrafica |
+| Passaporto | Proposta al cliente: QR per stand, sconto sul biglietto 2027, classifica per classe | **Non approvato**: per questa edizione non si costruisce. Resta il personale dello stand che scansiona il biglietto del visitatore. Le proposte restano come idea per il futuro |
+| Rinnovo e stand 2026 | Edizione del rinnovo da chiarire: 2026 o 2027 (domanda C6) | Rinnovo e prelazione riguardano il 2027; la prelazione 2026 è scaduta il 31 marzo. Nessun contratto 2026 consegnato: si parte con 130 stand liberi e il primo contratto 2026 si vende nella demo del SAL 2 |
+
+Dopo il SAL 1, il 6/11, sono stati fissati lo schema dei dati (versione 1) e il contratto dell'API (versione 1.1.0, con dodici operazioni nel connector): da lì si cambiano solo con una decisione scritta.

@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 5 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato all'8 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -73,9 +73,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Preparare la scheda del SAL 1 di venerdì 6/11: la scaletta di 20 minuti, le domande al cliente e al docente stampabili con spazio per le risposte, gli scarti che dichiariamo e cosa si congela.
 - [x] **M1 - T9** Mockup e stato aggiornati · Firas (BID) · 1 h · entro 5/11 · fatto il 6/11
   - Cosa fare: Aggiornare il mockup per il SAL 1 del 6/11: date, sezione sviluppo, numeri delle domande e valori decisi in M1 - T7.
-- [x] **M1 - T10** Esito del SAL 1 · Babacar (BAD) · 2 h · entro 9/11
+- [x] **M1 - T10** Esito del SAL 1 · Babacar (BAD) · 2 h · entro 9/11 · fatto il 8/11
   - Cosa fare: Scrivere cosa hanno risposto cliente e docente al SAL 1, quali decisioni ne vengono e cosa cambia nel piano.
-- [ ] **M1 - T11** Raccolta M1 · Firas (BID) · 1 h · entro 9/11
+- [x] **M1 - T11** Raccolta M1 · Firas (BID) · 1 h · entro 9/11 · fatto il 8/11
   - Cosa fare: Scrivere il riepilogo di M1 e produrre `docs/lavoro-svolto/M1/README-M1.docx`, il documento Word per il cliente.
 
 ## M2 — Modello dati e caricamento
