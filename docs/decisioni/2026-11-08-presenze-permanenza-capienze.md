@@ -1,6 +1,6 @@
 # Presenze, permanenza media e capienze dei padiglioni (M2 - T5)
 
-Preparata l'8/11/2026 da Firas Yousfi per il team. Stato: `[DECISO]` l'8/11/2026: Firas, per il team, ha approvato la raccomandazione così com'è (ultima riga). Resta da confermare un solo punto, dove sta l'orario di chiusura (sezione 8). Non sostituisce nessuna decisione già presa. Dove la task e le note precedenti dicono cose diverse sulle capienze vale la decisione del 6/11 (sezione 2). Tutte le cifre sono ricalcolate l'8/11 dai file del cliente, in sola lettura, e non copiate dalla task (sezione 6).
+Preparata l'8/11/2026 da Firas Yousfi per il team. Stato: `[DECISO]` l'8/11/2026: Firas, per il team, ha approvato la raccomandazione così com'è (ultima riga). Anche l'orario di chiusura è deciso: sta in `kpi.parametro` (sezione 8). Non sostituisce nessuna decisione già presa. Dove la task e le note precedenti dicono cose diverse sulle capienze vale la decisione del 6/11 (sezione 2). Tutte le cifre sono ricalcolate l'8/11 dai file del cliente, in sola lettura, e non copiate dalla task (sezione 6).
 
 ## 1. Cosa si decide
 
@@ -107,15 +107,28 @@ Nel 2025 l'ultimo ingresso è alle 17:29 e le letture cominciano alle 09:00 (ven
 Il picco e l'avviso non cambiano (sono a mezzogiorno e nel primo pomeriggio), ma uno schermo guardato alle 19:30 mostrerebbe oltre mille presenti in una fiera chiusa.
 
 - **(i) Lasciare com'è.** Nessun lavoro. Dopo le 19:00 la cifra non ha senso fino a sera tardi.
-- **(ii) Azzerare le presenze alla chiusura.** Serve un orario di chiusura per giorno (19:00 secondo C3, che però parla degli stand: la chiusura della fiera è ASSUNZIONE). **Nello schema v1 non c'è**: dove metterlo lo decide Firas (M2 - T13 crea `kpi.parametro`, che potrebbe contenerlo). Non è una modifica dello schema già congelato, ma va detto prima di scrivere la vista.
+- **(ii) Azzerare le presenze alla chiusura.** Serve un orario di chiusura (19:00 secondo C3, che però parla degli stand: la chiusura della fiera è ASSUNZIONE). **Nello schema v1 non c'è**: dove metterlo l'ha deciso Firas l'8/11 (vedi sotto).
 
-**Raccomandazione: (ii)**, se Firas conferma dove sta l'orario; altrimenti (i) con una nota nel README finale.
+**Raccomandazione: (ii).**
+
+**Dove sta l'orario: deciso l'8/11/2026 da Firas, su raccomandazione** («mettilo dove lo consigli tu»). Sta in **`kpi.parametro`**, accanto alla permanenza.
+
+| Dove | Pro | Contro |
+|---|---|---|
+| **`kpi.parametro`** (scelta) | Non cambia né lo schema v1 né il contratto 1.1.0. È la tabella dove sta già la permanenza. Si cambia con un aggiornamento dei dati | La tabella la crea M2 - T13 e deve poter tenere due valori; come lo fa (due colonne o una riga per parametro) lo scrive M2 - T13 |
+| Una colonna di `pulito.edizione` | Sta con le altre date e soglie dell'edizione | Cambia lo schema dopo il congelamento del 6/11: serve una migrazione nuova e un sì di Firas, per un valore che non ha altri usi |
+| Nel codice della vista | Niente da creare | Vietato: i parametri non stanno nel codice |
+
+La regola:
+- **Un orario solo per tutti i giorni dell'edizione: 19:00, ora locale** (ASSUNZIONE: C3 dà l'orario degli stand e la fiera chiude con loro). Se il cliente comunicherà un'altra ora, si cambia il dato.
+- **Dall'orario di chiusura in poi le presenze stimate di quel giorno sono zero.** Una lettura conta solo nel giorno in cui avviene: nessuna presenza passa la notte.
+- **Provato sul 2025.** I picchi non cambiano (14.245, 18.124, 19.243 e 19.760; a 4 ore 13.406 + 3.893 + 1.944): sono tutti prima delle 19:00. Alle 19:00 le presenze stimate di sabato 20/12 sono zero, mezz'ora prima a 4 ore sono più di zero. Rimettendo il difetto la prova se ne accorge: con la chiusura alle 13:00 i picchi a 4 e 5 ore cambiano (18.125); con la chiusura dichiarata ma non applicata, alle 19:00 trova 1.271 al posto di zero.
 
 ## 9. Conseguenze sulle altre task
 
 | Task | Cosa usa o cambia di questa decisione |
 |---|---|
-| **M2 - T13** (viste) | `kpi.parametro` con la permanenza in minuti (240 se vale la raccomandazione) e, se si sceglie (ii), l'orario di chiusura. `kpi.presenze_stimate` a passi di 5 minuti per padiglione del varco. Le prove sulle permanenze 2, 3, 4 e 5 ore devono dare i valori della sezione 4 entro l'1%; il massimo di persone in un'ora, 7.544 |
+| **M2 - T13** (viste) | `kpi.parametro` con la permanenza in minuti (240) **e l'orario di chiusura (19:00, ora locale, uguale per tutti i giorni)**: dalla chiusura in poi le presenze stimate del giorno sono zero. `kpi.presenze_stimate` a passi di 5 minuti per padiglione del varco. Le prove sulle permanenze 2, 3, 4 e 5 ore devono dare i valori della sezione 4 entro l'1% (la chiusura non li cambia); il massimo di persone in un'ora, 7.544; e alle 19:00 di sabato 20/12/2025 le presenze stimate sono zero |
 | **M7 - T4** (API) | `GET /api/presenze` restituisce `permanenza_ore`, capienza, percentuale, `soglia_superata`, `capienze_provvisorie` e `soglia_pct` dal database. La permanenza **non** è un parametro della chiamata: il contratto 1.1.0 e lo schema v1 non cambiano |
 | **M7 - T6** (cruscotto) | Le diciture della sezione 7. Con 4 ore e le capienze provvisorie l'avviso scatta in prova su P1 e su P2 |
 | **M5 - T4** (allerta) | Nella prova sul 20/12/2025 a 4 ore la soglia è raggiunta da P1 e da P2 e non da P3 |
@@ -136,13 +149,13 @@ Il picco e l'avviso non cambiano (sono a mezzogiorno e nel primo pomeriggio), ma
 2. **Permanenza: 4 ore di partenza, regolabile da 2 a 5**, come parametro del database e mai nel codice. Perché 4: è la proposta che il cliente ha accettato; sta a metà dell'intervallo, quindi si può correggere da entrambe le parti; per un avviso di affollamento sbagliare per eccesso è meno grave che per difetto. Il prezzo: a 4 ore l'avviso scatta su P1 e su P2, e se la permanenza vera è più bassa sarà un avviso in anticipo.
 3. **Capienze: P1 14.000, P2 4.200, P3 2.300**, marcate «provvisorie» (ASSUNZIONE, fonte: mockup, decisione del 6/11), fino alle capienze ufficiali.
 4. **Presentazione:** sezione 7.
-5. **Chiusura:** azzerare le presenze all'orario di chiusura (sezione 8, opzione ii), se Firas conferma dove sta l'orario.
+5. **Chiusura:** azzerare le presenze all'orario di chiusura (sezione 8, opzione ii). L'orario sta in `kpi.parametro`: 19:00 per tutti i giorni (deciso da Firas l'8/11, su raccomandazione).
 
 ## Scelta
 
 Il team scrive qui «come da raccomandazione» oppure cosa cambia, con la data. La riga sotto è quella che ha scritto Firas a nome del team.
 
-Scelta: come da raccomandazione (Firas, per il team, 8/11/2026). Sul punto 5, la chiusura, resta da confermare dove sta l'orario: lo conferma Firas prima di M2 - T13.
+Scelta: come da raccomandazione (Firas, per il team, 8/11/2026). Chiusura: l'orario sta in `kpi.parametro`, 19:00 per tutti i giorni (Firas, su raccomandazione, 8/11/2026).
 
 ## Fonti
 
