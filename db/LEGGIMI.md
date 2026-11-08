@@ -1,6 +1,6 @@
 # Database di ARCADE Milano
 
-PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi`. Qui ci sono la struttura e le quattro righe di `accesso.ruolo` (V008): gli altri dati li caricano gli adattatori. Dal 6/11/2026 lo schema è congelato alla **versione schema v1** (V001–V008).
+PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi`. Qui ci sono la struttura e le quattro righe di `accesso.ruolo` (V008): gli altri dati li caricano gli adattatori. Dal 6/11/2026 lo schema è congelato alla **versione schema v1** (V001–V008); la V009 (8/11/2026, con il sì di Firas) vi aggiunge i contatori delle regole di qualità e rende la chiave della quarantena specifica per fonte.
 
 ## Come si avvia
 
@@ -36,8 +36,9 @@ bash applica.sh
 | `V006__accesso.sql` | Ruoli e utenti (con `password_hash` e `deve_cambiare_password`) |
 | `V007__ruoli_database.sql` | `ruolo_analisi` e `ruolo_api`, con le password prese da `DB_PASSWORD_ANALISI` e `DB_PASSWORD_API` |
 | `V008__correzioni_v1.sql` | Le correzioni dopo il SAL 1 (schema v1): `persone_contate` a 1 per `ingresso` e `componente_gruppo`, i parametri dell'edizione (validità del preventivo, soglia dello sconto, soglia dell'avviso, aliquota IVA), `contratto.creato_il`, il metodo `conferma_cliente` dell'aggancio, e le quattro righe di `accesso.ruolo` |
+| `V009__contatori_e_chiave_quarantena.sql` | Aggiunta dopo il congelamento (M2 - T6): la tabella `qualita.conteggio_regola` (righe viste, corrette e in quarantena per fonte e regola) e la chiave unica della quarantena che comprende `fonte`, perché `grezzo.biglietteria` tiene due file con gli stessi numeri di riga |
 
-Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V009__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
+Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V010__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
 ## Come si riparte da zero
 
@@ -50,7 +51,7 @@ Cancella il contenitore **e i dati** (`docker compose down -v`), lo ricrea e app
 ## Provarle
 
 - `bash prove/schema-uguale.sh`: ricrea il database da zero due volte e confronta lo schema (`pg_dump --schema-only`); deve essere identico. Dopo ogni ricreazione controlla anche che `accesso.ruolo` abbia 4 righe (il confronto dello schema non vede i dati).
-- `prove/vincoli.sql`: prova che i vincoli scattano, che le correzioni di V008 valgono e quali permessi hanno i ruoli. Gira dentro una transazione che alla fine viene annullata: restano solo le quattro righe di `accesso.ruolo`. Si lancia su un database con le migrazioni già applicate:
+- `prove/vincoli.sql`: prova che i vincoli scattano, che le correzioni di V008 valgono e quali permessi hanno i ruoli. Gira dentro una transazione che alla fine viene annullata: restano solo le quattro righe di `accesso.ruolo`. Si lancia su un database con le migrazioni già applicate e **senza dati caricati** (se gli adattatori hanno già caricato qualcosa, prima `bash da-zero.sh`: le righe di prova si scontrerebbero con quelle vere e alla fine la prova controlla che non resti niente):
 
 ```
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/vincoli.sql

@@ -25,7 +25,7 @@ C --> K
 | `pulito` | Riferimenti della fiera, biglietti, ingressi, visite | `edizione`, `padiglione`, `varco`, `tipo_biglietto`, `ordine`, `biglietto`, `ingresso`, `visita_oraria`, `visita`, vista `visite_per_ora` |
 | `commerciale` | Vendita degli stand (colonne in M2 - T2) | `espositore`, `stand`, `voce_listino`, `contratto`, `riga_contratto`, `pagamento`, `prelazione`, `aggancio_contratto_2024` |
 | `accesso` | Utenti e ruoli | `ruolo`, `utente` |
-| `qualita` | Le regole di M1 - T4 | `regola` |
+| `qualita` | Le regole di M1 - T4 e i contatori per regola (V009) | `regola`, `conteggio_regola` |
 | `quarantena` | Le righe scartate, per tutte le fonti | `riga_quarantena` |
 | `kpi` | Le viste lette da Power BI e dalle web app | (M2 - T11, M2 - T13) |
 
@@ -226,6 +226,7 @@ erDiagram
     ruolo ||--o{ utente : "assegna"
     espositore |o--o{ utente : "solo ruolo espositore"
     regola ||--o{ riga_quarantena : "manda in quarantena"
+    regola ||--o{ conteggio_regola : "conta le righe"
     utente |o--o{ riga_quarantena : "gestisce"
     regola ||--o{ aggancio_contratto_2024 : "decide"
 
@@ -257,8 +258,8 @@ erDiagram
     }
     riga_quarantena {
         bigint id PK
-        text fonte
-        text tabella_grezza "UQ con riga_grezza parte regola"
+        text fonte "UQ con tabella riga parte regola"
+        text tabella_grezza
         bigint riga_grezza
         text parte "acconto saldo aggancio"
         text contenuto_grezzo
@@ -270,6 +271,14 @@ erDiagram
         integer gestita_da FK
         timestamptz gestita_il
         text nota
+    }
+    conteggio_regola {
+        text fonte PK
+        text codice_regola PK "FK"
+        integer righe_viste
+        integer righe_corrette
+        integer righe_in_quarantena
+        timestamptz calcolato_il
     }
     aggancio_contratto_2024 {
         text id_contratto PK
@@ -307,6 +316,7 @@ nell'accesso, una ciascuno per qualità e quarantena), con le 18 entità minime 
 | ruolo | `accesso.ruolo` |
 | riga in quarantena | `quarantena.riga_quarantena` |
 | regola di qualità | `qualita.regola` |
+| contatore di una regola (righe viste, corrette, in quarantena) | `qualita.conteggio_regola` (V009) |
 
 - Ho scritto il dizionario dati e la prova inversa (dizionario, §8): per ogni file e ogni foglio, dove va ogni colonna
 nel grezzo e nel pulito.

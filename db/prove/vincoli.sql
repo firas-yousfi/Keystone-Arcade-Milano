@@ -532,7 +532,7 @@ $q$, 'una riga in quarantena (stato da_gestire per predefinito)');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
     VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, NULL, 'P1-A02,2025-12-19,08:00,912', 'Q-VIS-01', 'Scansioni fuori orario')
-$q$, 'uq_riga_quarantena_riga_parte_regola');
+$q$, 'uq_riga_quarantena_fonte_riga_parte_regola');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
     VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, 'saldo', 'P1-A02,2025-12-19,08:00,912', 'Q-VIS-01', 'Un''altra parte della stessa riga')
@@ -549,6 +549,43 @@ SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, contenuto_grezzo, codice_regola, motivo)
     VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 10, 'x', 'Q-ZZZ-99', 'm')
 $q$, 'fk_riga_quarantena_regola');
+
+-- v1 (V009): la chiave unica comprende la fonte. `grezzo.biglietteria` tiene due file con gli stessi numeri
+-- di riga: la riga 5 del 2024 e la riga 5 del 2025, per la stessa regola, sono due anomalie.
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
+    VALUES ('biglietteria_2024', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+$q$, 'una riga della biglietteria 2024 in quarantena');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
+    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+$q$, 'la riga 5 del 2025 per la stessa regola è un''altra anomalia (fonte diversa)');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
+    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+$q$, 'uq_riga_quarantena_fonte_riga_parte_regola');
+
+-- v1 (V009): i contatori per fonte e per regola.
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
+    VALUES ('biglietteria_2024', 'Q-BIG-07', 13383, 13383, 0), ('biglietteria_2024', 'Q-VIS-01', 10, 4, 6)
+$q$, 'un contatore per fonte e regola');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
+    VALUES ('biglietteria_2024', 'Q-BIG-07', 1, 0, 0)
+$q$, 'pk_conteggio_regola');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
+    VALUES ('biglietteria_2025', 'Q-BIG-07', 10, 8, 3)
+$q$, 'ck_conteggio_regola_valori');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
+    VALUES ('biglietteria_2025', 'Q-BIG-07', 10, -1, 0)
+$q$, 'ck_conteggio_regola_valori');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
+    VALUES ('biglietteria_2025', 'Q-ZZZ-99', 1, 0, 0)
+$q$, 'fk_conteggio_regola_regola');
 
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO commerciale.aggancio_contratto_2024 (id_contratto, id_espositore, metodo, codice_regola)
@@ -677,6 +714,19 @@ EXCEPTION WHEN insufficient_privilege THEN
 END $q$;
 RESET ROLE;
 \echo ok   riesce:   ruolo_api legge i contratti e cambia la password di un utente
+
+-- v1 (V009): l'API legge anche i contatori delle regole (la SELECT di V007 era solo per le tabelle di allora).
+DO $q$
+BEGIN
+    IF NOT has_table_privilege('ruolo_api', 'qualita.conteggio_regola', 'SELECT') THEN
+        RAISE EXCEPTION 'ruolo_api doveva leggere qualita.conteggio_regola';
+    END IF;
+    IF has_table_privilege('ruolo_api', 'qualita.conteggio_regola', 'INSERT')
+       OR has_table_privilege('ruolo_analisi', 'qualita.conteggio_regola', 'SELECT') THEN
+        RAISE EXCEPTION 'i contatori li scrive solo il caricamento e non li legge l''analisi';
+    END IF;
+    RAISE NOTICE 'ok   ruolo_api legge i contatori delle regole e non li scrive; ruolo_analisi non li legge';
+END $q$;
 
 -- ---------------------------------------------------------------- fine: si annulla tutto
 
