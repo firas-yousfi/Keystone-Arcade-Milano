@@ -88,7 +88,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere lo schema v0 in SQL, con migrazioni che si applicano da zero e danno sempre lo stesso risultato: dati grezzi, puliti, quarantena, commerciale, utenti e ruoli.
 - [x] **M2 - T4** Congelamento schema v1 · Alessio (BID) · 1 h · entro 6/11 · fatto il 6/11
   - Cosa fare: Dopo il SAL 1 correggere lo schema con le osservazioni di cliente e docente e fissarne la versione v1.
-- [ ] **M2 - T5** Decisione: presenze, permanenza, capienze · Alessio (BID) prepara, decide il team · 2 h · entro 9/11
+- [x] **M2 - T5** Decisione: presenze, permanenza, capienze · Alessio (BID) prepara, decide il team · 2 h · entro 9/11 · fatto il 8/11
   - Cosa fare: Preparare per il team la scelta su come si calcolano le persone presenti nei padiglioni, con quale permanenza media e con quali capienze, secondo la risposta del cliente.
 - [ ] **M2 - T6** Adattatore biglietteria 2024-25 · Vincenzo (BID) · 7 h · entro 10/11
   - Cosa fare: Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità e produrre pulito e quarantena, con script che si possono rilanciare e danno sempre lo stesso risultato.
