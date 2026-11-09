@@ -94,7 +94,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Caricare la biglietteria 2024 e 2025 nel grezzo, applicare le regole di qualità e produrre pulito e quarantena, con script che si possono rilanciare e danno sempre lo stesso risultato.
 - [ ] **M2 - T7** Adattatore tornelli 2024-25 · Vincenzo (BID) · 7 h · entro 11/11
   - Cosa fare: Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due formati, e produrre pulito e quarantena: rifiuti, doppie letture, rientri e codici assenti trattati con regole scritte.
-- [ ] **M2 - T8** Aggancio dei contratti 2024 · Albert (BAD) · 3 h · entro 9/11
+- [x] **M2 - T8** Aggancio dei contratti 2024 · Albert (BAD) · 3 h · entro 9/11 · fatto il 9/11
   - Cosa fare: Collegare i 88 contratti 2024, che non hanno `id_espositore` né `partita_iva`, all'anagrafica degli espositori, con un metodo che si può rilanciare e un campione verificato.
 - [ ] **M2 - T9** Dati commerciali 2024-26 caricati · Andrea Comin (BAD) · 4 h · entro 10/11
   - Cosa fare: Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
