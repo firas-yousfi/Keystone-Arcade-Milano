@@ -185,11 +185,11 @@ class LoginWebTest extends ProvaBase {
 
 	@Test
 	void ilConnectorNonHaBisognoDelTokenCsrf() throws Exception {
-		// POST con la chiave e senza cookie né token: la CSRF non si applica. Arriva all'autorizzazione e al percorso
-		// (che per ora non esiste: 404), non è fermata con 403.
+		// POST con la chiave e senza cookie né token: la CSRF non si applica. Arriva all'autorizzazione e al percorso,
+		// che risponde per il corpo vuoto (422: manca l'edizione) e non scrive niente; non è fermata con 403.
 		MvcResult esito = chiamaConLaChiave(post("/api/preventivi").contentType("application/json").content("{}"),
 				COMMERCIALE);
-		assertThat(esito.getResponse().getStatus()).isEqualTo(404);
+		assertThat(esito.getResponse().getStatus()).isEqualTo(422);
 	}
 
 	@Test

@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 import it.keystone.arcade.commerciale.RegoleContratto;
+import it.keystone.arcade.commerciale.RegolePagamenti;
 import it.keystone.arcade.listino.Listino.CondizioneListino;
 import it.keystone.arcade.listino.Listino.ParametriEdizione;
 import it.keystone.arcade.listino.Listino.VoceListino;
@@ -18,8 +19,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class RepositoryListino {
 
-	/** La scadenza del saldo è 30 giorni prima del primo giorno di fiera (M1 - T5, GET /api/listino). */
-	private static final int GIORNI_SALDO_PRIMA_DELL_APERTURA = 30;
+	/** La scadenza del saldo è 30 giorni prima del primo giorno di fiera (M1 - T5): la stessa regola della firma. */
+	private static final int GIORNI_SALDO_PRIMA_DELL_APERTURA = RegolePagamenti.GIORNI_SALDO_PRIMA_DELL_APERTURA;
 
 	private final JdbcClient jdbc;
 

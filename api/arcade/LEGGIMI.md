@@ -1,6 +1,6 @@
 # API di ARCADE Milano
 
-L'API Spring Boot è l'unico ingresso ai dati per le app (Power Apps, flussi, pagine web). Ha il controllo dell'accesso, con le due strade per entrare (il connector con la chiave e il login web con email e password: M7 - T3), e le prime quattro operazioni di lettura (M3 - T8). Il contratto è la specifica OpenAPI 2.0 congelata, `api/specifica/arcade-openapi-2.0.json` (versione 1.1.0).
+L'API Spring Boot è l'unico ingresso ai dati per le app (Power Apps, flussi, pagine web). Ha il controllo dell'accesso, con le due strade per entrare (il connector con la chiave e il login web con email e password: M7 - T3), le prime quattro operazioni di lettura (M3 - T8) e le cinque operazioni di vendita (M3 - T9). Il contratto è la specifica OpenAPI 2.0 congelata, `api/specifica/arcade-openapi-2.0.json` (versione 1.1.0).
 
 ## Versioni
 
@@ -54,7 +54,8 @@ bash prova.sh
 I test sono di questi tipi, tutti su un database vero:
 - **Accesso del connector** (`AccessoTest`): senza chiave 401; con la chiave sbagliata 401 (senza interrogare il database); con la chiave giusta ma senza email 401; con un'email sconosciuta, disattivata o di staff o di un espositore 403.
 - **Login web** (`LoginWebTest`, `PasswordWebTest`, `RuoliWebTest`, `PagineStaticheTest`): login giusto, password sbagliata, utente sconosciuto o disattivato, impronte senza bcrypt rifiutate, token CSRF, identificatore di sessione che cambia al login, uscita, nessuna sessione per le chiamate del connector, password temporanea e cambio della password, la matrice dei ruoli (l'espositore A che chiede gli stand riceve 403), pagine statiche pubbliche. Le password di prova si inventano a ogni esecuzione dei test.
-- **Le quattro operazioni** (`IoTest`, `ListinoTest`, `StandTest`, `EspositoriTest`): il contenuto delle risposte su uno scenario di dati inventati (`src/test/resources/scenario.sql`), compresi i casi di un preventivo scaduto, annullato o in bozza.
+- **Le quattro operazioni di lettura** (`IoTest`, `ListinoTest`, `StandTest`, `EspositoriTest`): il contenuto delle risposte su uno scenario di dati inventati (`src/test/resources/scenario.sql`), compresi i casi di un preventivo scaduto, annullato o in bozza.
+- **Le operazioni di vendita** (`PreventiviTest`, `ApprovazioneTest`, `FirmaTest`, `PagamentiTest`, `ContrattiTest`, tutte sulla base `ProvaVendita`): lo scenario di base più `src/test/resources/scenario-vendite.sql` (altri due stand, il resto del listino, tre contratti 2025). Provano le cifre (il preventivo di controllo su `P1-A07`), ogni errore, la transazione (una riga che fallisce non lascia niente nel database, nemmeno l'annullamento di un preventivo scaduto), le scadenze, i ritardi e i ruoli. `CalcoloPreventivoTest` e `RegolePagamentiTest` provano i calcoli da soli, senza database.
 - **Conformità alla specifica** (`ValidatoreSpecifica`): ogni risposta, anche gli errori, si controlla contro `api/specifica/arcade-openapi-2.0.json` (la 1.1.0). Il codice deve essere fra quelli dichiarati per l'operazione e ogni campo deve essere dichiarato, con il tipo giusto: un campo di troppo (per esempio un'email) o un nome sbagliato fa fallire la prova.
 - **Configurazione** (`ConfigurazioneTest`): chiave e password vuote sono rifiutate.
 
@@ -70,8 +71,23 @@ Tutte rispondono `application/json`. Un errore ha sempre il corpo `{"errore": "t
 | `GET /api/listino?edizione=` (`leggiListino`) | `amministratore`, `commerciale` | Parametri dell'edizione, le voci vendibili e le condizioni. Per le sponsorizzazioni anche `disponibilita`, `venduti` e `disponibili`; per le maggiorazioni la `percentuale` al posto del prezzo |
 | `GET /api/stand?edizione=&padiglione=` (`elencoStand`) | `amministratore`, `commerciale` | Gli stand dell'edizione con lo stato `libero`, `in preventivo` o `venduto` e il contratto che li occupa |
 | `GET /api/espositori` (`elencoEspositori`) | `amministratore`, `commerciale` | L'anagrafica: codice, ragione sociale, partita IVA, settore, città. Mai il referente né l'email |
+| `POST /api/preventivi` (`creaPreventivo`) | `amministratore`, `commerciale` | `201` con il preventivo intero, salvato in una sola transazione: stato `da firmare` (sconto fino al 10%) o `in approvazione` (oltre il 10% e fino al 20%), righe, `imponibile_listino_eur`, `imponibile_eur`, `iva_eur`, `totale_con_iva_eur`, `valido_fino_al`. Il corpo ha stand, espositore, sconto ed eventuali extra e sponsorizzazioni: i totali li calcola il server |
+| `GET /api/contratti?edizione=&stato=&id_espositore=&codice_stand=&id_contratto=` (`elencoContratti`) | `amministratore`, `commerciale` | Contratti e preventivi con le righe, i pagamenti, le scadenze, `in_ritardo` e `giorni_di_ritardo`. I filtri si combinano; senza filtri escono tutti, per edizione e codice |
+| `POST /api/contratti/{id}/approvazione` (`registraEsitoApprovazione`) | solo `amministratore` | `200` con il contratto: `approvato` lo porta a `da firmare`, `rifiutato` lo annulla. Il commento è obbligatorio sempre |
+| `POST /api/contratti/{id}/firma` (`firmaContratto`) | `amministratore`, `commerciale` | `200` con il contratto `firmato`: `data_firma` (oggi se manca), `chiusore` (l'utente che chiama) e i due pagamenti con le scadenze |
+| `POST /api/contratti/{id}/pagamenti` (`registraPagamento`) | `amministratore`, `commerciale` | `201` con `{pagamento, contratto}`: la data di pagamento di un acconto o di un saldo; il contratto passa a `acconto pagato` e poi a `saldato` |
 
-`edizione` vale 2026 se manca. Errori: `401` «Non autenticato: manca la chiave o l'utente.»; `403` «Utente non riconosciuto: non ha un ruolo.» (email sconosciuta o utente disattivato) oppure «Il tuo ruolo non può fare questa operazione.»; `404` «Non c'è un listino per l'edizione 2025.» (listino), «Edizione non trovata.» e «Padiglione non trovato.» (stand), «Risorsa non trovata.» (percorso sconosciuto); `405` per un metodo non ammesso.
+`edizione` vale 2026 se manca (non nei filtri di `GET /api/contratti`, dove manca = tutte). Errori comuni: `401` «Non autenticato: manca la chiave o l'utente.»; `403` «Utente non riconosciuto: non ha un ruolo.» (email sconosciuta o utente disattivato) oppure «Il tuo ruolo non può fare questa operazione.»; `404` «Non c'è un listino per l'edizione 2025.» (listino), «Edizione non trovata.» e «Padiglione non trovato.» (stand), «Risorsa non trovata.» (percorso sconosciuto); `405` per un metodo non ammesso.
+
+**Errori delle operazioni di vendita.** Hanno sempre questo ordine: prima il contratto, lo stand o l'espositore non c'è (`404`), poi i dati della richiesta non sono validi (`422`), poi la richiesta contrasta con lo stato (`409`). Un corpo che non è JSON o ha un campo del tipo sbagliato dà `422` («Il corpo della richiesta non è valido…»): le pagine web, per il cambio della password, restano sul `400`.
+
+| Operazione | `404` | `409` | `422` |
+|---|---|---|---|
+| `POST /api/preventivi` | «Stand o espositore non trovato.»; «Non c'è un listino per l'edizione 2025.» | «Stand già venduto nell'edizione 2026.» (venduto, o con un preventivo ancora valido); «Sponsorizzazione esaurita: SP-STAGE disponibile 1, già venduto 1.» | «Sconto oltre il 20%: non ammesso.»; «Sconto non valido.»; «Codice voce non valido: SPAZIO-P1.» (anche area e maggiorazione, che il client non manda); «Quantità non valida.»; «Un solo allaccio elettrico per preventivo.»; «Codice voce ripetuto: EX-PASS.»; «Manca il campo obbligatorio: edizione.» (anche `codice_stand`, `id_espositore`) |
+| `POST …/approvazione` | «Contratto non trovato.» | «Il preventivo non è in approvazione.»; «Preventivo scaduto» | «Il commento è obbligatorio.» (con `approvato` e con `rifiutato`); «Esito non valido: approvato o rifiutato.»; «Indirizzo dell'approvatore non valido.» |
+| `POST …/firma` | «Contratto non trovato.» | «Preventivo scaduto»; «Il preventivo è in approvazione: non si può firmare.»; «Contratto già firmato.»; «Il contratto è annullato: non si può firmare.»; «Vendite chiuse: la data limite è passata.» | «Data di firma non valida.» |
+| `POST …/pagamenti` | «Contratto non trovato.» | «Il contratto non è firmato.»; «Il pagamento di questo tipo è già registrato.»; «Il contratto non ha le scadenze dei pagamenti.» | «Tipo di pagamento non valido: acconto o saldo.»; «Manca la data di pagamento.»; «Data di pagamento non valida.»; «Importo non valido.» |
+| `GET /api/contratti` | «Contratto non trovato.» (solo con `id_contratto`); «Edizione non trovata.» (`edizione` non numerica) | | |
 
 ### Regole di calcolo
 
@@ -79,11 +95,25 @@ Tutte rispondono `application/json`. Un errore ha sempre il corpo `{"errore": "t
 - **Sponsorizzazioni.** `venduti` è la somma delle quantità delle righe dei contratti che occupano il pacchetto, con la stessa regola; `disponibili` è `disponibilita` meno `venduti`.
 - **Scadenza del saldo.** `primo_giorno` meno 30 giorni, calcolata e non salvata.
 - **Stand per edizione.** Un'edizione ha gli stand con `attivo_dal` non dopo quell'anno.
+- **Il preventivo** (`CalcoloPreventivo`). L'area è `mq` × il prezzo del padiglione dello stand (`SPAZIO-P1`, `-P2`, `-P3`); la maggiorazione è l'area × la `percentuale` della posizione (`MAGG-ANGOLO`, `-PENISOLA`, `-ISOLA`; in linea non c'è), sul solo costo dell'area; extra e sponsorizzazioni sono quantità × prezzo. Il totale a listino li somma, l'imponibile è il totale × (1 − sconto) e l'IVA è l'imponibile × l'aliquota, arrotondati a metà verso l'alto al centesimo. L'IVA si mostra a parte: contratti e pagamenti restano sull'imponibile. Il client manda solo extra e sponsorizzazioni, ognuna una volta, con quantità intera; i totali che manda non si leggono. Per lo stand `P1-A07` (144 m², angolo) con arredo base, allaccio da 6 kW e sconto 10%: 27.360 + 2.736 + 3.600 + 420 = 34.116,00 € a listino, 30.704,40 € di imponibile, 6.754,97 € di IVA.
+- **I parametri non stanno nel codice.** Soglia dello sconto senza approvazione (0,10), validità del preventivo (30 giorni), aliquota IVA (0,22, da confermare) e data limite delle vendite (3/12/2026) vengono da `pulito.edizione`; prezzi, percentuali delle maggiorazioni e acconto (`COND-ACCONTO`, 0,30) da `commerciale.voce_listino`. Nel programma non c'è nessuna cifra del listino. Restano nel codice solo il tetto dello sconto (20%, lo stesso del vincolo della colonna `sconto_pct`) e i due scarti delle scadenze (15 giorni dopo la firma, 30 prima del primo giorno di fiera, in `RegolePagamenti`): l'edizione non ha colonne per questi.
+- **Sconti.** Fino alla soglia (compresa) il preventivo nasce `da firmare`; oltre la soglia e fino al 20% `in approvazione` e non si può firmare finché non c'è l'approvazione; oltre il 20% non si salva (`422`).
+- **Stato dei contratti.** `acconto pagato` e `saldato` non si salvano: si ricavano dalle date di `commerciale.pagamento` (`saldato` se il saldo ha la data di pagamento, altrimenti `acconto pagato` se ce l'ha l'acconto). `bozza` non si mostra mai. Un preventivo scaduto resta nel database con il suo stato finché qualcuno non lo annulla: `GET /api/contratti` lo mostra com'è scritto, e non si approva né si firma (`409` «Preventivo scaduto»).
+- **Preventivo nuovo su uno stand con un contratto vecchio.** Venduto o con un preventivo ancora valido: `409`. Con un preventivo scaduto o una bozza (che non occupano niente) il preventivo nuovo li annulla, nella stessa transazione, prima di scriversi: l'indice univoco del database vale per tutti i contratti non annullati.
+- **Tutto o niente.** Testata e righe di un preventivo sono una transazione. Si scrivono prima la testata e le righe e poi si conta la disponibilità delle sponsorizzazioni, comprese le righe appena scritte: se un pacchetto è esaurito la transazione si annulla e non resta niente, nemmeno l'annullamento di un preventivo scaduto. Un solo preventivo alla volta (avviso del database `pg_advisory_xact_lock`), così due preventivi sullo stesso stand o due numeri di contratto uguali non si incrociano.
+- **Il numero del contratto** è il successivo dell'edizione: `C2026-0006` dopo `C2026-0005`. **`rinnovo`** è vero se lo stesso espositore ha un contratto firmato nell'edizione precedente.
+- **Approvazione.** Solo l'amministratore. `approvato` porta il preventivo da `in approvazione` a `da firmare`; `rifiutato` lo annulla (`docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md`): lo stand torna libero e l'app ne crea uno nuovo. Il commento è obbligatorio sempre (decisione del 6/11) e si scrive con chi ha deciso (`approvato_da`: l'email del corpo, o quella di chi chiama).
+- **Firma.** Registra la data (oggi con la data di Milano se manca) e `chiusore`, l'utente che chiama. Non si firma dopo la data limite delle vendite dell'edizione (il giorno stesso sì); se la data limite è vuota non ci sono limiti. La data limite si confronta con la data di firma; le date non si confrontano con oggi.
+- **Scadenze e importi.** L'acconto è il 30% dell'imponibile dopo lo sconto, il saldo è il resto. L'acconto scade 15 giorni dopo la firma, il saldo 30 giorni prima del primo giorno di fiera (18/11/2026); se l'acconto cadrebbe dopo il saldo scadono entrambi 15 giorni dopo la firma (risposta C8 del 5/11: firma il 13/11 → entrambi il 28/11). Si registrano solo le date: l'importo pagato è facoltativo. Un pagamento dopo la scadenza si registra comunque.
+- **`in_ritardo`.** Vero quando la scadenza è passata e manca la data di pagamento (da sollecitare, fino a oggi), oppure quando il pagamento è arrivato dopo la scadenza. `giorni_di_ritardo` ci sono solo se in ritardo. «Oggi» è la data del database nel fuso di Milano, la stessa per firma, ritardi e scadenze dei preventivi.
 
 ### Dove l'API si discosta dal contratto
 
 - I campi vuoti si **omettono** (per esempio `id_espositore` per chi non è espositore, `disponibilita` per le voci che non sono sponsorizzazioni): la specifica non dichiara campi nulli.
 - Le **maggiorazioni** (`MAGG-…`) non hanno `prezzo_unitario_eur`: sono una percentuale sull'area e non un prezzo in euro. Per questo la specifica è passata dalla 1.0.0 alla **1.1.0**, che aggiunge il campo facoltativo `percentuale` (frazione, 0,10 = 10%) a `VoceListino` (`docs/decisioni/2026-11-06-contratto-api-1-1-0-percentuale-delle-maggiorazioni.md`).
+- La risposta di `registraPagamento` ha la forma della specifica, `{pagamento, contratto}`, e non quella piatta con `stato_contratto` di `operazioni-api.md`. Il contratto, in tutte le risposte, porta anche `id_espositore` ed `espositore` (con l'email del referente: serve ai flussi di M5); `iva_eur`, `totale_con_iva_eur` e `valido_fino_al` solo `creaPreventivo`.
+- `bozza` non c'è nel contratto: l'API non la mostra e un preventivo rifiutato diventa `annullato` (`docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md`). Il commento dell'approvatore sta nel database ma non ha un campo nella specifica 1.1.0: non si può leggere dall'API.
+- Un corpo non valido risponde `422` e non `400` (la specifica prevede il 422 per i dati non validi). Un `stato` sconosciuto in `GET /api/contratti` dà un elenco vuoto.
 
 ## Il login web (staff ed espositori)
 
@@ -103,7 +133,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 - **Password temporanea.** Un utente creato da `crea-utente.sh` ha `deve_cambiare_password` vero: dopo il login può solo chiedere chi è (`/web/sessione`, `/api/io`), cambiare la password e uscire; ogni altra chiamata riceve `403` «Devi cambiare la password prima di continuare.».
 - **Limiti noti** (decisione del 3/11): il recupero della password è manuale (l'amministratore ne scrive una temporanea nuova); nella prima versione non c'è un blocco dopo i tentativi sbagliati; i cookie viaggiano solo su HTTPS (in locale su `http` servono `ARCADE_COOKIE_SICURO=false`).
 
-**Chi può chiamare cosa** (matrice ruolo × dato, M1 - T3, e `docs/lavoro-svolto/M1/operazioni-api.md`). Le regole sono scritte per tutte le operazioni, anche per quelle che arrivano dopo (rispondono `404` finché non esistono):
+**Chi può chiamare cosa** (matrice ruolo × dato, M1 - T3, e `docs/lavoro-svolto/M1/operazioni-api.md`). Le regole sono scritte per tutte le operazioni, anche per quelle che arrivano dopo (le anomalie e le presenze rispondono `404` finché non esistono):
 
 | Chiamata | amministratore | commerciale | staff | espositore |
 |---|---|---|---|---|
@@ -136,11 +166,14 @@ src/main/java/it/keystone/arcade/
               ConfigurazioneSicurezza (matrice dei ruoli, CSRF, login, logout, password bcrypt),
               ControllerAccessoWeb (/web/sessione, /web/password), FiltroCookieCsrf,
               ServizioUtentiWeb + RepositoryUtenti (utenti), UtenteAutenticato
-  commerciale/ Edizioni (edizione predefinita), RegoleContratto (quando un contratto occupa uno stand)
+  commerciale/ Edizioni (edizione predefinita), RegoleContratto (quando un contratto occupa uno stand o è scaduto),
+              CalcoloPreventivo (i conti del preventivo, senza database), RegolePagamenti (importi e scadenze di acconto e saldo)
+  contratti/  GET /api/contratti, approvazione, firma e pagamenti: controller, servizio con le transazioni, repository, Contratto (la risposta)
+  preventivi/ POST /api/preventivi: controller, servizio (una transazione sola), repository, NuovoPreventivo (il corpo)
   errori/     GestoreErrori: ogni errore diventa {"errore": "..."}
   io/ listino/ stand/ espositori/        un controller e un repository per operazione
 strumenti/Impronta.java                   calcola un'impronta bcrypt (la usa crea-utente.sh)
 src/test/                                 test e scenario di prova; SessioneWeb è un browser finto con cookie e token
 ```
 
-Le altre operazioni del connector arrivano con M3 - T9 e M7 - T8; la presenza degli ingressi e delle visite con M7 - T4 e M7 - T7.
+Le altre operazioni del connector arrivano con M7 - T8 (anomalie) e M7 - T4 (presenze); gli ingressi e le visite con M7 - T4 e M7 - T7.

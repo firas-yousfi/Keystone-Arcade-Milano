@@ -55,6 +55,21 @@ final class FixtureDatabase {
 		}
 	}
 
+	/** Esegue un altro script di prova (in {@code src/test/resources}) sopra lo scenario di base. */
+	void eseguiScript(String risorsa) {
+		new ResourceDatabasePopulator(new ClassPathResource(risorsa)).execute(amministratore);
+	}
+
+	/** Una sola cifra o un solo testo letto dal database, con l'utente amministratore: serve a controllare cosa è stato scritto. */
+	<T> T valore(String sql, Class<T> tipo, Object... parametri) {
+		return jdbc.queryForObject(sql, tipo, parametri);
+	}
+
+	/** Cambia i dati di prova (un parametro dell'edizione, la data di creazione di un preventivo). */
+	int esegui(String sql, Object... parametri) {
+		return jdbc.update(sql, parametri);
+	}
+
 	/** La password di prova di questo utente, inventata per questa esecuzione dei test. */
 	static String passwordDi(String email) {
 		return PASSWORD.computeIfAbsent(email, e -> UUID.randomUUID().toString());

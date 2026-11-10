@@ -10,6 +10,11 @@ public final class Edizioni {
 	private Edizioni() {
 	}
 
+	/** Il filtro {@code edizione} di un elenco: se manca non si filtra (vale {@code null}); se non è un numero, 404. */
+	public static Integer interpretaFiltro(String valore) {
+		return (valore == null || valore.isBlank()) ? null : interpreta(valore);
+	}
+
 	public static int interpreta(String valore) {
 		if (valore == null || valore.isBlank()) {
 			return PREDEFINITA;

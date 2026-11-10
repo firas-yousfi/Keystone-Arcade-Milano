@@ -24,6 +24,7 @@ Costruire la schermata del contratto: firma con data e stato dello stand. Firmar
 - **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 - Per il 2026 c'è solo il listino: lo stand da vendere è uno qualsiasi dei 130 (tutti liberi nel 2026).
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Un preventivo scaduto (30 giorni dalla creazione) non si può firmare: l'API risponde `409` «Preventivo scaduto» e l'app mostra il messaggio. La disdetta di un contratto firmato è fuori dalla prima versione.
+- **Novità del 10/11 per Andrea Asselle (API di M3 - T9, `docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md`).** `GET /api/contratti` mostra come `annullato` i preventivi rifiutati dal direttore commerciale; la bozza non compare mai nell'elenco. Il commento dell'approvatore sta nel database ma la specifica 1.1.0 non ha un campo per leggerlo: l'app non può mostrarlo. Un preventivo scaduto resta `in approvazione` o `da firmare` nell'elenco finché non si prova ad approvarlo o firmarlo: l'approvazione e la firma rispondono `409` «Preventivo scaduto» (come nella Novità del 5/11).
 
 ## Input
 
