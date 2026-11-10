@@ -18,3 +18,6 @@ docs/lavoro-svolto/*/README-*.docx
 
 # Password del database locale: si copia da db/.env.example e non va mai su GitHub
 db/.env
+
+# Dati commerciali generati localmente: contengono dati di espositori e contratti
+caricamento/commerciale/output/
