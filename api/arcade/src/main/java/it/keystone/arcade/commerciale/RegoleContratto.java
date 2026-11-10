@@ -21,6 +21,18 @@ public final class RegoleContratto {
 			          OR c.creato_il + make_interval(days => e.validita_preventivo_giorni) > now())))
 			""";
 
+	/**
+	 * Un preventivo {@code in approvazione} o {@code da firmare} è scaduto quando sono passati
+	 * {@code validita_preventivo_giorni} dalla creazione: è il contrario di {@link #OCCUPA} per i preventivi, con
+	 * gli stessi alias. Un preventivo senza data di creazione non scade. Un preventivo scaduto non si approva e non
+	 * si firma (409 «Preventivo scaduto»).
+	 */
+	public static final String SCADUTO = """
+			(c.stato IN ('in approvazione', 'da firmare')
+			 AND c.creato_il IS NOT NULL
+			 AND c.creato_il + make_interval(days => e.validita_preventivo_giorni) <= now())
+			""";
+
 	private RegoleContratto() {
 	}
 }

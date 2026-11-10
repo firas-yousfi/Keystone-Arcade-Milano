@@ -17,14 +17,16 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
  * Chi può chiamare cosa: la matrice ruolo × dato (M1 - T3) e la colonna «Chi può chiamarla» di
  * {@code operazioni-api.md}. Le regole ci sono anche per le operazioni che arrivano con le task successive (per
  * ora rispondono 404): un 404 vuol dire «il ruolo può chiamarla, ma la chiamata non c'è ancora», un 403 «il ruolo non
- * può».
+ * può». Le operazioni di vendita (M3 - T9) ci sono: per loro «il ruolo può» vuol dire una risposta che non è né 401
+ * né 403 (i loro risultati veri sono in {@code PreventiviTest}, {@code ApprovazioneTest}, {@code FirmaTest},
+ * {@code PagamentiTest} e {@code ContrattiTest}).
  */
 class RuoliWebTest extends ProvaBase {
 
 	private static final List<String> OPERAZIONI_LETTE_DAL_COMMERCIALE = List.of("/api/listino", "/api/stand",
 			"/api/espositori");
 
-	/** Le operazioni del connector non ancora scritte (M3 - T9, M7 - T8): ogni volta una richiesta nuova. */
+	/** Le operazioni del connector di vendita (M3 - T9) e quelle ancora da scrivere (anomalie): ogni volta una richiesta nuova. */
 	private static final List<Supplier<MockHttpServletRequestBuilder>> OPERAZIONI_DEL_CONNECTOR = List.of(
 			() -> post("/api/preventivi"), () -> get("/api/contratti"), () -> post("/api/contratti/C2026-0001/firma"),
 			() -> post("/api/contratti/C2026-0001/pagamenti"), () -> get("/api/anomalie"),
@@ -87,11 +89,12 @@ class RuoliWebTest extends ProvaBase {
 
 	@Test
 	void leOperazioniDelConnector_adminECommercialePassano() throws Exception {
+		// «Passano» vuol dire che il ruolo è ammesso: non 401 e non 403. Con il corpo vuoto le operazioni di vendita
+		// (M3 - T9) rispondono 409 o 422 e non scrivono niente; quelle che mancano ancora (anomalie) 404.
 		for (String ruolo : List.of(AMMINISTRATORE, COMMERCIALE)) {
 			for (Supplier<MockHttpServletRequestBuilder> operazione : OPERAZIONI_DEL_CONNECTOR) {
 				MvcResult esito = chiamaConLaChiave(conCorpo(operazione.get()), ruolo);
-				assertThat(esito.getResponse().getStatus()).as("%s è ammesso, la chiamata non c'è ancora", ruolo)
-						.isEqualTo(404);
+				assertThat(esito.getResponse().getStatus()).as("%s è ammesso", ruolo).isNotIn(401, 403);
 			}
 		}
 	}
@@ -112,8 +115,9 @@ class RuoliWebTest extends ProvaBase {
 	void l_esitoDellApprovazioneLoScriveSoloL_amministratore() throws Exception {
 		assertThat(chiamaConLaChiave(conCorpo(post("/api/contratti/C2026-0002/approvazione")), COMMERCIALE)
 				.getResponse().getStatus()).isEqualTo(403);
+		// l'amministratore passa: con il corpo vuoto manca l'esito, quindi 422 (e non cambia niente)
 		assertThat(chiamaConLaChiave(conCorpo(post("/api/contratti/C2026-0002/approvazione")), AMMINISTRATORE)
-				.getResponse().getStatus()).isEqualTo(404);
+				.getResponse().getStatus()).isEqualTo(422);
 	}
 
 	@Test

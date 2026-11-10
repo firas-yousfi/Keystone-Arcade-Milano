@@ -19,6 +19,16 @@ public class ErroreApi extends RuntimeException {
 		return new ErroreApi(HttpStatus.NOT_FOUND, messaggio);
 	}
 
+	/** 409: la richiesta è giusta ma contrasta con lo stato attuale (stand già venduto, preventivo scaduto…). */
+	public static ErroreApi conflitto(String messaggio) {
+		return new ErroreApi(HttpStatus.CONFLICT, messaggio);
+	}
+
+	/** 422: i dati della richiesta non sono validi (sconto oltre il 20%, quantità sbagliata, commento mancante…). */
+	public static ErroreApi datiNonValidi(String messaggio) {
+		return new ErroreApi(HttpStatus.UNPROCESSABLE_ENTITY, messaggio);
+	}
+
 	public HttpStatus stato() {
 		return stato;
 	}
