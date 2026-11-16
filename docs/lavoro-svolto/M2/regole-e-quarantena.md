@@ -2,7 +2,7 @@
 
 Autore: Alessio Bonina (BID). Data: 16/11/2026.
 
-Questo documento dice cosa è stato fatto per le regole di qualità e per la quarantena, come funzionano, come si aggiunge una regola, come è stato provato e cosa resta aperto. **Una parte della prova non è stata fatta**: non c'era accesso al database di sviluppo con i dati caricati. Cosa è stato provato e cosa no è scritto nella sezione «Come l'ho provato».
+Questo documento dice cosa è stato fatto per le regole di qualità e per la quarantena, come funzionano, come si aggiunge una regola, come è stato provato e cosa resta aperto. La prova sui dati caricati è stata fatta il 16/11/2026 su un database locale, con i file di `dati/originali/` (sezione «Come l'ho provato»).
 
 ## Cosa è stato fatto
 
@@ -69,17 +69,32 @@ Chi può cambiare lo stato: secondo la task, l'amministratore e l'utente commerc
 - La query sul numero di righe per fonte e stato, e quella sui motivi vuoti (esito 0), danno il risultato atteso sui dati di prova.
 - Il controllo «nessuna riga si perde» segnala una riga persa quando ce n'è una (prova con una riga del grezzo né nel pulito né in quarantena).
 
+**Provato sui dati caricati (16/11/2026).** Database PostgreSQL locale ricreato da zero con `da-zero.sh`: le migrazioni V001–V010 si applicano senza errori sullo schema vero. Poi sono stati caricati i file di `dati/originali/` con `npm run biglietteria` e `npm run tornelli`, e sono stati lanciati i controlli di `db/prova/controlli-quarantena.sql`. Esito del controllo 7 («nessuna riga si perde»):
+
+| Fonte | Righe grezze | Nel pulito | In quarantena | Perse |
+|---|---|---|---|---|
+| `biglietteria_2024` | 35.719 | 35.719 | 0 | 0 |
+| `biglietteria_2025` | 42.556 | 42.556 | 0 | 0 |
+| `tornelli_2024` | 46.824 | 46.789 | 35 | 0 |
+| `tornelli_2025` | 55.992 | 55.957 | 35 | 0 |
+| `visite_stand_2025` | 0 | 0 | 0 | 0 |
+
+Per i tornelli grezze = pulite + quarantena (46.789 + 35 = 46.824 e 55.957 + 35 = 55.992): nessuna riga è insieme nel pulito e in quarantena. `visite_stand_2025` è a zero perché nessun adattatore la carica.
+
+La quarantena ha 70 righe, tutte `da_gestire`: 35 per ciascun anno dei tornelli, tutte con la regola `Q-TOR-06`. La biglietteria non ne ha. Gli altri controlli: motivi vuoti 0 (controllo 2), nessuna riga senza proposta (controllo 3), 65 regole nella tabella, cioè 22 `BIG`, 14 `TOR`, 7 `VIS`, 4 `CON` e 18 `COM` (controllo 4), nessuna differenza tra contatori e quarantena (controllo 6), 70 righe nella vista (controllo 8). Le 29 regole di V010 sono state inserite tutte (65 in totale).
+
 **Non provato**:
 
-- I conteggi per fonte e stato in quarantena con i dati veri: non ho avuto accesso al database di sviluppo, quindi in questo documento non ci sono i numeri di righe in quarantena per fonte. Vengono dal controllo 1 di `db/prova/controlli-quarantena.sql`.
-- Il controllo «nessuna riga si perde» sui dati veri (controllo 7). Le query usano i nomi delle colonne che ho letto nelle migrazioni V002 e V003, ma non sono mai state eseguite sullo schema vero.
-- Il testo completo delle 29 righe di V010 non è stato eseguito: la prova è stata fatta con un sottoinsieme. Il testo però è stato controllato con le stesse regole dei vincoli (codice, trattamento, motivo, stato) e non ci sono codici doppi.
+- Il confronto con le righe osservate di M1 - T4: non ho controllato se le 70 righe dei tornelli e le 0 della biglietteria coincidono con quelle scritte nel documento di M1.
+- Il controllo 7 per la biglietteria collega le righe al pulito con `id_biglietto`: se lo stesso id comparisse in due edizioni, una riga persa potrebbe non risultare. Non ho verificato che gli id siano unici tra 2024 e 2025.
+- Il database usato è quello locale, ricreato da zero, e non un database condiviso dal gruppo.
+- Le regole di visite, contatti e commerciale non sono provate sui dati, perché nessun adattatore le applica.
 
-**Cosa devono dire i controlli** (sul database di sviluppo): `perse` uguale a 0 per ogni fonte, motivi vuoti uguali a 0, nessuna regola mancante (65 regole). Nella task il confronto è «righe grezze = righe pulite + righe in quarantena»: l'uguaglianza vale solo se una riga non è insieme nel pulito e in quarantena (le righe «segnalate» lo sono), per questo il controllo conta le righe perse e non confronta i totali.
+Il controllo conta le righe perse e non confronta i totali: l'uguaglianza «grezze = pulite + quarantena» vale solo se una riga non è insieme nel pulito e in quarantena (le righe «segnalate» lo sono).
 
 ## Cosa resta aperto
 
-1. **Prove sui dati veri**: lanciare `db/prova/controlli-quarantena.sql` sul database di sviluppo e scrivere qui i numeri. La casella di M2 - T10 in `docs/task/README-STATO.md` non è spuntata per questo.
+1. **Prove sui dati**: fatte il 16/11/2026 in locale per biglietteria e tornelli (vedi sopra). Da ripetere per visite, contatti e commerciale quando avranno un adattatore, e sul database condiviso, se il gruppo ne ha uno.
 2. **Adattatori delle fonti che mancano**: visite agli stand (`Q-VIS`), contatti (`Q-CON`) e commerciale (`Q-COM`). Le regole sono nella tabella, non sono applicate.
 3. **Stato «confermata»**: il cliente ha confermato il 5/11 molte regole (per esempio `Q-BIG-01`, `Q-BIG-15`, `Q-TOR-05`, `Q-VIS-01`…`Q-VIS-04`) ma `qualita.regola.stato` accetta solo `ASSUNZIONE` e `IN ATTESA`, e gli script degli adattatori riscrivono lo stato a ogni caricamento. Per segnarle come confermate servono una migrazione nuova e un cambio nei file SQL degli adattatori. Lo decide Firas.
 4. **Documento di M1** da aggiornare: le risposte del 5/11 (`Q-TOR-08`, `Q-TOR-11`, `Q-COM-06`, `Q-COM-11`, `Q-COM-14`) e le tre regole in più della biglietteria (`Q-BIG-20`, `-21`, `-22`).
