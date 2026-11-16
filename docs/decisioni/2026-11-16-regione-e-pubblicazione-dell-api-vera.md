@@ -33,9 +33,14 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 - **Se il database e l'API devono stare nella stessa regione.** Resta valida la decisione del 2/11 (stessa regione), da rispettare se possibile.
 - **Come si pubblica un'API Java** con Cloud Shell: i comandi esatti per il pacchetto dell'API vera vanno scritti nel documento della task e provati.
 
-## 5. Cosa non si decide qui
+## 5. Il livello del piano: B1 va bene se il credito basta
 
-Il **livello del piano** (F1 per sviluppare, B1 per le demo e il SAL) e il costo restano come nella decisione del 2/11: il passaggio a B1 lo conferma Firas. Il credito di Albert è di circa 79 € (comunicato da Andrea Asselle il 16/11); B1 costa circa 11,83 € al mese, circa 15,6 € dal 10/11 al 20/12.
+Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle (a cui Firas ha lasciato la scelta) decide: **B1 va bene, se il credito di Albert basta.** Finché non serve, per sviluppare e provare si resta su F1.
+
+- **Conti.** Il credito di Albert è di circa 79 € (comunicato da Andrea Asselle il 16/11). B1 costa circa 0,0162 €/h, cioè circa 11,83 € al mese e circa 15,6 € dal 10/11 al 20/12: resterebbero circa 63 €.
+- **Condizione.** Prima di passare a B1 Albert guarda in «Gestione costi» (Cost Management) del portale il credito residuo e cosa lo ha consumato (non era 100 $ pieni). Se la stima fino al 20/12 non entra nel credito residuo, B1 non si accende e si decide di nuovo (F1, o piano B).
+- **Il database** resta da verificare (sezione 4): non è compreso in questi conti se non rientra nell'offerta gratuita di 12 mesi.
+- **Regione e livello sono legati.** Con F1 l'app si crea solo dove c'è la quota (oggi Norway East); con B1 si può provare prima una regione UE, perché la quota è un'altra (da verificare).
 
 ## 6. Piano B
 
