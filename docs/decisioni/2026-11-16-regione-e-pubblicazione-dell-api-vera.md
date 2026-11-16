@@ -1,18 +1,21 @@
-# Regione dell'API vera e del database, e come si pubblica
+# Regione e livello dell'API vera, e come si pubblica
 
 Deciso il 16/11/2026 da Andrea Asselle. Firas Yousfi gli ha lasciato la scelta (comunicato da Andrea Asselle). Stato: `[DECISO]`. Persone, ore e date delle task non cambiano.
 
-Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md`, che non si riscrivono: dove i testi dicono cose diverse vale questo. Azure resta la scelta e l'abbonamento resta quello di Albert.
+Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md`, che non si riscrivono: dove i testi dicono cose diverse vale questo. Azure resta la scelta e l'abbonamento resta quello di Albert. **Questa decisione si discosta dal testo del 2/11 su un punto: la regione dell'API vera non è detto che sia nell'Unione Europea** (vedi sezione 2).
 
 ## 1. Cosa si decide
 
-- **Regione dell'API vera e del database.** Si prova prima a creare le risorse in una regione dell'Unione Europea consentita dall'abbonamento: `francecentral`, `polandcentral`, `germanywestcentral`. Se in quelle la creazione non riesce (per esempio per la quota), si usa `norwayeast`. La regione scelta alla fine si scrive nel documento della task che crea le risorse.
-- **Come si pubblica l'API vera.** Si pubblica dal portale Azure con Cloud Shell, come è stato fatto per l'API finta il 16/11/2026: si carica il pacchetto e si lanciano a mano gli stessi comandi `az webapp` che userebbe lo script. Se l'amministratore dell'istituto sblocca l'accesso da riga di comando, si può tornare a uno script, ma non si aspetta lo sblocco.
+- **Livello dell'API vera: si parte da F1 (gratuito) e si passa a B1 se serve.** Il livello di un piano App Service si può cambiare anche dopo la creazione («Scale up» nel portale) e si paga a ore, quindi il passaggio a B1 e il ritorno a F1 costano poco. B1 va bene se il credito di Albert basta (oggi basta, vedi sezione 5).
+- **Regione dell'API vera: `norwayeast`.** È la regione in cui il piano F1 si può creare: nelle regioni dell'Unione Europea consentite dall'abbonamento la quota di F1 era 0. La regione di un piano non si cambia dopo la creazione: se si passa a B1, resta Norway East.
+- **Come si pubblica l'API vera.** Dal portale Azure con Cloud Shell, come è stato fatto per l'API finta il 16/11/2026: si carica il pacchetto e si lanciano a mano gli stessi comandi `az webapp` che userebbe lo script. Se l'amministratore dell'istituto sblocca l'accesso da riga di comando, si può tornare a uno script, ma non si aspetta lo sblocco.
+- **Il database non è deciso qui** (vedi sezione 4).
 
 ## 2. Perché
 
-- **Perché prima l'UE.** La decisione del 2/11 chiede i dati in UE (nomi ed email sono inventati ma si trattano come dati personali, `AGENTS.md`). Le tre regioni UE sono consentite dall'abbonamento, quindi vanno provate per prime.
-- **Perché Norway East come ripiego.** È l'unica regione in cui l'app dell'API finta si è potuta creare: nelle regioni UE provate la quota del livello gratuito F1 era 0. Per l'API vera il livello può essere diverso (la quota dei piani a pagamento è un'altra), quindi la prova va rifatta. La Norvegia non è nell'UE ma è nello Spazio economico europeo, dove vale il GDPR; il repository è privato e i dati sono inventati.
+- **Perché si parte da F1.** Costa 0 € finché non serve di più, e il passaggio a B1 è reversibile e a ore. Il credito di Albert (79 €) non è il vincolo: lo è la quota, che esiste per F1 solo in Norway East.
+- **Perché Norway East anche se non è nell'UE.** La decisione del 2/11 chiedeva i dati in UE. Il brief del cliente (`docs/cliente/`) chiede solo di trattare i nomi come dati personali, non una regione. La Norvegia è nello Spazio economico europeo, dove vale il GDPR; i nomi e le email sono inventati e il repository è privato. Il rischio è basso e la scelta è dichiarata qui; se qualcuno chiede dove stanno i dati, la risposta è «in Norvegia (SEE), perché è la regione in cui il piano gratuito si poteva creare».
+- **Cosa si perde.** Una regione dell'UE per l'API vera non si può più scegliere senza ricreare il piano, e per un piano in UE serve partire direttamente da B1 (si paga da subito, circa 13 USD al mese). Se il team decide che l'UE è un obbligo, si ricrea il piano e si sposta l'app.
 - **Perché Cloud Shell.** L'accesso con codice dall'Azure CLI in Docker è bloccato per l'account di Albert dalla policy dell'istituto («flusso di autenticazione limitato dall'amministratore»). Il portale funziona. Cloud Shell esegue gli stessi comandi e non serve installare niente sul computer.
 
 ## 3. Cosa è stato verificato (16/11/2026)
@@ -25,22 +28,21 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 | Creazione in `norwayeast` | Riuscita |
 | Pubblicazione dell'API finta da Cloud Shell | Riuscita, `RuntimeSuccessful`; `node prova.mjs <indirizzo>` dà 27 controlli su 27 |
 | Accesso dell'Azure CLI da Docker con l'account di Albert | Bloccato dalla policy dell'istituto |
+| Prezzi dalla schermata dei piani del portale | F1 gratis (1 GB, nessuno SLA); B1 0,018 USD/h, 12,921 USD al mese (1 vCPU, 1,75 GB, SLA 99,95%) |
 
 ## 4. Cosa non è verificato
 
-- **La quota dei piani a pagamento (Basic B1) nelle regioni UE.** Si vede solo provando a creare il piano.
-- **La disponibilità del database PostgreSQL gestito in una regione UE consentita**, e se resta nell'offerta gratuita per 12 mesi (era «da verificare alla creazione» nella decisione del 2/11).
-- **Se il database e l'API devono stare nella stessa regione.** Resta valida la decisione del 2/11 (stessa regione), da rispettare se possibile.
+- **Il database PostgreSQL gestito.** Regione, quota e se resta nell'offerta gratuita per 12 mesi (era «da verificare alla creazione» nella decisione del 2/11). La decisione del 2/11 chiede la stessa regione dell'API: se il database non si può creare in Norway East, si decide di nuovo.
+- **La quota dei piani Basic in Norway East**, per il passaggio a B1: si vede solo provando.
+- **Se un'API Java (Spring Boot) regge i limiti di F1** (60 minuti di CPU al giorno, nessun «Always On», 1 GB di memoria): da provare con l'API vera.
 - **Come si pubblica un'API Java** con Cloud Shell: i comandi esatti per il pacchetto dell'API vera vanno scritti nel documento della task e provati.
 
-## 5. Il livello del piano: B1 va bene se il credito basta
+## 5. Il credito e il passaggio a B1
 
-Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle (a cui Firas ha lasciato la scelta) decide: **B1 va bene, finché il credito di Albert basta** (oggi basta). Finché non serve, per sviluppare e provare si resta su F1.
+Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle, a cui Firas ha lasciato la scelta, decide: B1 va bene finché il credito di Albert basta.
 
-- **Conti.** Il credito di Albert è di circa 79 € (comunicato da Andrea Asselle il 16/11). B1 costa circa 0,0162 €/h, cioè circa 11,83 € al mese e circa 15,6 € dal 10/11 al 20/12: resterebbero circa 63 €.
-- **Condizione soddisfatta.** Il credito residuo è di circa 79 € (dato di Albert, 16/11) e B1 fino al 20/12 ne costa circa 15,6: il credito basta. Se in seguito il credito scendesse sotto quanto serve fino al 20/12 (per esempio per il database), Albert lo controlla in «Gestione costi» (Cost Management) del portale e si decide di nuovo (F1, o piano B).
-- **Il database** resta da verificare (sezione 4): non è compreso in questi conti se non rientra nell'offerta gratuita di 12 mesi.
-- **Regione e livello sono legati.** Con F1 l'app si crea solo dove c'è la quota (oggi Norway East); con B1 si può provare prima una regione UE, perché la quota è un'altra (da verificare).
+- **Conti.** Il credito di Albert è di circa 79 € (dato di Albert, comunicato da Andrea Asselle il 16/11). B1 costa circa 0,0162 €/h, cioè circa 11,83 € al mese e circa 15,6 € dal 10/11 al 20/12: il credito basta.
+- **Se il credito scende** (per esempio per il database), Albert lo controlla in «Gestione costi» (Cost Management) del portale e si decide di nuovo (F1, o piano B).
 
 ## 6. Piano B
 
