@@ -1,6 +1,6 @@
 # Regione e livello dell'API vera, e come si pubblica
 
-Deciso il 16/11/2026 da Andrea Asselle. Firas Yousfi gli ha lasciato la scelta (comunicato da Andrea Asselle). Stato: `[DECISO]`. Persone, ore e date delle task non cambiano.
+Deciso il 16/11/2026 da Andrea Asselle. Firas Yousfi gli ha lasciato carta bianca su regione, livello e pubblicazione dell'API vera (comunicato da Andrea Asselle). Stato: `[DECISO]`. Persone, ore e date delle task non cambiano.
 
 Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md`, che non si riscrivono: dove i testi dicono cose diverse vale questo. Azure resta la scelta e l'abbonamento resta quello di Albert. **Questa decisione si discosta dal testo del 2/11 su un punto: la regione dell'API vera non è detto che sia nell'Unione Europea** (vedi sezione 2).
 
@@ -39,7 +39,7 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 
 ## 5. Il credito e il passaggio a B1
 
-Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle, a cui Firas ha lasciato la scelta, decide: B1 va bene finché il credito di Albert basta.
+Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle, a cui Firas ha lasciato carta bianca, decide: B1 va bene finché il credito di Albert basta.
 
 - **Conti.** Il credito di Albert è di circa 79 € (dato di Albert, comunicato da Andrea Asselle il 16/11). B1 costa circa 0,0162 €/h, cioè circa 11,83 € al mese e circa 15,6 € dal 10/11 al 20/12: il credito basta.
 - **Se il credito scende** (per esempio per il database), Albert lo controlla in «Gestione costi» (Cost Management) del portale e si decide di nuovo (F1, o piano B).
