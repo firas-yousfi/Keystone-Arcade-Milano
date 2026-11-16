@@ -35,10 +35,10 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 
 ## 5. Il livello del piano: B1 va bene se il credito basta
 
-Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle (a cui Firas ha lasciato la scelta) decide: **B1 va bene, se il credito di Albert basta.** Finché non serve, per sviluppare e provare si resta su F1.
+Il 2/11 il passaggio a B1 era una conferma di Firas. Il 16/11 Andrea Asselle (a cui Firas ha lasciato la scelta) decide: **B1 va bene, finché il credito di Albert basta** (oggi basta). Finché non serve, per sviluppare e provare si resta su F1.
 
 - **Conti.** Il credito di Albert è di circa 79 € (comunicato da Andrea Asselle il 16/11). B1 costa circa 0,0162 €/h, cioè circa 11,83 € al mese e circa 15,6 € dal 10/11 al 20/12: resterebbero circa 63 €.
-- **Condizione.** Prima di passare a B1 Albert guarda in «Gestione costi» (Cost Management) del portale il credito residuo e cosa lo ha consumato (non era 100 $ pieni). Se la stima fino al 20/12 non entra nel credito residuo, B1 non si accende e si decide di nuovo (F1, o piano B).
+- **Condizione soddisfatta.** Il credito residuo è di circa 79 € (dato di Albert, 16/11) e B1 fino al 20/12 ne costa circa 15,6: il credito basta. Se in seguito il credito scendesse sotto quanto serve fino al 20/12 (per esempio per il database), Albert lo controlla in «Gestione costi» (Cost Management) del portale e si decide di nuovo (F1, o piano B).
 - **Il database** resta da verificare (sezione 4): non è compreso in questi conti se non rientra nell'offerta gratuita di 12 mesi.
 - **Regione e livello sono legati.** Con F1 l'app si crea solo dove c'è la quota (oggi Norway East); con B1 si può provare prima una regione UE, perché la quota è un'altra (da verificare).
 
