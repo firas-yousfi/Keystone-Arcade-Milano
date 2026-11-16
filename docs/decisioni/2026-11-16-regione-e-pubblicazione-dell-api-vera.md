@@ -28,13 +28,14 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 | Creazione in `norwayeast` | Riuscita |
 | Pubblicazione dell'API finta da Cloud Shell | Riuscita, `RuntimeSuccessful`; `node prova.mjs <indirizzo>` dà 27 controlli su 27 |
 | Accesso dell'Azure CLI da Docker con l'account di Albert | Bloccato dalla policy dell'istituto |
-| Prezzi dalla schermata dei piani del portale | F1 gratis (1 GB, nessuno SLA); B1 0,018 USD/h, 12,921 USD al mese (1 vCPU, 1,75 GB, SLA 99,95%) |
+| Prezzi dalla schermata dei piani del portale | F1 gratis (1 GB, nessuno SLA); B1 0,018 USD/h, 12,921 USD al mese (1 vCPU, 1,75 GB, SLA 99,95%): è la cifra della decisione del 2/11 (0,0162 €/h, circa 11,83 € al mese) in un'altra valuta |
 
 ## 4. Cosa non è verificato
 
 - **Il database PostgreSQL gestito.** Regione, quota e se resta nell'offerta gratuita per 12 mesi (era «da verificare alla creazione» nella decisione del 2/11). La decisione del 2/11 chiede la stessa regione dell'API: se il database non si può creare in Norway East, si decide di nuovo.
 - **La quota dei piani Basic in Norway East**, per il passaggio a B1: si vede solo provando.
 - **Se un'API Java (Spring Boot) regge i limiti di F1** (60 minuti di CPU al giorno, nessun «Always On», 1 GB di memoria): da provare con l'API vera.
+- **Se App Service offre Java 25.** L'API è in Java 25 con Spring Boot 4.1.2 (`api/arcade/LEGGIMI.md`) e M9 - T2 chiede già di controllare che l'hosting offra Java 25: nello stack di App Service si vede alla creazione dell'app.
 - **Come si pubblica un'API Java** con Cloud Shell: i comandi esatti per il pacchetto dell'API vera vanno scritti nel documento della task e provati.
 
 ## 5. Il credito e il passaggio a B1
