@@ -4,6 +4,17 @@
 
 **Stato: l'API finta è pronta e provata in locale e in Docker; non è ancora pubblicata.** L'indirizzo HTTPS non esiste ancora, Andrea Comin non l'ha ancora chiamata, e per questo la casella di M3 - T6 in `docs/task/README-STATO.md` **non è spuntata** (la riga resta com'è, anche nella persona indicata). I passi per pubblicarla sono in `api/finta/LEGGIMI.md`, sezione «Come si pubblica su Azure».
 
+## Aggiornamento del 16/11/2026: pubblicata
+
+Scritto da Andrea Asselle, che ha pubblicato l'API finta. Lo stato scritto sopra era quello dell'8/11.
+
+- **Online.** `https://arcade-keystone-finta-azahhhech3hhbdfm.norwayeast-01.azurewebsites.net` (Azure App Service, Linux, Free F1, abbonamento di Albert, gruppo `arcade-keystone`, app `arcade-keystone-finta`). `node prova.mjs <indirizzo>` dal computer di Andrea Asselle: **27 controlli su 27**, HTTPS con certificato valido compreso.
+- **Come.** Azure era vuoto (gruppo, piano e app non esistevano: sono stati creati dal portale). L'accesso da riga di comando è bloccato dalla policy dell'istituto («flusso di autenticazione limitato dall'amministratore»), quindi `pubblica.sh pubblica` non si è usato. Si è pubblicato dal portale con Cloud Shell: caricato `dist/finta.zip` (da `pubblica.sh pacchetto`), poi `az webapp config set`, `az webapp update --https-only true` e `az webapp deploy --type zip`, gli stessi tre comandi dello script. Il deploy è finito con `RuntimeSuccessful`, 1 istanza avviata su 1.
+- **Indirizzo diverso dal previsto.** Azure ha aggiunto un codice e la regione: non è `<nome>-finta.azurewebsites.net`.
+- **Regione Norway East, non UE.** L'abbonamento consente `francecentral`, `polandcentral`, `germanywestcentral`, `norwayeast` e `switzerlandnorth`; nelle tre UE la quota F1 era 0 e l'app non si è potuta creare. Per l'API finta non conta (nessun dato vero). Per l'API vera e il database serve una decisione di Firas (la decisione del 2/11 chiede la regione UE).
+- **Chiuso del «Cosa resta aperto».** Il punto 1 (pubblicare) è fatto. Restano il 2 (la chiamata di Andrea Comin dal suo computer, e solo allora si spunta la casella) e gli altri.
+- **Da sapere per M3 - T8, T9 e T10.** Lo stesso blocco dell'accesso da riga di comando varrà per l'API vera: si pubblica dal portale (Cloud Shell) o si chiede un'eccezione all'amministratore dell'istituto. Lo decide Firas.
+
 La task era scaduta il 6/11. La specifica da servire è la **1.1.0**, non la 1.0.0 scritta nella tabella «Input» della task: lo dice la nota del 6/11 nel «Contesto» e lo conferma `api/specifica/arcade-openapi-2.0.json` (`info.version`). La task non si riscrive.
 
 ## Cosa ho fatto
