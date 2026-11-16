@@ -7,7 +7,9 @@
   "type": "module",
   "scripts": {
     "biglietteria": "node biglietteria/carica.mjs",
-    "biglietteria:prova": "node biglietteria/prova.mjs"
+    "biglietteria:prova": "node biglietteria/prova.mjs",
+    "tornelli": "node tornelli/carica.mjs",
+    "tornelli:prova": "node tornelli/prova.mjs"
   },
   "engines": {
     "node": ">=20.12"
