@@ -24,6 +24,11 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 - La permanenza è un parametro del database (`kpi.parametro`): il report non la cambia. Mostra la permanenza di default; se la vista espone più valori (2, 3, 4, 5 ore), un selettore.
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Costo per contatto: il cliente chiama contatto un lead con e-mail e chiede di mostrare **entrambi** i numeri, costo per contatto e costo per visita. Sui 84 stand con dati: 400,56 € per contatto utilizzabile (1.666 persone: consenso `SI`, non minorenni, una per e-mail) e 18,90 € per visita (la riga da 912 scansioni è il test del dispositivo e il cliente chiede di escluderla; con quella riga sarebbero 18,43 €). Per gli stand senza dati i due indicatori restano vuoti, mai zero. Il picco in persone è stato ricalcolato con la regola nuova delle presenze (ogni lettura valida è una persona).
+- **Novità del 16/11 (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`).** Un contatto è **una riga di `pulito.contatto`**, cioè un lead con consenso e non minorenne, senza e-mail; il report lo legge dalla vista `kpi.costo_per_contatto` di M2 - T13.
+  - **Per stand.** Il costo per contatto si calcola sulle righe dello stand: **1.684** in tutto.
+  - **Totale della fiera.** **400,56 €**, sulle **1.666** persone diverse.
+  - **Costo per visita.** Resta com'è (18,90 €).
+  - **Cosa è superato.** Il passo 4 («una visita, non un'email») e la riga «Non usare i contatti con email del 2025» in «Cosa NON fare»: nella pagina, contatto = lead utilizzabile lasciato allo stand, e nessuna e-mail arriva al report.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

@@ -156,6 +156,15 @@ T15): le regole Q-CON-02…04 valgono solo se il file viene caricato. Qui non si
 | Q-CON-03 | `fascia_eta`, `email` | `fascia_eta` = `14-17` e `email` diverso da `''` | regola: l'email non si associa al minore e non si usa. Cosa conservare lo decide M2 - T15 | Non va in quarantena: il dato non si usa | 2025: 14 | ASSUNZIONE (D7) |
 | Q-CON-04 | `email` | stessa `email` (senza differenze di maiuscole) in più righe | regola: è la stessa persona con più contatti. Ogni riga resta un contatto, le persone si contano per email | Non va in quarantena: non sono righe doppie (`id_contatto` è sempre diverso) | 2025: 19 indirizzi in 38 righe | ASSUNZIONE |
 
+**Aggiornato il 16/11** (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`). Il testo qui sopra resta com'era il 2/11. Per Q-CON-01…04 ora vale questo:
+
+- **Il file si carica (M2 - T12, migrazione `V011`).** L'e-mail non entra mai nel database: `grezzo.contatti_2025` è il file senza la colonna `email`, e lo script la usa solo in memoria. 1.707 righe = 1.684 in `pulito.contatto` + 23 in quarantena.
+- **Q-CON-01:** non vale più. Il file non è più escluso come «storico».
+- **Q-CON-02:** **va in quarantena**, motivo «nessun consenso», senza e-mail. Sono 9 righe.
+- **Q-CON-03:** **va in quarantena**, motivo «fascia 14–17», senza e-mail. Sono 14 righe. L'e-mail del minore resta solo nel file del cliente in `dati/originali/`.
+- **Q-CON-04:** resta «non va in quarantena». Delle 38 righe dei 19 indirizzi, 37 stanno nel pulito e 1 è in quarantena per Q-CON-02 o Q-CON-03. Fra le utilizzabili 18 persone hanno due righe, in stand diversi. La prima in ordine di tempo di ogni persona ha `primo_contatto_in_fiera` = sì, le altre no. Il costo per contatto per stand conta tutte le 1.684 righe; le 1.666 persone sono il totale della fiera.
+- **Database.** Il testo di queste regole in `qualita.regola` (`V010`) lo aggiorna M2 - T12 con la `V011`.
+
 ## 5. Dati commerciali
 
 Fonte: `ARCADE_Commerciale.xlsx`, fogli `Espositori` (135 righe), `Planimetria` (130), `Listino_2026` (20),
@@ -283,5 +292,6 @@ I numeri qui sotto non li ho corretti nei documenti. Li segnalo perché Firas de
 - **Le domande C11 e C12** confermano o cambiano le regole segnate IN ATTESA: tipi di biglietto, rifiuti, stand senza
   dati, riga da 912, `SCUOLA` e `STUDENTI`, aggancio dei contratti 2024.
 - **I contatti 2025**: le regole Q-CON-02…04 valgono solo se M2 - T15 decide di caricare il file.
+  **Aggiornato il 16/11:** M2 - T15 ha deciso di caricare il file senza e-mail (`docs/decisioni/2026-11-16-contatti-2025.md`). Le regole valgono, con il trattamento della nota sotto la tabella del §4.
 - **Biglietti senza ingresso**: 1.272 nel 2024 e 1.515 nel 2025 non hanno nessuna lettura accettata. Non è
   un'anomalia (contano nel ricavo, non nei visitatori), ma va detto nelle schede dei KPI (M1 - T2).

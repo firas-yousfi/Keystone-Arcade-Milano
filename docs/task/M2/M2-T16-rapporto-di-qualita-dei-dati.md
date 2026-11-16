@@ -23,6 +23,12 @@ Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, qu
 - Principio: nessuna riga si perde. Per ogni fonte righe grezze = righe pulite + righe in quarantena (le escluse sono righe della quarantena con stato `esclusa`).
 - I contatti 2025 compaiono nel rapporto solo se la decisione di M2 - T15 li carica.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Cambiano i conteggi della quarantena: i 3 collegamenti dei contratti 2024 non sono più in quarantena (`Q-COM-06` a zero) e gli 8 saldi senza data non sono in quarantena ma crediti aperti (il rapporto li conta a parte, con il motivo). Restano in quarantena gli 8 acconti senza data, i 2 acconti dopo il saldo e le righe note dei tornelli e delle visite. Entrano nel rapporto anche i contatti 2025 (utilizzabili e non). `kpi.rinnovi` non cambia: 70 su 88.
+- **Novità del 16/11 (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`).** I contatti 2025 si caricano (M2 - T12), quindi entrano nel rapporto:
+  - 1.707 righe nel grezzo = 1.684 nel pulito + 23 in quarantena (9 Q-CON-02 senza consenso, 14 Q-CON-03 fascia 14–17);
+  - 18 righe Q-CON-04 (la stessa persona in stand diversi) segnate con `primo_contatto_in_fiera` = no, non scartate;
+  - Q-CON-01 («file storico») non vale più.
+  
+  L'e-mail non è nel database, quindi il rapporto non la può mostrare.
 
 ## Input
 

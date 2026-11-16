@@ -23,6 +23,10 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 - Si lavora con utenti di prova, non con dati personali veri.
 - Se un tentativo **riesce** (cioè c'è una perdita di dati), è un blocco: avvisa Firas subito, non aspettare la fine della task.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il passaporto non si realizza: le prove su timbri e classifica non servono. Restano quelle sull'isolamento degli espositori e sui minori: nessun contatto raccolto dai minorenni e nessun dato dei minori che esce dal sistema. Il titolare del trattamento è Factory Studios.
+- **Novità del 16/11 (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`).** I contatti 2025 sono nel database in `grezzo.contatti_2025` e `pulito.contatto`, senza colonna `email`, e i 14–17 stanno solo in quarantena, senza e-mail. Al passo 6:
+  - cerca anche `contatti_2025` e `contatto` in ogni risposta dell'API e nelle viste esposte;
+  - controlla che nessuna tabella dei contatti abbia una colonna `email`;
+  - controlla che l'espositore non veda i contatti, nemmeno del proprio stand (`docs/lavoro-svolto/M1/matrice-ruolo-dato.md`, riga 19).
 
 ## Input
 
