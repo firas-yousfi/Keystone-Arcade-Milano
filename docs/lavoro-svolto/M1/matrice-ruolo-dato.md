@@ -64,6 +64,11 @@ Il ruolo lo decide l'API dalla tabella utenti, mai l'app (decisioni del 24/10, �
 - **17.** La direzione e l'amministratore vedono solo numeri aggregati. Anche i conteggi per fascia d'età o provincia sono aggregati (nessun singolo biglietto): ASSUNZIONE.
 - **18.** Il dettaglio per biglietto non lo vede nessun ruolo. Il visitatore vedrebbe il proprio biglietto solo nel mockup.
 - **19.** Il file è storico e non si carica finché il team non decide (M2 - T15, IN ATTESA). Se verrà caricato lo vedrà solo l'amministratore, e senza l'email dei 14-17 (regola 6 della sezione 3).
+  **Aggiornato il 16/11** (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`). La riga 19 della tabella resta com'era; ora vale questo:
+  - **Dove stanno.** I contatti 2025 sono nel database in `grezzo.contatti_2025` e `pulito.contatto`, **senza e-mail**. I 14–17 e i contatti senza consenso stanno solo in quarantena, senza e-mail.
+  - **Chi li legge.** `pulito.contatto` non è letto da nessuna operazione dell'API. I contatti escono solo **aggregati per stand** nelle viste `kpi` (costo per contatto, Power BI).
+  - **L'espositore** non li vede. **ASSUNZIONE**, da confermare con Firas: se l'espositore deve vedere il numero di contatti del proprio stand nel portale.
+  - **Ruoli.** Dalla PR #136 (`docs/decisioni/2026-11-04-ruoli-migrazioni-e-avvisi-ad-andrea-asselle.md` §1) i ruoli sono amministratore, commerciale, staff ed espositore. La direzione non è un ruolo dell'applicazione: guarda il report Power BI con l'utente di sola lettura su `kpi`.
 - **20.** Nessun ruolo, nemmeno l'amministratore. Vedi la sezione 3, regola 6.
 - **21.** Solo se il cliente approva il passaporto: **IN ATTESA (C13)**. Il visitatore non ha un account: il codice del biglietto basta, e non vede i timbri degli altri.
 
@@ -85,6 +90,7 @@ Ogni regola si prova con una chiamata o una query e dice cosa deve succedere. Le
 7. **Nessuna risposta dell'API, vista, report o pagina contiene email, nomi o fasce d'età di singoli visitatori**: le visite sono conteggi anonimi per stand e ora (CA-04). La sola email di persone che l'API restituisce è `email_referente` degli espositori, e solo ad amministratore e commerciale (riga 8).
 8. **Power BI, con l'utente di sola lettura, legge le viste dello schema `kpi` e nient'altro**: una `SELECT` su una tabella con quell'utente dà errore (M6 - T1).
 9. **Il file dei contatti 2025 non è in nessuna tabella, vista o chiamata finché M2 - T15 non decide di caricarlo.**
+   **Aggiornato il 16/11:** regola superata. M2 - T15 ha deciso di caricare i contatti senza e-mail (`docs/decisioni/2026-11-16-contatti-2025.md`; vedi la nota alla riga 19). La regola 6 resta: l'e-mail dei 14–17 non entra nel database.
 10. **Un'app che dichiara un ruolo non lo ottiene.** Una chiamata con la chiave giusta e un'email che non è fra gli utenti riceve `403`; senza chiave riceve `401` (CA-10).
 
 ## 4. Dove viene fatta rispettare
@@ -140,5 +146,6 @@ Ogni regola si prova con una chiamata o una query e dice cosa deve succedere. Le
 - **D9**: la licenza per chi guarda i report Power BI (la direzione).
 - **M7 - T1** decide come si autenticano staff ed espositori; la matrice non cambia.
 - **M2 - T15** decide se i contatti 2025 si caricano (riga 19).
+  **Aggiornato il 16/11:** deciso, i contatti si caricano senza e-mail (`docs/decisioni/2026-11-16-contatti-2025.md`).
 - **M8 - T11** usa «approvatore» e «osservatore»: l'approvatore è un utente `amministratore`; l'osservatore è la direzione che guarda Power BI e non ha un utente (decisione del 4/11).
 - **Listino e planimetria dall'app** (righe 1 e 2): oggi nessuna chiamata li scrive. Se servono, è una chiamata nuova e la decide Firas prima del congelamento del contratto (6/11).
