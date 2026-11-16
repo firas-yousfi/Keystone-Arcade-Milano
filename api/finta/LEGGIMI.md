@@ -4,9 +4,13 @@ Un'API che risponde come il contratto, per provare il custom connector (M3 - T7)
 
 ## Indirizzo
 
-**Ancora da pubblicare.** L'indirizzo scelto in M3 - T1 è `https://<nome>-finta.azurewebsites.net` (Azure App Service, Linux, livello gratuito F1). `<nome>` si sceglie alla creazione dell'app e si scrive qui, nella riga sotto, insieme alla data:
+**Pubblicata il 16/11/2026** su Azure App Service (Linux, livello gratuito F1), nell'abbonamento di Albert:
 
-> Indirizzo: _da scrivere dopo la pubblicazione_
+> Indirizzo: `https://arcade-keystone-finta-azahhhech3hhbdfm.norwayeast-01.azurewebsites.net`
+
+- **Nomi su Azure.** Gruppo di risorse `arcade-keystone`, app `arcade-keystone-finta`, piano `ASP-arcadekeystone-b47f` (Free F1). L'indirizzo non è `<nome>-finta.azurewebsites.net` come scritto in M3 - T1: Azure aggiunge un codice e la regione al nome. Nel connector (M3 - T7) vale l'indirizzo qui sopra, come host senza `https://`.
+- **Regione: Norway East.** L'abbonamento Azure for Students consente solo `francecentral`, `polandcentral`, `germanywestcentral`, `norwayeast` e `switzerlandnorth`. Nelle tre dell'Unione Europea la quota del livello gratuito F1 era 0 («Current Limit (F1 VMs): 0»); Norway East è l'unica in cui l'app si è potuta creare. Per l'API finta non conta, perché non ha dati veri; per l'API vera e il database la regione è da decidere con Firas.
+- **Prova.** `node prova.mjs <indirizzo>` ha dato **27 controlli su 27** il 16/11/2026, HTTPS con certificato valido compreso. La casella di M3 - T6 in `docs/task/README-STATO.md` si spunta quando Andrea Comin l'ha chiamata dal suo computer.
 
 ## Cosa risponde (e cosa no)
 
@@ -63,7 +67,11 @@ I 26 controlli: la specifica ha le dodici operazioni e la prova le conosce tutte
 
 ## Come si pubblica su Azure
 
+> **Com'è andata il 16/11/2026.** Su Azure non c'era ancora niente: gruppo di risorse, piano e app sono stati creati dal portale con l'account di Albert (abbonamento Azure for Students), da Andrea Asselle. L'accesso da riga di comando (`pubblica.sh accedi`, accesso con codice) è stato **bloccato dalla policy di accesso dell'istituto** («Non si è autorizzati ad accedere a… flusso di autenticazione limitato dall'amministratore»), quindi `pubblica.sh pubblica` non si è potuto usare. Si è pubblicato dal portale con **Cloud Shell** (Bash, «No storage account required»): caricato `dist/finta.zip` (costruito con `bash pubblica.sh pacchetto`, che non tocca Azure) e lanciati gli stessi tre comandi dello script (`az webapp config set --startup-file "node avvia.mjs"`, `az webapp update --https-only true`, `az webapp deploy --type zip`). Il passo A e il passo B qui sotto restano la traccia di come si prepara Azure; i passi C e D valgono come sono, con questa differenza.
+
 Chi pubblica: **Firas** (la task era di Vincenzo, scaduta il 6/11, la fa Firas). Le risorse sono nell'abbonamento di Albert (decisione del 5/11, `docs/decisioni/2026-11-05-abbonamento-azure-di-albert.md`): Albert ha creato il gruppo di risorse e il piano App Service (Linux, F1), e ha invitato Firas come ospite con il ruolo **Collaboratore** sul gruppo. Serve Docker acceso; l'Azure CLI gira in un contenitore e non si installa. **Se un passo non riesce, ti fermi e lo dici a Firas: il piano B (Render più Neon) non si cerca da soli.**
+
+_(Il paragrafo sopra è quello scritto l'8/11, prima della pubblicazione; per quello che è successo davvero vale la nota del 16/11.)_
 
 **A. Controllare l'invito**
 I nomi dei menu sono quelli del portale in italiano, con l'inglese fra parentesi.
