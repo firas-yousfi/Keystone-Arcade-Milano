@@ -129,7 +129,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 con le correzioni del SAL e il numero di versione.
 - [ ] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11
   - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
-- [ ] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11
+- [x] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11 · fatto il 17/11
   - Cosa fare: Creare il custom connector con le dodici operazioni, collegato all'API finta, provando ogni operazione.
 - [x] **M3 - T8** API commerciale, parte 1 · Firas (BID) · 5 h · entro 10/11 · fatto il 6/11
   - Cosa fare: Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime quattro operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato e anagrafica degli espositori.
