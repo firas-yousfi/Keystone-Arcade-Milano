@@ -43,7 +43,7 @@ Su un database PostgreSQL 16 con V001–V011 e i dati veri caricati dagli adatta
 - Difetto rimesso: ho sostituito temporaneamente (in una transazione poi annullata) la vista delle presenze con una che conta tutte le letture, anche rifiutate e doppie. La prova restituisce due righe (2024: atteso 45.670, trovato 46.789; 2025: atteso 54.619, trovato 55.957). Annullata la transazione, la prova torna a zero righe.
 - Permessi: con `SET ROLE ruolo_analisi` le quattro viste si leggono e `pulito.biglietto` e `commerciale.contratto` no (`permission denied for schema`). `ruolo_api` legge le viste. I permessi non servono in V011: li danno i privilegi di default di V007.
 
-**Non provato**: sul database di sviluppo di Firas e di Andrea (non condiviso); la prova va rilanciata lì dopo `npm run commerciale`. La casella di M2 - T11 in `docs/task/README-STATO.md` non è spuntata finché non c'è quell'esito.
+**Database di sviluppo di Alessio (18/11/2026).** Dopo `npm run commerciale` (M2 - T9) e l'applicazione di V011, `db/prove/kpi_parte1.sql` non ha restituito righe nei cinque controlli. La prova dei permessi del ruolo `ruolo_analisi` è stata fatta solo sul database di prova. Non provato sul database di Firas e di Andrea (non condiviso). La casella di M2 - T11 in `docs/task/README-STATO.md` è spuntata.
 
 ## Cosa resta aperto
 
