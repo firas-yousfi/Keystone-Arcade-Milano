@@ -37,6 +37,8 @@ bash applica.sh
 | `V007__ruoli_database.sql` | `ruolo_analisi` e `ruolo_api`, con le password prese da `DB_PASSWORD_ANALISI` e `DB_PASSWORD_API`; vale in Docker e su Azure (nessun `NOSUPERUSER` scritto: Azure lo rifiuta e un ruolo nuovo non è superutente comunque) |
 | `V008__correzioni_v1.sql` | Le correzioni dopo il SAL 1 (schema v1): `persone_contate` a 1 per `ingresso` e `componente_gruppo`, i parametri dell'edizione (validità del preventivo, soglia dello sconto, soglia dell'avviso, aliquota IVA), `contratto.creato_il`, il metodo `conferma_cliente` dell'aggancio, e le quattro righe di `accesso.ruolo` |
 | `V009__contatori_e_chiave_quarantena.sql` | Aggiunta dopo il congelamento (M2 - T6): la tabella `qualita.conteggio_regola` (righe viste, corrette e in quarantena per fonte e regola) e la chiave unica della quarantena che comprende `fonte`, perché `grezzo.biglietteria` tiene due file con gli stessi numeri di riga |
+| `V012__contatti_2025_e_stand_senza_dati.sql` | Aggiunta dopo il congelamento (M2 - T12): `grezzo.contatti_2025` (il file dei contatti senza la colonna `email`) e `pulito.contatto` con `primo_contatto_in_fiera` (scelta B del 16/11, sì di Firas), il testo di Q-CON-01…04 come nella nota del 16/11, e la vista `kpi.stand_senza_dati` (confermata da Firas il 18/11). La decisione la chiama `V011`, ma `V011` c'era già (viste KPI di M2 - T11) |
+| `V013__rapporto_qualita_e_rinnovi.sql` | Aggiunta dopo il congelamento (M2 - T16): tre viste, nessuna tabella. `qualita.riepilogo_fonti` (per ogni fonte grezzo, pulito, quarantena, escluse, da gestire e se grezzo = pulito + quarantena) e `qualita.rapporto` (per fonte e regola i contatori degli adattatori): aspettano il sì di Firas. `kpi.rinnovi` (espositori tornati, persi e nuovi; sì di Firas nella decisione del 2/11) |
 
 Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V010__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
@@ -68,5 +70,5 @@ Ogni riga dell'esito dice `ok` oppure `ERRORE`; l'ultima riga è «TUTTE LE PROV
 ## Limiti noti
 
 - Le prove dello schema v1 sono state eseguite il 6/11/2026 con `docker-compose.yml`, `applica.sh` e `da-zero.sh` su PostgreSQL 18.6 in Docker (Docker 29.9.2, Windows). Le migrazioni usano solo funzioni di PostgreSQL 15 o successivo (`UNIQUE NULLS NOT DISTINCT`, `\getenv`).
-- La tabella dei contatti 2025 nel pulito non c'è: la forma la sceglie M2 - T15 e, se serve, è una migrazione nuova (`V009`) con il sì di Firas.
+- La tabella dei contatti 2025 nel pulito è `pulito.contatto` (V012, M2 - T12): la forma l'ha scelta M2 - T15 il 16/11, senza e-mail.
 - I vincoli che guardano più tabelle insieme non sono in SQL: sono elencati nel dizionario, «Cosa resta aperto».
