@@ -88,8 +88,9 @@ transazione annullata:
    `caricamento/commerciale/carica.mjs`. Restano 11 regole Q-COM senza contatore (prima erano 13): Q-COM-01, 02, 03,
    07, 08, 09, 14, 15, 16, 17 e 18. Nel rapporto sono «non contata». Per Q-COM-10 e Q-COM-12 «viste» conta tutti i 198 contratti, mentre
    gli altri adattatori contano le righe a cui la regola si applica.
-4. **Su Azure**, dopo l'unione: V013 come V012 (prova annullata, poi `COMMIT`), poi `npm run commerciale` per i due
-   contatori nuovi (prima `--senza-salvare`), poi `npm run rapporto:prova` **senza `--tutto`**.
+4. **Su Azure V013 è applicata (18/11). Q-COM-11 e Q-COM-13 risultano «non contata»**: il commerciale non si può
+   rilanciare finché il suo controllo finale conta anche i contratti venduti dal sistema (199 invece di 198), quindi i
+   due contatori nuovi non sono stati scritti. Per questo su Azure `npm run rapporto:prova` dà due errori attesi.
 5. **Il «Fatto quando» della task** va allineato alla Novità del 5/11 (sopra).
 6. **`db/prove/vincoli.sql`** non riesce dalla V010 (già nei punti aperti di M2 - T12, da segnalare ad Alessio).
 7. **Le anomalie da gestire** sono 105 voci (sotto): le gestisce l'ufficio dalla coda (M4 - T6).

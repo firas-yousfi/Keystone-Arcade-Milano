@@ -137,3 +137,6 @@ La vista `kpi.stand_senza_dati` l'ha confermata Firas.
 2. **Applicare una migrazione su Azure** oggi richiede uno script a parte: `db/applica.sh` vale solo per il Docker
    locale. Se le migrazioni su Azure diventano più d'una, conviene che lo script sappia usare `DB_HOST`: da proporre a
    Firas.
+3. **V013 su Azure (18/11): Q-COM-11 e Q-COM-13 risultano «non contata»** perché il commerciale non si può rilanciare
+   finché il suo controllo finale conta anche i contratti venduti dal sistema (199 invece di 198): dettagli nel punto 4
+   di `docs/lavoro-svolto/M2/rapporto-qualita.md`.
