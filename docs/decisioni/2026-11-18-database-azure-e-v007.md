@@ -7,12 +7,15 @@ Completa `docs/decisioni/2026-11-02-hosting-dell-api-e-del-database.md` e `docs/
 ## 1. Cosa è stato creato (18/11/2026)
 
 - **Server:** Azure Database for PostgreSQL Flexible Server `arcade-keystone-pg`, nel resource group `arcade-keystone` (abbonamento Azure for Students di Albert), regione Norway East come l'API, PostgreSQL 18, Burstable `Standard_B1ms`, 32 GiB. Indirizzo `arcade-keystone-pg.postgres.database.azure.com`, porta 5432, SSL obbligatorio. Database `arcade`, amministratore `arcade_admin`. Le password non sono nel repository: stanno in `db/.env` di chi lavora e nello spazio del Cloud Shell, e si danno in privato.
-- **Firewall:** i servizi Azure e tre indirizzi della scuola (`ip-andrea`, `ip-albert`, `ip-scuola-3`). La rete della scuola esce su internet con almeno tre indirizzi: con uno solo aperto il collegamento andava in timeout una volta su cinque; con tutti e tre aperti è riuscito 10 volte su 10. Da casa o da un'altra rete serve una regola per ogni indirizzo.
+- **Firewall:** i servizi Azure e tre indirizzi della scuola (`ip-andrea`, `ip-albert`, `ip-scuola-3`). La rete della scuola esce su internet con almeno tre indirizzi: con uno solo aperto il collegamento andava in timeout una volta su cinque; con tutti e tre aperti è riuscito 10 volte su 10. Da casa o da un'altra rete serve una regola per ogni indirizzo, e le regole per i computer del BID si aggiungono su richiesta.
+- **L'API vera** è pubblicata da Andrea Comin sull'App Service `arcade-keystone-vera` (Norway East) e si collega al database con `ruolo_api`. La password di `ruolo_api` nell'App Service non coincideva con quella del database (HTTP 500 nelle prime chiamate): il 18/11 Andrea Asselle l'ha reimpostata e l'app è stata riavviata. Le prove del connettore sull'API vera sono in `docs/lavoro-svolto/M3/connettore-prove.md`.
 - **Permessi su `arcade-keystone`:** Owner ad Albert e ad Andrea Asselle, Contributor agli altri. Vanno assegnati da riga di comando (`az role assignment create`): dal portale l'assegnazione di un ruolo a Andrea Comin falliva con «The Role assignment already exists» senza comparire nell'elenco.
 
 ## 2. Migrazioni applicate
 
-Da Cloud Shell con `psql`, perché l'Azure CLI da Docker è bloccata dalla policy dell'istituto e da Docker la porta 5432 non si raggiungeva: `V001`–`V006`, `V007` (nella forma corretta qui sotto), `V008`–`V010`, e `V011` dopo il sì di Firas. Verifica con `ruolo_analisi`: legge le quattro viste di `kpi` (vuote) e non legge `pulito.biglietto` né `commerciale.contratto` (`permission denied`, codice 42501). Il database è vuoto: nessun dato è stato caricato.
+Da Cloud Shell con `psql`, perché l'Azure CLI da Docker è bloccata dalla policy dell'istituto e da Docker la porta 5432 non si raggiungeva: `V001`–`V006`, `V007` (nella forma corretta qui sotto), `V008`–`V010`, e `V011` dopo il sì di Firas. Verifica con `ruolo_analisi`: legge le quattro viste di `kpi` e non legge `pulito.biglietto` né `commerciale.contratto` (`permission denied`, codice 42501). Dopo il 18/11 sera Vincenzo Angellotti ha applicato anche `V012` (M2 - T12) e `V013` (M2 - T16), come racconta `docs/lavoro-svolto/M2/caricamento-su-azure.md`.
+
+I dati sono stati caricati il 18/11 con gli adattatori, nell'ordine biglietteria, tornelli, commerciale: biglietteria e tornelli da Vincenzo Angellotti, il commerciale lanciato da Andrea Asselle quando i tornelli erano pronti, visite e contatti 2025 da Vincenzo Angellotti dopo `V012`. Le quattro viste KPI di `V011` danno i valori attesi (visitatori unici 41.434 e 49.441, presenze 45.670 e 54.619, saturazione 66,1% e 70,8%, ricavo per m² 159,15 € e 170,79 €), controllati in sola lettura con `ruolo_analisi`.
 
 ## 3. La correzione di V007
 
@@ -24,8 +27,9 @@ Da Cloud Shell con `psql`, perché l'Azure CLI da Docker è bloccata dalla polic
 
 ## 4. Cosa resta aperto
 
-1. **Caricamento dei dati**: lo fa il BID con gli adattatori. Il collegamento con `PGSSLMODE=require` funziona (provato con `caricamento/comune/database.mjs`); se serve, l'SSL si può scrivere nel file.
-2. **Password di `arcade_admin`**: oggi è di 8 caratteri, per scelta di Andrea Asselle. Da cambiare quando il caricamento è finito.
-3. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
-4. **Regione**: Norway East è nello Spazio economico europeo ma non nell'UE (decisione del 16/11).
-5. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
+1. **Password di `arcade_admin`**: oggi è di 8 caratteri, per scelta di Andrea Asselle. Il caricamento dei dati è finito: va cambiata con una più lunga prima di dare le credenziali ad altri.
+2. **`V013` su Azure**: l'ha applicata Vincenzo Angellotti, ma `qualita.riepilogo_fonti` e `qualita.rapporto` aspettano ancora il sì di Firas (`docs/lavoro-svolto/M2/rapporto-qualita.md`, punto 2).
+3. **Contratti di prova 2026**: le prove di M3 - T10 hanno creato contratti 2026 nel database condiviso (elenco in `docs/lavoro-svolto/M3/connettore-prove.md`). Finché ci sono, il numero dei contratti non è 198 e il controllo finale del commerciale non permette di rilanciarlo (punto 4 di `docs/lavoro-svolto/M2/rapporto-qualita.md`). Vanno cancellati.
+4. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
+5. **Regione**: Norway East è nello Spazio economico europeo ma non nell'UE (decisione del 16/11).
+6. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
