@@ -110,7 +110,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non escano: regole nel database, provate con due espositori.
 - [x] **M2 - T15** Decisione: contatti 2025, caricarli o no · Vincenzo (BID) prepara, decide il team · 1 h · entro 10/11 · fatto il 16/11
   - Cosa fare: Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma.
-- [ ] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 6 h · entro 20/11
+- [x] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 6 h · entro 20/11 · fatto il 18/11
   - Cosa fare: Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, quante righe sono state lette, corrette, mandate in quarantena o escluse, prima e dopo la pulizia. Scrive anche la vista dei rinnovi (tornati, persi, nuovi).
 - [ ] **M2 - T17** Raccolta M2 · Firas (BID) · 1 h · entro 20/11
   - Cosa fare: Scrivere il riepilogo di M2 e produrre `docs/lavoro-svolto/M2/README-M2.docx`, il documento Word per il cliente.

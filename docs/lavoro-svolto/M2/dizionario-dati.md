@@ -901,3 +901,54 @@ Il consenso non ha una colonna: nel pulito c'è solo chi ha `SI` (gli altri sono
 Uno stand è venduto se ha un contratto `firmato` nell'edizione; è senza dati se in `pulito.visite_per_ora` non ha nessuna riga con `origine = 'reale'`. Contano solo le edizioni con almeno una visita reale: nel 2024 gli scanner non c'erano (risposta del cliente del 5/11) e un'edizione non ancora cominciata non ha dati per nessuno.
 
 Numeri dello schema con la V012, contati sul database ricreato da zero il 18/11/2026: 37 tabelle e 7 viste in sette schemi, 307 colonne nelle tabelle, 37 chiavi primarie, 36 chiavi esterne, 13 vincoli di unicità e 114 `CHECK`. Rispetto alla V009: due tabelle (11 + 10 colonne), due chiavi primarie, tre chiavi esterne, un vincolo di unicità e quattro `CHECK`; le viste in più sono quella di V010, le quattro di V011 e questa.
+
+## M2 - T16 · V013
+
+Scritta il 18/11/2026 per il rapporto di qualità dei dati, in `db/migrazioni/V013__rapporto_qualita_e_rinnovi.sql`. Tre viste, nessuna tabella: i dati non cambiano. `kpi.rinnovi` ha il sì di Firas nella decisione del 2/11 (`docs/decisioni/2026-11-02-correzioni-dopo-la-seconda-analisi.md`, punto 4); **`qualita.riepilogo_fonti` e `qualita.rapporto` aspettano il sì di Firas** (le chiede la task M2 - T16). Definizioni e prove: `docs/lavoro-svolto/M2/rapporto-qualita.md` e `docs/lavoro-svolto/M2/vista-rinnovi.md`.
+
+### qualita.riepilogo_fonti (vista)
+
+| Colonna | Tipo PostgreSQL | Descrizione |
+|---|---|---|
+| `ordine` | `integer` | Ordine della riga nel rapporto |
+| `fonte` | `text` | Fonte, come in `quarantena.riga_quarantena.fonte` e `qualita.conteggio_regola.fonte` |
+| `oggetto` | `text` | Che cosa si conta (biglietti venduti, letture ai varchi, contratti, pagamenti…) |
+| `prefisso_regole` | `text` | Le regole della fonte (`Q-BIG-`, `Q-TOR-`, `Q-VIS-`, `Q-CON-`, `Q-COM-`) |
+| `principale` | `boolean` | Vero sulla riga della fonte che dà il prima e dopo a `qualita.rapporto` |
+| `tabella_grezza` | `text` | Tabella del grezzo |
+| `righe_grezze` | `integer` | Prima: righe del file |
+| `righe_pulite` | `integer` | Dopo: righe nel pulito (per il commerciale solo quelle che vengono dal file) |
+| `righe_in_quarantena` | `integer` | Righe (o parti di contratto) in quarantena, ognuna una volta |
+| `voci_in_quarantena` | `integer` | Voci di quarantena (una per regola) |
+| `righe_escluse` | `integer` | Righe in quarantena con stato `esclusa` |
+| `voci_da_gestire` | `integer` | Voci con stato `da_gestire` |
+| `torna` | `boolean` | Grezzo = pulito + quarantena |
+
+### qualita.rapporto (vista)
+
+| Colonna | Tipo PostgreSQL | Descrizione |
+|---|---|---|
+| `fonte` | `text` | Fonte |
+| `codice_regola` | `text` | Regola (`qualita.regola.codice`) |
+| `descrizione` | `text` | La condizione della regola, senza il trattamento |
+| `trattamento` | `text` | Come in `qualita.regola` |
+| `motivo` | `text` | Motivo della quarantena, se la regola ci manda |
+| `attiva` | `boolean` | Come in `qualita.regola` |
+| `contata` | `boolean` | Falso se l'adattatore non scrive il contatore della regola |
+| `righe_viste`, `righe_corrette`, `righe_in_quarantena` | `integer` | I contatori di `qualita.conteggio_regola` (0 se non contata) |
+| `voci_da_gestire`, `voci_corrette_ufficio`, `voci_escluse` | `integer` | Voci di quarantena della regola per stato |
+| `prima`, `dopo` | `integer` | Righe grezze e pulite della fonte (riga `principale` del riepilogo) |
+
+### kpi.rinnovi (vista)
+
+| Colonna | Tipo PostgreSQL | Descrizione |
+|---|---|---|
+| `edizione`, `edizione_precedente` | `smallint` | La coppia di edizioni consecutive, tutte e due concluse |
+| `id_espositore` | `text` | Espositore (per i contratti 2024 anche dall'aggancio di M2 - T8) |
+| `stato` | `text` | `tornato`, `perso` o `nuovo` |
+| `contratto_precedente`, `valore_precedente_eur` | `text`, `numeric` | Contratto e imponibile nell'edizione prima |
+| `contratto`, `valore_eur` | `text`, `numeric` | Contratto e imponibile nell'edizione dopo |
+| `rinnovo_dichiarato` | `boolean` | Il `rinnovo` scritto sul contratto dopo |
+| `rinnovo_coerente` | `boolean` | Falso se il `rinnovo` dichiarato non corrisponde allo stato |
+
+Numeri dello schema con la V013, contati sul database ricreato da zero il 18/11/2026: 37 tabelle e 10 viste in sette schemi; tabelle, colonne delle tabelle e vincoli come con la V012 (307 colonne, 37 chiavi primarie, 36 chiavi esterne, 13 vincoli di unicità, 114 `CHECK`).
