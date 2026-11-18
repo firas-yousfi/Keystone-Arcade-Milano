@@ -34,7 +34,7 @@ bash applica.sh
 | `V004__quarantena_e_qualita.sql` | Regole di qualità e righe in quarantena |
 | `V005__commerciale.sql` | Espositori, stand, listino, contratti, righe, pagamenti, prelazione e aggancio 2024 |
 | `V006__accesso.sql` | Ruoli e utenti (con `password_hash` e `deve_cambiare_password`) |
-| `V007__ruoli_database.sql` | `ruolo_analisi` e `ruolo_api`, con le password prese da `DB_PASSWORD_ANALISI` e `DB_PASSWORD_API` |
+| `V007__ruoli_database.sql` | `ruolo_analisi` e `ruolo_api`, con le password prese da `DB_PASSWORD_ANALISI` e `DB_PASSWORD_API`; vale in Docker e su Azure (nessun `NOSUPERUSER` scritto: Azure lo rifiuta e un ruolo nuovo non è superutente comunque) |
 | `V008__correzioni_v1.sql` | Le correzioni dopo il SAL 1 (schema v1): `persone_contate` a 1 per `ingresso` e `componente_gruppo`, i parametri dell'edizione (validità del preventivo, soglia dello sconto, soglia dell'avviso, aliquota IVA), `contratto.creato_il`, il metodo `conferma_cliente` dell'aggancio, e le quattro righe di `accesso.ruolo` |
 | `V009__contatori_e_chiave_quarantena.sql` | Aggiunta dopo il congelamento (M2 - T6): la tabella `qualita.conteggio_regola` (righe viste, corrette e in quarantena per fonte e regola) e la chiave unica della quarantena che comprende `fonte`, perché `grezzo.biglietteria` tiene due file con gli stessi numeri di riga |
 

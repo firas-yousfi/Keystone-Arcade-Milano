@@ -3,6 +3,9 @@
 -- Le password non stanno nel repository: arrivano dall'ambiente (db/.env) con \getenv.
 -- I ruoli esistono per tutto il server e non per un database solo: se ci sono già, si
 -- cambia solo la password, così si può buttare giù il database e rifarlo da zero.
+-- Gli attributi `NOSUPERUSER NOCREATEDB NOCREATEROLE` non si scrivono: un ruolo nuovo li ha già spenti e su Azure
+-- Database for PostgreSQL l'amministratore non è superutente, quindi `NOSUPERUSER` è rifiutato («permission denied
+-- to alter role»). Così lo stesso file vale in Docker e su Azure (docs/decisioni/2026-11-18-database-azure-e-v007.md).
 
 \getenv password_analisi DB_PASSWORD_ANALISI
 \getenv password_api DB_PASSWORD_API
@@ -12,8 +15,8 @@ SELECT 'CREATE ROLE ruolo_analisi LOGIN'
 SELECT 'CREATE ROLE ruolo_api LOGIN'
  WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ruolo_api') \gexec
 
-ALTER ROLE ruolo_analisi WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'password_analisi';
-ALTER ROLE ruolo_api WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'password_api';
+ALTER ROLE ruolo_analisi WITH LOGIN PASSWORD :'password_analisi';
+ALTER ROLE ruolo_api WITH LOGIN PASSWORD :'password_api';
 COMMENT ON ROLE ruolo_analisi IS 'Power BI e analisi: legge solo lo schema kpi.';
 COMMENT ON ROLE ruolo_api IS 'L''API Spring Boot: legge tutto, scrive solo dove serve alle operazioni di M1 - T5.';
 
