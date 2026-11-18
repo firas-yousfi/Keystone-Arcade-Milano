@@ -100,7 +100,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
 - [x] **M2 - T10** Regole di qualità e quarantena · Alessio (BID) · 5 h · entro 12/11 · fatto il 16/11
   - Cosa fare: Completare e verificare le regole di qualità e la quarantena in modo che valgano per tutte le fonti: una tabella delle regole, una tabella della quarantena con riga e motivo, stati chiari per chi gestisce le anomalie.
-- [ ] **M2 - T11** Viste KPI, prima parte · Alessio (BID) · 8 h · entro 12/11
+- [x] **M2 - T11** Viste KPI, prima parte · Alessio (BID) · 8 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, saturazione, ricavo per m²), una vista per KPI, con prove che confrontano i valori attesi.
 - [ ] **M2 - T12** Adattatore visite agli stand 2025 · Vincenzo (BID) · 3 h · entro 18/11
   - Cosa fare: Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena: la riga con 912 scansioni alle 08:00 in quarantena, gli stand senza dati segnati «nessun dato» e mai zero.
