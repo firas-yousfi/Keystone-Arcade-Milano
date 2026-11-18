@@ -191,12 +191,21 @@ async function scriviQuarantena(db, lette, agganci) {
   // Contatori delle regole che questo adattatore sa contare (le altre Q-COM non hanno ancora un controllo).
   const conta = (cod) => trovate.filter((t) => t.codice === cod).length;
   const per = (m) => agganci.filter((a) => a.metodo === m).length;
+  // Le due segnalazioni sui saldi (M2 - T16): non vanno in quarantena e non cambiano cosa si carica, ma il rapporto di
+  // qualità le deve contare. Q-COM-11: saldo senza data e acconto con la data, un credito aperto (risposta del cliente
+  // del 5/11). Q-COM-13: saldo pagato dopo l'apertura, come lo conta trasforma-commerciale.mjs.
+  const pagamenti = Map.groupBy(leggiCsv('pagamenti.csv'), (p) => p.id_contratto);
+  const creditiAperti = [...pagamenti.values()].filter((p) =>
+    p.some((x) => x.tipo === 'saldo' && x.pagato_il === '') && p.some((x) => x.tipo === 'acconto' && x.pagato_il !== '')).length;
+  const saldiTardivi = leggiCsv('controllo_saldi_tardivi.csv').length;
   const contatori = [
     ['Q-COM-04', agganci.length, per('nome_uguale'), 0],
     ['Q-COM-05', agganci.length - per('nome_uguale'), per('senza_forma_giuridica'), 0],
     ['Q-COM-06', per('stesso_stand_2025') + per('conferma_cliente'), per('stesso_stand_2025') + per('conferma_cliente'), conta('Q-COM-06')],
     ['Q-COM-10', lette.Contratti.length, 0, conta('Q-COM-10')],
+    ['Q-COM-11', creditiAperti, 0, 0],
     ['Q-COM-12', lette.Contratti.length, 0, conta('Q-COM-12')],
+    ['Q-COM-13', saldiTardivi, 0, 0],
   ];
   for (const [codice, viste, corrette, quarantena] of contatori) {
     await db.query(
