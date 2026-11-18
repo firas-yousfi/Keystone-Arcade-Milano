@@ -3,7 +3,7 @@
 //   grezzo       copia fedele dei cinque fogli (tutto testo, con il nome del file e il numero di riga)
 //   pulito       pulito.edizione (2026) e pulito.padiglione (capienza provvisoria); commerciale.* dai file preparati
 //                da trasforma-commerciale.mjs e aggancio-contratti-2024.mjs (cartella output/)
-//   quarantena   i pagamenti anomali (Q-COM-10, Q-COM-12) e gli agganci dei contratti 2024 che restano da verificare (Q-COM-06)
+//   quarantena   i pagamenti anomali (Q-COM-10, Q-COM-12); gli agganci dei contratti 2024 sono tutti 88 su 88, nessuno in quarantena
 //
 // Prima si lanciano i due script che preparano i file, poi questo (`npm run commerciale` fa tutto in fila).
 // Si può rilanciare quando si vuole: ogni tabella si riscrive dentro una sola transazione, e se un controllo
@@ -25,7 +25,7 @@ const FONTE = 'commerciale';
 // Quello che deve risultare (analisi §9.2; sono i numeri del file del cliente).
 export const ATTESI = {
   espositori: 135, stand: 130, voci_listino: 20, contratti: 198, contratti_2024: 88,
-  righe_contratto: 950, pagamenti_in_quarantena: 10, agganci_2024: 88,
+  righe_contratto: 950, pagamenti_in_quarantena: 10, agganci_2024: 88, agganci_con_espositore: 88, agganci_in_quarantena: 0,
 };
 
 // Valori che il cliente non ha ancora dato o ha dato come provvisori. Si scrivono solo se la tabella è vuota
@@ -130,13 +130,11 @@ async function scriviPulito(db) {
   await inserisci(db, 'commerciale.voce_listino', colL,
     listino.map((r) => colL.map((c) => (c === 'disponibilita' ? disponibilita(r[c]) : nullo(r[c])))), aggiorna(colL, ['edizione', 'codice']));
 
-  // Contratti: i tre 2024 confermati dal cliente restano senza espositore (vedi `agganci` sotto).
   const agganci = leggiCsv('agganci_contratti_2024.csv');
-  const senzaMetodo = new Set(agganci.filter((a) => a.metodo === 'conferma_cliente').map((a) => a.id_contratto));
   const contratti = leggiCsv('contratti.csv');
   const colC = ['id_contratto', 'edizione', 'id_espositore', 'partita_iva', 'codice_stand', 'data_firma', 'imponibile_listino_eur', 'sconto_pct', 'imponibile_eur', 'rinnovo', 'stato', 'chiusore', 'approvato_da', 'commento_approvazione'];
   await inserisci(db, 'commerciale.contratto', colC,
-    contratti.map((r) => colC.map((c) => (senzaMetodo.has(r.id_contratto) && (c === 'id_espositore' || c === 'partita_iva') ? null : nullo(r[c])))),
+    contratti.map((r) => colC.map((c) => nullo(r[c]))),
     aggiorna(colC, ['id_contratto']));
 
   const righe = leggiCsv('righe_contratto.csv');
@@ -147,20 +145,19 @@ async function scriviPulito(db) {
   const colP = ['id_contratto', 'tipo', 'scadenza', 'importo_previsto_eur', 'pagato_il', 'importo_eur'];
   await inserisci(db, 'commerciale.pagamento', colP, pagamenti.map((r) => colP.map((c) => nullo(r[c]))), aggiorna(colP, ['id_contratto', 'tipo']));
 
-  // Aggancio dei contratti 2024. Lo schema accetta solo quattro metodi e vuole una regola: i sei collegati
-  // per lo stesso stand del 2025 si scrivono con Q-COM-06; i tre confermati dal cliente (`conferma_cliente`)
-  // non hanno un metodo nello schema e restano `da_collegare` (senza espositore) finché Firas non decide.
+  // Aggancio dei contratti 2024, 88 su 88 (V008 ha aggiunto `conferma_cliente` ai metodi). La colonna
+  // `codice_regola` è obbligatoria: per i nove contratti senza regola nel file (sei collegati per lo stesso stand
+  // del 2025, tre confermati dal cliente) si scrive Q-COM-06, la proposta di aggancio-contratti-2024.md,
+  // da confermare con Firas.
   const colA = ['id_contratto', 'id_espositore', 'metodo', 'codice_regola', 'verificato'];
-  await inserisci(db, 'commerciale.aggancio_contratto_2024', colA, agganci.map((a) => {
-    const confermato = a.metodo === 'conferma_cliente';
-    return [a.id_contratto, confermato ? null : nullo(a.id_espositore), confermato ? 'da_collegare' : a.metodo,
-      a.codice_regola || 'Q-COM-06', confermato ? false : a.verificato === 'true'];
-  }), aggiorna(colA, ['id_contratto']));
+  await inserisci(db, 'commerciale.aggancio_contratto_2024', colA,
+    agganci.map((a) => [a.id_contratto, nullo(a.id_espositore), a.metodo, a.codice_regola || 'Q-COM-06', a.verificato === 'true']),
+    aggiorna(colA, ['id_contratto']));
 
-  return { agganci, senzaMetodo, contratti };
+  return { agganci, contratti };
 }
 
-async function scriviQuarantena(db, lette, agganci, senzaMetodo) {
+async function scriviQuarantena(db, lette, agganci) {
   // riga del grezzo di un contratto, e il suo contenuto come testo
   const perContratto = new Map(lette.Contratti.map((r) => [r.valori.id_contratto, r]));
   const trovate = [];
@@ -176,14 +173,6 @@ async function scriviQuarantena(db, lette, agganci, senzaMetodo) {
     trovate.push({ codice: q.codice_regola, parte: q.tipo, riga: r.numero_riga - 1, contenuto: testo(r), motivo: q.motivo,
       proposta: q.codice_regola === 'Q-COM-10' ? 'Chiedere all\'amministrazione la data in cui è stato pagato l\'acconto' : 'Controllare le date dei due pagamenti con l\'amministrazione' });
   }
-  for (const id of senzaMetodo) {
-    const a = agganci.find((x) => x.id_contratto === id);
-    const r = riga(id);
-    trovate.push({ codice: 'Q-COM-06', parte: 'aggancio', riga: r.numero_riga - 1, contenuto: testo(r),
-      motivo: `Contratto 2024 senza nome uguale in anagrafica: il cliente ha confermato l'espositore ${a.id_espositore}, ma lo schema non ha ancora il metodo «confermato dal cliente»`,
-      proposta: `Collegare il contratto a ${a.id_espositore} quando lo schema avrà il metodo` });
-  }
-
   // Le righe ancora da gestire che le regole non trovano più si tolgono; quelle già gestite restano.
   await db.query(
     `DELETE FROM quarantena.riga_quarantena WHERE fonte = $1 AND stato = 'da_gestire'
@@ -205,7 +194,7 @@ async function scriviQuarantena(db, lette, agganci, senzaMetodo) {
   const contatori = [
     ['Q-COM-04', agganci.length, per('nome_uguale'), 0],
     ['Q-COM-05', agganci.length - per('nome_uguale'), per('senza_forma_giuridica'), 0],
-    ['Q-COM-06', per('stesso_stand_2025') + per('conferma_cliente'), per('stesso_stand_2025'), conta('Q-COM-06')],
+    ['Q-COM-06', per('stesso_stand_2025') + per('conferma_cliente'), per('stesso_stand_2025') + per('conferma_cliente'), conta('Q-COM-06')],
     ['Q-COM-10', lette.Contratti.length, 0, conta('Q-COM-10')],
     ['Q-COM-12', lette.Contratti.length, 0, conta('Q-COM-12')],
   ];
@@ -229,8 +218,10 @@ async function controlla(db, quarantena) {
     contratti: await n('SELECT count(*) AS n FROM commerciale.contratto'),
     contratti_2024: await n('SELECT count(*) AS n FROM commerciale.contratto WHERE edizione = 2024'),
     righe_contratto: await n('SELECT count(*) AS n FROM commerciale.riga_contratto'),
-    pagamenti_in_quarantena: quarantena - await n(`SELECT count(*) AS n FROM quarantena.riga_quarantena WHERE fonte = '${FONTE}' AND parte = 'aggancio'`),
+    pagamenti_in_quarantena: await n(`SELECT count(*) AS n FROM quarantena.riga_quarantena WHERE fonte = '${FONTE}' AND parte IN ('acconto', 'saldo')`),
     agganci_2024: await n('SELECT count(*) AS n FROM commerciale.aggancio_contratto_2024'),
+    agganci_con_espositore: await n('SELECT count(*) AS n FROM commerciale.aggancio_contratto_2024 WHERE id_espositore IS NOT NULL'),
+    agganci_in_quarantena: await n(`SELECT count(*) AS n FROM quarantena.riga_quarantena WHERE fonte = '${FONTE}' AND parte = 'aggancio'`),
   };
   const sbagliati = Object.entries(ATTESI).filter(([k, v]) => trovati[k] !== v);
   return { trovati, sbagliati };
@@ -244,13 +235,13 @@ try {
   const righe = apriXlsx(FILE_XLSX);
   await db.query('BEGIN');
   const { conteggi, lette } = await scriviGrezzo(db, righe);
-  const { agganci, senzaMetodo } = await scriviPulito(db);
-  const quarantena = await scriviQuarantena(db, lette, agganci, senzaMetodo);
+  const { agganci } = await scriviPulito(db);
+  const quarantena = await scriviQuarantena(db, lette, agganci);
   const { trovati, sbagliati } = await controlla(db, quarantena);
 
   console.log('Grezzo:', JSON.stringify(conteggi));
   console.log('Pulito:', JSON.stringify(trovati));
-  console.log(`Quarantena: ${quarantena} righe (pagamenti ${trovati.pagamenti_in_quarantena}, agganci ${quarantena - trovati.pagamenti_in_quarantena})`);
+  console.log(`Quarantena: ${quarantena} righe (pagamenti ${trovati.pagamenti_in_quarantena}, agganci ${trovati.agganci_in_quarantena})`);
   if (sbagliati.length > 0) {
     await db.query('ROLLBACK');
     throw new Error(`Non torna e non ho salvato niente: ${sbagliati.map(([k, v]) => `${k} atteso ${v}, trovato ${trovati[k]}`).join('; ')}`);

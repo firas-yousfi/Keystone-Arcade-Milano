@@ -35,7 +35,7 @@ GROUP BY c.id_contratto, c.imponibile_listino_eur
 HAVING abs(c.imponibile_listino_eur - sum(r.importo_eur)) > 0.01
 ORDER BY 1;
 
-\echo '5. Contratti senza espositore: sono i tre del 2024 confermati dal cliente, vedi il documento (deve dire 3)'
+\echo '5. Contratti senza espositore: deve dire 0 (aggancio 88 su 88, compresi i tre confermati dal cliente)'
 SELECT count(*) AS senza_espositore FROM commerciale.contratto WHERE id_espositore IS NULL;
 
 \echo '6. Pagamenti di contratti firmati: acconto e saldo, e quanti non hanno ancora una data di pagamento (crediti aperti)'
@@ -44,7 +44,7 @@ FROM commerciale.pagamento
 GROUP BY 1
 ORDER BY 1;
 
-\echo '7. Quarantena commerciale per regola e stato (Q-COM-06: 3, Q-COM-10: 8, Q-COM-12: 2)'
+\echo '7. Quarantena commerciale per regola e stato (Q-COM-10: 8, Q-COM-12: 2; nessuna riga di Q-COM-06)'
 SELECT codice_regola, parte, stato, count(*) AS righe
 FROM quarantena.riga_quarantena
 WHERE fonte = 'commerciale'
