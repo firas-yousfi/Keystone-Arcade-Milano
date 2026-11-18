@@ -1,149 +1,98 @@
-﻿# M3 - T10 · Stato delle prove del connector sull'API vera
+# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
 
-**Autore:** Andrea Comin · **Data:** 18/11/2026 · **Ramo:** `m3-t10-connector-sull-api-vera`
+Data delle prove: 17/11/2026. Ambiente Power Apps: `ARCADE-dev`. Connettore personalizzato: **ARCADE Milano**, costruito sul contratto OpenAPI 2.0 versione 1.1.0 (`api/specifica/arcade-openapi-2.0.json`), che non è stato modificato.
 
-**Stato: prove parzialmente eseguite.** L'API vera è stata pubblicata su Azure e sono state effettuate verifiche tramite il connector Power Platform. Alcune operazioni di lettura e creazione hanno restituito risposte positive; altre hanno evidenziato errori di autorizzazione o di risorsa. Le operazioni che avrebbero modificato contratti, pagamenti o anomalie non sono state eseguite su dati reali.
+## Cosa ho fatto
 
-## Attività svolte
+- Ho creato il connettore importando la specifica OpenAPI, senza riscriverla, e ho sostituito l'host con quello dell'API finta pubblicata su Azure (M3-T6).
+- Sicurezza: chiave API nell'intestazione `X-Api-Key`. L'API finta non controlla il valore, quindi nella connessione di prova ho usato un valore qualsiasi.
+- Ho aggiunto un criterio (scheda Definizione, sezione Criteri, modello «Set HTTP header») che invia `X-Utente-Email` con un valore fisso di prova su tutte le operazioni.
+- Ho scaricato la definizione del connettore da Power Apps e l'ho salvata in `power-platform/connettore/` (vedi `LEGGIMI.md` nella stessa cartella).
 
-- Verificata la consegna di M3-T10 e le regole del repository.
-- Verificata la disponibilità dell'API commerciale vera, sviluppata nelle task M3-T8 e M3-T9.
-- Pubblicata l'API vera sull'Azure App Service `arcade-keystone-vera`.
-- Verificato che l'App Service risulti in esecuzione e che il pacchetto JAR sia stato distribuito.
-- Scaricati i log dell'App Service per l'analisi degli errori.
-- Individuato un problema nella password di accesso al database configurata nell'App Service.
-- Configurato e utilizzato il connector personalizzato `ARCADE Milano` in Power Apps.
-- Eseguite prove sulle operazioni di lettura e creazione disponibili nel connector.
-- Consultata la specifica OpenAPI 2.0 per verificare i parametri e i vincoli delle operazioni non eseguite.
+## Come l'ho provato
 
-## Ambiente pubblicato
+Ho provato una per una le dodici operazioni dalla scheda **Test** di Power Apps, con una connessione creata sul connettore, e ho controllato che la risposta fosse quella attesa dall'API finta. I dati restituiti dall'API finta sono di esempio e casuali: la prova verifica che la chiamata arrivi e che lo schema sia rispettato, non i valori.
 
-- **App Service:** `arcade-keystone-vera`
-- **Gruppo di risorse:** `arcade-keystone`
-- **Regione:** Norway East
-- **Database:** `arcade`
-- **Server PostgreSQL:** `arcade-keystone-pg.postgres.database.azure.com`
-- **Porta:** `5432`
-- **Connessione:** SSL obbligatorio
-- **Indirizzo API:**
+| N. | Operazione | Valori usati | Esito |
+|---|---|---|---|
+| 1 | `chiSonoIo` | nessun parametro | positivo |
+| 2 | `leggiListino` | `edizione` vuota (usa 2026) | positivo |
+| 3 | `elencoStand` | filtri vuoti | positivo |
+| 4 | `elencoEspositori` | nessun parametro | positivo |
+| 5 | `creaPreventivo` | `edizione` 2026, `codice_stand` P1-01, `id_espositore` E001, `codice_voce` AREA, `quantita` 1 | positivo |
+| 6 | `elencoContratti` | filtri vuoti | positivo |
+| 7 | `registraEsitoApprovazione` | `id_contratto` C001, `esito` approvato, `commento` «Test connettore» | positivo |
+| 8 | `firmaContratto` | `id_contratto` C001, `data_firma` facoltativa | positivo |
+| 9 | `registraPagamento` | `id_contratto` C001, `tipo` acconto, `pagato_il` 2026-11-17 | positivo |
+| 10 | `elencoAnomalie` | filtri vuoti | positivo |
+| 11 | `aggiornaAnomalia` | `id` 1, `stato` corretta, `nota` «Test connettore» | positivo |
+| 12 | `leggiPresenze` | `giorno` di prova in formato AAAA-MM-GG, `origine` vuota (usa reale) | positivo |
 
-  `https://arcade-keystone-vera-dfhka4edf9hnfne9.norwayeast-01.azurewebsites.net`
+## Cosa ho deciso
 
-La pubblicazione è stata eseguita da Azure Cloud Shell con Azure CLI. Il pacchetto distribuito è `target/arcade-0.0.1-SNAPSHOT.jar`.
+- Il primo tentativo su `chiSonoIo` dava 401 con il messaggio «Invalid security scheme used». Ho chiamato l'API finta direttamente da PowerShell: con `X-Api-Key` e `X-Utente-Email` risponde, con la sola `X-Api-Key` rifiuta la richiesta. La causa era quindi l'intestazione `X-Utente-Email`, che il connettore non inviava perché non è dichiarata nel contratto.
+- Per non toccare il contratto congelato ho aggiunto il criterio che invia l'intestazione, invece di modificare le operazioni.
 
-## Problema di configurazione
+## Cosa resta aperto
 
-Durante le prime chiamate all'API si sono verificati errori HTTP 500. Dall'analisi dei log e delle comunicazioni ricevute è emerso un problema con la password del database configurata nell'App Service.
+- `X-Utente-Email` ha un valore fisso di prova. Per l'uso reale l'intestazione deve identificare chi chiama: Firas Yousfi deve decidere se dichiararla come parametro delle operazioni, con una nuova versione del contratto (1.2.0).
+- Il file salvato in `power-platform/connettore/` è solo la definizione OpenAPI: il criterio non è incluso e va rifatto a mano, come descritto in `LEGGIMI.md`.
+- Il connettore non è ancora nella soluzione `ARCADE`, quindi manca un'esportazione completa della soluzione. Va deciso con Firas se aggiungerlo e se usare `pac`, che non è installato senza la sua approvazione.
 
-Successivamente è stato comunicato che:
-- la password dell'App Service era errata;
-- la password è stata corretta;
-- l'applicazione è stata riavviata.
+---
 
-La correzione è stata comunicata da chi gestisce la configurazione Azure.
+# M3 - T10 · Il connettore sull'API vera
 
-## Risultati delle prove sul connector
+Data delle prove: 18/11/2026. Stesso connettore **ARCADE Milano** (ambiente `ARCADE-dev`), ora con l'indirizzo dell'API vera. Il contratto OpenAPI non è stato modificato.
 
-| Operazione | Risultato | Note |
+## Chi ha fatto cosa (18/11/2026)
+
+- **Andrea Comin:** ha pubblicato l'API vera su Azure (`arcade-keystone-vera`), ha provato dal connettore `chiSonoIo`, le letture (`leggiListino`, `elencoStand`, `elencoEspositori`, `elencoContratti`) e `creaPreventivo`, e ha individuato l'errore di password dell'App Service.
+- **Andrea Asselle:** ha corretto la password di `ruolo_api` nell'App Service, ha creato i due utenti di prova e ha verificato l'API direttamente con `curl`. **Ha eseguito dal connettore le prove che chiudono la task**: l'email dell'amministratore nel criterio, le quattro letture riprovate, i casi 422, 409 e 403 (ruolo non ammesso e utente senza ruolo), approvazione, rifiuto, firma, pagamento e il preventivo su `P1-A07` con imponibile 30.704,40 € (da un flusso di Power Automate, perché il modulo della scheda Test accetta una sola riga).
+- **Documento e file del connettore** aggiornati il 18/11 da Andrea Asselle sul ramo della task.
+
+## Cosa è stato fatto
+
+- **L'API vera è pubblicata** sull'App Service `arcade-keystone-vera` (gruppo di risorse `arcade-keystone`, Norway East), con il pacchetto `target/arcade-0.0.1-SNAPSHOT.jar` da Azure Cloud Shell. Indirizzo: `https://arcade-keystone-vera-dfhka4edf9hnfne9.norwayeast-01.azurewebsites.net`. Il database è `arcade` sul server `arcade-keystone-pg.postgres.database.azure.com`, porta 5432, SSL obbligatorio.
+- **Il connettore punta all'API vera**: scheda Generale, Host `arcade-keystone-vera-…`; sicurezza con la chiave nell'intestazione `X-Api-Key` (la chiave è nell'impostazione `ARCADE_CHIAVE_API` dell'App Service e si passa in privato).
+- **Il criterio «Set HTTP header»** manda `X-Utente-Email` con un valore di prova su tutte le dodici operazioni: `amministratore@esempio.test` (solo l'amministratore può chiamare `registraEsitoApprovazione`). Per le due prove di ruolo il valore è stato cambiato in `commerciale@esempio.test` e in `nessuno@esempio.test` e poi rimesso.
+- **Due utenti di prova** in `accesso.utente`, senza password: `commerciale@esempio.test` (ruolo `commerciale`) e `amministratore@esempio.test` (ruolo `amministratore`).
+- **I file del connettore** in `power-platform/connettore/` sono stati riesportati con l'indirizzo vero. Controllati: dodici operazioni, versione del contratto 1.1.0, nessuna chiave o password, identici a quelli del 17/11 tranne l'host.
+
+## Come l'ho provato
+
+Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dove indicato. I testi nel modulo si scrivono **senza virgolette**: con le virgolette l'API riceve il codice con le virgolette dentro e risponde 404.
+
+| Operazione | Dati usati | Esito |
 |---|---|---|
-| `chiSonoIo` | Positivo | Identificazione dell'utente `commerciale@esempio.test`, ruolo `commerciale`. |
-| `leggiListino` | Positivo | Lettura del listino commerciale. |
-| `elencoStand` | Positivo | Lettura degli stand. |
-| `elencoEspositori` | Positivo | Lettura degli espositori. |
-| `creaPreventivo` | Positivo | Risposta HTTP 201; l'operazione ha creato un preventivo reale. |
-| `elencoContratti` | Positivo | Restituisce l'elenco dei contratti, tra cui `C2024-0001`. |
-| `registraEsitoApprovazione` | Negativo | Restituito errore di autorizzazione: `Il tuo ruolo non può fare questa operazione.` |
-| `firmaContratto` | Non eseguita | Specifica verificata; non è stata registrata una firma su un contratto reale. |
-| `registraPagamento` | Non eseguita | Specifica verificata; non sono stati registrati pagamenti fittizi. |
-| `elencoAnomalie` | Negativo | Restituito errore di risorsa non trovata (404), anche riprovando con il filtro `stato=da_gestire`. |
-| `aggiornaAnomalia` | Non eseguita | Specifica verificata; non sono state modificate anomalie reali. |
-| `leggiPresenze` | Negativo | Restituito errore di autorizzazione (403): `Il tuo ruolo non può fare questa operazione.` |
+| `chiSonoIo` | nessun parametro | **200**, `amministratore@esempio.test`, ruolo `amministratore` |
+| `leggiListino`, `elencoStand`, `elencoEspositori`, `elencoContratti` | senza filtri | **200** (provate da Andrea Comin il 18/11 con l'email del commerciale e riprovate da Andrea Asselle con quella dell'amministratore) |
+| `creaPreventivo` | edizione 2026, `P1-A07`, `ESP001`, sconto 0.10, righe `EX-ARR` ×144 e `EX-EL6` ×1 (da un flusso) | **201**, contratto `C2026-0005`, stato «da firmare», imponibile listino 34.116,00 €, **imponibile 30.704,40 €**, IVA 6.754,97 € |
+| `creaPreventivo` | `P1-A04`, sconto 0.25 | **422** «Sconto oltre il 20%: non ammesso.» |
+| `creaPreventivo` | `P1-A04`, sconto 0.15 | **201**, contratto `C2026-0003`, «in approvazione», imponibile 23.468,50 € |
+| `creaPreventivo` | lo stesso stand, una seconda volta | **409** «Stand già venduto nell'edizione 2026.» |
+| `creaPreventivo` | `P1-A05`, sconto 0.15 | **201**, contratto `C2026-0004`, «in approvazione» |
+| `registraEsitoApprovazione` | `C2026-0003`, `approvato`, commento, come amministratore | **200**, «da firmare» |
+| `firmaContratto` | `C2026-0003` | **200**, «firmato», `chiusore` = `amministratore@esempio.test`, acconto 7.040,55 € e saldo 16.427,95 € con scadenza 3/12/2026 |
+| `registraPagamento` | `C2026-0003`, `acconto`, `pagato_il` 2026-11-18 | **201**, stato «acconto pagato» |
+| `registraEsitoApprovazione` | `C2026-0004`, `approvato`, come commerciale | **403** «Il tuo ruolo non può fare questa operazione.» |
+| `chiSonoIo` | email inesistente (`nessuno@esempio.test`) | **403** «Utente non riconosciuto: non ha un ruolo.» |
+| `registraEsitoApprovazione` | `C2026-0004`, `rifiutato`, commento, come amministratore | **200**, «annullato»: lo stand `P1-A05` torna libero |
+| `elencoAnomalie`, `aggiornaAnomalia`, `leggiPresenze` | | **da riprovare**: sono le operazioni di M7 (l'API non c'è ancora); il 18/11 Andrea Comin ha ottenuto 404 su `elencoAnomalie` e 403 su `leggiPresenze`, e non ha eseguito `aggiornaAnomalia` |
 
-### Dettagli delle verifiche
+**Prova diretta dell'API** (non passa dal connettore): uno script `curl` da Cloud Shell, con le stesse email, ha dato 13 prove riuscite su 13 (accesso e ruoli, 201, 409, 422, approvazione, 403 per ruolo, 422 senza commento, firma, pagamento, rifiuto). Lo script non è nel repository.
 
-**`creaPreventivo`**
+## Cosa ho deciso
 
-È stata effettuata una chiamata con:
-- edizione: `2026`;
-- codice stand: `P1-A01`;
-- espositore: `ESP001`;
-- voce: `EX-ARR`;
-- quantità: `36`.
+- **Il preventivo su `P1-A07` si fa da un flusso.** Nel modulo della scheda Test il blocco `righe` ha una sola riga e non c'è modo di aggiungerne: con il solo arredo l'imponibile è 30.326,40 € (manca l'allaccio da 420 €). Un contratto così, creato prima dal modulo, è stato cancellato dal database per liberare lo stand. Nel flusso le righe si passano come elenco intero.
+- **L'email di prova è `amministratore@esempio.test`** su tutte le operazioni: l'amministratore può fare tutto quello che fa il commerciale, e solo lui può approvare.
+- **La password di `ruolo_api`** nell'App Service era diversa da quella del database (errori HTTP 500 nelle prime chiamate, dal documento di Andrea Comin). Il database era a posto: la password corretta si collega. È stata reimpostata nell'App Service e l'app riavviata.
+- **La condivisione del connettore non è possibile negli ambienti Developer** («La condivisione non è supportata negli ambienti di sviluppo.»). Il connettore sta nella soluzione `ARCADE`; chi non lo vede può importare la propria copia dal file `ARCADE-Milano.swagger.json` seguendo il `LEGGIMI.md` (il criterio dell'email si rifà a mano).
 
-L'API ha restituito HTTP 201. La chiamata ha quindi creato un preventivo reale e non deve essere considerata una prova priva di effetti sui dati.
+## Cosa resta aperto
 
-**`registraEsitoApprovazione`**
-
-La specifica OpenAPI prevede:
-- `esito`: `approvato` oppure `rifiutato`;
-- `commento`: obbligatorio;
-- `approvato_da`: facoltativo.
-
-L'operazione ha restituito un errore di autorizzazione. Non sono state effettuate ulteriori modifiche allo stato dei contratti.
-
-**`firmaContratto`**
-
-La specifica prevede:
-- `id_contratto`: obbligatorio;
-- `data_firma`: facoltativa, formato `AAAA-MM-GG`;
-- se la data non viene indicata, il sistema utilizza la data corrente.
-
-L'operazione non è stata eseguita per evitare di modificare lo stato di un contratto reale.
-
-**`registraPagamento`**
-
-La specifica prevede:
-- `tipo`: `acconto` oppure `saldo`;
-- `pagato_il`: obbligatorio, formato `AAAA-MM-GG`;
-- `importo_eur`: facoltativo.
-
-L'operazione non è stata eseguita per evitare di registrare pagamenti fittizi.
-
-**`elencoAnomalie`**
-
-La chiamata ha restituito un errore di risorsa non trovata (404), anche dopo aver provato il filtro `stato=da_gestire`. La causa non è stata individuata.
-
-**`aggiornaAnomalia`**
-
-La specifica prevede un identificativo numerico dell'anomalia e uno stato (`corretta` oppure `esclusa`). L'operazione non è stata eseguita perché avrebbe modificato un'anomalia reale.
-
-**`leggiPresenze`**
-
-È stata provata con:
-- giorno: `2026-11-18`;
-- origine: `simulatore`.
-
-L'API ha restituito un errore 403 per ruolo non autorizzato.
-
-## Condivisione del connector
-
-È stata tentata la condivisione del connettore da Power Apps. La piattaforma restituisce il messaggio:
-
-`La condivisione non è supportata negli ambienti di sviluppo.`
-
-Il connettore personalizzato risulta comunque presente nell'ambiente Developer.
-
-## Sicurezza e credenziali
-
-Le credenziali non devono essere inserite nei file esportati del connector, nei documenti del repository o nei commit.
-
-La chiave API di sviluppo e le eventuali credenziali devono essere comunicate privatamente e conservate fuori dal repository.
-
-## Prove ancora da completare
-
-- Individuare la causa del 404 restituito da `elencoAnomalie`.
-- Verificare i permessi necessari per `registraEsitoApprovazione` e `leggiPresenze`.
-- Eseguire le prove delle operazioni di modifica solo con dati di test dedicati e autorizzati.
-- Verificare il preventivo end-to-end sullo stand `P1-A07`, con arredo base, allaccio 6 kW e sconto 10%.
-- Verificare l'imponibile atteso di **30.704,40 €**.
-- Riprodurre gli errori previsti: `409` per stand già occupato, `422` per sconto del 25% e `403` per utente senza ruolo.
-- Aggiornare ed esportare i file del connector in `power-platform/connettore/`.
-- Controllare che nei file esportati non siano presenti chiavi o credenziali.
-
-## Stato della consegna
-
-La task M3-T10 rimane aperta.
-
-La pubblicazione dell'API vera e le prove effettuate sul connector rappresentano un avanzamento, ma non equivalgono al completamento di tutti i criteri previsti dalla consegna.
-
-La casella M3-T10 in `docs/task/README-STATO.md` non viene spuntata fino al completamento delle verifiche richieste.
+1. **L'email è un valore fisso nel connettore.** In Power Apps tutti gli utenti risultano lo stesso utente (ruolo e `chiusore` non si distinguono). Per l'uso reale serve la versione 1.2.0 del contratto, con `X-Utente-Email` come parametro delle operazioni: la decisione è di Firas Yousfi, prima del congelamento delle funzioni del 27/11.
+2. **Le tre operazioni di M7** vanno riprovate quando le API di M7 saranno pronte.
+3. **Contratti di prova nel database condiviso (edizione 2026):** `C2026-0002` (`P1-A01`, da firmare, di Andrea Comin), `C2026-0003` (`P1-A04`, acconto pagato), `C2026-0004` (`P1-A05`, annullato) e `C2026-0005` (`P1-A07`, da firmare). Vanno cancellati prima del report del 2026 (M6 - T4).
+4. **Il flusso «Prova M3-T10 P1-A07» e i due riferimenti di connessione**, nella soluzione `ARCADE`, vanno cancellati prima di esportare la soluzione (M3 - T11).
+5. **Dati personali:** le risposte dell'API contengono l'email del referente di un espositore (inventata, ma trattata come dato personale): non è riportata in questo documento.

@@ -9,7 +9,14 @@
     "biglietteria": "node biglietteria/carica.mjs",
     "biglietteria:prova": "node biglietteria/prova.mjs",
     "tornelli": "node tornelli/carica.mjs",
-    "tornelli:prova": "node tornelli/prova.mjs"
+    "tornelli:prova": "node tornelli/prova.mjs",
+    "visite": "node visite/carica.mjs",
+    "visite:prova": "node visite/prova.mjs",
+    "contatti": "node contatti/carica.mjs",
+    "contatti:prova": "node contatti/prova.mjs",
+    "rapporto": "node qualita/rapporto.mjs",
+    "rapporto:prova": "node qualita/prova.mjs",
+    "commerciale": "node commerciale/aggancio-contratti-2024.mjs && node commerciale/trasforma-commerciale.mjs && node commerciale/carica.mjs"
   },
   "engines": {
     "node": ">=20.12"

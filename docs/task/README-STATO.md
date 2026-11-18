@@ -100,9 +100,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
 - [x] **M2 - T10** Regole di qualità e quarantena · Alessio (BID) · 5 h · entro 12/11 · fatto il 16/11
   - Cosa fare: Completare e verificare le regole di qualità e la quarantena in modo che valgano per tutte le fonti: una tabella delle regole, una tabella della quarantena con riga e motivo, stati chiari per chi gestisce le anomalie.
-- [ ] **M2 - T11** Viste KPI, prima parte · Alessio (BID) · 8 h · entro 12/11
+- [x] **M2 - T11** Viste KPI, prima parte · Alessio (BID) · 8 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Scrivere le viste SQL di quattro KPI (visitatori unici, presenze giornaliere, saturazione, ricavo per m²), una vista per KPI, con prove che confrontano i valori attesi.
-- [ ] **M2 - T12** Adattatore visite agli stand 2025 · Vincenzo (BID) · 3 h · entro 18/11
+- [x] **M2 - T12** Adattatore visite agli stand 2025 · Vincenzo (BID) · 3 h · entro 18/11 · fatto il 18/11
   - Cosa fare: Caricare le visite agli stand del 2025 nel grezzo e produrre pulito e quarantena: la riga con 912 scansioni alle 08:00 in quarantena, gli stand senza dati segnati «nessun dato» e mai zero.
 - [ ] **M2 - T13** Viste KPI, seconda parte · Alessio (BID) · 8 h · entro 20/11
   - Cosa fare: Scrivere le viste del picco e delle presenze stimate (con la permanenza regolabile) e del costo per contatto, con prove sui valori attesi.
@@ -110,7 +110,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Far sì che ogni espositore veda solo il suo stand e che i dati dei minori non escano: regole nel database, provate con due espositori.
 - [x] **M2 - T15** Decisione: contatti 2025, caricarli o no · Vincenzo (BID) prepara, decide il team · 1 h · entro 10/11 · fatto il 16/11
   - Cosa fare: Preparare per il team la scelta su cosa fare del file dei contatti 2025: lasciarlo come storico o caricarlo nel database, e in che forma.
-- [ ] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 6 h · entro 20/11
+- [x] **M2 - T16** Rapporto di qualità dei dati · Vincenzo (BID) · 6 h · entro 20/11 · fatto il 18/11
   - Cosa fare: Produrre il rapporto «anomalie trovate e gestite»: per ogni fonte e regola, quante righe sono state lette, corrette, mandate in quarantena o escluse, prima e dopo la pulizia. Scrive anche la vista dei rinnovi (tornati, persi, nuovi).
 - [ ] **M2 - T17** Raccolta M2 · Firas (BID) · 1 h · entro 20/11
   - Cosa fare: Scrivere il riepilogo di M2 e produrre `docs/lavoro-svolto/M2/README-M2.docx`, il documento Word per il cliente.
@@ -129,13 +129,13 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 con le correzioni del SAL e il numero di versione.
 - [ ] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11
   - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
-- [ ] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11
+- [x] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11 · fatto il 17/11
   - Cosa fare: Creare il custom connector con le dodici operazioni, collegato all'API finta, provando ogni operazione.
 - [x] **M3 - T8** API commerciale, parte 1 · Firas (BID) · 5 h · entro 10/11 · fatto il 6/11
   - Cosa fare: Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime quattro operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato e anagrafica degli espositori.
 - [x] **M3 - T9** API commerciale, parte 2 · Firas (BID) · 8 h · entro 11/11 · fatto il 10/11
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.
-- [ ] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11
+- [x] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
 - [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
@@ -176,7 +176,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M6 — Power BI
 
-- [ ] **M6 - T1** Collegamento e primo modello · Albert (BAD) · 3 h · entro 12/11
+- [x] **M6 - T1** Collegamento e primo modello · Albert (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Collegare Power BI al database di sviluppo, leggendo solo le viste dello schema `kpi`, e costruire il primo modello con i valori dei KPI già giusti.
 - [ ] **M6 - T2** Report 2024-25 · Albert (BAD) · 8 h · entro 18/11
   - Cosa fare: Costruire il report per la direzione sulle edizioni 2024 e 2025: visitatori, presenze, saturazione, ricavo per m² e confronto fra le due edizioni.
