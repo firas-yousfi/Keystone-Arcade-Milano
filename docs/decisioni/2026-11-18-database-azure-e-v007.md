@@ -25,11 +25,14 @@ I dati sono stati caricati il 18/11 con gli adattatori, nell'ordine biglietteria
 - **Eccezione dichiarata.** `V008` scrive che `V001`–`V007` non si riscrivono. Qui si fa per istruzione esplicita di Firas, e non cambia lo schema: le istruzioni SQL sono le stesse applicate su Azure.
 - **Come è stata provata.** (1) PostgreSQL 18 vuoto e temporaneo in Docker, con amministratore superutente: `V001`–`V011` si applicano in ordine senza errori, `V007` si può rilanciare, e `ruolo_analisi` e `ruolo_api` hanno `rolsuper`, `rolcreatedb` e `rolcreaterole` a falso. (2) Le istruzioni SQL del file corretto sono identiche a quelle applicate su Azure (confronto senza i commenti).
 
-## 4. Cosa resta aperto
+## 4. Scelta dichiarata: la password dell'amministratore
 
-1. **Password di `arcade_admin`**: oggi è di 8 caratteri, per scelta di Andrea Asselle. Il caricamento dei dati è finito: va cambiata con una più lunga prima di dare le credenziali ad altri.
-2. **`V013` su Azure**: l'ha applicata Vincenzo Angellotti, ma `qualita.riepilogo_fonti` e `qualita.rapporto` aspettano ancora il sì di Firas (`docs/lavoro-svolto/M2/rapporto-qualita.md`, punto 2).
-3. **Contratti di prova 2026**: le prove di M3 - T10 hanno creato contratti 2026 nel database condiviso (elenco in `docs/lavoro-svolto/M3/connettore-prove.md`). Finché ci sono, il numero dei contratti non è 198 e il controllo finale del commerciale non permette di rilanciarlo (punto 4 di `docs/lavoro-svolto/M2/rapporto-qualita.md`). Vanno cancellati.
-4. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
-5. **Regione**: Norway East è nello Spazio economico europeo ma non nell'UE (decisione del 16/11).
-6. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
+- **La password di `arcade_admin` resta di 8 caratteri**, per scelta di Andrea Asselle (18/11/2026). Il server è raggiungibile da internet, ma solo dai servizi Azure e dagli indirizzi aperti nel firewall, e i dati sono inventati e il repository è privato. Il rischio è accettato e dichiarato qui; se qualcuno vuole una password più lunga, si cambia con `az postgres flexible-server update --admin-password` e si aggiorna `DB_PASSWORD_AMMINISTRATORE` di chi carica i dati.
+
+## 5. Cosa resta aperto
+
+1. **`V013` su Azure**: l'ha applicata Vincenzo Angellotti, ma `qualita.riepilogo_fonti` e `qualita.rapporto` aspettano ancora il sì di Firas (`docs/lavoro-svolto/M2/rapporto-qualita.md`, punto 2).
+2. **Contratti di prova 2026**: le prove di M3 - T10 hanno creato contratti 2026 nel database condiviso (elenco in `docs/lavoro-svolto/M3/connettore-prove.md`). Finché ci sono, il numero dei contratti non è 198 e il controllo finale del commerciale non permette di rilanciarlo (punto 4 di `docs/lavoro-svolto/M2/rapporto-qualita.md`). Vanno cancellati.
+3. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
+4. **Regione**: Norway East è nello Spazio economico europeo ma non nell'UE (decisione del 16/11).
+5. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
