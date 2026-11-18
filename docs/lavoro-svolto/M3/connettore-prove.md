@@ -1,4 +1,4 @@
-# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7)
+# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
 
 Data delle prove: 17/11/2026. Ambiente Power Apps: `ARCADE-dev`. Connettore personalizzato: **ARCADE Milano**, costruito sul contratto OpenAPI 2.0 versione 1.1.0 (`api/specifica/arcade-openapi-2.0.json`), che non è stato modificato.
 
@@ -38,3 +38,61 @@ Ho provato una per una le dodici operazioni dalla scheda **Test** di Power Apps,
 - `X-Utente-Email` ha un valore fisso di prova. Per l'uso reale l'intestazione deve identificare chi chiama: Firas Yousfi deve decidere se dichiararla come parametro delle operazioni, con una nuova versione del contratto (1.2.0).
 - Il file salvato in `power-platform/connettore/` è solo la definizione OpenAPI: il criterio non è incluso e va rifatto a mano, come descritto in `LEGGIMI.md`.
 - Il connettore non è ancora nella soluzione `ARCADE`, quindi manca un'esportazione completa della soluzione. Va deciso con Firas se aggiungerlo e se usare `pac`, che non è installato senza la sua approvazione.
+
+---
+
+# M3 - T10 · Il connettore sull'API vera
+
+Data delle prove: 18/11/2026. Stesso connettore **ARCADE Milano** (ambiente `ARCADE-dev`), ora con l'indirizzo dell'API vera. Il contratto OpenAPI non è stato modificato.
+
+## Chi ha fatto cosa (18/11/2026)
+
+- **Andrea Comin:** ha pubblicato l'API vera su Azure (`arcade-keystone-vera`), ha provato dal connettore `chiSonoIo`, le letture (`leggiListino`, `elencoStand`, `elencoEspositori`, `elencoContratti`) e `creaPreventivo`, e ha individuato l'errore di password dell'App Service.
+- **Andrea Asselle:** ha corretto la password di `ruolo_api` nell'App Service, ha creato i due utenti di prova e ha verificato l'API direttamente con `curl`. **Ha eseguito dal connettore le prove che chiudono la task**: l'email dell'amministratore nel criterio, le quattro letture riprovate, i casi 422, 409 e 403 (ruolo non ammesso e utente senza ruolo), approvazione, rifiuto, firma, pagamento e il preventivo su `P1-A07` con imponibile 30.704,40 € (da un flusso di Power Automate, perché il modulo della scheda Test accetta una sola riga).
+- **Documento e file del connettore** aggiornati il 18/11 da Andrea Asselle sul ramo della task.
+
+## Cosa è stato fatto
+
+- **L'API vera è pubblicata** sull'App Service `arcade-keystone-vera` (gruppo di risorse `arcade-keystone`, Norway East), con il pacchetto `target/arcade-0.0.1-SNAPSHOT.jar` da Azure Cloud Shell. Indirizzo: `https://arcade-keystone-vera-dfhka4edf9hnfne9.norwayeast-01.azurewebsites.net`. Il database è `arcade` sul server `arcade-keystone-pg.postgres.database.azure.com`, porta 5432, SSL obbligatorio.
+- **Il connettore punta all'API vera**: scheda Generale, Host `arcade-keystone-vera-…`; sicurezza con la chiave nell'intestazione `X-Api-Key` (la chiave è nell'impostazione `ARCADE_CHIAVE_API` dell'App Service e si passa in privato).
+- **Il criterio «Set HTTP header»** manda `X-Utente-Email` con un valore di prova su tutte le dodici operazioni: `amministratore@esempio.test` (solo l'amministratore può chiamare `registraEsitoApprovazione`). Per le due prove di ruolo il valore è stato cambiato in `commerciale@esempio.test` e in `nessuno@esempio.test` e poi rimesso.
+- **Due utenti di prova** in `accesso.utente`, senza password: `commerciale@esempio.test` (ruolo `commerciale`) e `amministratore@esempio.test` (ruolo `amministratore`).
+- **Il flusso di prova** usato per il preventivo su `P1-A07` e i suoi due riferimenti di connessione, creati nella soluzione `ARCADE`, sono stati cancellati dopo le prove, per non portarli nella soluzione esportata in M3 - T11.
+- **I file del connettore** in `power-platform/connettore/` sono stati riesportati con l'indirizzo vero. Controllati: dodici operazioni, versione del contratto 1.1.0, nessuna chiave o password, identici a quelli del 17/11 tranne l'host.
+
+## Come l'ho provato
+
+Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dove indicato. I testi nel modulo si scrivono **senza virgolette**: con le virgolette l'API riceve il codice con le virgolette dentro e risponde 404.
+
+| Operazione | Dati usati | Esito |
+|---|---|---|
+| `chiSonoIo` | nessun parametro | **200**, `amministratore@esempio.test`, ruolo `amministratore` |
+| `leggiListino`, `elencoStand`, `elencoEspositori`, `elencoContratti` | senza filtri | **200** (provate da Andrea Comin il 18/11 con l'email del commerciale e riprovate da Andrea Asselle con quella dell'amministratore) |
+| `creaPreventivo` | edizione 2026, `P1-A07`, `ESP001`, sconto 0.10, righe `EX-ARR` ×144 e `EX-EL6` ×1 (da un flusso) | **201**, contratto `C2026-0005`, stato «da firmare», imponibile listino 34.116,00 €, **imponibile 30.704,40 €**, IVA 6.754,97 € |
+| `creaPreventivo` | `P1-A04`, sconto 0.25 | **422** «Sconto oltre il 20%: non ammesso.» |
+| `creaPreventivo` | `P1-A04`, sconto 0.15 | **201**, contratto `C2026-0003`, «in approvazione», imponibile 23.468,50 € |
+| `creaPreventivo` | lo stesso stand, una seconda volta | **409** «Stand già venduto nell'edizione 2026.» |
+| `creaPreventivo` | `P1-A05`, sconto 0.15 | **201**, contratto `C2026-0004`, «in approvazione» |
+| `registraEsitoApprovazione` | `C2026-0003`, `approvato`, commento, come amministratore | **200**, «da firmare» |
+| `firmaContratto` | `C2026-0003` | **200**, «firmato», `chiusore` = `amministratore@esempio.test`, acconto 7.040,55 € e saldo 16.427,95 € con scadenza 3/12/2026 |
+| `registraPagamento` | `C2026-0003`, `acconto`, `pagato_il` 2026-11-18 | **201**, stato «acconto pagato» |
+| `registraEsitoApprovazione` | `C2026-0004`, `approvato`, come commerciale | **403** «Il tuo ruolo non può fare questa operazione.» |
+| `chiSonoIo` | email inesistente (`nessuno@esempio.test`) | **403** «Utente non riconosciuto: non ha un ruolo.» |
+| `registraEsitoApprovazione` | `C2026-0004`, `rifiutato`, commento, come amministratore | **200**, «annullato»: lo stand `P1-A05` torna libero |
+| `elencoAnomalie`, `aggiornaAnomalia`, `leggiPresenze` | | **da riprovare**: sono le operazioni di M7 (l'API non c'è ancora); il 18/11 Andrea Comin ha ottenuto 404 su `elencoAnomalie` e 403 su `leggiPresenze`, e non ha eseguito `aggiornaAnomalia` |
+
+**Prova diretta dell'API** (non passa dal connettore): uno script `curl` da Cloud Shell, con le stesse email, ha dato 13 prove riuscite su 13 (accesso e ruoli, 201, 409, 422, approvazione, 403 per ruolo, 422 senza commento, firma, pagamento, rifiuto). Lo script non è nel repository.
+
+## Cosa ho deciso
+
+- **Il preventivo su `P1-A07` si fa da un flusso.** Nel modulo della scheda Test il blocco `righe` ha una sola riga e non c'è modo di aggiungerne: con il solo arredo l'imponibile è 30.326,40 € (manca l'allaccio da 420 €). Un contratto così, creato prima dal modulo, è stato cancellato dal database per liberare lo stand. Nel flusso le righe si passano come elenco intero.
+- **L'email di prova è `amministratore@esempio.test`** su tutte le operazioni: l'amministratore può fare tutto quello che fa il commerciale, e solo lui può approvare.
+- **La password di `ruolo_api`** nell'App Service era diversa da quella del database (errori HTTP 500 nelle prime chiamate, dal documento di Andrea Comin). Il database era a posto: la password corretta si collega. È stata reimpostata nell'App Service e l'app riavviata.
+- **La condivisione del connettore non è possibile negli ambienti Developer** («La condivisione non è supportata negli ambienti di sviluppo.»). Il connettore sta nella soluzione `ARCADE`; chi non lo vede può importare la propria copia dal file `ARCADE-Milano.swagger.json` seguendo il `LEGGIMI.md` (il criterio dell'email si rifà a mano).
+
+## Cosa resta aperto
+
+1. **L'email è un valore fisso nel connettore.** In Power Apps tutti gli utenti risultano lo stesso utente (ruolo e `chiusore` non si distinguono). Per l'uso reale serve la versione 1.2.0 del contratto, con `X-Utente-Email` come parametro delle operazioni: la decisione è di Firas Yousfi, prima del congelamento delle funzioni del 27/11.
+2. **Le tre operazioni di M7** vanno riprovate quando le API di M7 saranno pronte.
+3. **Contratti di prova nel database condiviso (edizione 2026):** `C2026-0002` (`P1-A01`, da firmare, di Andrea Comin), `C2026-0003` (`P1-A04`, acconto pagato), `C2026-0004` (`P1-A05`, annullato) e `C2026-0005` (`P1-A07`, da firmare). Vanno cancellati prima del report del 2026 (M6 - T4).
+4. **Dati personali:** le risposte dell'API contengono l'email del referente di un espositore (inventata, ma trattata come dato personale): non è riportata in questo documento.

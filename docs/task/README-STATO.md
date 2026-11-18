@@ -135,7 +135,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Creare il progetto Spring Boot dell'API, collegarlo al database e scrivere le prime quattro operazioni: chi sono io, leggere il listino, elenco degli stand con il loro stato e anagrafica degli espositori.
 - [x] **M3 - T9** API commerciale, parte 2 · Firas (BID) · 8 h · entro 11/11 · fatto il 10/11
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.
-- [ ] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11
+- [x] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
 - [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.

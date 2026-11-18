@@ -5,7 +5,7 @@
     "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.1.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
     "version": "1.1.0"
   },
-  "host": "arcade-keystone-finta-azahhhech3hhbdfm.norwayeast-01.azurewebsites.net",
+  "host": "arcade-keystone-vera-dfhka4edf9hnfne9.norwayeast-01.azurewebsites.net",
   "basePath": "/",
   "schemes": [
     "https"
