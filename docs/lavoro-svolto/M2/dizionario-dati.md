@@ -839,3 +839,65 @@ Scritta l'8/11/2026 per l'adattatore della biglietteria, con il sì di Firas (`d
 | `quarantena.riga_quarantena` | La chiave unica `uq_riga_quarantena_riga_parte_regola` diventa `uq_riga_quarantena_fonte_riga_parte_regola`: comprende anche `fonte` | `grezzo.biglietteria` tiene due file con gli stessi numeri di riga: senza la fonte la riga 5 del 2024 e la riga 5 del 2025, in quarantena per la stessa regola, si scontravano (provato: con la chiave vecchia il secondo inserimento dà «duplicate key») |
 
 Numeri dello schema con la V009, contati sul database ricreato da zero: 35 tabelle e una vista in sette schemi, 286 colonne nelle tabelle, 35 chiavi primarie, 33 chiavi esterne, 12 vincoli di unicità e 110 `CHECK` (la nuova tabella porta una chiave primaria, una chiave esterna e due `CHECK`; la chiave unica della quarantena cambia ma resta una). Colonne della nuova tabella controllate contro `information_schema`: sei, con tipo e obbligatorietà del §7.
+
+## M2 - T12 · V012
+
+Scritta il 18/11/2026 per l'adattatore delle visite e dei contatti 2025, in `db/migrazioni/V012__contatti_2025_e_stand_senza_dati.sql`. Le due tabelle dei contatti e il testo delle regole Q-CON sono la scelta B del 16/11 con il sì di Firas (`docs/decisioni/2026-11-16-contatti-2025.md`, che la chiama `V011`: `V011` c'era già, viste KPI di M2 - T11). La vista `kpi.stand_senza_dati` la chiede la task M2 - T12: **per questa parte serve ancora il sì di Firas**.
+
+| Dove | Cosa | Perché |
+|---|---|---|
+| `grezzo.contatti_2025` | Tabella nuova: il file dei contatti senza la colonna `email` | L'e-mail non entra mai nel database (scelta B). `grezzo.contatti_stand_2025` di V002, che ha `email`, resta vuota e non si usa |
+| `pulito.contatto` | Tabella nuova: i contatti utilizzabili, con `primo_contatto_in_fiera` | Costo per contatto per stand sulle 1.684 righe; le 1.666 persone diverse sono il totale della fiera |
+| `qualita.regola` | Q-CON-01 non più attiva; Q-CON-02 e Q-CON-03 in quarantena con il motivo; Q-CON-04 con `primo_contatto_in_fiera` | Nota del 16/11 in `docs/lavoro-svolto/M1/regole-di-qualita.md` |
+| `kpi.stand_senza_dati` | Vista nuova: gli stand venduti senza nessuna visita reale, «nessun dato» | Q-VIS-03: nessun dato non vuol dire zero visite |
+
+### grezzo.contatti_2025
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `file_origine` | `text` | PK | sì | File da cui arriva la riga | nuova |
+| `numero_riga` | `integer` | PK | sì | Riga nel file, 1 = prima riga di dati | nuova |
+| `caricato_il` | `timestamptz` | | sì | Istante del caricamento | nuova |
+| `id_contatto` | `text` | | sì | Codice del contatto | `id_contatto` · `contatti_stand_2025.csv` |
+| `codice_stand` | `text` | | sì | Stand che ha raccolto il contatto | `codice_stand` · `contatti_stand_2025.csv` |
+| `id_espositore` | `text` | | sì | Espositore dello stand | `id_espositore` · `contatti_stand_2025.csv` |
+| `istante` | `text` | | sì | `aaaa-mm-gg hh:mm` in ora italiana, come nel file | `timestamp` · `contatti_stand_2025.csv` |
+| `fascia_eta` | `text` | | sì | Fascia d'età | `fascia_eta` · `contatti_stand_2025.csv` |
+| `provincia` | `text` | | sì | Provincia | `provincia` · `contatti_stand_2025.csv` |
+| `consenso_marketing` | `text` | | sì | `SI` oppure vuoto | `consenso_marketing` · `contatti_stand_2025.csv` |
+| `interesse` | `text` | | sì | Interesse dichiarato | `interesse` · `contatti_stand_2025.csv` |
+
+La colonna `email` del file non ha un posto, di proposito: lo script la usa solo in memoria.
+
+### pulito.contatto
+
+| Colonna | Tipo PostgreSQL | Chiave | Obbligatoria | Descrizione | Da quale colonna di quale file |
+|---|---|---|---|---|---|
+| `id_contatto` | `text` | PK | sì | Codice del contatto | `id_contatto` · `grezzo.contatti_2025` |
+| `edizione` | `smallint` | FK → `pulito.edizione.anno`; UQ (`edizione`, `numero_riga`) | sì | Edizione | nuova (dal nome del file: 2025) |
+| `codice_stand` | `text` | FK → `commerciale.stand.codice_stand` | sì | Stand che ha raccolto il contatto | `codice_stand` · `grezzo.contatti_2025` |
+| `id_espositore` | `text` | FK → `commerciale.espositore.id_espositore` | sì | Espositore dello stand | `id_espositore` · `grezzo.contatti_2025` |
+| `istante` | `timestamptz` | | sì | Istante del contatto, dal fuso Europe/Rome | `istante` · `grezzo.contatti_2025` |
+| `fascia_eta` | `text` | | sì | Fascia d'età, mai `14-17` (`ck_contatto_fascia`) | `fascia_eta` · `grezzo.contatti_2025` |
+| `provincia` | `text` | | sì | Provincia | `provincia` · `grezzo.contatti_2025` |
+| `interesse` | `text` | | sì | Interesse dichiarato | `interesse` · `grezzo.contatti_2025` |
+| `primo_contatto_in_fiera` | `boolean` | | sì | Sì sul primo contatto utilizzabile in ordine di tempo di ogni persona (stessa e-mail senza differenze di maiuscole), no sugli altri (Q-CON-04) | nuova (dall'e-mail del file, in memoria) |
+| `numero_riga` | `integer` | UQ (`edizione`, `numero_riga`) | sì | Riga del grezzo da cui viene | `numero_riga` · `grezzo.contatti_2025` |
+
+Il consenso non ha una colonna: nel pulito c'è solo chi ha `SI` (gli altri sono in quarantena, Q-CON-02).
+
+### kpi.stand_senza_dati (vista)
+
+| Colonna | Tipo PostgreSQL | Descrizione | Da dove |
+|---|---|---|---|
+| `edizione` | `smallint` | Edizione | `commerciale.contratto.edizione` |
+| `codice_stand` | `text` | Stand venduto senza visite | `commerciale.contratto.codice_stand` |
+| `padiglione` | `text` | Padiglione dello stand | `commerciale.stand.codice_padiglione` |
+| `nome_padiglione` | `text` | Nome del padiglione | `pulito.padiglione.nome` |
+| `id_contratto` | `text` | Contratto firmato dello stand | `commerciale.contratto.id_contratto` |
+| `id_espositore` | `text` | Espositore | `commerciale.contratto.id_espositore` |
+| `visite` | `text` | Sempre `nessun dato`, mai 0 | nuova |
+
+Uno stand è venduto se ha un contratto `firmato` nell'edizione; è senza dati se in `pulito.visite_per_ora` non ha nessuna riga con `origine = 'reale'`. Contano solo le edizioni con almeno una visita reale: nel 2024 gli scanner non c'erano (risposta del cliente del 5/11) e un'edizione non ancora cominciata non ha dati per nessuno.
+
+Numeri dello schema con la V012, contati sul database ricreato da zero il 18/11/2026: 37 tabelle e 7 viste in sette schemi, 307 colonne nelle tabelle, 37 chiavi primarie, 36 chiavi esterne, 13 vincoli di unicità e 114 `CHECK`. Rispetto alla V009: due tabelle (11 + 10 colonne), due chiavi primarie, tre chiavi esterne, un vincolo di unicità e quattro `CHECK`; le viste in più sono quella di V010, le quattro di V011 e questa.
