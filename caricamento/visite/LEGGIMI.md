@@ -97,10 +97,50 @@ docker compose exec -T db psql -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -c "SELECT 
 
 ## Sul database condiviso su Azure
 
-Valgono i passi della sezione omonima di `caricamento/biglietteria/LEGGIMI.md` (firewall, `db/.env`,
-`PGSSLMODE=require`, come tornare al Docker locale). L'ordine è biglietteria → tornelli → commerciale → visite →
-contatti. Prima `node visite/carica.mjs --senza-salvare`, poi `npm run visite` e `npm run visite:prova`, **mai
-`--tutto`**.
+È il database di tutti: Power BI, l'API e l'app lo leggono mentre carichi. Il caricamento del 18/11, con i numeri:
+`docs/lavoro-svolto/M2/caricamento-su-azure.md`. La V012 è già applicata su Azure (18/11): `db/applica.sh` vale solo
+per il Docker locale.
+
+1. **Il firewall.** Il server accetta solo gli IP scritti nelle sue regole: manda ad Andrea Asselle l'IP pubblico del tuo
+   computer (per esempio `curl https://api.ipify.org`) e aspetta che l'abbia aggiunto. `ETIMEDOUT` nel messaggio
+   «Non riesco a collegarmi al database» vuol dire che l'IP non è nel firewall: il consiglio su `docker compose` vale
+   solo per il Docker locale.
+2. **`db/.env`.** Dalla radice del repository, metti da parte quello del Docker locale con
+   `cp db/.env db/.env.docker-locale`. Il `.gitignore` ignora solo `db/.env`: escludi la copia sul tuo computer aggiungendo
+   la riga `db/.env.docker-locale` a `.git/info/exclude`, e controlla che `git check-ignore -v db/.env.docker-locale`
+   stampi una riga. Poi in `db/.env`:
+
+   ```
+   DB_HOST=arcade-keystone-pg.postgres.database.azure.com
+   DB_PORTA=5432
+   DB_NOME=arcade
+   DB_AMMINISTRATORE=arcade_admin
+   DB_PASSWORD_AMMINISTRATORE=<la password che ti dà il team>
+   ```
+
+3. **La connessione cifrata.** Azure la vuole: nel terminale da cui lanci, prima dei comandi, imposta `PGSSLMODE`
+   (la libreria `pg` la legge dall'ambiente).
+
+   ```
+   $env:PGSSLMODE = "require"     # PowerShell
+   export PGSSLMODE=require       # bash
+   ```
+
+4. **L'ordine è biglietteria → tornelli → commerciale → visite → contatti**: le visite controllano stand e contratti
+   2025 nel commerciale già caricato. Prima `--senza-salvare`, poi il caricamento:
+
+   ```
+   node visite/carica.mjs --senza-salvare
+   npm run visite
+   npm run visite:prova
+   ```
+
+5. **Mai `--tutto`.** Durante la prova cambia il database (difetti rimessi, uno zero inventato, una copia con righe
+   sbagliate) e chi lo usa vede numeri sbagliati; se si interrompe a metà, restano. Sul database condiviso solo
+   `npm run visite:prova`, che legge e basta.
+6. **Tornare al Docker locale:** `cp db/.env.docker-locale db/.env` e togli `PGSSLMODE` (`Remove-Item Env:PGSSLMODE`
+   in PowerShell, `unset PGSSLMODE` in bash, o chiudi il terminale): il Docker locale non ha la connessione cifrata e con
+   `require` il collegamento non riesce («The server does not support SSL connections»).
 
 ## Cosa c'è qui dentro
 
