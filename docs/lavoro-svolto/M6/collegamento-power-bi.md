@@ -2,7 +2,7 @@
 
 Autore: Albert Buche Spinu (BAD). Data: 18/11/2026.
 
-**In corso.** Collegamento, modello, pagina di prova e prove dei permessi sono fatti. Mancano i valori: sul database di Azure le viste ci sono, ma i dati non sono ancora caricati (Vincenzo per biglietteria e tornelli, Alessio per il commerciale). Quando ci sono, basta «Aggiorna» e il confronto con i valori attesi.
+Power BI Desktop si collega al database di sviluppo su Azure con l'utente di sola lettura `ruolo_analisi`, importa solo le quattro viste dello schema `kpi` e mostra i valori attesi per il 2024 e il 2025. File: `power-bi/arcade-direzione.pbix`.
 
 ## Come mi collego
 
@@ -32,18 +32,27 @@ Con `ruolo_analisi` lo strumento di navigazione mostra solo lo schema `kpi` con 
 ## Modello
 
 - **Quattro query, una per vista**, con nomi in italiano: `Visitatori unici`, `Presenze giornaliere`, `Saturazione`, `Ricavo per mq`. Le colonne hanno il nome della vista. `edizione` è un numero intero in tutte e quattro.
-- **`Edizioni` e `Padiglioni`** sono ricavate in Power Query dalla vista `kpi.saturazione` (riferimento alla query `Saturazione`, valori distinti; per i padiglioni è esclusa la riga `TUTTI`). Non leggono niente fuori dallo schema `kpi`.
+- **`Edizioni` e `Padiglioni`** sono ricavate in Power Query dalle quattro query delle viste (unione delle colonne `edizione` e `codice_padiglione`, valori distinti; per i padiglioni è esclusa la riga `TUTTI`). Non leggono niente fuori dallo schema `kpi`.
 - **Sette relazioni uno a molti**, direzione singola: `Edizioni[edizione]` verso le quattro viste; `Padiglioni[codice_padiglione]` verso `Presenze giornaliere`, `Saturazione` e `Ricavo per mq`.
 - **Riepilogo:** «Somma» solo dove sommare è giusto (`presenze` e le colonne di `Visitatori unici`); «Non riepilogare» su `edizione`, su tutte le colonne di `Saturazione` e `Ricavo per mq` (frazioni e riga `TUTTI`, che sommata conterebbe tutto due volte).
 - **Misure.** Prendono il valore della vista, non ricalcolano nessun KPI:
   - `Totale visitatori unici = SUM('Visitatori unici'[visitatori_unici])`
   - `Totale presenze = SUM('Presenze giornaliere'[presenze])` (la vista dice che il totale dell'edizione è la somma delle righe)
   - `Saturazione %` e `Ricavo per m²`: il valore del padiglione se è filtrato, altrimenti la riga `TUTTI` della vista.
-- **Pagina «Prova valori»:** tabella con edizione e le quattro misure, accanto i valori attesi.
+- **Pagina «Prova valori»:** tabella con edizione e le quattro misure (senza riga dei totali, perché sommare le edizioni non dà un KPI), accanto i valori attesi.
 
 ## Valori ottenuti
 
-*Da completare quando i dati sono caricati.* Valori attesi: visitatori unici 41.434 (2024) e 49.441 (2025); presenze 45.670 e 54.619; saturazione 66,1% e 70,8%; ricavo per m² 159 € e 171 €.
+Aggiornamento del 18/11/2026, dopo il caricamento di biglietteria e tornelli (Vincenzo) e del commerciale. **Tutti uguali ai valori attesi.**
+
+| KPI | 2024 | 2025 |
+|---|---|---|
+| Visitatori unici | 41.434 | 49.441 |
+| Presenze | 45.670 | 54.619 |
+| Saturazione | 66,1% | 70,8% |
+| Ricavo per m² | 159 € | 171 € |
+
+L'edizione 2026 compare con saturazione 0,0% e senza gli altri valori: non ci sono ancora contratti né biglietti, come già segnalato in M2 - T11.
 
 ## Come l'ho provato
 
@@ -51,7 +60,9 @@ Con `ruolo_analisi` lo strumento di navigazione mostra solo lo schema `kpi` con 
 2. **Cosa si vede:** solo le quattro viste di `kpi` (sopra).
 3. **Tabelle non leggibili:** con un'istruzione SQL nel connettore, `SELECT * FROM pulito.biglietto LIMIT 1` dà `PostgreSQL: 42501: permission denied for schema pulito`; `SELECT * FROM commerciale.contratto LIMIT 1` dà `permission denied for schema commerciale`. Le due query di prova non sono rimaste nel file.
 4. **Password non nel file:** cancellate le autorizzazioni in «Impostazioni origine dati», all'aggiornamento Power BI chiede di nuovo utente e password.
-5. **Valori:** *da fare* con i dati caricati.
+5. **Valori:** dopo «Aggiorna», la pagina «Prova valori» mostra gli otto valori della tabella sopra, uguali agli attesi.
+
+**Prova a mano:** aprire il file, inserire la password di `ruolo_analisi` quando la chiede, «Aggiorna», pagina «Prova valori»: confrontare la tabella con i valori attesi accanto.
 
 ## Come si aggiorna
 
@@ -59,4 +70,9 @@ Power BI Desktop → Home → Aggiorna. Serve l'IP del computer nelle regole del
 
 ## Cosa resta aperto
 
-1. **Dati non caricati.** Le viste ci sono (V011 applicata dopo il sì di
+1. **V007 su Azure.** La correzione (tolto `NOSUPERUSER NOCREATEDB NOCREATEROLE`) è nel ramo di Andrea `correzione-v007-ruoli-su-azure`, non in questa pull request.
+2. **Accesso dai servizi Azure.** Sul server è attiva «Allow public access from any Azure service within Azure» (scelta di Andrea, probabilmente per l'API): apre il database a tutti i servizi Azure, anche di altri abbonamenti. Da decidere con Firas.
+3. **Regione.** La decisione di M3 - T1 parla di regione UE; Norway East è nello Spazio economico europeo ma non nell'UE. Da confermare con Firas.
+4. **IP che cambiano.** Ogni rete nuova (casa, scuola con più uscite) richiede una regola nel firewall.
+5. **Password di `ruolo_analisi` da cambiare.** È passata in una foto: va cambiata insieme a quella di `arcade_admin`, poi aggiornata in Power BI (Impostazioni origine dati → Modifica autorizzazioni).
+6. **D9:** licenza per chi guarda i report; la demo si
