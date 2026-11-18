@@ -17,6 +17,8 @@ Da Cloud Shell con `psql`, perché l'Azure CLI da Docker è bloccata dalla polic
 
 I dati sono stati caricati il 18/11 con gli adattatori, nell'ordine biglietteria, tornelli, commerciale: biglietteria e tornelli da Vincenzo Angellotti, il commerciale lanciato da Andrea Asselle quando i tornelli erano pronti, visite e contatti 2025 da Vincenzo Angellotti dopo `V012`. Le quattro viste KPI di `V011` danno i valori attesi (visitatori unici 41.434 e 49.441, presenze 45.670 e 54.619, saturazione 66,1% e 70,8%, ricavo per m² 159,15 € e 170,79 €), controllati in sola lettura con `ruolo_analisi`.
 
+Le prove di M3 - T10 hanno creato quattro contratti 2026 di prova (`C2026-0002` … `C2026-0005`): la sera del 18/11 sono stati cancellati dal database condiviso, che ora ha di nuovo i 198 contratti storici (88 del 2024 e 110 del 2025). Il database e l'API vera sono tutti e due in Norway East.
+
 ## 3. La correzione di V007
 
 - **Il problema.** Le due righe `ALTER ROLE … WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD …` su Azure danno `permission denied to alter role`: l'amministratore di Azure non è superutente e PostgreSQL rifiuta anche `NOSUPERUSER` a chi non lo è.
@@ -32,7 +34,5 @@ I dati sono stati caricati il 18/11 con gli adattatori, nell'ordine biglietteria
 ## 5. Cosa resta aperto
 
 1. **`V013` su Azure**: l'ha applicata Vincenzo Angellotti, ma `qualita.riepilogo_fonti` e `qualita.rapporto` aspettano ancora il sì di Firas (`docs/lavoro-svolto/M2/rapporto-qualita.md`, punto 2).
-2. **Contratti di prova 2026**: le prove di M3 - T10 hanno creato contratti 2026 nel database condiviso (elenco in `docs/lavoro-svolto/M3/connettore-prove.md`). Finché ci sono, il numero dei contratti non è 198 e il controllo finale del commerciale non permette di rilanciarlo (punto 4 di `docs/lavoro-svolto/M2/rapporto-qualita.md`). Vanno cancellati.
-3. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
-4. **Regione**: Norway East è nello Spazio economico europeo ma non nell'UE (decisione del 16/11).
-5. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
+2. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
+3. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».

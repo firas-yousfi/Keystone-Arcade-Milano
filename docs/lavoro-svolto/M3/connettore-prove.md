@@ -58,6 +58,7 @@ Data delle prove: 18/11/2026. Stesso connettore **ARCADE Milano** (ambiente `ARC
 - **Il criterio «Set HTTP header»** manda `X-Utente-Email` con un valore di prova su tutte le dodici operazioni: `amministratore@esempio.test` (solo l'amministratore può chiamare `registraEsitoApprovazione`). Per le due prove di ruolo il valore è stato cambiato in `commerciale@esempio.test` e in `nessuno@esempio.test` e poi rimesso.
 - **Due utenti di prova** in `accesso.utente`, senza password: `commerciale@esempio.test` (ruolo `commerciale`) e `amministratore@esempio.test` (ruolo `amministratore`).
 - **Il flusso di prova** usato per il preventivo su `P1-A07` e i suoi due riferimenti di connessione, creati nella soluzione `ARCADE`, sono stati cancellati dopo le prove, per non portarli nella soluzione esportata in M3 - T11.
+- **I contratti di prova** creati nel database condiviso dalle prove (`C2026-0002`, `C2026-0003`, `C2026-0004` e `C2026-0005`, edizione 2026) sono stati cancellati la sera del 18/11: restano i 198 contratti storici (88 del 2024 e 110 del 2025).
 - **I file del connettore** in `power-platform/connettore/` sono stati riesportati con l'indirizzo vero. Controllati: dodici operazioni, versione del contratto 1.1.0, nessuna chiave o password, identici a quelli del 17/11 tranne l'host.
 
 ## Come l'ho provato
@@ -94,5 +95,4 @@ Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dov
 
 1. **L'email è un valore fisso nel connettore.** In Power Apps tutti gli utenti risultano lo stesso utente (ruolo e `chiusore` non si distinguono). Per l'uso reale serve la versione 1.2.0 del contratto, con `X-Utente-Email` come parametro delle operazioni: la decisione è di Firas Yousfi, prima del congelamento delle funzioni del 27/11.
 2. **Le tre operazioni di M7** vanno riprovate quando le API di M7 saranno pronte.
-3. **Contratti di prova nel database condiviso (edizione 2026):** `C2026-0002` (`P1-A01`, da firmare, di Andrea Comin), `C2026-0003` (`P1-A04`, acconto pagato), `C2026-0004` (`P1-A05`, annullato) e `C2026-0005` (`P1-A07`, da firmare). Vanno cancellati prima del report del 2026 (M6 - T4).
-4. **Dati personali:** le risposte dell'API contengono l'email del referente di un espositore (inventata, ma trattata come dato personale): non è riportata in questo documento.
+3. **Dati personali:** le risposte dell'API contengono l'email del referente di un espositore (inventata, ma trattata come dato personale): non è riportata in questo documento.
