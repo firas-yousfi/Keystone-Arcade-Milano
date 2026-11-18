@@ -22,8 +22,8 @@ e `caricamento/contatti/LEGGIMI.md`.
   - `grezzo.contatti_2025`: il file dei contatti senza la colonna `email`;
   - `pulito.contatto`: i contatti utilizzabili, con `primo_contatto_in_fiera`, senza e-mail né impronta;
   - il testo nuovo di Q-CON-01…04 in `qualita.regola` (Q-CON-01 non più attiva, Q-CON-02 e Q-CON-03 in quarantena);
-  - la vista `kpi.stand_senza_dati`. **Per questa parte serve il sì di Firas**: il 16/11 ha approvato solo le due
-    tabelle e il testo delle regole; la vista la chiede la task.
+  - la vista `kpi.stand_senza_dati`, che chiede la task. Il 16/11 Firas aveva approvato solo le due tabelle e il testo
+    delle regole; **la vista l'ha confermata il 18/11**.
   - la lettura delle due tabelle nuove a `ruolo_api`, come V009.
 - **Visite** (`caricamento/visite/`): `carica.mjs`, tre file SQL (prepara, regole, scrivi), `prova.mjs` e `LEGGIMI.md`.
 - **Contatti** (`caricamento/contatti/`): gli stessi file. L'e-mail si legge solo in memoria in `carica.mjs`, per
@@ -165,8 +165,8 @@ M2 - T15 (`docs/lavoro-svolto/M2/decisione-contatti-2025.md`).
 ## 7. Cosa resta aperto
 
 1. **La spunta di M2 - T9** è di Firas: il caricamento commerciale è unito, la casella no.
-2. **Il sì di Firas per `kpi.stand_senza_dati`** in V012 (le due tabelle dei contatti e il testo delle regole li ha già
-   approvati il 16/11). Se Firas non la vuole, si toglie da V012 prima di unire.
+2. **Chiuso il 18/11: Firas ha confermato `kpi.stand_senza_dati`** in V012 (le due tabelle dei contatti e il testo
+   delle regole li aveva già approvati il 16/11).
 3. **Il caricamento su Azure** si fa dopo l'unione, in quest'ordine: V012, commerciale (se non c'è già), visite,
    contatti; prima `--senza-salvare`, mai `--tutto`.
 4. **`db/prove/vincoli.sql` non riesce dalla V010**: è un guasto di V010 (M2 - T10), non di questa task. La prova
