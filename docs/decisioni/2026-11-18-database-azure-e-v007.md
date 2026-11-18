@@ -27,12 +27,12 @@ Le prove di M3 - T10 hanno creato quattro contratti 2026 di prova (`C2026-0002` 
 - **Eccezione dichiarata.** `V008` scrive che `V001`–`V007` non si riscrivono. Qui si fa per istruzione esplicita di Firas, e non cambia lo schema: le istruzioni SQL sono le stesse applicate su Azure.
 - **Come è stata provata.** (1) PostgreSQL 18 vuoto e temporaneo in Docker, con amministratore superutente: `V001`–`V011` si applicano in ordine senza errori, `V007` si può rilanciare, e `ruolo_analisi` e `ruolo_api` hanno `rolsuper`, `rolcreatedb` e `rolcreaterole` a falso. (2) Le istruzioni SQL del file corretto sono identiche a quelle applicate su Azure (confronto senza i commenti).
 
-## 4. Scelta dichiarata: la password dell'amministratore
+## 4. Scelte dichiarate
 
-- **La password di `arcade_admin` resta di 8 caratteri**, per scelta di Andrea Asselle (18/11/2026). Il server è raggiungibile da internet, ma solo dai servizi Azure e dagli indirizzi aperti nel firewall, e i dati sono inventati e il repository è privato. Il rischio è accettato e dichiarato qui; se qualcuno vuole una password più lunga, si cambia con `az postgres flexible-server update --admin-password` e si aggiorna `DB_PASSWORD_AMMINISTRATORE` di chi carica i dati.
+- **Password dell'amministratore.** La password di `arcade_admin` resta di 8 caratteri, per scelta di Andrea Asselle (18/11/2026). Il server è raggiungibile da internet, ma solo dai servizi Azure e dagli indirizzi aperti nel firewall, e i dati sono inventati e il repository è privato. Il rischio è accettato e dichiarato qui; se qualcuno vuole una password più lunga, si cambia con `az postgres flexible-server update --admin-password` e si aggiorna `DB_PASSWORD_AMMINISTRATORE` di chi carica i dati.
+- **Accesso da tutti i servizi Azure.** La regola `AllowAllAzureServicesAndResourcesWithinAzureIps` (indirizzo `0.0.0.0`) è attiva dalla creazione del server e resta così, per scelta di Andrea Asselle (18/11/2026): serve all'API pubblicata su App Service, i cui indirizzi in uscita cambiano. Apre il server ai servizi Azure anche di altri abbonamenti; per entrare servono comunque utente e password. Se si vuole restringerla, si aprono solo gli indirizzi in uscita dell'App Service o si collega l'API al database con una rete privata.
 
 ## 5. Cosa resta aperto
 
 1. **`V013` su Azure**: l'ha applicata Vincenzo Angellotti, ma `qualita.riepilogo_fonti` e `qualita.rapporto` aspettano ancora il sì di Firas (`docs/lavoro-svolto/M2/rapporto-qualita.md`, punto 2).
-2. **«Allow public access from any Azure service»**: apre il server ai servizi Azure di altri abbonamenti, non solo ai nostri (lo segnala Albert). Serve all'API pubblicata su App Service; da riconsiderare con Firas.
-3. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
+2. **Gratuito per 12 mesi**: non verificato per questo server. Il credito di Albert resta il paracadute; il controllo è in «Gestione costi».
