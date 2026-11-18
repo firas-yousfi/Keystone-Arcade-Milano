@@ -63,12 +63,77 @@ con un codice a parte e leggono soltanto.
 
 ## Cosa resta aperto
 
-1. **Il commerciale** (`npm run commerciale`) sul database condiviso lo carica Andrea Comin, con gli stessi passi:
-   prima `--senza-salvare`, mai `--tutto`.
-2. **Le visite agli stand e i contatti** si caricano dopo M2 - T12, che oggi non è ancora finita: l'adattatore non c'è.
-   Per i contatti 2025 la forma l'ha scelta il team il 16/11 (opzione B, `docs/decisioni/2026-11-16-contatti-2025.md`).
+1. **Il commerciale** (`npm run commerciale`) sul database condiviso: **fatto**, l'ha caricato Andrea Comin.
+2. **Le visite agli stand e i contatti**: **fatto** la sera del 18/11, dopo M2 - T12 e con la V012 applicata
+   (sezione «18/11 sera: V012, visite e contatti», in fondo).
 3. **La password di `arcade_admin`** sul database condiviso è debole per un server raggiungibile da Internet: è da
    valutare con il team.
 4. **`db/.env.docker-locale` non è nel `.gitignore`.** Oggi chi fa la copia la deve escludere a mano su ogni computer
    (`.git/info/exclude`). Una regola `db/.env.*` (con `!db/.env.example`) nel `.gitignore` la escluderebbe per tutti: è
    una modifica da proporre a Firas, in una pull request a parte.
+
+## 18/11 sera: V012, visite e contatti
+
+Dopo l'unione di M2 - T12 (#173) ho applicato la V012 sul database condiviso e ho caricato le visite agli stand 2025 e
+i contatti 2025, con gli stessi passi del pomeriggio: `db/.env` con i valori di Azure (la copia del Docker locale in
+`db/.env.docker-locale`), `PGSSLMODE=require`, mai `--tutto`. Alla fine `db/.env` è tornato al Docker locale.
+
+### Prima, solo letture
+
+In una transazione `READ ONLY`, annullata alla fine:
+
+- **Migrazioni già applicate.** Non c'è una tabella che le registra: `db/applica.sh` applica i file che gli si danno e
+  non tiene traccia di quelli già applicati. Le ho riconosciute dalle tabelle e dalle viste che ognuna crea: su Azure
+  c'erano V001–V011 (comprese le quattro viste KPI di V011), niente di V012.
+- **Ruoli.** `ruolo_api` e `ruolo_analisi` esistono, con login e senza poteri speciali. `arcade_admin` non è superutente
+  ma è proprietario di tutti gli schemi e delle tabelle che V012 tocca, e in `kpi` le viste nuove diventano leggibili da
+  sole per `ruolo_analisi` e `ruolo_api`.
+- **Dati.** Il commerciale era già caricato (130 stand, 135 espositori, 110 contratti 2025 firmati), con biglietteria
+  e tornelli. Visite e contatti erano vuoti.
+
+### Come ho applicato V012
+
+`db/applica.sh` non serve per Azure: lancia `psql` dentro il container Docker locale e non usa `DB_HOST`, e `psql` sul
+computer non c'è. V012 non ha comandi di `psql` (nessuna riga che comincia con `\`), quindi l'ho eseguita con la
+libreria `pg` del progetto e lo stesso collegamento degli adattatori, da uno script temporaneo **fuori dal repository**:
+
+1. **Prova annullata**, come `--senza-salvare`: `BEGIN`, il file V012 intero, 13 controlli, `ROLLBACK`. I controlli:
+   le due tabelle e la vista esistono; Q-CON-01 non è più attiva, Q-CON-02 e Q-CON-03 vanno in quarantena, Q-CON-04 è
+   una regola; `ruolo_api` legge `pulito.contatto` e `grezzo.contatti_2025`; `ruolo_analisi` legge
+   `kpi.stand_senza_dati` e non legge `pulito.contatto`; `pulito.contatto` è vuota e la vista non ha righe (non ci sono
+   ancora visite). Dopo il `ROLLBACK` su Azure non c'era niente di nuovo: nessuna delle tre tabelle e le regole Q-CON come
+   prima.
+2. **`COMMIT`**: lo stesso file in una sola transazione, come fa `applica.sh`, con gli stessi 13 controlli prima di
+   confermare. Poi gli stessi controlli in sola lettura.
+
+La vista `kpi.stand_senza_dati` l'ha confermata Firas.
+
+### Come l'ho provato
+
+| Controllo | Esito |
+|---|---|
+| V012, prova annullata | 13 controlli su 13; dopo il `ROLLBACK` nessuna tabella nuova e regole Q-CON come prima |
+| V012, `COMMIT` e ricontrollo in sola lettura | 13 controlli su 13, prima e dopo |
+| `node visite/carica.mjs --senza-salvare` | uscita 0; gli stessi numeri del Docker locale, annullato alla fine |
+| `npm run visite` | uscita 0 |
+| Visite: righe nel grezzo = pulito + quarantena | 2.451 = 2.450 + 1 (attese 2.451 = 2.450 + 1); la riga ha 2 voci in quarantena, Q-VIS-01 e Q-VIS-02 |
+| Visite: scansioni nel grezzo e nel pulito | 36.213 e 35.301 (attese 36.213 e 35.301) |
+| Visite: fasce mancanti, «nessun dato» | 70 (attese 70) |
+| `kpi.stand_senza_dati` | 26: P1 10, P2 5, P3 11 (attesi 26: 10, 5, 11) |
+| `npm run visite:prova` (senza `--tutto`) | uscita 0, «Tutti i controlli sono riusciti» (18 controlli) |
+| `node contatti/carica.mjs --senza-salvare` | uscita 0; gli stessi numeri del Docker locale, annullato alla fine |
+| `npm run contatti` | uscita 0 |
+| Contatti: grezzo = pulito + quarantena | 1.707 = 1.684 + 23 (attesi 1.707 = 1.684 + 23): 9 Q-CON-02 e 14 Q-CON-03 |
+| Contatti: `primo_contatto_in_fiera` = sì | 1.666, e 18 no (attesi 1.666) |
+| Nessuna e-mail nel database | nessuna e-mail del file in 202 colonne di testo; nessun «@» nelle tabelle dei contatti |
+| `npm run contatti:prova` (senza `--tutto`) | uscita 0, «Tutti i controlli sono riusciti» (12 controlli) |
+| `db/.env` alla fine | di nuovo il Docker locale, senza `DB_HOST` |
+
+### Cosa resta aperto
+
+1. **Contratti: 199 su Azure, 198 in locale.** I 2025 firmati sono 110 in tutti e due, quindi visite, contatti e la
+   vista non cambiano. Il contratto in più non l'ho guardato: probabilmente è un contratto 2026 venduto dal sistema. Da
+   guardare con chi ha venduto dal sistema.
+2. **Applicare una migrazione su Azure** oggi richiede uno script a parte: `db/applica.sh` vale solo per il Docker
+   locale. Se le migrazioni su Azure diventano più d'una, conviene che lo script sappia usare `DB_HOST`: da proporre a
+   Firas.

@@ -842,7 +842,7 @@ Numeri dello schema con la V009, contati sul database ricreato da zero: 35 tabel
 
 ## M2 - T12 · V012
 
-Scritta il 18/11/2026 per l'adattatore delle visite e dei contatti 2025, in `db/migrazioni/V012__contatti_2025_e_stand_senza_dati.sql`. Le due tabelle dei contatti e il testo delle regole Q-CON sono la scelta B del 16/11 con il sì di Firas (`docs/decisioni/2026-11-16-contatti-2025.md`, che la chiama `V011`: `V011` c'era già, viste KPI di M2 - T11). La vista `kpi.stand_senza_dati` la chiede la task M2 - T12: **per questa parte serve ancora il sì di Firas**.
+Scritta il 18/11/2026 per l'adattatore delle visite e dei contatti 2025, in `db/migrazioni/V012__contatti_2025_e_stand_senza_dati.sql`. Le due tabelle dei contatti e il testo delle regole Q-CON sono la scelta B del 16/11 con il sì di Firas (`docs/decisioni/2026-11-16-contatti-2025.md`, che la chiama `V011`: `V011` c'era già, viste KPI di M2 - T11). La vista `kpi.stand_senza_dati` la chiede la task M2 - T12 e l'ha confermata Firas il 18/11/2026.
 
 | Dove | Cosa | Perché |
 |---|---|---|
