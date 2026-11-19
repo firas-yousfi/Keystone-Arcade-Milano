@@ -21,3 +21,6 @@ db/.env
 
 # Dati commerciali generati localmente: contengono dati di espositori e contratti
 caricamento/commerciale/output/
+
+# Esportazione temporanea della soluzione Power Platform
+ARCADE.zip
