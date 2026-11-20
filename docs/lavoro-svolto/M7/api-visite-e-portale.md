@@ -8,7 +8,7 @@ Due operazioni nel progetto `api/arcade/`: `POST /api/visite` (la visita a uno s
 
 - **Codice** (`api/arcade/src/main/java/it/keystone/arcade/visite/`): `ControllerVisite` e `ServizioVisite`/`RepositoryVisite` per la scrittura; `ControllerVisiteEspositore` e `RepositoryVisiteEspositore` per la lettura.
 - **Sicurezza** (`ConfigurazioneSicurezza`): `POST /api/visite` è `permitAll` (la pagina di scansione e il simulatore non hanno un utente). Senza cookie di sessione la CSRF non si applica. Il `403` di `/api/espositori/me/**` ha ora il messaggio della scheda 15, «Questa pagina è solo per gli espositori.».
-- **Migrazione `V017__quarantena_visite_api.sql`**: le regole `Q-API-01` e `Q-API-02` in `qualita.regola` e il permesso `INSERT` su `quarantena.riga_quarantena` a `ruolo_api`. Serve perché `ruolo_api` poteva solo aggiornare la quarantena (V007) e il catalogo non aveva regole dell'API. Schema congelato: ha bisogno del sì di Firas e non è applicata su Azure.
+- **Migrazione `V017__quarantena_visite_api.sql`**: le regole `Q-API-01` e `Q-API-02` in `qualita.regola` e il permesso `INSERT` su `quarantena.riga_quarantena` a `ruolo_api`. Serve perché `ruolo_api` poteva solo aggiornare la quarantena (V007) e il catalogo non aveva regole dell'API. Schema congelato: Firas ha dato il sì ed è applicata su Azure dal 20/11/2026.
 - **Test**: `VisiteTest` (14 prove), `VisiteEspositoreTest` (11 prove), dati in `scenario-visite.sql`. Ho cambiato una riga di `RuoliWebTest` (l'espositore ora riceve `200` e non più `404`).
 
 ## `POST /api/visite`
@@ -56,7 +56,7 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
   1. Tolto da `RepositoryVisiteEspositore.standDi` il filtro sui contratti annullati: 5 prove su 11 falliscono, l'espositore A riceve `P1-A10` (contratto annullato, 500 visite) invece di `P1-A12` (1.005).
   2. Tolto il filtro per espositore (`id_espositore`) da `standDi`: `unEspositoreNonVedeLoStandDiUnAltro` fallisce, l'espositore B riceve lo stand `P1-A12` e i dati di A (1.005 visite).
   Nel primo tentativo il difetto 2 non era stato applicato davvero (la prova passava): il controllo della riga ha mostrato l'errore, e la prova è stata rifatta.
-- Non provato su Azure (V017 non è applicata lì).
+- Non provato su Azure (V017 c'è dal 20/11/2026, ma i test non girano lì).
 
 ## Cosa ho deciso
 
@@ -69,7 +69,7 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
 
 ## Cosa resta aperto
 
-1. **Sì di Firas a V017** (schema congelato) e applicarla su Azure prima di usare `POST /api/visite` lì: senza il permesso la quarantena dà errore e la chiamata risponde `500`.
+1. **V017** (schema congelato): Firas ha dato il sì e l'ho applicata su Azure il 20/11/2026, quindi la quarantena di `POST /api/visite` può scrivere lì (senza il permesso la chiamata rispondeva `500`).
 2. **L'isolamento è nell'API, non nel database.** L'API gira come `ruolo_api`, che legge tutto: il filtro per espositore sta in `RepositoryVisiteEspositore` (la vista `portale.visite_mio_stand` di M2 - T14 richiederebbe un `SET ROLE` per richiesta, non fatto). È ciò che i test «A non vede B» controllano; punto già aperto in `docs/lavoro-svolto/M2/accesso-espositore-e-minori.md`.
 3. **Staff con cookie.** Se la pagina di scansione è usata da un utente già entrato (cookie di sessione), la `POST` deve mandare anche il token CSRF come le altre pagine. Senza cookie non serve.
 4. **Rate limit e abusi.** `POST /api/visite` è aperta a chiunque conosca il codice di uno stand e di un biglietto entrato oggi: non c'è un limite alle chiamate. Da decidere con M7 - T9.
