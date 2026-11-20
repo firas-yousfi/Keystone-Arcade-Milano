@@ -60,6 +60,7 @@ class ConfigurazioneSicurezza {
 	static final String NON_AUTENTICATO = "Non autenticato: manca la chiave o l'utente.";
 	static final String RUOLO_NON_AMMESSO = "Il tuo ruolo non può fare questa operazione.";
 	static final String PASSWORD_DA_CAMBIARE = "Devi cambiare la password prima di continuare.";
+	static final String SOLO_ESPOSITORI = "Questa pagina è solo per gli espositori.";
 	static final String RICHIESTA_NON_VALIDA = "Richiesta non valida: ricarica la pagina e riprova.";
 	static final String CREDENZIALI_SBAGLIATE = "Email o password sbagliate.";
 	static final String NOME_COOKIE_SESSIONE = "ARCADE_SESSIONE";
@@ -96,6 +97,9 @@ class ConfigurazioneSicurezza {
 						// Il login web. Cambiare la password e chiedere chi si è vogliono una sessione; per uscire basta
 						// poter chiamare.
 						.requestMatchers(HttpMethod.POST, "/web/login", "/web/logout").permitAll()
+						// La visita a uno stand (M7 - T7): la pagina di scansione e il simulatore non hanno un utente.
+						// Il controllo è nell'operazione (stand noto, biglietto entrato quel giorno).
+						.requestMatchers(HttpMethod.POST, "/api/visite").permitAll()
 						.requestMatchers(HttpMethod.GET, "/web/sessione").authenticated()
 						.requestMatchers(HttpMethod.POST, "/web/password").authenticated()
 						// La matrice ruolo × dato (M1 - T3) e la colonna «Chi può chiamarla» di operazioni-api.md.
@@ -136,7 +140,9 @@ class ConfigurazioneSicurezza {
 								401, NON_AUTENTICATO))
 						.accessDeniedHandler((richiesta, risposta, eccezione) -> RisposteErrore.scrivi(risposta, 403,
 								eccezione instanceof CsrfException ? RICHIESTA_NON_VALIDA
-										: devePrimaCambiarePassword() ? PASSWORD_DA_CAMBIARE : RUOLO_NON_AMMESSO)))
+										: devePrimaCambiarePassword() ? PASSWORD_DA_CAMBIARE
+												: richiesta.getRequestURI().startsWith("/api/espositori/me/") ? SOLO_ESPOSITORI
+														: RUOLO_NON_AMMESSO)))
 				.addFilterBefore(new FiltroChiaveApi(proprieta.chiaveApi(), utenti), AuthorizationFilter.class)
 				.addFilterAfter(new FiltroCookieCsrf(), BasicAuthenticationFilter.class);
 		return http.build();

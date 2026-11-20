@@ -144,7 +144,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 | `GET /api/espositori/me/visite` | no | no | no | sì |
 | `POST /web/password`, `GET /web/sessione` | solo chi è entrato dal web | | sì | sì |
 
-Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione.». Un **espositore** vede soltanto le visite del proprio stand, e lo stand è sempre quello del login (`id_espositore` della sua riga di `accesso.utente`): `GET /api/espositori/me/visite` non ha un parametro che scelga lo stand (criterio CA-42). Qualsiasi altra chiamata che lasci chiedere uno stand (per esempio `GET /api/stand`) è dei ruoli commerciali e per lui è `403`. Il percorso `POST /api/ingressi` (la chiave dei varchi, un'altra chiave) e `POST /api/visite` (senza login) li configurano M7 - T4 e M7 - T7: oggi non hanno regole proprie e vanno incontro a `anyRequest().authenticated()`.
+Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione.». Un **espositore** vede soltanto le visite del proprio stand, e lo stand è sempre quello del login (`id_espositore` della sua riga di `accesso.utente`): `GET /api/espositori/me/visite` non ha un parametro che scelga lo stand (criterio CA-42). Qualsiasi altra chiamata che lasci chiedere uno stand (per esempio `GET /api/stand`) è dei ruoli commerciali e per lui è `403`. Il percorso `POST /api/ingressi` (la chiave dei varchi, un'altra chiave) lo configura M7 - T4: oggi non ha regole proprie e va incontro a `anyRequest().authenticated()`. `POST /api/visite` è senza login (M7 - T7, `permitAll` in `ConfigurazioneSicurezza`): il controllo è nell'operazione, e senza cookie di sessione la CSRF non si applica.
 
 **Pagine statiche.** `/`, `/*.html`, `/css/**`, `/js/**` e `/immagini/**` sono pubblici (solo `GET`): non contengono dati. Come si costruiscono le pagine: `docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`.
 
@@ -176,4 +176,4 @@ strumenti/Impronta.java                   calcola un'impronta bcrypt (la usa cre
 src/test/                                 test e scenario di prova; SessioneWeb è un browser finto con cookie e token
 ```
 
-Le altre operazioni del connector arrivano con M7 - T8 (anomalie) e M7 - T4 (presenze); gli ingressi e le visite con M7 - T4 e M7 - T7.
+Le altre operazioni del connector arrivano con M7 - T8 (anomalie) e M7 - T4 (presenze); gli ingressi con M7 - T4. Le visite (`POST /api/visite` e `GET /api/espositori/me/visite`, M7 - T7) non sono nella specifica OpenAPI per scelta: il loro contratto è in `docs/lavoro-svolto/M1/operazioni-api.md` (schede 14 e 15) e la descrizione dell'implementazione in `docs/lavoro-svolto/M7/api-visite-e-portale.md`.
