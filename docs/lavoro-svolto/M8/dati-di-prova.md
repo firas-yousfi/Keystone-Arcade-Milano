@@ -68,9 +68,9 @@ Su PostgreSQL 16 con V001–V017 e i dati veri caricati dagli adattatori (135 es
 - togli a secco (`--senza-salvare`) non cambia niente; togli davvero: tutto sparito, **conteggi dei dati veri identici a prima** (utenti, espositori, stand, contratti e pagamenti 2024-25, visite orarie, quarantena), anche il contratto firmato dal commerciale di prova;
 - un utente che ha gestito una riga di quarantena resta e viene detto; tolta la riga, `--togli` lo toglie.
 - **Difetto messo apposta**: nel `--togli` ho allargato la cancellazione delle visite a tutta l'edizione 2025: la prova è fallita (2 controlli: nei dati veri le visite orarie erano 0 invece di 2.450). Rimesso il file, torna tutto verde.
+- **Prova a mano con l'API (20/11/2026)**: su un database locale in Docker con V001–V017 ho creato gli utenti con `node demo/demo.mjs`, acceso l'API in Docker (`avvia.sh`, con `ARCADE_COOKIE_SICURO=false`) e fatto il login dal terminale con curl. Lo staff, l'espositore 1 e l'espositore 2 entrano (200). `GET /api/espositori/me/visite` dà all'espositore 1 solo `P1-Z91` con 1.102 visite (18, 19 e 20 dicembre) e all'espositore 2 solo `P1-Z92` con 729. Non ho provato a mano l'amministratore e il commerciale di prova (senza password: entrano dal connector con la chiave) e il 403 di un espositore sulle altre chiamate, che coprono i test dell'API;
 
 Non ho potuto fare in questo ambiente:
-- il login vero degli utenti di prova con l'API (qui manca Java): l'impronta ha la stessa forma di quella di `crea-utente.sh` e `pgcrypto` produce `$2a$`, che Spring Security accetta, ma la **prova a mano** della task (entrare con ogni utente e controllare che un espositore veda solo il suo stand) resta da fare con l'API accesa;
 - la prova su Azure.
 
 ## Cosa ho deciso
