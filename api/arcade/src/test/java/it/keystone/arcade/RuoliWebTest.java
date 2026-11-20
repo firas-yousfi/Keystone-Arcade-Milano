@@ -78,8 +78,8 @@ class RuoliWebTest extends ProvaBase {
 
 	@Test
 	void visiteDelMioStand_soloEspositore_ilResto403() throws Exception {
-		// CA-42: con il ruolo staff la chiamata dà 403. L'espositore passa (404 finché M7 - T7 non la scrive).
-		assertThat(accedi(ESPOSITORE).get("/api/espositori/me/visite").getResponse().getStatus()).isEqualTo(404);
+		// CA-42: con il ruolo staff la chiamata dà 403. L'espositore passa (200: la scrive M7 - T7).
+		assertThat(accedi(ESPOSITORE).get("/api/espositori/me/visite").getResponse().getStatus()).isEqualTo(200);
 		assertThat(accedi(STAFF).get("/api/espositori/me/visite").getResponse().getStatus()).isEqualTo(403);
 		assertThat(chiamaConLaChiave(get("/api/espositori/me/visite"), AMMINISTRATORE).getResponse().getStatus())
 				.isEqualTo(403);
