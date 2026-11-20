@@ -1,0 +1,213 @@
+# M6 - T2 · Report 2024-25
+
+Autore: Albert Buche Spinu (BAD). Data: 20/11/2026.
+
+Il file `power-bi/arcade-direzione.pbix` ha quattro pagine nuove per la direzione: «Visitatori e presenze», «Saturazione», «Ricavo per m²» e «Confronto». Il report legge solo le quattro viste dello schema `kpi` (M2 - T11) con il modello di M6 - T1 e nessuna tabella. Le definizioni sono quelle concordate con il cliente il 5/11 (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`). I numeri vengono dal database di sviluppo su Azure e **sono da validare**: la migrazione V011 delle viste aspetta ancora il sì di Firas. Il report lo consultano solo la direzione e l'ufficio commerciale di Factory Studios.
+
+## Le pagine
+
+Le quattro pagine hanno lo stesso filtro di pagina: edizione 2024 e 2025. La 2026 è esclusa perché non ha ancora dati (M2 - T11, punto aperto 3). Ogni pagina ha una casella di testo con le definizioni dei suoi numeri e la riga «Fonte: viste `kpi.*`. Definizioni concordate con il cliente il 5/11; numeri da validare.» La pagina «Prova valori» di M6 - T1 resta com'era.
+
+| Pagina | Cosa mostra | Vista | Domanda del brief (p. 8) |
+|---|---|---|---|
+| Visitatori e presenze | Biglietti, persone con biglietto, visitatori unici e presenze per edizione; riconciliazione persone con biglietto → visitatori unici → presenze | `kpi.visitatori_unici`, `kpi.presenze_giornaliere` | Quanti biglietti diventano ingressi |
+| Saturazione | m² e stand venduti su disponibili, saturazione, per padiglione e totale | `kpi.saturazione` | Quali padiglioni rendono di più (riempimento) |
+| Ricavo per m² | Ricavo di area e maggiorazioni dopo lo sconto, m² venduti e ricavo per m², per padiglione e totale; a parte il confronto con extra e con tutto | `kpi.ricavo_per_mq`, `kpi.saturazione` (m²) | Quali padiglioni rendono di più (ricavo) |
+| Confronto | Valori 2024 e 2025 di sei indicatori e variazione 2025 su 2024 | tutte e quattro | Come va il 2025 rispetto al 2024 |
+
+### Visitatori e presenze
+
+- **Tabella**, una riga per edizione: biglietti venduti, persone con biglietto, biglietti entrati, visitatori unici, presenze. Senza riga dei totali (sommare le edizioni non dà un KPI).
+- **Istogramma a colonne raggruppate «Dal biglietto alla presenza»**, un gruppo per edizione: persone con biglietto → visitatori unici → presenze (2024: 42.979 → 41.434 → 45.670; 2025: 51.259 → 49.441 → 54.619). Scende di chi non è mai entrato e risale per chi è entrato più giorni.
+- **Casella di testo** con le tre definizioni.
+
+### Saturazione
+
+- **Matrice**: righe P1, P2, P3 e «Totale», colonne 2024 e 2025. Valori: m² venduti, m² disponibili, stand venduti, stand disponibili, saturazione. La riga «Totale» è la riga `TUTTI` della vista, non una somma o una media.
+- **Grafico a barre raggruppate «Saturazione per padiglione»**, una barra per edizione.
+- **Casella di testo**: definizione; nel 2025 il P3 passa da 30 a 45 stand ed è pieno in tutte e due le edizioni.
+
+### Ricavo per m²
+
+- **Matrice**: righe P1, P2, P3 e «Totale», colonne 2024 e 2025. Valori: ricavo di area e maggiorazioni (€), m² venduti, ricavo per m².
+- **Grafico a barre raggruppate «Ricavo per m² per padiglione»**, una barra per edizione.
+- **Tabella «Con extra e sponsorizzazioni (solo confronto)»**, una riga per edizione: ricavo per m², con extra, con tutto. Il KPI resta il ricavo per m² senza extra né sponsorizzazioni.
+- **Casella di testo** con la definizione.
+
+### Confronto
+
+- **Matrice «2025 rispetto al 2024»** con i valori sulle righe e le colonne 2024 e 2025: biglietti venduti, visitatori unici, presenze, saturazione, ricavo per m², stand venduti.
+- **Sei schede «Variazione 2025 su 2024»**: biglietti venduti, visitatori unici, presenze, saturazione (in punti), ricavo per m², stand venduti.
+- **Casella di testo**: l'imponibile non è nel report perché non ha una vista (chiesto a Firas il 20/11); i contratti sono mostrati come stand venduti; la saturazione cambia in punti, non in percentuale.
+
+## Misure
+
+Tutte le misure prendono il valore della vista e non ricalcolano nessun KPI. Ogni misura sta nella tabella della sua vista. `Totale visitatori unici`, `Totale presenze`, `Saturazione %` e `Ricavo per m²` c'erano già (M6 - T1); a `Ricavo per m²` ho cambiato solo il formato, da 0 a 2 decimali, per confrontarlo con la vista (159,15 e non 159).
+
+**Colonne di `Visitatori unici`** (la vista ha una riga per edizione, quindi con un'edizione filtrata la somma è il valore della riga):
+
+```dax
+Biglietti venduti = SUM ( 'Visitatori unici'[biglietti_venduti] )
+Persone con biglietto = SUM ( 'Visitatori unici'[persone_con_biglietto] )
+Biglietti entrati = SUM ( 'Visitatori unici'[biglietti_entrati] )
+```
+
+**Colonne di `Saturazione` e `Ricavo per mq`**, con lo schema di `Saturazione %`: il valore del padiglione se un padiglione è filtrato, altrimenti la riga `TUTTI` della vista. Qui `SUM` sarebbe sbagliato, perché sommerebbe i padiglioni e `TUTTI`.
+
+```dax
+m² venduti =
+IF (
+    ISFILTERED ( Padiglioni[codice_padiglione] ),
+    SELECTEDVALUE ( Saturazione[mq_venduti] ),
+    CALCULATE (
+        SELECTEDVALUE ( Saturazione[mq_venduti] ),
+        Saturazione[codice_padiglione] = "TUTTI"
+    )
+)
+```
+
+Con lo stesso schema: `m² disponibili` (`mq_disponibili`), `Stand venduti` (`stand_venduti`), `Stand disponibili` (`stand_disponibili`) nella tabella `Saturazione`; `Ricavo area e maggiorazioni` (`ricavo_eur`), `Ricavo per m² con extra` (`ricavo_per_mq_con_extra`), `Ricavo per m² con tutto` (`ricavo_per_mq_con_tutto`) nella tabella `Ricavo per mq`.
+
+**Variazioni 2025 su 2024.** Sono l'unico calcolo del report: il rapporto fra il valore 2025 e il valore 2024 della stessa misura. Non cambiano la definizione di nessun KPI.
+
+```dax
+Variazione presenze =
+VAR anno2024 = CALCULATE ( [Totale presenze], Edizioni[edizione] = 2024 )
+VAR anno2025 = CALCULATE ( [Totale presenze], Edizioni[edizione] = 2025 )
+RETURN DIVIDE ( anno2025 - anno2024, anno2024 )
+```
+
+Con lo stesso schema: `Variazione biglietti venduti` e `Variazione visitatori unici` (tabella `Visitatori unici`), `Variazione stand venduti` (`Saturazione`), `Variazione ricavo per m²` (`Ricavo per mq`). La saturazione fa eccezione: è già una percentuale, quindi la variazione è la differenza in punti, non il rapporto.
+
+```dax
+Variazione saturazione in punti =
+VAR anno2024 = CALCULATE ( [Saturazione %], Edizioni[edizione] = 2024 )
+VAR anno2025 = CALCULATE ( [Saturazione %], Edizioni[edizione] = 2025 )
+RETURN ( anno2025 - anno2024 ) * 100
+```
+
+`DIVIDE` dà vuoto invece di un errore se il 2024 manca. Se in un oggetto visivo sono filtrati più padiglioni insieme, le misure con `SELECTEDVALUE` restano vuote invece di dare un numero sbagliato.
+
+## Domande del brief
+
+| Domanda (brief p. 8) | Risposta |
+|---|---|
+| Quali padiglioni rendono di più | Pagine «Saturazione» e «Ricavo per m²» |
+| In quali giorni il pubblico compra i biglietti | **Non coperta.** Non ha una vista e non si costruisce: è uno scarto dichiarato al SAL 1 (M1 - T8, decisione del 2/11). Nel report non c'è nessun numero al suo posto |
+| Quanti biglietti diventano ingressi | Pagina «Visitatori e presenze» (riconciliazione) |
+| Quali espositori tornano e quali si perdono | Non in questo report: rinnovi in M6 - T4 |
+| A che ora i padiglioni sono più pieni | Non in questo report: il picco di presenza è nella seconda parte delle viste (M2 - T13) |
+| Come va il 2025 rispetto al 2024 | Pagina «Confronto», senza l'imponibile (vedi «Buchi segnalati», punto 1) |
+
+## Confronto fra report e vista SQL
+
+Atteso: sezione «Fatto quando» della task e `docs/lavoro-svolto/M2/viste-kpi.md`. Vista SQL: query sotto, lanciate il 20/11. Report: valore letto sulla pagina dopo «Aggiorna».
+
+| Valore | Atteso 2024 · 2025 | Vista SQL 2024 · 2025 | Report 2024 · 2025 | Esito |
+|---|---|---|---|---|
+| Biglietti venduti | — | 35.719 · 42.556 | 35.719 · 42.556 | uguale |
+| Persone con biglietto | 42.979 · 51.259 | 42.979 · 51.259 | 42.979 · 51.259 | uguale |
+| Biglietti entrati | — | 34.447 · 41.041 | 34.447 · 41.041 | uguale |
+| Visitatori unici | 41.434 · 49.441 | 41.434 · 49.441 | 41.434 · 49.441 | uguale |
+| Presenze | 45.670 · 54.619 | 45.670 · 54.619 | 45.670 · 54.619 | uguale |
+| Saturazione, totale | 66,1% · 70,8% | 66,1% · 70,8% | 66,1% · 70,8% | uguale |
+| m² venduti / disponibili, totale | 3.028 / 4.580 · 3.313 / 4.677 | uguale all'atteso | uguale all'atteso | uguale |
+| Stand venduti / disponibili, totale | 88 / 115 · 110 / 130 | uguale all'atteso | uguale all'atteso | uguale |
+| Saturazione P1 / P2 / P3 | 95,5 / 22,4 / 100 · 98,5 / 28,6 / 100 | uguale all'atteso | uguale all'atteso | uguale |
+| Ricavo per m², totale | 159,15 · 170,79 | 159,15 · 170,79 | 159,15 · 170,79 | uguale |
+| Ricavo per m² P1 / P2 / P3 | 170,16 / 142,81 / 105,96 · 182,09 / 164,59 / 117,99 | uguale all'atteso | uguale all'atteso | uguale |
+| Ricavo per m² con extra | 194,47 · 209,23 | 194,47 · 209,23 | 194,47 · 209,23 | uguale |
+| Ricavo per m² con tutto | 233,26 · 248,03 | 233,26 · 248,03 | 233,26 · 248,03 | uguale |
+| Ricavo area e maggiorazioni, totale | — | 481.911,85 · 565.819,10 | 481.911,85 · 565.819,10 | uguale |
+| Variazione biglietti venduti | +19,1% | 35.719 → 42.556 | 19,1% | uguale |
+| Variazione presenze | +19,6% | 45.670 → 54.619 | 19,6% | uguale |
+| Variazione contratti (stand venduti) | +25% | 88 → 110 | 25,0% | uguale |
+| Variazione imponibile | +16,3% | nessuna vista | non nel report | buco (punto 1) |
+
+Anche le altre variazioni del report tornano con i valori della vista: visitatori unici 19,3%, saturazione +4,7 punti, ricavo per m² 7,3%.
+
+Dettaglio per padiglione dalle viste `kpi.saturazione` e `kpi.ricavo_per_mq` (query 3 e 4), uguale nelle matrici del report:
+
+| Padiglione | 2024: m² venduti / disp. | 2024: stand | 2024: ricavo € | 2025: m² venduti / disp. | 2025: stand | 2025: ricavo € |
+|---|---|---|---|---|---|---|
+| P1 | 2.270 / 2.378 | 42 / 45 | 386.265,00 | 2.342 / 2.378 | 44 / 45 | 426.460,50 |
+| P2 | 416 / 1.860 | 16 / 40 | 59.409,00 | 532 / 1.860 | 21 / 40 | 87.560,00 |
+| P3 | 342 / 342 | 30 / 30 | 36.237,85 | 439 / 439 | 45 / 45 | 51.798,60 |
+| Totale (`TUTTI`) | 3.028 / 4.580 | 88 / 115 | 481.911,85 | 3.313 / 4.677 | 110 / 130 | 565.819,10 |
+
+In tutte le colonne la somma dei padiglioni è uguale alla riga `TUTTI`, e i m² venduti sono gli stessi nelle due viste: le viste sono coerenti fra loro.
+
+## Query di controllo
+
+Si lanciano con l'utente `ruolo_analisi`, che legge solo le viste. Le ho lanciate come istruzione SQL nel connettore PostgreSQL di Power BI Desktop (Recupera dati → Database PostgreSQL, parametri `Server` e `Database`, Opzioni avanzate), senza caricarle nel modello («Annulla» sull'anteprima). In Power BI la query va scritta senza il `;` finale: il connettore la mette dentro un'altra query e il punto e virgola dà `42601: syntax error`.
+
+```sql
+-- 1. Visitatori
+SELECT edizione, biglietti_venduti, persone_con_biglietto, biglietti_entrati, visitatori_unici
+FROM kpi.visitatori_unici
+WHERE edizione IN (2024, 2025)
+ORDER BY edizione
+
+-- 2. Presenze: il totale dell'edizione è la somma delle righe
+SELECT edizione, SUM(presenze) AS presenze
+FROM kpi.presenze_giornaliere
+WHERE edizione IN (2024, 2025)
+GROUP BY edizione
+ORDER BY edizione
+
+-- 3. Saturazione, per padiglione e TUTTI
+SELECT edizione, codice_padiglione, mq_venduti, mq_disponibili,
+       stand_venduti, stand_disponibili,
+       ROUND((saturazione * 100)::numeric, 1) AS saturazione_pct
+FROM kpi.saturazione
+WHERE edizione IN (2024, 2025)
+ORDER BY edizione, codice_padiglione
+
+-- 4. Ricavo per m², per padiglione e TUTTI
+SELECT edizione, codice_padiglione, mq_venduti,
+       ROUND(ricavo_eur::numeric, 2)               AS ricavo_eur,
+       ROUND(ricavo_per_mq::numeric, 2)            AS ricavo_per_mq,
+       ROUND(ricavo_per_mq_con_extra::numeric, 2)  AS con_extra,
+       ROUND(ricavo_per_mq_con_tutto::numeric, 2)  AS con_tutto
+FROM kpi.ricavo_per_mq
+WHERE edizione IN (2024, 2025)
+ORDER BY edizione, codice_padiglione
+```
+
+## Come l'ho provato
+
+1. **Collegamento:** «Aggiorna» in Power BI Desktop dal PC della scuola, con `ruolo_analisi`: nessun errore. Le query 1–4 sono arrivate al database (il primo tentativo, con il `;`, ha dato un errore di sintassi di PostgreSQL, quindi il collegamento funzionava).
+2. **Viste:** query 1–4, risultati nella colonna «Vista SQL».
+3. **Misure:** ogni misura nuova messa per un momento nella tabella della pagina «Prova valori» (una riga per edizione, nessun padiglione) e confrontata con la vista, poi tolta. Senza padiglione le misure di saturazione e ricavo danno la riga `TUTTI`.
+4. **Pagine:** ogni numero della tabella di confronto letto sulla sua pagina, colonna «Report».
+5. **Totali:** nelle matrici la riga «Totale» è la riga `TUTTI` della vista (70,8%, non la media dei padiglioni; 170,79 €, non la media dei ricavi per m²).
+6. **Dati personali:** il modello contiene solo le quattro viste aggregate. Nessun nome, e-mail o codice di biglietto.
+
+**Prova a mano:** aprire il file, «Aggiorna», lanciare le query 1–4 con `ruolo_analisi` e confrontare ogni numero con le pagine del report.
+
+## Cosa ho deciso
+
+- **Edizione 2026 fuori dal report**, con un filtro di pagina: non ha dati e una saturazione allo 0% sarebbe fuorviante.
+- **Totali dalla riga `TUTTI`**, mai somme dei padiglioni. Nelle matrici i subtotali di riga sono accesi (riga «Totale» = `TUTTI`) e quelli di colonna spenti, perché sommerebbero il 2024 e il 2025. Le tabelle non hanno la riga dei totali.
+- **Filtro «`codice_padiglione` non è `TUTTI`» sugli oggetti visivi per padiglione**, sulla colonna della vista (`Saturazione[codice_padiglione]`, `'Ricavo per mq'[codice_padiglione]`) e mai su `Padiglioni`. La tabella `Padiglioni` non ha `TUTTI` (M6 - T1), quindi le righe `TUTTI` delle viste finivano sotto un padiglione vuoto e il totale compariva due volte. Il filtro sulla colonna della vista non tocca la riga «Totale», perché la misura lo sostituisce con `codice_padiglione = "TUTTI"`. Un filtro su `Padiglioni` invece rende vero `ISFILTERED` anche nella riga «Totale» e la svuota (provato: con il filtro «non è (Vuoto)» su `Padiglioni` il totale restava vuoto). Nella matrice del ricavo i filtri sono due, uno per vista, perché i m² vengono da `Saturazione`.
+- **Variazioni calcolate in Power BI** come rapporto fra due valori della stessa vista; la saturazione come differenza in punti.
+- **Extra e sponsorizzazioni** mostrati come ricavo per m² con extra e con tutto, in una tabella a parte: la vista non ha gli importi in euro.
+- **«Stand venduti» al posto di «contratti»**, finché Firas non conferma che sono la stessa cosa.
+- **Etichetta «numeri da validare»** su tutte le pagine: definizioni concordate il 5/11, ma V011 non è ancora approvata.
+
+## Buchi segnalati
+
+1. **Imponibile: non c'è una vista.** La variazione +16,3% della task è il ricavo «con tutto» (area, maggiorazioni, extra e sponsorizzazioni dopo lo sconto): `ricavo_per_mq_con_tutto × mq_venduti` dà circa 706.311 € e 821.723 €, cioè +16,3%. Calcolarlo in Power BI vorrebbe dire definire un numero fuori dalla vista. Chiesto a Firas il 20/11: aggiungere a `kpi.ricavo_per_mq` le colonne in euro di extra e sponsorizzazioni (o l'imponibile) in V011, che non è ancora approvata. Così si potrebbero mostrare anche extra e sponsorizzazioni in euro.
+2. **Contratti: non c'è una colonna.** `stand_venduti` passa da 88 a 110 (+25%), lo stesso numero della task, e 88 + 110 = 198, i contratti storici: oggi uno stand vale un contratto. Chiesto a Firas il 20/11 se si possono chiamare «contratti».
+3. **Biglietti +19,1%: risolto.** È `biglietti_venduti` (35.719 → 42.556), cioè i biglietti e non le persone: un Family è un biglietto solo. `persone_con_biglietto` dà +19,3% (42.979 → 51.259) e nel Confronto non si usa, per non confondere i due numeri.
+4. **Ricavo per padiglione nella task.** I valori 2025 della task (P1 604.130 €, P2 117.741 €, P3 99.860 €) sono il ricavo «con tutto», non il ricavo di area e maggiorazioni: ricavo per m² con tutto × m² venduti dà P1 604.119 €, P2 117.742 €, P3 99.859 € (le differenze sono arrotondamenti). Il report mostra il ricavo della vista: P1 426.460,50 €, P2 87.560,00 €, P3 51.798,60 €.
+5. **Numeri vecchi nella task.** Il «Contesto» cita ancora la riconciliazione che finisce con 55.498: dal 5/11 le presenze sono 54.619, e il report usa quelle.
+6. **Giorni d'acquisto.** Domanda del brief senza vista, scartata al SAL 1 (M1 - T8): nessun numero nel report.
+
+## Cosa resta aperto
+
+1. **Risposta di Firas** sui punti 1 e 2 dei buchi e **sì a V011**. Se la vista avrà l'imponibile, va aggiunto al Confronto con una misura dello stesso schema. Controllato il 20/11 su Azure con `information_schema.columns`: lo schema `kpi` ha `presenze_giornaliere`, `ricavo_per_mq`, `rinnovi`, `saturazione`, `stand_senza_dati` e `visitatori_unici`; `ricavo_per_mq` ha ancora le sette colonne di M2 - T11, senza importi in euro di extra, sponsorizzazioni o imponibile. Questo report non usa `rinnovi` e `stand_senza_dati`.
+2. **Ingressi del simulatore** (M2 - T11, punto aperto 2): se il simulatore scrive in `pulito.ingresso` e la vista non filtra `origine = 'reale'`, le presenze del report cambiano.
+3. **Licenze** per chi guarda il report (D9): nota nel README finale (M8 - T9).
+4. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
+5. **Consegna in ritardo:** la scadenza era il 18/11.
