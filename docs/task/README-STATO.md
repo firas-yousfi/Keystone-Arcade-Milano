@@ -205,7 +205,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su uno schermo unico che si legge da lontano.
 - [x] **M7 - T7** API visite e dati del portale · Alessio (BID) · 5 h · entro 24/11 · fatto il 20/11
   - Cosa fare: Scrivere `POST /api/visite` (la visita a uno stand) e `GET /api/espositori/me/visite` (le visite del proprio stand per il portale).
-- [ ] **M7 - T8** API anomalie · Alessio (BID) · 4 h · entro 24/11
+- [x] **M7 - T8** API anomalie · Alessio (BID) · 4 h · entro 24/11 · fatto il 20/11
   - Cosa fare: Scrivere le due operazioni della coda delle anomalie: `GET /api/anomalie` e `PATCH /api/anomalie/{id}`.
 - [ ] **M7 - T9** Pagina di scansione · Vincenzo (BID) · 6 h · entro 25/11
   - Cosa fare: Costruire la pagina web da telefono che registra una visita allo stand, nella variante scelta in M7 - T2, con l'ora del server.
