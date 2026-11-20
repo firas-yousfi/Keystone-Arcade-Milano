@@ -86,4 +86,4 @@ Non ho potuto fare in questo ambiente:
 2. **Preventivi non firmati** creati nelle prove M8: non hanno chi li ha chiusi, quindi `--togli` non li vede. Non c'è un'operazione dell'API che li cancelli. Se serve ripulirli, serve una decisione di Firas (per esempio togliere i contratti 2026 non firmati di `P1-A07`).
 3. **Numerazione dei contratti** (vedi sopra): i contratti di prova alzano il prossimo numero. Se Firas preferisce numeri bassi, si può cambiare l'elenco nello script.
 4. **Indirizzi del team**: vanno impostati con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` prima che i flussi scrivano agli espositori di prova.
-5. **Azure**: non provato lì (e V015–V017 non sono applicate). `pgcrypto` deve poter essere acceso (su Azure serve averlo consentito in `azure.extensions`); altrimenti si usa `api/arcade/crea-utente.sh`.
+5. **Azure**: non provato lì (V015–V017 ci sono dal 20/11/2026). `pgcrypto` deve poter essere acceso (su Azure serve averlo consentito in `azure.extensions`); altrimenti si usa `api/arcade/crea-utente.sh`.
