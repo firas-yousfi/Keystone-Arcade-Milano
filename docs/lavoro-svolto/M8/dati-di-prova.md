@@ -1,0 +1,89 @@
+# M8 - T11 · Dati di prova per la demo
+
+Autore: Alessio Bonina (BID). Data: 20/11/2026.
+
+Uno script, `caricamento/demo/demo.mjs`, crea e toglie con un comando gli utenti e i dati inventati che servono alle prove M8 - T6 («prima»), T7 («durante») e T8 («dopo»), così nessuno li prepara a mano e tutti provano sugli stessi. Il linguaggio è Node.js, come gli adattatori (decisione del 2/11). Non tocca i dati veri del 2024-25.
+
+## Cosa ho fatto
+
+- `caricamento/demo/demo.mjs`: crea, toglie e conta (`--togli`, `--stato`, `--senza-salvare`). Tutto in una transazione.
+- `caricamento/demo/prova.mjs`: la prova dello script (19 controlli).
+- `caricamento/demo/LEGGIMI.md` e due comandi in `caricamento/package.json`: `npm run demo` e `npm run demo:prova`.
+- Nessuna migrazione e nessun cambio al codice dell'API.
+
+## Utenti di prova
+
+| Email | Ruolo | Per cosa | Password |
+|---|---|---|---|
+| `demo.commerciale@esempio.test` | `commerciale` | chi vende: preventivo, firma, pagamenti | nessuna (entra dal connector con la chiave) |
+| `demo.approvatore@esempio.test` | `amministratore` | chi approva gli sconti oltre il 10% (rappresenta il direttore commerciale) | nessuna (connector) |
+| `demo.staff@esempio.test` | `staff` | presenze e scansioni | quella scelta |
+| `demo.espositore1@esempio.test` | `espositore` (`ESP9001`) | vede solo il suo stand | quella scelta |
+| `demo.espositore2@esempio.test` | `espositore` (`ESP9002`) | vede solo il suo stand | quella scelta |
+
+L'osservatore non ha un utente: guarda l'app, i flussi e il report Power BI (decisione del 4/11). Amministratore e commerciale non hanno password per il vincolo `ck_utente_password_assente`. Per staff ed espositori la password è quella di `ARCADE_PASSWORD_UTENTE` (come `crea-utente.sh`); l'obbligo di cambiarla al primo accesso è spento (`deve_cambiare_password = false`: solo per i dati di demo). L'impronta è `{bcrypt}$2a$12$…`, come quella di `crea-utente.sh`; la calcola il database con `pgcrypto`, acceso e spento dentro la transazione se non c'era già. Nel repository non c'è nessuna password né impronta.
+
+## Dati di prova
+
+| Cosa | Valore |
+|---|---|
+| Espositori | `ESP9001` «Demo Uno S.r.l.» e `ESP9002` «Demo Due S.r.l.» (nomi, settore e città inventati) |
+| Referenti | indirizzi finti `demo.referente1@esempio.test` e `…2@…`; con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` si usano indirizzi del team. Mai quelli dell'anagrafica |
+| Stand | `P1-Z91` (12 m², linea) di `ESP9001`, `P1-Z92` (16 m², angolo) di `ESP9002`: codici che nei dati veri non esistono |
+| Contratti | `C2026-9001` e `C2026-9002`, edizione 2026, firmati, 1.000,00 € senza sconto, firmati dal commerciale di prova |
+| Visite | 27 conteggi orari ciascuno (18, 19 e 20/12/2026, dalle 09 alle 17), origine `simulatore`: `P1-Z91` 1.102 visite, `P1-Z92` 729 |
+
+Nessun dato di minori e nessuna riga di quarantena.
+
+## Come si lancia
+
+Dalla cartella `caricamento/` (con il database acceso, `db/.env` e il commerciale caricato):
+
+```
+ARCADE_PASSWORD_UTENTE=una-password-finta npm run demo
+```
+
+Rilanciato non duplica niente: le righe che ci sono restano come sono (le password degli utenti già creati non cambiano; per cambiarle si toglie e si ricrea). `npm run demo -- --stato` conta senza cambiare niente.
+
+## Come si tolgono
+
+```
+npm run demo -- --togli
+```
+
+Toglie visite, contratti, stand, espositori e utenti di prova. Toglie anche i **contratti firmati dagli utenti di prova**, per esempio il contratto 2026 della prova «prima» (`chiusore` = commerciale di prova): è un contratto di prova. Non toglie un utente che ha gestito una riga di quarantena (la riga non si cancella e deve dire chi l'ha gestita): lo stampa e resta.
+
+## Dove si ritrova il contratto 2026 dimostrativo
+
+Non l'ho inventato qui: è quello che si firma in M4 - T3 (stand `P1-A07`, arredo base, allaccio 6 kW). Per rifarlo da capo: se lo hai firmato come `demo.commerciale@esempio.test`, `npm run demo -- --togli` lo toglie e il numero riparte; poi rilancia lo script e rifai il preventivo di controllo (sconto 10%, imponibile 30.704,40 €) e quello di approvazione (sconto 15%, 28.998,60 €). Un preventivo non firmato non ha chi l'ha chiuso e `--togli` non lo vede: vedi «Cosa resta aperto».
+
+## Come l'ho provato
+
+Su PostgreSQL 16 con V001–V017 e i dati veri caricati dagli adattatori (135 espositori, 130 stand, 198 contratti e 386 pagamenti del 2024-25, 2.450 righe di visite, 105 righe di quarantena). `node demo/prova.mjs`: **TUTTE LE PROVE SONO RIUSCITE** (19 controlli):
+
+- crea: 5 utenti, 2 espositori, 2 stand, 2 contratti, 54 conteggi orari; i dati veri restano identici;
+- rilanciato: nessun utente nuovo e conteggi uguali;
+- ruoli giusti; amministratore e commerciale senza password; le tre impronte sono `{bcrypt}$2a$12$…` di 68 caratteri e la password scelta le apre; `pgcrypto` lasciato com'era; nessuna password in chiaro;
+- un espositore di prova vede solo il suo stand: con la stessa regola dell'API (gli stand dei suoi contratti non annullati) `ESP9001` ha solo `P1-Z91` (1.102 visite) e `ESP9002` solo `P1-Z92` (729). Ho eseguito come `ruolo_api` anche le tre query di `GET /api/espositori/me/visite` (edizione, stand, visite per ora): stessi numeri;
+- togli a secco (`--senza-salvare`) non cambia niente; togli davvero: tutto sparito, **conteggi dei dati veri identici a prima** (utenti, espositori, stand, contratti e pagamenti 2024-25, visite orarie, quarantena), anche il contratto firmato dal commerciale di prova;
+- un utente che ha gestito una riga di quarantena resta e viene detto; tolta la riga, `--togli` lo toglie.
+- **Difetto messo apposta**: nel `--togli` ho allargato la cancellazione delle visite a tutta l'edizione 2025: la prova è fallita (2 controlli: nei dati veri le visite orarie erano 0 invece di 2.450). Rimesso il file, torna tutto verde.
+
+Non ho potuto fare in questo ambiente:
+- il login vero degli utenti di prova con l'API (qui manca Java): l'impronta ha la stessa forma di quella di `crea-utente.sh` e `pgcrypto` produce `$2a$`, che Spring Security accetta, ma la **prova a mano** della task (entrare con ogni utente e controllare che un espositore veda solo il suo stand) resta da fare con l'API accesa;
+- la prova su Azure.
+
+## Cosa ho deciso
+
+- Contratti e visite dei due espositori sono nell'**edizione 2026**, non nel 2025: nel 2025 cambierebbero i numeri dei KPI su cui si riconciliano i dati veri (M8 - T4). Le visite sono `simulatore`, così si distinguono da quelle vere.
+- I contratti di prova hanno numeri alti (`C2026-9001`, `C2026-9002`): l'API assegna il numero dopo il più alto, quindi **finché i dati di prova ci sono, il primo preventivo 2026 è `C2026-9003`**. Dopo `--togli` la numerazione riparte da `C2026-0001`. Per i contratti delle prove M8 conviene quindi toglierli prima: lancia `--togli`, rilancia e fai i preventivi.
+- Non ho creato un contratto per la prova «prima»: il contratto 2026 dimostrativo resta quello di M4 - T3.
+- Non ho creato i ruoli del database per espositore (M2 - T14): il portale legge dall'API, che applica il filtro per espositore.
+
+## Cosa resta aperto
+
+1. **Prova a mano con l'API accesa** (login di ogni utente, un espositore vede solo il suo stand): da fare quando le migrazioni V015–V017 sono sul database di sviluppo.
+2. **Preventivi non firmati** creati nelle prove M8: non hanno chi li ha chiusi, quindi `--togli` non li vede. Non c'è un'operazione dell'API che li cancelli. Se serve ripulirli, serve una decisione di Firas (per esempio togliere i contratti 2026 non firmati di `P1-A07`).
+3. **Numerazione dei contratti** (vedi sopra): i contratti di prova alzano il prossimo numero. Se Firas preferisce numeri bassi, si può cambiare l'elenco nello script.
+4. **Indirizzi del team**: vanno impostati con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` prima che i flussi scrivano agli espositori di prova.
+5. **Azure**: non provato lì (e V015–V017 non sono applicate). `pgcrypto` deve poter essere acceso (su Azure serve averlo consentito in `azure.extensions`); altrimenti si usa `api/arcade/crea-utente.sh`.

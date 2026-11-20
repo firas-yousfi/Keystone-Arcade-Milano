@@ -12,6 +12,8 @@
     "tornelli:prova": "node tornelli/prova.mjs",
     "visite": "node visite/carica.mjs",
     "visite:prova": "node visite/prova.mjs",
+    "demo": "node demo/demo.mjs",
+    "demo:prova": "node demo/prova.mjs",
     "contatti": "node contatti/carica.mjs",
     "contatti:prova": "node contatti/prova.mjs",
     "rapporto": "node qualita/rapporto.mjs",
