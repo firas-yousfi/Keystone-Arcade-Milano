@@ -1,4 +1,4 @@
--- V012__viste_kpi_ricavo_in_euro.sql
+-- V014__viste_kpi_ricavo_in_euro.sql
 -- Aggiunta allo schema v1 (M2 - T11, richiesta di M6 - T2). Richiede il sì di Firas: dopo il congelamento lo schema
 -- cambia solo con una migrazione nuova (docs/decisioni/2026-11-06-congelamento-schema-v1.md). V011 non si riscrive.
 --
