@@ -26,7 +26,7 @@ class RuoliWebTest extends ProvaBase {
 	private static final List<String> OPERAZIONI_LETTE_DAL_COMMERCIALE = List.of("/api/listino", "/api/stand",
 			"/api/espositori");
 
-	/** Le operazioni del connector di vendita (M3 - T9) e quelle ancora da scrivere (anomalie): ogni volta una richiesta nuova. */
+	/** Le operazioni del connector di vendita (M3 - T9) e quelle delle anomalie (M7 - T8): ogni volta una richiesta nuova. */
 	private static final List<Supplier<MockHttpServletRequestBuilder>> OPERAZIONI_DEL_CONNECTOR = List.of(
 			() -> post("/api/preventivi"), () -> get("/api/contratti"), () -> post("/api/contratti/C2026-0001/firma"),
 			() -> post("/api/contratti/C2026-0001/pagamenti"), () -> get("/api/anomalie"),
@@ -90,7 +90,7 @@ class RuoliWebTest extends ProvaBase {
 	@Test
 	void leOperazioniDelConnector_adminECommercialePassano() throws Exception {
 		// «Passano» vuol dire che il ruolo è ammesso: non 401 e non 403. Con il corpo vuoto le operazioni di vendita
-		// (M3 - T9) rispondono 409 o 422 e non scrivono niente; quelle che mancano ancora (anomalie) 404.
+		// (M3 - T9) rispondono 409 o 422 e non scrivono niente; "PATCH" delle anomalie 404 o 422 (nessuna riga o stato mancante).
 		for (String ruolo : List.of(AMMINISTRATORE, COMMERCIALE)) {
 			for (Supplier<MockHttpServletRequestBuilder> operazione : OPERAZIONI_DEL_CONNECTOR) {
 				MvcResult esito = chiamaConLaChiave(conCorpo(operazione.get()), ruolo);
