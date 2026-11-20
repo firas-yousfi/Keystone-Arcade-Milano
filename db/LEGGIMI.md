@@ -42,6 +42,7 @@ bash applica.sh
 | `V014__viste_kpi_ricavo_in_euro.sql` | Aggiunta dopo il congelamento (M2 - T11, richiesta di M6 - T2): `kpi.ricavo_per_mq` ha in più `contratti`, `imponibile_eur`, `ricavo_extra_eur` e `ricavo_sponsorizzazioni_eur`. Aspetta il sì di Firas |
 | `V015__viste_kpi_2.sql` | Aggiunta dopo il congelamento (M2 - T13): la tabella `kpi.parametro` (permanenza 240 minuti e chiusura 19:00) e le viste `kpi.presenze_stimate`, `kpi.picco_presenza` e `kpi.costo_per_contatto`. Aspetta il sì di Firas |
 | `V016__accesso_espositore.sql` | Aggiunta dopo il congelamento (M2 - T14): lo schema `portale` con la vista `portale.visite_mio_stand` (ogni espositore vede solo le visite del suo stand), il ruolo di gruppo `ruolo_espositore` e la tabella `accesso.ruolo_database_espositore`. Aspetta il sì di Firas |
+| `V017__quarantena_visite_api.sql` | Aggiunta dopo il congelamento (M7 - T7): le regole `Q-API-01` (scansione rifiutata) e `Q-API-02` (biglietto non ancora nel database, «da verificare») in `qualita.regola` e il permesso `INSERT` su `quarantena.riga_quarantena` a `ruolo_api`, per `POST /api/visite`. Aspetta il sì di Firas: non è applicata su Azure. |
 
 Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V010__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
