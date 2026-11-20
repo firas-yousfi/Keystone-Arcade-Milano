@@ -51,8 +51,12 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
 ## Come l'ho provato
 
 - **Sul database (verificato).** Ho ricreato un database da V001 a V017 con i dati veri e provato le query dell'API con `SET ROLE ruolo_api` (il ruolo con cui gira): per `P1-A12` nel 2025 escono 268, 412 e 325 (1.005) e l'ora di punta è sabato 20/12 alle 12:00 con 90; l'espositore ESP002 ha solo `P1-A13`; l'inserimento nel grezzo e nel pulito, il duplicato (una sola riga, `ON CONFLICT`), la visita anonima del simulatore, la riga in quarantena e il conteggio dei timbri funzionano con i permessi di `ruolo_api`. Lo scenario dei test (`scenario.sql` più `scenario-visite.sql`) si carica senza errori e dà 1.005, 1.000 e 500 visite ai tre stand.
-- **Test Java (non eseguiti da me).** Dove ho scritto il codice non si possono scaricare le librerie di Maven, quindi **non ho compilato il codice Java né lanciato `./mvnw test`**. Il codice e i test vanno compilati e provati con `bash prova.sh` (comando in `api/arcade/LEGGIMI.md`). Finché non passano, T7 non è finita.
-- **Il difetto da rimettere (da fare).** Per il passo 6 della task: in `RepositoryVisiteEspositore.standDi` e `edizionePredefinita` togliere `AND c.stato <> 'annullato'`: `unContrattoAnnullatoNonSiVede` deve fallire (esce `P1-A10`). Poi togliere il filtro `id_espositore` di `standDi`: `unEspositoreNonVedeLoStandDiUnAltro` deve fallire.
+- **Test Java (eseguiti con `bash prova.sh`, 20/11/2026).** `Tests run: 219, Failures: 0, Errors: 0`, `BUILD SUCCESS`: tutta la suite, comprese le 25 prove nuove (`VisiteTest` 14, `VisiteEspositoreTest` 11). Le ho lanciate sul computer di Alessio, in Docker con PostgreSQL e le migrazioni da V001 a V017.
+- **Il difetto rimesso (passo 6 della task).** Due prove, ognuna con il codice poi ripristinato e la suite rilanciata (di nuovo 219 su 219):
+  1. Tolto da `RepositoryVisiteEspositore.standDi` il filtro sui contratti annullati: 5 prove su 11 falliscono, l'espositore A riceve `P1-A10` (contratto annullato, 500 visite) invece di `P1-A12` (1.005).
+  2. Tolto il filtro per espositore (`id_espositore`) da `standDi`: `unEspositoreNonVedeLoStandDiUnAltro` fallisce, l'espositore B riceve lo stand `P1-A12` e i dati di A (1.005 visite).
+  Nel primo tentativo il difetto 2 non era stato applicato davvero (la prova passava): il controllo della riga ha mostrato l'errore, e la prova è stata rifatta.
+- Non provato su Azure (V017 non è applicata lì).
 
 ## Cosa ho deciso
 
@@ -65,8 +69,7 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
 
 ## Cosa resta aperto
 
-1. **Compilare e provare** (`bash prova.sh`), e rimettere il difetto come sopra.
-2. **Sì di Firas a V017** (schema congelato) e applicarla su Azure prima di usare `POST /api/visite` lì: senza il permesso la quarantena dà errore e la chiamata risponde `500`.
-3. **L'isolamento è nell'API, non nel database.** L'API gira come `ruolo_api`, che legge tutto: il filtro per espositore sta in `RepositoryVisiteEspositore` (la vista `portale.visite_mio_stand` di M2 - T14 richiederebbe un `SET ROLE` per richiesta, non fatto). È ciò che i test «A non vede B» controllano; punto già aperto in `docs/lavoro-svolto/M2/accesso-espositore-e-minori.md`.
-4. **Staff con cookie.** Se la pagina di scansione è usata da un utente già entrato (cookie di sessione), la `POST` deve mandare anche il token CSRF come le altre pagine. Senza cookie non serve.
-5. **Rate limit e abusi.** `POST /api/visite` è aperta a chiunque conosca il codice di uno stand e di un biglietto entrato oggi: non c'è un limite alle chiamate. Da decidere con M7 - T9.
+1. **Sì di Firas a V017** (schema congelato) e applicarla su Azure prima di usare `POST /api/visite` lì: senza il permesso la quarantena dà errore e la chiamata risponde `500`.
+2. **L'isolamento è nell'API, non nel database.** L'API gira come `ruolo_api`, che legge tutto: il filtro per espositore sta in `RepositoryVisiteEspositore` (la vista `portale.visite_mio_stand` di M2 - T14 richiederebbe un `SET ROLE` per richiesta, non fatto). È ciò che i test «A non vede B» controllano; punto già aperto in `docs/lavoro-svolto/M2/accesso-espositore-e-minori.md`.
+3. **Staff con cookie.** Se la pagina di scansione è usata da un utente già entrato (cookie di sessione), la `POST` deve mandare anche il token CSRF come le altre pagine. Senza cookie non serve.
+4. **Rate limit e abusi.** `POST /api/visite` è aperta a chiunque conosca il codice di uno stand e di un biglietto entrato oggi: non c'è un limite alle chiamate. Da decidere con M7 - T9.
