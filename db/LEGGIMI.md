@@ -1,6 +1,6 @@
 # Database di ARCADE Milano
 
-PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi`. Qui ci sono la struttura e le quattro righe di `accesso.ruolo` (V008): gli altri dati li caricano gli adattatori. Dal 6/11/2026 lo schema è congelato alla **versione schema v1** (V001–V008); la V009 (8/11/2026, con il sì di Firas) vi aggiunge i contatori delle regole di qualità e rende la chiave della quarantena specifica per fonte.
+PostgreSQL 18 (ultima versione stabile secondo la documentazione ufficiale, 18.6 a novembre 2026) in Docker. Un solo database con sette schemi: `grezzo`, `pulito`, `quarantena`, `qualita`, `commerciale`, `accesso`, `kpi` (e l'ottavo, `portale`, dalla V016: le viste degli espositori). Qui ci sono la struttura e le quattro righe di `accesso.ruolo` (V008): gli altri dati li caricano gli adattatori. Dal 6/11/2026 lo schema è congelato alla **versione schema v1** (V001–V008); la V009 (8/11/2026, con il sì di Firas) vi aggiunge i contatori delle regole di qualità e rende la chiave della quarantena specifica per fonte.
 
 ## Come si avvia
 
@@ -41,6 +41,7 @@ bash applica.sh
 | `V013__rapporto_qualita_e_rinnovi.sql` | Aggiunta dopo il congelamento (M2 - T16): tre viste, nessuna tabella. `qualita.riepilogo_fonti` (per ogni fonte grezzo, pulito, quarantena, escluse, da gestire e se grezzo = pulito + quarantena) e `qualita.rapporto` (per fonte e regola i contatori degli adattatori): aspettano il sì di Firas. `kpi.rinnovi` (espositori tornati, persi e nuovi; sì di Firas nella decisione del 2/11) |
 | `V014__viste_kpi_ricavo_in_euro.sql` | Aggiunta dopo il congelamento (M2 - T11, richiesta di M6 - T2): `kpi.ricavo_per_mq` ha in più `contratti`, `imponibile_eur`, `ricavo_extra_eur` e `ricavo_sponsorizzazioni_eur`. Aspetta il sì di Firas |
 | `V015__viste_kpi_2.sql` | Aggiunta dopo il congelamento (M2 - T13): la tabella `kpi.parametro` (permanenza 240 minuti e chiusura 19:00) e le viste `kpi.presenze_stimate`, `kpi.picco_presenza` e `kpi.costo_per_contatto`. Aspetta il sì di Firas |
+| `V016__accesso_espositore.sql` | Aggiunta dopo il congelamento (M2 - T14): lo schema `portale` con la vista `portale.visite_mio_stand` (ogni espositore vede solo le visite del suo stand), il ruolo di gruppo `ruolo_espositore` e la tabella `accesso.ruolo_database_espositore`. Aspetta il sì di Firas |
 
 Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V010__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
@@ -62,6 +63,7 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$D
 ```
 
 Ogni riga dell'esito dice `ok` oppure `ERRORE`; l'ultima riga è «TUTTE LE PROVE SONO RIUSCITE».
+- `prove/isolamento.sql`: prova che un espositore vede solo le visite del suo stand e che il ruolo degli espositori non legge nessuna tabella (M2 - T14). Crea dentro una transazione due espositori d'esempio e tre ruoli e alla fine annulla tutto: si può lanciare anche con i dati caricati. Si lancia come la precedente, con `prove/isolamento.sql`; nessun errore e «TUTTE LE PROVE SONO RIUSCITE» in fondo = l'isolamento regge.
 
 ## Perché uno script `psql` e non Flyway
 
