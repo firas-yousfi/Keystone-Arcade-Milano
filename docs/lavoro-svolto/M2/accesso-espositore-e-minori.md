@@ -2,7 +2,7 @@
 
 Autore: Alessio Bonina (BID). Data: 20/11/2026.
 
-Ogni espositore vede nel database solo le visite del suo stand, e i dati dei minori non compaiono in nessuna vista esposta. La regola sta nel database e non dipende dall'API. È nella migrazione `db/migrazioni/V016__accesso_espositore.sql`, che cambia lo schema dopo il congelamento del 6/11 e ha bisogno del sì di Firas. La prova è `db/prove/isolamento.sql`.
+Ogni espositore vede nel database solo le visite del suo stand, e i dati dei minori non compaiono in nessuna vista esposta. La regola sta nel database e non dipende dall'API. È nella migrazione `db/migrazioni/V016__accesso_espositore.sql`, che cambia lo schema dopo il congelamento del 6/11 e ha avuto il sì di Firas (applicata su Azure il 20/11/2026). La prova è `db/prove/isolamento.sql`.
 
 ## Cosa ho fatto
 
@@ -48,7 +48,7 @@ Su un database PostgreSQL 16 ricreato da zero con V001–V016 e i dati veri cari
 - **`db/prove/isolamento.sql`** (nessun errore e «TUTTE LE PROVE SONO RIUSCITE» in fondo = l'isolamento regge). Crea dentro una transazione due espositori d'esempio (`ESP9001` con lo stand P1-Z91, `ESP9002` con P1-Z92, più un contratto annullato su P1-Z93; visite inventate) e tre ruoli, e alla fine fa `ROLLBACK`: non usa nessun espositore vero e non lascia niente nel database. 32 controlli: A vede solo le sue 3 righe (15 visite); A chiede lo stand di B e ottiene 0 righe; B all'inverso (2 righe, 300 visite); un ruolo non collegato vede 0; una funzione di A non vede le righe di B; 16 operazioni negate (tabelle e scrittura) e la verifica che A non possa diventare un altro ruolo; nessun permesso a `ruolo_espositore` fuori dalla vista; nessuna colonna personale nelle viste esposte.
 - **Difetti rimessi** (ognuno in una transazione poi annullata, e la prova li ha visti tutti): la vista senza il filtro sul ruolo (A trova 2.456 righe invece di 3); un `GRANT SELECT` sulla tabella delle visite (`ruolo_espositore ha permessi su: pulito.visita_oraria`); una vista in `kpi` con una colonna `email`; il filtro senza l'esclusione dei contratti annullati (A trova 4 righe invece di 3); `security_barrier` spento (la funzione di A vede 5 valori che non sono suoi). Senza difetti la prova passa.
 - **Collegamento vero.** Con un ruolo di login creato per l'occasione e collegato all'espositore dello stand P1-A12 (poi cancellato) ho aperto una sessione vera: la vista dà 30 righe e 1.005 visite, uguali alle visite di quello stand nella tabella; per gli altri stand 0 righe; `SELECT` su `pulito.visita_oraria` dà «permission denied for schema pulito»; `SET ROLE ruolo_api` dà «permission denied to set role».
-- Non provato su Azure (V011, V014, V015 e V016 non sono applicate) né sul database di Firas e di Andrea. Su Azure l'amministratore non è superutente: la prova usa `GRANT … TO CURRENT_USER` per poter assumere i ruoli, ma non l'ho potuta eseguire lì.
+- Non provato su Azure (V011, V014, V015 e V016 ci sono dal 20/11/2026, ma la prova non è stata eseguita lì) né sul database di Firas e di Andrea. Su Azure l'amministratore non è superutente: la prova usa `GRANT … TO CURRENT_USER` per poter assumere i ruoli, ma non l'ho potuta eseguire lì.
 
 ## Cosa ho deciso
 
@@ -59,7 +59,7 @@ Su un database PostgreSQL 16 ricreato da zero con V001–V016 e i dati veri cari
 
 ## Cosa resta aperto
 
-1. **Sì di Firas a V016** (schema congelato). Non è applicata su Azure.
+1. **V016** (schema congelato): Firas ha dato il sì e l'ho applicata su Azure il 20/11/2026.
 2. **Come si collega il portale.** L'isolamento nel database vale per chi si collega con un ruolo di espositore. Se il portale passa dall'API, che si collega con `ruolo_api` (legge tutto), la regola 2 della matrice (M1 - T3) è rispettata solo se l'API passa all'espositore con `SET ROLE espositore_…` per ogni richiesta (richiede di dare a `ruolo_api` l'appartenenza a quei ruoli, non fatto qui) oppure applica lei il filtro: la regola 1 della matrice e le prove di M8 - T5 restano necessarie. Decidono M7 - T3 e M7 - T7 con Vincenzo.
 3. **Chi crea i ruoli.** I 135 ruoli e le righe di `accesso.ruolo_database_espositore` vanno creati con uno script, con password non scritte nel repository. Non l'ho scritto (non è nella task).
 4. **Minori nelle tabelle che l'API legge.** Nessuna vista esposta ha dati di minori, ma `ruolo_api` legge ancora `pulito.biglietto` (`fascia_eta`, `provincia`, `trattato_come_minore`), `pulito.contatto` e `grezzo.contatti_2025` (fascia e provincia, senza e-mail). La regola «nessun dato di un titolare minore esce» (matrice, regola 6) oggi è garantita solo dall'API. Si potrebbe togliere a `ruolo_api` la lettura di queste colonne: non l'ho fatto perché può rompere una lettura dell'API di M7 - T3 e serve la decisione di Firas.

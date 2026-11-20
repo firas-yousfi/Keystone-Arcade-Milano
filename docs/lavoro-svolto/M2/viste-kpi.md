@@ -47,7 +47,7 @@ Su un database PostgreSQL 16 con V001–V011 e i dati veri caricati dagli adatta
 
 ## Seconda parte: presenze stimate, picco e costo per contatto (M2 - T13, 20/11/2026)
 
-Autore: Alessio Bonina (BID). La migrazione è `db/migrazioni/V015__viste_kpi_2.sql` (V012 e V013 c'erano già e V014 è il ricavo in euro di M2 - T11): cambia lo schema dopo il congelamento, quindi ha bisogno del sì di Firas. Una tabella e tre viste, tutte nello schema `kpi`, che leggono solo il pulito.
+Autore: Alessio Bonina (BID). La migrazione è `db/migrazioni/V015__viste_kpi_2.sql` (V012 e V013 c'erano già e V014 è il ricavo in euro di M2 - T11): cambia lo schema dopo il congelamento, quindi aveva bisogno del sì di Firas (dato; applicata su Azure il 20/11/2026). Una tabella e tre viste, tutte nello schema `kpi`, che leggono solo il pulito.
 
 | Oggetto | Grana | Colonne |
 |---|---|---|
@@ -91,11 +91,11 @@ Su un database PostgreSQL 16 ricreato da zero con V001–V015 (compresa la V014,
 - **Difetto rimesso:** in una transazione ho sostituito la vista del costo per contatto con una che scrive zero al posto del vuoto per gli stand senza dati. La prova restituisce 27 righe (26 stand «nessun dato» con costo a zero, più il controllo sui valori vuoti). Annullata la transazione, la prova torna a zero righe.
 - La permanenza si cambia con un `UPDATE kpi.parametro` e il picco cambia senza toccare le viste (provato a 2, 3, 4 e 5 ore). Con la chiusura alle 13:00 le presenze alle 13:00 sono zero e dopo non ci sono righe.
 - Permessi: `ruolo_analisi` legge `kpi.costo_per_contatto` e `kpi.parametro` (privilegi di default di V007). Il calcolo del picco richiede circa 3 secondi sul database di prova.
-- Non provato su Azure (V011 e V015 non sono applicate) né sul database di Firas e di Andrea.
+- Non provato su Azure: V011, V014 e V015 ci sono (V015 dal 20/11/2026, verificato che le viste siano nate), ma `db/prove/kpi_parte2.sql` non è stato eseguito lì, né sul database di Firas e di Andrea.
 
 ### Cosa resta aperto (seconda parte)
 
-1. **Sì di Firas a V015** (schema congelato). Non è applicata su Azure.
+1. **V015** (schema congelato): Firas ha dato il sì e l'ho applicata su Azure il 20/11/2026.
 2. **Chi cambia i parametri.** `kpi.parametro` si cambia con un `UPDATE` dell'amministratore; `ruolo_api` e `ruolo_analisi` la leggono soltanto. Se il cruscotto dovrà cambiare la permanenza serve un permesso in più (M7 - T4): oggi la decisione dell'8/11 dice che non è un parametro della chiamata.
 3. **Il picco a 2 ore** differisce dell'0,43% dall'analisi per il passo di 5 minuti (è nelle convenzioni della decisione dell'8/11 e nella tolleranza della task).
 4. **Costo per contatto della fiera:** divide l'imponibile dei soli 84 stand con dati (667.335,95 €), non dei 110 firmati (821.730,60 €). Gli stand venduti senza visite non entrano nella media: è quello che dà 400,56 € e 18,90 €. Se si volesse dividere tutto l'imponibile, i valori salirebbero.
