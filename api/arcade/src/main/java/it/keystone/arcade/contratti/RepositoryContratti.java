@@ -83,7 +83,9 @@ public class RepositoryContratti {
 				SELECT * FROM (
 				  SELECT c.id_contratto, c.edizione, c.codice_stand, c.id_espositore, e.ragione_sociale, e.email_referente,
 				         c.sconto_pct, c.imponibile_listino_eur, c.imponibile_eur, c.data_firma, u.email AS chiusore,
-				         c.rinnovo,
+				         c.approvato_da, c.commento_approvazione, c.rinnovo,
+				         CASE WHEN c.stato IN ('in approvazione', 'da firmare') AND c.creato_il IS NOT NULL
+				              THEN (c.creato_il AT TIME ZONE 'Europe/Rome')::date + ed.validita_preventivo_giorni END AS valido_fino_al,
 				         CASE WHEN c.stato <> 'firmato' THEN c.stato
 				              WHEN EXISTS (SELECT 1 FROM commerciale.pagamento p
 				                            WHERE p.id_contratto = c.id_contratto AND p.tipo = 'saldo' AND p.pagato_il IS NOT NULL)
@@ -95,6 +97,7 @@ public class RepositoryContratti {
 				    FROM commerciale.contratto c
 				    LEFT JOIN commerciale.espositore e ON e.id_espositore = c.id_espositore
 				    LEFT JOIN accesso.utente u ON u.id_utente = c.chiusore
+				    JOIN pulito.edizione ed ON ed.anno = c.edizione
 				   WHERE c.stato <> 'bozza'%s
 				) t %s
 				ORDER BY t.edizione, t.id_contratto
@@ -141,8 +144,8 @@ public class RepositoryContratti {
 		List<Contratto> completi = new ArrayList<>();
 		for (Contratto c : intestazioni) {
 			completi.add(new Contratto(c.idContratto(), c.edizione(), c.stato(), c.codiceStand(), c.idEspositore(),
-					c.espositore(), c.scontoPct(), c.imponibileListinoEur(), c.imponibileEur(), null, null, null,
-					c.dataFirma(), c.chiusore(), c.rinnovo(), righe.getOrDefault(c.idContratto(), List.of()),
+					c.espositore(), c.scontoPct(), c.imponibileListinoEur(), c.imponibileEur(), null, null,
+					c.validoFinoAl(), c.dataFirma(), c.chiusore(), c.approvatoDa(), c.commentoApprovazione(), c.rinnovo(), righe.getOrDefault(c.idContratto(), List.of()),
 					pagamenti.getOrDefault(c.idContratto(), List.of())));
 		}
 		return completi;
@@ -268,8 +271,10 @@ public class RepositoryContratti {
 						riga.getString("email_referente"));
 		return new Contratto(riga.getString("id_contratto"), riga.getInt("edizione"), riga.getString("stato"),
 				riga.getString("codice_stand"), idEspositore, espositore, riga.getBigDecimal("sconto_pct"),
-				riga.getBigDecimal("imponibile_listino_eur"), riga.getBigDecimal("imponibile_eur"), null, null, null,
-				riga.getObject("data_firma", LocalDate.class), riga.getString("chiusore"), riga.getBoolean("rinnovo"),
+				riga.getBigDecimal("imponibile_listino_eur"), riga.getBigDecimal("imponibile_eur"), null, null,
+				riga.getObject("valido_fino_al", LocalDate.class), riga.getObject("data_firma", LocalDate.class),
+				riga.getString("chiusore"), riga.getString("approvato_da"), riga.getString("commento_approvazione"),
+				riga.getBoolean("rinnovo"),
 				List.of(), List.of());
 	}
 }

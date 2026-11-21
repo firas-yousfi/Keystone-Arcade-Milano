@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Lancia i test dell'API (./mvnw test) dentro Docker: sul computer non servono Java né Maven.
 #
-# Cosa fa: accende il database di db/ (se è spento), crea un database di prova arcade_test con le migrazioni
-# V001-V008, lancia i test con una chiave dell'API casuale (non c'è nessuna chiave nel repository) e alla fine
-# cancella arcade_test. Il database vero (arcade) non si tocca.
+# Cosa fa: accende il database di db/ (se è spento), crea un database di prova arcade_test con tutte le
+# migrazioni di db/migrazioni/ (V001 e seguenti), lancia i test con una chiave dell'API casuale (non c'è nessuna
+# chiave nel repository) e alla fine cancella arcade_test. Il database vero (arcade) non si tocca.
 #
 # Uso: bash prova.sh            (tutti i test)
 #      bash prova.sh -Dtest=ListinoTest   (argomenti in più per Maven)

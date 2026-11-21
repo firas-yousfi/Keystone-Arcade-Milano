@@ -2,3 +2,8 @@
 # Senza questa riga, su Windows un CSV con fine riga CRLF verrebbe salvato diverso dall'originale
 # e le impronte in dati/originali/SHA256SUMS.txt non tornerebbero in un clone su un altro computer.
 dati/originali/** -text
+
+# I CSV che gli script di caricamento leggono (province, varchi, aggancio dei contratti 2024) devono avere sempre
+# il fine riga LF: gli script confrontano la prima riga con l'intestazione attesa, e con CRLF (il predefinito di Git
+# su Windows) il caricamento si fermava con «intestazione inattesa». Controllato il 21/11/2026.
+caricamento/**/*.csv text eol=lf

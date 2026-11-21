@@ -1,6 +1,6 @@
 # API finta di ARCADE Milano
 
-Un'API che risponde come il contratto, per provare il custom connector (M3 - T7) senza aspettare l'API vera (`api/arcade/`). È [Prism](https://github.com/stoplightio/prism) in modalità dinamica: legge la specifica `api/specifica/arcade-openapi-2.0.json` (versione 1.1.0) e a ogni chiamata inventa una risposta con i campi e i tipi dello schema. **Serve solo per lo sviluppo e non contiene nessun dato vero.**
+Un'API che risponde come il contratto, per provare il custom connector (M3 - T7) senza aspettare l'API vera (`api/arcade/`). È [Prism](https://github.com/stoplightio/prism) in modalità dinamica: legge la specifica `api/specifica/arcade-openapi-2.0.json` (versione 1.2.0) e a ogni chiamata inventa una risposta con i campi e i tipi dello schema. **Serve solo per lo sviluppo e non contiene nessun dato vero.**
 
 ## Indirizzo
 
@@ -10,11 +10,11 @@ Un'API che risponde come il contratto, per provare il custom connector (M3 - T7)
 
 - **Nomi su Azure.** Gruppo di risorse `arcade-keystone`, app `arcade-keystone-finta`, piano `ASP-arcadekeystone-b47f` (Free F1). L'indirizzo non è `<nome>-finta.azurewebsites.net` come scritto in M3 - T1: Azure aggiunge un codice e la regione al nome. Nel connector (M3 - T7) vale l'indirizzo qui sopra, come host senza `https://`.
 - **Regione: Norway East.** L'abbonamento Azure for Students consente solo `francecentral`, `polandcentral`, `germanywestcentral`, `norwayeast` e `switzerlandnorth`. Nelle tre dell'Unione Europea la quota del livello gratuito F1 era 0 («Current Limit (F1 VMs): 0»); Norway East è l'unica in cui l'app si è potuta creare. Per l'API finta non conta, perché non ha dati veri; per l'API vera la regione e il livello sono decisi in `docs/decisioni/2026-11-16-regione-e-pubblicazione-dell-api-vera.md` (si parte da F1 in Norway East); il database è ancora da verificare.
-- **Prova.** `node prova.mjs <indirizzo>` ha dato **27 controlli su 27** il 16/11/2026, HTTPS con certificato valido compreso. La casella di M3 - T6 in `docs/task/README-STATO.md` si spunta quando Andrea Comin l'ha chiamata dal suo computer.
+- **Prova.** `node prova.mjs <indirizzo>` ha dato **27 controlli su 27** il 16/11/2026 (con la specifica 1.1.0), HTTPS con certificato valido compreso. **L'API finta pubblicata su Azure è ancora quella della 1.1.0**: con la 1.2.0 (21/11/2026) si ripubblica con `pubblica.sh`, ma il connector ora parla con l'API vera, quindi serve solo se si torna al piano B. La casella di M3 - T6 in `docs/task/README-STATO.md` si spunta quando Andrea Comin l'ha chiamata dal suo computer.
 
 ## Cosa risponde (e cosa no)
 
-- Le **dodici operazioni** della specifica, con le intestazioni `X-Api-Key` e `X-Utente-Email`. Senza una delle due la risposta è `401`. **Il valore non si controlla**: qualunque chiave e qualunque email vanno bene, quindi non scrivere mai qui una chiave vera.
+- Le **dodici operazioni** della specifica, con le intestazioni `X-Api-Key` e `X-Utente-Email`. Senza la chiave la risposta è `401`; senza l'email è `422`, perché dalla 1.2.0 l'email è un parametro obbligatorio di ogni operazione e Prism lo controlla come ogni altro (l'API vera risponde `401` a tutte e due). **Il valore non si controlla**: qualunque chiave e qualunque email vanno bene, quindi non scrivere mai qui una chiave vera.
 - Le risposte hanno i campi della specifica, **compresi quelli nuovi**: nel listino `validita_preventivo_giorni`, `soglia_sconto_senza_approvazione`, `aliquota_iva` e la `percentuale` delle voci (1.1.0); in `creaPreventivo` `valido_fino_al`, `iva_eur`, `totale_con_iva_eur`.
 - Una richiesta che non rispetta la specifica riceve `422`: per esempio `registraEsitoApprovazione` senza `commento` (o con il commento vuoto), `creaPreventivo` senza `id_espositore`, `leggiPresenze` senza `giorno`, `elencoAnomalie` con uno stato che non esiste.
 - Il `409` (per esempio «Preventivo scaduto» alla firma) **non nasce da solo**: Prism lo dà solo se glielo chiedi, con l'intestazione `Prefer: code=409` oppure con `?__code=409` in fondo all'indirizzo. Il connector non ha un modo per aggiungerle: dal connector si provano `200`, `201` e `422` (con un corpo non valido); il `409` si prova con `curl` o con Postman (esempio sotto).
@@ -60,10 +60,10 @@ curl -s -i -X POST -H 'X-Api-Key: una-qualunque' -H 'X-Utente-Email: prova@examp
 |---|---|
 | `npm run prova` | Avvia l'API finta su una porta libera, la prova e la spegne. Serve solo Node |
 | `bash prova.sh` | La stessa prova su Linux con Node 24, dentro Docker (come su Azure): copia la cartella, fa `npm ci` e lancia la prova |
-| `node prova.mjs https://<nome>-finta.azurewebsites.net` | Prova un'API già in funzione: **è il comando per l'indirizzo pubblicato** (27 controlli: i 26 di sempre più l'HTTPS) |
-| `node prova.mjs --difetti` (anche `bash prova.sh --difetti`) | Rimette dieci difetti uno alla volta, in una copia della specifica fuori dal repository, e controlla che la prova se ne accorga |
+| `node prova.mjs https://<nome>-finta.azurewebsites.net` | Prova un'API già in funzione: **è il comando per l'indirizzo pubblicato** (28 controlli: i 27 di sempre più l'HTTPS) |
+| `node prova.mjs --difetti` (anche `bash prova.sh --difetti`) | Rimette dodici difetti uno alla volta, in una copia della specifica fuori dal repository, e controlla che la prova se ne accorga |
 
-I 26 controlli: la specifica ha le dodici operazioni e la prova le conosce tutte; ognuna risponde col codice giusto e con i campi dello schema (tipi, formati di data e di email, valori ammessi, nessun campo non dichiarato); i campi nuovi ci sono; senza `X-Api-Key` e senza `X-Utente-Email` tutte e dodici rispondono `401`; i `422` e il `409` sopra. Il confronto è sempre con `api/specifica/arcade-openapi-2.0.json`, mai con una copia.
+I 27 controlli: la specifica ha le dodici operazioni e la prova le conosce tutte; ognuna risponde col codice giusto e con i campi dello schema (tipi, formati di data e di email, valori ammessi, nessun campo non dichiarato); i campi nuovi ci sono; senza `X-Api-Key` tutte e dodici rispondono `401` e senza `X-Utente-Email` `422`; il contratto ha `approvato_da` e `commento_approvazione` (1.2.0); i `422` e il `409` sopra. Il confronto è sempre con `api/specifica/arcade-openapi-2.0.json`, mai con una copia.
 
 ## Come si pubblica su Azure
 
@@ -114,7 +114,7 @@ Imposta il comando di avvio (`node avvia.mjs`), il solo HTTPS e carica lo zip. S
 node prova.mjs https://<nome>-finta.azurewebsites.net
 ```
 
-Deve finire con «27 controlli su 27 passano». Poi scrivi l'indirizzo e la data nella sezione «Indirizzo» sopra, avvisa Andrea Comin (che può chiamarla dal suo computer con qualunque chiave) e chiudi l'accesso:
+Deve finire con «28 controlli su 28 passano». Poi scrivi l'indirizzo e la data nella sezione «Indirizzo» sopra, avvisa Andrea Comin (che può chiamarla dal suo computer con qualunque chiave) e chiudi l'accesso:
 
 ```
 bash pubblica.sh esci

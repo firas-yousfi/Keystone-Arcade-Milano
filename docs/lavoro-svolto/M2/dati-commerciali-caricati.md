@@ -61,3 +61,10 @@ Su un database PostgreSQL 16 con lo schema V001–V010 e le tabelle di bigliette
 ## Correzione del 18/11/2026
 
 La prima versione di questo documento e del caricatore diceva che lo schema accettava solo quattro metodi di aggancio e lasciava i tre contratti confermati dal cliente senza espositore, in quarantena con `Q-COM-06` (13 righe di quarantena in tutto). Era sbagliato: `V008__correzioni_v1.sql` aveva già aggiunto `conferma_cliente`, come dicono la task e la decisione del 5/11 («aggancio 88 su 88, nessuna quarantena del collegamento»). Non avevo letto V008 e avevo preso il vincolo da V005. Corretti il caricatore, `ATTESI` e questo documento; tolto il punto aperto sulla migrazione.
+
+## Aggiornamento del 21/11/2026
+
+- **Ricontrollo.** Su un database nuovo (V001–V017), dopo biglietteria e tornelli, il caricamento dà gli stessi numeri della tabella sopra (135 espositori, 130 stand di cui 115 attivi dal 2024 e 15 dal 2025, 20 voci di listino, 198 contratti, 950 righe, 386 pagamenti, imponibili 706.310,35 € e 821.730,60 €, 10 righe in quarantena: 8 `Q-COM-10` e 2 `Q-COM-12`), rilanciato di nuovo dà gli stessi numeri e i dieci controlli di `controlli-commerciale.sql` danno i valori scritti. Gli 8 saldi senza data sono nel pulito e l'API li mostra tutti `in_ritardo`.
+- **La casella** di M2 - T9 in `docs/task/README-STATO.md` è spuntata, «fatto il 18/11» (quando sono state unite le pull request #168 e #170).
+- **Punti aperti, chiusi.** (1) `Q-COM-06` come codice dell'aggancio dei nove contratti senza regola: confermato da Firas. (2) Le capienze provvisorie sono P1 14.000, P2 4.200 e P3 2.300, come decise il 6/11 (`docs/decisioni/2026-11-06-contatti-2025-e-capienze-provvisorie.md`): il «15.000» di P1 della decisione del 5/11 è superato.
+- **L'ordine dei caricamenti.** Questo adattatore non scrive i padiglioni: li scrive quello dei tornelli, quindi l'ordine è biglietteria, tornelli, commerciale. Su un database con le sole migrazioni ora si ferma subito con il rimedio scritto («Mancano i padiglioni P1, P2, P3…») invece di fermarsi sul vincolo `fk_stand_padiglione`. Il `LEGGIMI.md` che la task chiedeva è in `caricamento/commerciale/`.

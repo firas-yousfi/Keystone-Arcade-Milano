@@ -39,5 +39,24 @@ WHERE r.ricavo_per_mq IS DISTINCT FROM a.ricavo_per_mq
    OR (a.con_extra IS NOT NULL AND r.ricavo_per_mq_con_extra IS DISTINCT FROM a.con_extra)
    OR (a.con_tutto IS NOT NULL AND r.ricavo_per_mq_con_tutto IS DISTINCT FROM a.con_tutto);
 
+\echo '4b. Ricavo in euro (V014): imponibile e numero di contratti come nei contratti (attesi: 2024 706.310,35 € su 88; 2025 821.730,60 € su 110), e ricavo + extra + sponsorizzazioni = imponibile'
+-- Una riga solo se qualcosa non torna. Il conto «dai contratti» è fatto qui, senza la vista, partendo dalle tabelle.
+SELECT r.edizione, r.codice_padiglione, r.imponibile_eur AS trovato_imponibile, c.imponibile AS imponibile_dai_contratti,
+       r.contratti AS trovati_contratti, c.contratti AS contratti_dai_contratti,
+       r.ricavo_eur + r.ricavo_extra_eur + r.ricavo_sponsorizzazioni_eur AS ricavo_piu_extra_piu_sponsorizzazioni
+FROM kpi.ricavo_per_mq AS r
+LEFT JOIN (SELECT k.edizione, s.codice_padiglione, round(sum(k.imponibile_eur), 2) AS imponibile, count(*)::integer AS contratti
+             FROM commerciale.contratto AS k JOIN commerciale.stand AS s ON s.codice_stand = k.codice_stand
+            WHERE k.stato <> 'annullato' GROUP BY GROUPING SETS ((k.edizione, s.codice_padiglione), (k.edizione))) AS c
+       ON c.edizione = r.edizione AND c.codice_padiglione IS NOT DISTINCT FROM NULLIF(r.codice_padiglione, 'TUTTI')
+WHERE r.imponibile_eur IS DISTINCT FROM c.imponibile
+   OR r.contratti IS DISTINCT FROM c.contratti
+   OR coalesce(abs(r.ricavo_eur + r.ricavo_extra_eur + r.ricavo_sponsorizzazioni_eur - r.imponibile_eur) > 0.05, true)  -- un NULL è un errore
+UNION ALL
+SELECT a.edizione, 'TUTTI', r.imponibile_eur, a.imponibile, r.contratti, a.contratti, NULL
+FROM (VALUES (2024, 706310.35, 88), (2025, 821730.60, 110)) AS a (edizione, imponibile, contratti)
+LEFT JOIN kpi.ricavo_per_mq AS r ON r.edizione = a.edizione AND r.codice_padiglione = 'TUTTI'
+WHERE r.imponibile_eur IS DISTINCT FROM a.imponibile OR r.contratti IS DISTINCT FROM a.contratti;
+
 \echo '5. Il totale delle presenze per giorno e padiglione non deve avere righe senza edizione o con presenze negative'
 SELECT * FROM kpi.presenze_giornaliere WHERE edizione IS NULL OR presenze < 0;

@@ -226,7 +226,7 @@ async function eseguiProve(base) {
     controllo(`${operazione.operationId}: ${chiamata.metodo} ${chiamata.percorso.split('?')[0]} risponde ${codice} come la specifica`, errori);
   }
 
-  // 4. I campi nuovi (risposte del cliente del 5/11 e contratto 1.1.0) arrivano davvero.
+  // 4. I campi nuovi (risposte del cliente del 5/11, contratto 1.1.0 e 1.2.0) arrivano davvero.
   const campoPresente = (oggetto, campo, tipo) =>
     oggetto && campo in oggetto && typeof oggetto[campo] === tipo ? [] : [`manca «${campo}» (${tipo})`];
   {
@@ -257,17 +257,28 @@ async function eseguiProve(base) {
     ];
     controllo('creaPreventivo: valido_fino_al, iva_eur e totale_con_iva_eur', errori);
   }
+  {
+    // 1.2.0: il contratto dice chi ha deciso lo sconto e con quale commento (anche dopo un rifiuto).
+    const risposta = await chiama(base, CHIAMATE.registraEsitoApprovazione);
+    const errori = [
+      ...campoPresente(risposta.json, 'approvato_da', 'string'),
+      ...campoPresente(risposta.json, 'commento_approvazione', 'string'),
+    ];
+    controllo('registraEsitoApprovazione: il contratto ha approvato_da e commento_approvazione (1.2.0)', errori);
+  }
 
-  // 5. Senza le intestazioni nessuna operazione risponde: 401.
-  for (const [nome, intestazione] of [['X-Api-Key', 'X-Api-Key'], ['X-Utente-Email', 'X-Utente-Email']]) {
+  // 5. Senza le intestazioni nessuna operazione risponde. La chiave è una definizione di sicurezza: 401.
+  //    Dalla 1.2.0 l'email dell'utente è un parametro obbligatorio di ogni operazione: Prism lo controlla come
+  //    ogni altro parametro e risponde 422 (l'API vera risponde 401: lo dice api/finta/LEGGIMI.md).
+  for (const [nome, intestazione, atteso] of [['X-Api-Key', 'X-Api-Key', 401], ['X-Utente-Email', 'X-Utente-Email', 422]]) {
     const senza = { ...INTESTAZIONI };
     delete senza[intestazione];
     const errori = [];
     for (const operazione of operazioni) {
       const risposta = await chiama(base, CHIAMATE[operazione.operationId], { intestazioni: senza });
-      if (risposta.stato !== 401) errori.push(`${operazione.operationId}: codice ${risposta.stato}, atteso 401`);
+      if (risposta.stato !== atteso) errori.push(`${operazione.operationId}: codice ${risposta.stato}, atteso ${atteso}`);
     }
-    controllo(`senza ${nome} tutte le dodici operazioni rispondono 401`, errori);
+    controllo(`senza ${nome} tutte le dodici operazioni rispondono ${atteso}`, errori);
   }
 
   // 6. Gli errori della specifica si raggiungono. 422: richiesta non valida, la genera Prism da sola
@@ -401,7 +412,9 @@ const DIFETTI = [
   ['valido_fino_al diventa un intero', (s) => (s.definitions.Contratto.properties.valido_fino_al = { type: 'integer' })],
   ['il commento dell\'approvazione non è più obbligatorio', (s) => (s.definitions.EsitoApprovazione.required = ['esito'])],
   ['la firma non dichiara più il 409', (s) => delete s.paths['/api/contratti/{id_contratto}/firma'].post.responses['409']],
-  ['X-Utente-Email non è più richiesta', (s) => (s.security = [{ ApiKey: [] }])],
+  ['X-Utente-Email non è più obbligatoria', (s) => (s.parameters.UtenteEmail.required = false)],
+  ['manca approvato_da nel contratto', (s) => delete s.definitions.Contratto.properties.approvato_da],
+  ['commento_approvazione diventa un intero', (s) => (s.definitions.Contratto.properties.commento_approvazione = { type: 'integer' })],
   ['sparisce un\'operazione (elencoAnomalie)', (s) => delete s.paths['/api/anomalie'].get],
 ];
 

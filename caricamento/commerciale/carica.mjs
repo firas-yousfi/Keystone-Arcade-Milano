@@ -111,6 +111,12 @@ async function scriviPulito(db) {
      VALUES (2026, $1, $2, true, $3) ON CONFLICT (anno) DO NOTHING`,
     [EDIZIONE_2026.primo, EDIZIONE_2026.ultimo, EDIZIONE_2026.limiteVendite]);
   // Padiglioni: già scritti dall'adattatore dei tornelli (in tempi diversi); la capienza si mette solo se vuota.
+  // Se mancano, gli stand non si possono scrivere (fk_stand_padiglione): meglio dirlo con il rimedio, prima di fermarsi.
+  const mancanti = (await db.query('SELECT p FROM unnest($1::text[]) AS p WHERE NOT EXISTS (SELECT 1 FROM pulito.padiglione WHERE codice = p) ORDER BY p',
+    [Object.keys(CAPIENZE_PROVVISORIE)])).rows.map((r) => r.p);
+  if (mancanti.length > 0) {
+    throw new Error(`Mancano i padiglioni ${mancanti.join(', ')} in pulito.padiglione: li scrive l'adattatore dei tornelli (npm run tornelli). L'ordine è biglietteria, tornelli, commerciale.`);
+  }
   for (const [codice, capienza] of Object.entries(CAPIENZE_PROVVISORIE)) {
     await db.query('UPDATE pulito.padiglione SET capienza = $2 WHERE codice = $1 AND capienza IS NULL', [codice, capienza]);
   }

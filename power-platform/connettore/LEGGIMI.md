@@ -2,6 +2,8 @@
 
 Questa cartella contiene la definizione del connettore personalizzato **ARCADE Milano** di Power Platform (ambiente `ARCADE-dev`), costruito sulle dodici operazioni dell'API ARCADE (OpenAPI 2.0, versione 1.1.0). Dal 18/11/2026 punta all'**API vera** (M3 - T10); le prove sono in `docs/lavoro-svolto/M3/connettore-prove.md`.
 
+> **Novità del 21/11/2026 (contratto 1.2.0, `docs/decisioni/2026-11-21-contratto-1-2-0.md`).** L'email dell'utente è un parametro obbligatorio di ogni operazione (`X-Utente-Email`): il passo 3 qui sotto (il criterio «Set HTTP header» con l'email fissa) **non serve più** e va tolto dal connettore, e la sezione «Punti aperti» sull'email è chiusa. Per aggiornare il connettore si riparte da `api/specifica/arcade-openapi-2.0.json` (versione 1.2.0), con l'host dell'API vera e la sicurezza a chiave API; il file `ARCADE-Milano.swagger.json` si riesporta da Power Apps (lo fa Andrea Comin, M3 - T10).
+
 ## Contenuto
 
 | File | Cosa contiene |
