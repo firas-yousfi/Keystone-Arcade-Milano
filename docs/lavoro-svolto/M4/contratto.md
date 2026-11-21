@@ -7,22 +7,33 @@ calcola l'API.
 
 ## Aggiornamento del 21/11 (sera)
 
-Il file della task è stato aggiornato da Firas il 21/11 alle 17:14, con la «Novità del 21/11» sul
-[contratto 1.2.0](../../decisioni/2026-11-21-contratto-1-2-0.md): il ramo di questa task era partito dalla mattina e non
-aveva quella nota. Cosa cambia rispetto al resto di questo documento:
+Il 21/11 Firas ha scritto due decisioni a meno di un'ora di distanza, e la seconda corregge la prima. Il ramo di questa
+task era partito dalla mattina e non aveva nessuna delle due.
 
-- **I contratti di prova sono stati cancellati.** `P1-A07` è lo stand del preventivo di controllo della demo e deve
-  restare libero, quindi i quattro contratti di prova (`C2026-0001`, firmato, `C2026-0002`, `C2026-0003` e `C2026-0004`,
-  su P1-A08) sono stati tolti dal database condiviso la sera del 21/11 da Andrea Asselle, da Cloud Shell con `psql`.
-  Prima due `SELECT` di controllo: solo quei quattro contratti nel 2026, 2 pagamenti e 13 righe. Poi, in una
-  transazione, `DELETE 2` da `commerciale.pagamento`, `DELETE 13` da `commerciale.riga_contratto` e `DELETE 4` da
-  `commerciale.contratto`, e `COMMIT`. Il conteggio dei contratti 2026 è 0 e l'app mostra 130 stand liberi. Le immagini
-  di questo documento mostrano quindi dati che non esistono più.
-- **Per le prove di firma** si crea un preventivo su un altro stand, lo si firma e lo si cancella a fine prova, con la
-  stessa sequenza. Non c'è più nessun contratto firmato su cui contare.
-- **Contratto 1.2.0.** La specifica è fatta; il connector nel repository è ancora 1.1.0 e ha l'email fissa. Quando
-  Andrea Comin lo aggiorna (M3 - T10), l'app passa `User().Email` a ogni chiamata, mostra il commento dell'approvatore e
-  riconosce un preventivo scaduto da `valido_fino_al`: vedi «Cosa resta aperto», punti 4 e 7.
+| Ora | Decisione | Contratti di prova |
+|---|---|---|
+| 17:14 | [Contratto 1.2.0](../../decisioni/2026-11-21-contratto-1-2-0.md) | Si cancellano e `P1-A07` resta libero |
+| 18:12 | [Controllo delle task aperte](../../decisioni/2026-11-21-controllo-delle-task-aperte.md), punto 4 | **Restano fino a quando M4 - T4, M5 - T1 e M5 - T2 sono provati**; poi li toglie Andrea Asselle **entro il 1/12**, così M8 - T6 crea il caso di controllo su `P1-A07`. Vale questa |
+
+Cosa è successo e cosa resta da fare:
+
+- **Sono stati cancellati prima della seconda decisione.** La sera del 21/11, seguendo la prima, Andrea Asselle ha tolto
+  dal database condiviso i quattro contratti di prova (`C2026-0001`, firmato su P1-A07, `C2026-0002`, `C2026-0003` e
+  `C2026-0004`, su P1-A08), da Cloud Shell con `psql`. Prima due `SELECT` di controllo: solo quei quattro contratti nel
+  2026, 2 pagamenti e 13 righe. Poi, in una transazione, `DELETE 2` da `commerciale.pagamento`, `DELETE 13` da
+  `commerciale.riga_contratto` e `DELETE 4` da `commerciale.contratto`, e `COMMIT`. Il conteggio dei contratti 2026 è 0 e
+  l'app mostra 130 stand liberi. Le immagini di questo documento mostrano quindi dati che non esistono più.
+- **Vanno ricreati quando servono.** Per M4 - T4 serve un contratto firmato su cui provare i pagamenti, e per il
+  controllo di M5 - T1 un preventivo al 15%. Dall'app: Planimetria → P1-A07 → «Crea preventivo» (sconto fino al 10%; il
+  caso di controllo è arredo base e allaccio 6 kW al 10%, imponibile 30.704,40 €) → «Salva», poi Contratti → «Firma».
+  Poi un preventivo al 15% su P1-A09, che resta «in approvazione». Creandoli in quest'ordine la numerazione dovrebbe
+  ripartire da `C2026-0001` e `C2026-0002`, perché l'API assegna il numero dopo il più alto (non provato).
+- **Si tolgono di nuovo entro il 1/12**, con l'SQL del punto 2 di «Cosa resta aperto».
+- **Contratto 1.2.0.** La specifica è fatta; il connector nel repository è ancora 1.1.0 e ha l'email fissa. Quando Andrea
+  Comin lo aggiorna, ogni operazione ha il parametro `X-Utente-Email`, che deve essere l'email di un utente attivo di
+  `accesso.utente` (altrimenti 403): per la demo `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`,
+  scelti dal «Ruolo di prova» dell'app e non l'email personale di chi la apre. L'app poi mostra il commento
+  dell'approvatore e riconosce un preventivo scaduto da `valido_fino_al`: vedi «Cosa resta aperto», punti 4 e 7.
 
 ## Cosa ho fatto
 
@@ -111,8 +122,8 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 1. **Contratto firmato: `C2026-0001`, sconto 10%, non il 5% della task.** La task chiedeva un preventivo al 5% su
    P1-A07, ma lo stand era già occupato da `C2026-0001` (sconto 10%, creato in M4 - T2 per il caso di controllo): un
    secondo preventivo avrebbe dato 409. Il «Fatto quando» ammette fino al 10% e il caso coincide con quello di
-   [dati-di-prova.md](../M8/dati-di-prova.md) (imponibile 30.704,40 €). **Poi cancellato** il 21/11 sera, come ha deciso
-   Firas (vedi «Aggiornamento»).
+   [dati-di-prova.md](../M8/dati-di-prova.md) (imponibile 30.704,40 €). **Poi cancellato** il 21/11 sera, seguendo la
+   prima delle due decisioni di Firas, e da ricreare per M4 - T4 (vedi «Aggiornamento»).
 2. **La firma disegnata non viene salvata, e va bene così (scelta di Andrea).** Il contratto registra già la data di
    firma (`data_firma`, scritta dal server), il chiusore e l'espositore (`id_espositore`), e nei documenti del progetto
    «firma» vuol dire proprio questo. `firmaContratto` accetta solo `data_firma` e nel database non c'è un campo per
@@ -150,11 +161,48 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 1. **Salvare la firma disegnata: non serve per ora.** Sarebbe una funzione nuova: servirebbero un campo nel contratto e
    la versione 1.2.0 dell'API (la stessa che serve per l'email, punto 4), e il cliente dovrebbe approvarla. Una firma a
    mano è anche un dato personale: andrebbe deciso come trattarla. Si fa solo se il cliente la chiede, e decide Firas.
-2. **I contratti di prova sono stati cancellati (21/11 sera).** Una firma non si annulla dall'app né dall'API (la
-   disdetta è fuori dalla prima versione), ma si toglie dal database: prima le righe da `commerciale.pagamento` e
-   `commerciale.riga_contratto` (le chiavi esterne non hanno `ON DELETE CASCADE`), poi il contratto da
-   `commerciale.contratto`. L'ordine e i numeri sono nell'«Aggiornamento». `P1-A07` è libero e deve restare tale. Il
-   prossimo contratto del 2026 dovrebbe ripartire da `C2026-0001`, perché l'API assegna il numero dopo il più alto.
+2. **I contratti di prova si tolgono entro il 1/12**, dopo che M4 - T4, M5 - T1 e M5 - T2 sono provati, e li toglie Andrea
+   Asselle (decisione delle 18:12). Il 21/11 sera erano già stati cancellati e vanno ricreati (vedi «Aggiornamento»).
+   Una firma non si annulla dall'app né dall'API (la disdetta è fuori dalla prima versione), ma si toglie dal database:
+   prima le righe da `commerciale.pagamento` e `commerciale.riga_contratto` (le chiavi esterne non hanno
+   `ON DELETE CASCADE`), poi il contratto da `commerciale.contratto`. Lo stand torna libero, perché il suo stato viene
+   dai contratti, e `P1-A07` deve essere libero per M8 - T6.
+
+   Da Cloud Shell, scegliendo Bash (come il 21/11), con `psql`. La password di `arcade_admin` sta in `db/.env`
+   (`DB_PASSWORD_AMMINISTRATORE`): `psql` la chiede, non va scritta nel comando né in chat.
+
+   ```bash
+   export PGSSLMODE=require
+   psql --host=arcade-keystone-pg.postgres.database.azure.com --port=5432 --username=arcade_admin --dbname=arcade
+   ```
+
+   Prima si guarda cosa c'è e **solo allora** si scrivono gli id di prova al posto di quelli d'esempio. Gli altri
+   contratti del 2026 (per esempio quelli dello script demo di M8 - T11, con numeri alti) non si toccano.
+
+   ```sql
+   -- 1. Cosa c'è nel 2026
+   SELECT id_contratto, codice_stand, stato, data_firma
+     FROM commerciale.contratto WHERE edizione = 2026 ORDER BY id_contratto;
+
+   -- 2. Cosa verrà tolto (gli id sono d'esempio: sostituirli con quelli di prova trovati sopra)
+   SELECT 'pagamento' AS tabella, count(*) FROM commerciale.pagamento
+    WHERE id_contratto IN ('C2026-0001','C2026-0002','C2026-0003','C2026-0004')
+   UNION ALL
+   SELECT 'riga_contratto', count(*) FROM commerciale.riga_contratto
+    WHERE id_contratto IN ('C2026-0001','C2026-0002','C2026-0003','C2026-0004');
+
+   -- 3. Si toglie in una transazione: pagamenti, righe, contratti
+   BEGIN;
+   DELETE FROM commerciale.pagamento      WHERE id_contratto IN ('C2026-0001','C2026-0002','C2026-0003','C2026-0004');
+   DELETE FROM commerciale.riga_contratto WHERE id_contratto IN ('C2026-0001','C2026-0002','C2026-0003','C2026-0004');
+   DELETE FROM commerciale.contratto      WHERE id_contratto IN ('C2026-0001','C2026-0002','C2026-0003','C2026-0004');
+   -- I «DELETE n» devono dare i numeri contati al punto 2 (e uno per ogni contratto).
+   -- Se tornano: COMMIT;   altrimenti: ROLLBACK;
+   ```
+
+   Dopo il `COMMIT`: `SELECT count(*) FROM commerciale.contratto WHERE edizione = 2026;` e, nell'app, la Planimetria con
+   gli stand liberi. Il 21/11 è andata così, con 2, 13 e 4 righe tolte. Se una `DELETE` dà un errore di chiave
+   esterna: `ROLLBACK;` e chiedere.
 3. **Documento e comportamento delle scadenze non coincidono.** In
    [operazioni-api.md](../M1/operazioni-api.md) l'acconto si «taglia al giorno del saldo» (18/11); il codice
    (`RegolePagamenti`) mette **entrambe le scadenze a firma + 15 giorni** quando l'acconto cadrebbe dopo il saldo, e così
@@ -165,11 +213,13 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 4. **Email fissa nel connector e ruolo di prova nell'app** (già aperto in M4 - T2). Firas ha deciso il contratto 1.2.0
    il 21/11 ([decisione](../../decisioni/2026-11-21-contratto-1-2-0.md)): `X-Utente-Email` diventa un parametro
    obbligatorio di tutte le operazioni e il contratto espone `approvato_da`, `commento_approvazione` e `valido_fino_al`.
-   La specifica è 1.2.0, ma **il connector nel repository è ancora 1.1.0** e ha l'email fissa: lo aggiorna Andrea Comin
-   (M3 - T10). Finché non è fatto, l'API vede sempre `amministratore@esempio.test`, qualunque sia l'utente di Power Apps,
-   e `varRuolo` resta una variabile d'esempio. **Da fare nell'app dopo l'aggiornamento del connector, per tutte le
-   schermate insieme** (il parametro diventa obbligatorio in ogni chiamata): passare `User().Email`, leggere il ruolo da
-   `chiSonoIo`, mostrare il commento dell'approvatore e riconoscere un preventivo scaduto da `valido_fino_al`.
+   La specifica è 1.2.0, ma **il connector nel repository è ancora 1.1.0** e ha l'email fissa: lo aggiorna Andrea Comin.
+   Finché non è fatto, l'API vede sempre `amministratore@esempio.test`, qualunque sia il ruolo scelto nell'app (`varRuolo`
+   resta una variabile d'esempio). **Da fare nell'app dopo l'aggiornamento del connector, per tutte le schermate
+   insieme** (il parametro diventa obbligatorio in ogni chiamata): passare l'email dell'**utente demo** che corrisponde
+   al «Ruolo di prova» scelto (`demo.commerciale@esempio.test`, `demo.approvatore@esempio.test`; devono essere utenti
+   attivi di `accesso.utente` e li crea Alessio), **non** `User().Email`; mostrare il commento dell'approvatore e
+   riconoscere un preventivo scaduto da `valido_fino_al`.
 5. **Non provato su un tablet vero.** Tutte le prove sono con il mouse nel browser. Microsoft scrive che nell'app per
    Windows mouse e touch tracciano a tratti. «Conferma firma» si accende con il tocco del riquadro: va provato con dito e
    penna prima della demo.
@@ -178,8 +228,8 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 7. **Dopo un 409 «Contratto già firmato»** l'elenco non si rilegge: mostra lo stato vecchio finché non si riapre la
    schermata. Un preventivo scaduto resta «da firmare» nell'elenco e dà 409 «Preventivo scaduto» alla firma: non provato
    dal vivo, perché non ce ne sono. Con la 1.2.0 l'elenco dà `valido_fino_al` e l'app potrà riconoscerlo (punto 4).
-8. **Niente più contratti di prova nel database** (punto 2). Per M4 - T4 e per ogni prova di firma: un preventivo su un
-   altro stand (non P1-A07), da firmare e da cancellare a fine prova.
+8. **Contratti di prova: da ricreare** (vedi «Aggiornamento» e punto 2). Un contratto firmato su P1-A07 per i pagamenti
+   di M4 - T4 e un preventivo al 15% per il controllo di M5 - T1.
 9. **«Approvazione sconti»** (solo amministratore) nella Home apre ancora questa schermata: la sua schermata è di M5 - T1.
 10. **I sorgenti `.pa.yaml` dell'app** non sono nel repository e la soluzione in `power-platform/ARCADE/` non è stata
     esportata di nuovo: la task non lo chiede, decide Firas quando farlo per tutta M4.
