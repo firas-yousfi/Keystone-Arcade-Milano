@@ -53,6 +53,37 @@ Avvio: Power Apps (V2), con contrattoId e approvatoreEmail
             No → Registra esito: rifiutato, «Sconto non ammesso: supera il 20%», approvato_da = «Sistema (rifiuto automatico)»
 ```
 
+## Le azioni una per una
+
+I valori letti nell'editor, con i nomi che le azioni hanno nel flusso. Dove il nome di un campo è troncato nello
+schermo lo dico.
+
+| # | Azione | Campi e valori |
+|---|---|---|
+| 0 | **Power Apps (V2)** (avvio) | input `contrattoId` (testo) e `approvatoreEmail` (indirizzo di posta) |
+| 1 | **Elenca i contratti** (connector «ARCADE Milano») | `id_contratto` = `contrattoId`; `edizione`, `stato`, `id_espositore` e `codice_stand` vuoti |
+| 2 | **Applica a ogni** | sull'output «Corpo» del passo 1 |
+| 2a | **Componi** | Input = `sconto_pct` |
+| 2b | **Condizione** | l'Output di «Componi» **è minore o uguale a** `10` |
+| 2c | «Se sì»: **Registra l'esito dell'approvazione** | `id_contratto` = `contrattoId`; `esito` = `approvato`; `commento` = «Approvazione automatica: sconto entro la soglia del 10%»; `approvato_da` = «Sistema (approvazione automatica)» |
+| 2d | «Se no»: **Condizione 2** | l'Output di «Componi» è minore o uguale a `20` |
+| 2e | Condizione 2, «Se sì»: **Avvia e attendi un'approvazione** | Tipo di approvazione = «Approva/Rifiuta - Primo a rispondere»; Titolo = «Approvazione sconto contratto » + `contrattoId`; Assegnato a = `approvatoreEmail`; Dettagli = «Espositore: » + il nome dell'espositore (`espositore/ragi…`, troncato) + « - Sconto richiesto: » + `sconto_pct` + « % (inserire commento obbligatorio)»; il collegamento e la descrizione dell'elemento sono vuoti |
+| 2f | Subito dopo: **Condizione 3** | il Risultato dell'approvazione **è uguale a** `Approve`; il ramo «Se sì» è **vuoto** |
+| 2g | Condizione 3, «Se no»: **For each 1** sulle «Risposte» → **Registra l'esito dell'approvazione 3** | `id_contratto` = `contrattoId`; `esito` = `rifiutato`; `commento` = il commento della risposta («Risposte Com…», troncato); `approvato_da` = `approvatoreEmail` |
+| 2h | Dopo la Condizione 3 (fuori da qualunque ramo di quella condizione): **For each** sulle «Risposte» → **Registra l'esito dell'approvazione 1** | `id_contratto` = `contrattoId`; `esito` = `approvato`; `commento` = il commento della risposta; `approvato_da` = `approvatoreEmail` |
+| 2i | Condizione 2, «Se no»: **Registra l'esito dell'approvazione 2** | `id_contratto` = `contrattoId`; `esito` = `rifiutato`; `commento` = «Sconto non ammesso: supera il limite massimo consentito del 20%.»; `approvato_da` = «Sistema (rifiuto automatico)» |
+
+## L'esecuzione fallita, nei dettagli
+
+- **Avvio e durata:** 20 novembre alle 17:17 (letto il giorno dopo come «1 giorno fa»), 663 ms; stato «Non riuscito». È
+  l'unica esecuzione della cronologia di 28 giorni.
+- **Passo fallito:** «Elenca i contratti». Messaggio: «L'azione 'Elenca_i_contratti' non è riuscita»; l'esito del
+  passo è «NotFound».
+- **Input:** `id_contratto` = `CTR-001`. **Output:** corpo `{"errore": "Contratto non trovato."}` e codice di stato `404`.
+- **Dopo:** il passo seguente, «Applica a ogni», non è stato eseguito, e con lui tutto quello che c'è dentro.
+- **Nella pagina del flusso:** il riquadro «Tendenze errori di esecuzione flusso (ultimi 7 giorni)» mostra un errore.
+- **Piano:** «Utente che esegue il flusso», come riporta la pagina dei dettagli; non ho altro da dire su cosa comporti.
+
 ## Confronto con il «Fatto quando» di M5 - T1
 
 | Requisito di [M5 - T1](../../task/M5/M5-T1-approvazione-sconti.md) | Stato al 21/11 |
@@ -110,8 +141,8 @@ di dati nuove. Per partire dall'app, il flusso vuole due valori: l'id del contra
 
 ## Esito
 
-La sera del 21/11 ho scritto a Firas quello che ho trovato. Il flusso esiste nell'ambiente `ARCADE-dev` e non nel
-repository; alla data del controllo non è collegato all'app e dal disegno non arriva mai alla richiesta di
+La sera del 21/11 ho scritto a Firas quello che ho trovato; a Babacar, proprietario del flusso, non ho ancora scritto.
+Il flusso esiste nell'ambiente `ARCADE-dev` e non nel repository; alla data del controllo non è collegato all'app e dal disegno non arriva mai alla richiesta di
 approvazione.
 
 ## Cosa resta aperto
