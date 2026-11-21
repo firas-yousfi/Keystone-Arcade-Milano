@@ -128,13 +128,19 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
    l'email, punto 4). Una firma a mano è un dato personale: va deciso come trattarla. **Decide Firas.**
 2. **`C2026-0001` resta firmato nel database condiviso:** la disdetta non c'è (fuori dalla prima versione) e il contratto
    conta nei numeri 2026 di M6 - T4 e nella demo. Il chiusore è `amministratore@esempio.test`, che non è tra gli utenti
-   `demo.*` dello script di M8 - T11: da verificare con Alessio se `--togli` lo vede. **Decide Firas** se lasciarlo come
-   contratto dimostrativo.
+   `demo.*` dello script di M8 - T11: da verificare con Alessio se `--togli` lo vede. Dall'app e dall'API non si
+   annulla, ma dal database sì: bisogna togliere le sue righe da `commerciale.pagamento` e `commerciale.riga_contratto`
+   (le chiavi esterne non hanno `ON DELETE CASCADE`) e poi il contratto da `commerciale.contratto`; lo stand P1-A07 torna
+   libero, perché il suo stato viene dai contratti. **Non l'ho fatto:** M4 - T4 ha bisogno di un contratto firmato, e il
+   numero del prossimo contratto riparte da `C2026-0001` solo se si tolgono tutti i contratti di prova del 2026.
+   **Decide Firas** se, quando e come toglierlo (o lasciarlo come contratto dimostrativo).
 3. **Documento e comportamento delle scadenze non coincidono.** In
    [operazioni-api.md](../M1/operazioni-api.md) l'acconto si «taglia al giorno del saldo» (18/11); il codice
    (`RegolePagamenti`) mette **entrambe le scadenze a firma + 15 giorni** quando l'acconto cadrebbe dopo il saldo, e così
    è uscito dal vivo (06/12/2026). Nello stesso documento il preventivo nasce «in approvazione» oltre il 5%; l'API e la
-   specifica usano il 10%. Da allineare, a Firas.
+   specifica usano il 10%. **L'API ha ragione e il documento è vecchio:** la soglia del 10% è la risposta del cliente del
+   5/11 ([decisione](../../decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md)) e le scadenze seguono la risposta C8
+   citata nel codice. Il documento M1 va aggiornato: lo fa Firas.
 4. **Email fissa nel connector e ruolo di prova nell'app** (già aperto in M4 - T2): l'API vede sempre
    `amministratore@esempio.test`, qualunque sia l'utente di Power Apps, e `varRuolo` è una variabile d'esempio. Serve il
    contratto 1.2.0 con `X-Utente-Email` come parametro e il ruolo letto da `chiSonoIo`. Decide Firas prima del 27/11.
