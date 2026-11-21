@@ -65,7 +65,7 @@ Dal vivo, in Studio, sull'API vera (connessione «ARCADE Milano»), con il mouse
 | Dettaglio | `C2026-0001` e `C2026-0002` | `C2026-0001`: P1-A07, 144 m², angolo, sconto 10%, listino 34.116,00 €, imponibile 30.704,40 €, quattro righe. `C2026-0002`: sconto 15%, imponibile 28.998,60 € |
 | Riquadro della firma | Firma → disegno → Cancella → disegno → Annulla → riapro la finestra | «Conferma firma» spenta a riquadro vuoto, accesa dopo il primo tratto; dopo Cancella e dopo Annulla il riquadro è vuoto |
 | In approvazione | `C2026-0002` | «Firma» grigio e nota sull'approvazione |
-| Ruolo staff | selettore della Home | La Home non mostra il menu Contratti. **Non provato:** il pulsante dentro la schermata con il ruolo staff |
+| Ruolo staff | selettore della Home | La Home non mostra «Contratti» né «Approvazione sconti», che sono le **uniche due strade** verso la schermata (verificato cercando `Navigate(ContrattiScreen` in tutta l'app). Lo staff non arriva alla schermata e quindi non vede «Firma» |
 | Errore 403 | email del criterio del connector cambiata in `nessuno@esempio.test` e poi rimessa; `C2026-0003` → Firma → Conferma firma | Riquadro rosso «Operazione non consentita»; il contratto resta «da firmare». Esito confermato da Andrea; **senza immagine** |
 | **Firma** | `C2026-0001` → Firma → Conferma firma | «firmato», data di firma 21/11/2026, chiusore `amministratore@esempio.test`; **scadenze: acconto 06/12/2026, 9.211,32 € e saldo 06/12/2026, 21.493,08 €**; riquadro verde «Lo stand P1-A07 risulta venduto.» |
 | Stand dopo la firma | Planimetria (2D e 3D) e Home | P1-A07 «venduto» con il contratto `C2026-0001`: 126 liberi, 3 in preventivo, 1 venduto. Visto anche nella vista 3D. Il contatore «venduti» della Home sale di 1 |
@@ -118,8 +118,9 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 9. **Solo edizione 2026** (formula `Edizione`) e **nessuna data di firma mandata**: la mette il server (oggi).
 10. **Funzioni e controlli fuori dal corso:** il controllo «Pen input»; `IfError`, `With` e `ParseJSON`, già
     dichiarate in M4 - T2, e `Blank`, già nel vocabolario di Andrea. Le altre funzioni sono nel corso.
-11. **Prova del ruolo staff nella schermata non fatta.** Per farla avevo aggiunto due pulsanti provvisori in testata
-    (poi tolti); Andrea ha preferito passare oltre dopo aver visto che la Home nasconde il menu.
+11. **Ruolo staff: la prova è che la schermata non si raggiunge.** Il pulsante «Firma» ha anche la condizione sul ruolo
+    (`commerciale` o `amministratore`), ma non l'ho provata da sola: per farlo avevo aggiunto due pulsanti provvisori in
+    testata (poi tolti) e Andrea ha osservato che lo staff non può comunque arrivare alla schermata.
 
 ## Cosa resta aperto
 
@@ -140,7 +141,8 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 5. **Non provato su un tablet vero.** Tutte le prove sono con il mouse nel browser. Microsoft scrive che nell'app per
    Windows mouse e touch tracciano a tratti. «Conferma firma» si accende con il tocco del riquadro: va provato con dito e
    penna prima della demo.
-6. **Pulsante «Firma» con il ruolo staff** dentro la schermata: non provato (punto 11).
+6. **Seconda barriera del pulsante «Firma»** (la condizione sul ruolo): non provata da sola, perché lo staff non
+   raggiunge la schermata (punto 11). Diventerebbe l'unica barriera se si aggiungesse un'altra strada verso «Contratti».
 7. **Dopo un 409 «Contratto già firmato»** l'elenco non si rilegge: mostra lo stato vecchio finché non si riapre la
    schermata. Un preventivo scaduto resta «da firmare» nell'elenco e dà 409 «Preventivo scaduto» alla firma: non provato
    dal vivo, perché non ce ne sono.
