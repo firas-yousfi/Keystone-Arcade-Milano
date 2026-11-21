@@ -222,3 +222,5 @@ ORDER BY edizione, codice_padiglione
 4. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
 5. **Consegna in ritardo:** la scadenza era il 18/11.
 6. **Password di `arcade_admin`:** usata per applicare V014; va cambiata insieme a quella di `ruolo_analisi` (M6 - T1, punto aperto 5).
+
+**Aggiornamento del 21/11/2026.** V014 (le colonne `contratti`, `imponibile_eur`, `ricavo_extra_eur` e `ricavo_sponsorizzazioni_eur` in `kpi.ricavo_per_mq`) ha il sì di Firas (`docs/decisioni/2026-11-21-contratto-1-2-0.md`). Le colonne nuove hanno ora una prova SQL, il controllo 4b di `db/prove/kpi_parte1.sql`: i valori di sopra tornano (2024: 88 contratti e 706.310,35 €; 2025: 110 contratti e 821.730,60 €).

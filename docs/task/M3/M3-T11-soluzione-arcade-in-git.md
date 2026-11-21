@@ -24,6 +24,8 @@ Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato s
 - Prima di dire «ho finito» salva e pubblica quello che hai fatto nell'ambiente: l'export prende solo il salvato (da verificare con una prova sulle app canvas).
 - `pac` richiede un'installazione sul computer (rischio R11 dell'analisi): serve il sì di Firas prima di installarlo. L'integrazione Git nativa di Power Platform non si usa (richiede Dataverse e ambienti gestiti).
 
+- **Novità del 21/11 per Andrea Comin.** (1) Firas ha approvato `pac` tramite `dotnet-tools.json` (21/11): solo dentro il progetto, nessuna installazione globale. (2) Restano da fare la prova della modifica minima (la sezione 11 del documento è una ricetta: non c'è scritto l'esito di una modifica, di una riesportazione e di un `git diff` che mostra solo quella modifica) e una nuova esportazione dopo M4 - T2 e dopo l'aggiornamento del connector alla 1.2.0 (M3 - T10): quella del 19/11 (app delle 10:14) non ha la schermata Preventivo. (3) L'app sta in Git come `.msapp`, un file binario: `git diff` non dice cosa è cambiato. Secondo la documentazione di Power Platform i sorgenti `.pa.yaml` stanno nella cartella `Src` dell'`.msapp` (è un archivio zip) e sono gli unici file fatti per il controllo di versione; `pac solution unpack` ha l'opzione `--processCanvasApps` (in anteprima) per aprire anche le app, e `pac canvas download -d <cartella>` le scarica dall'ambiente. Provala e, se funziona, scrivi nel documento i comandi e l'esito. (4) Aggiungi al documento «Cosa resta aperto».
+
 ## Input
 
 | Cosa | Dove |

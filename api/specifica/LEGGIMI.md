@@ -8,7 +8,7 @@ La specifica utilizza OpenAPI 2.0 (Swagger) ed è predisposta per l'importazione
 
 ## Versione e regola di modifica
 
-La versione è la `1.1.0` (`info.version`). La 1.0.0 è stata congelata il 6/11/2026 dopo il SAL 1 (M3 - T5; decisione in `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`); la 1.1.0, dello stesso giorno, aggiunge il campo facoltativo `percentuale` alle voci del listino, per le maggiorazioni (decisione in `docs/decisioni/2026-11-06-contratto-api-1-1-0-percentuale-delle-maggiorazioni.md`). Da qui si cambia solo con il sì di Firas Yousfi e aumentando la versione: `1.0.1` se cambiano solo le descrizioni, `1.1.0` se si aggiungono campi o parametri facoltativi, `2.0.0` se cambia o sparisce qualcosa che già funziona. Ogni cambio va riportato nel connector, nell'API, in Power Apps e nei flussi.
+La versione è la `1.2.0` (`info.version`). La 1.0.0 è stata congelata il 6/11/2026 dopo il SAL 1 (M3 - T5; decisione in `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`); la 1.1.0, dello stesso giorno, aggiunge il campo facoltativo `percentuale` alle voci del listino, per le maggiorazioni (decisione in `docs/decisioni/2026-11-06-contratto-api-1-1-0-percentuale-delle-maggiorazioni.md`); la 1.2.0, del 21/11/2026, dichiara l'utente che chiama (`X-Utente-Email`) come parametro obbligatorio di ogni operazione, e fa dire al contratto chi ha deciso lo sconto (`approvato_da`), il suo commento (`commento_approvazione`) e fino a quando vale il preventivo (`valido_fino_al`, anche nell'elenco) (decisione in `docs/decisioni/2026-11-21-contratto-1-2-0.md`). Da qui si cambia solo con il sì di Firas Yousfi e aumentando la versione: `1.0.1` se cambiano solo le descrizioni, `1.1.0` se si aggiungono campi o parametri facoltativi, `2.0.0` se cambia o sparisce qualcosa che già funziona. Ogni cambio va riportato nel connector, nell'API, in Power Apps e nei flussi.
 
 Questo file descrive solo le dodici operazioni del connector. Le altre chiamate dell'API (ingressi ai varchi, visite agli stand, visite dell'espositore, login delle pagine web) non passano dal connector e non sono qui: la loro forma è in `docs/lavoro-svolto/M1/operazioni-api.md`.
 
@@ -17,7 +17,7 @@ Questo file descrive solo le dodici operazioni del connector. Le altre chiamate 
 Le operazioni utilizzano due header HTTP:
 
 - `X-Api-Key`: chiave API.
-- `X-Utente-Email`: email dell'utente autenticato.
+- `X-Utente-Email`: email dell'utente che chiama. Dalla 1.2.0 non è più una definizione di sicurezza ma un parametro obbligatorio (`in: header`) di ognuna delle dodici operazioni: il connector di Power Platform accetta una sola chiave nella sicurezza, e con un valore fisso nel criterio tutti gli utenti dell'app risultavano lo stesso. L'app e i flussi lo passano a ogni chiamata, con l'email di chi usa l'app o di chi ha avviato il flusso.
 
 Entrambi gli header sono obbligatori. Le chiavi reali non devono essere inserite nella specifica o nella documentazione.
 

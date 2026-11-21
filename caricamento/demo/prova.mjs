@@ -15,11 +15,13 @@ const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const c = await collega();
 process.env.ARCADE_PASSWORD_UTENTE = 'Finta-Password-1';
+let creato = false; // vero da quando la prova ha creato i suoi dati: solo allora, se si ferma, li toglie
 try {
   const prima = (await lancia(['--stato'], c)).prima;
   if (Object.values(prima.demo).some((n) => n > 0)) {
     throw new Error(`Ci sono già dati di prova (${JSON.stringify(prima.demo)}): toglili con «node demo/demo.mjs --togli» e rilancia.`);
   }
+  creato = true;
   const estensioneDiPrima = (await c.query("SELECT count(*)::int n FROM pg_extension WHERE extname = 'pgcrypto'")).rows[0].n;
 
   // 1. crea
@@ -60,7 +62,11 @@ try {
   //    un utente che ha gestito una riga di quarantena resta
   const commerciale = ruoli['demo.commerciale@esempio.test'];
   const idCommerciale = (await c.query('SELECT id_utente FROM accesso.utente WHERE email = $1', [commerciale.email])).rows[0].id_utente;
-  await c.query("INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, data_firma, imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato, chiusore, creato_il) VALUES ('C2026-9100', 2026, NULL, 'P1-A07', '2026-11-12', 30704.40, 0, 30704.40, false, 'firmato', $1, now())", [idCommerciale]);
+  // Lo stand è uno vero, ma libero: l'ultimo del 2026 senza un contratto vivo. Non un codice scritto qui (per esempio P1-A07,
+  // lo stand del preventivo di controllo): con un contratto già lì la prova si fermava con uq_contratto_edizione_stand.
+  const standLibero = (await c.query("SELECT s.codice_stand FROM commerciale.stand s WHERE NOT EXISTS (SELECT 1 FROM commerciale.contratto k WHERE k.edizione = 2026 AND k.codice_stand = s.codice_stand AND k.stato <> 'annullato') ORDER BY s.codice_stand DESC LIMIT 1")).rows[0]?.codice_stand;
+  if (!standLibero) throw new Error("Nel 2026 non c'è nessuno stand libero su cui provare il contratto firmato.");
+  await c.query("INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, data_firma, imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato, chiusore, creato_il) VALUES ('C2026-9100', 2026, NULL, $2, '2026-11-12', 30704.40, 0, 30704.40, false, 'firmato', $1, now())", [idCommerciale, standLibero]);
   const tre = await lancia(['--togli', '--senza-salvare'], c);
   controlla('togli: prova a secco, contratti 2026 compresi quelli firmati dall\'utente di prova', tre.contratti === 3 && uguali(tre.dopo.demo, { utenti: 0, espositori: 0, stand: 0, contratti: 0, visite_orarie: 0 }), `contratti tolti ${tre.contratti}`);
 
@@ -82,6 +88,13 @@ try {
   await c.query('DELETE FROM quarantena.riga_quarantena WHERE id = $1', [riga.rows[0].id]);
   const pulito = await lancia(['--togli'], c);
   controlla('togli di nuovo, senza la riga: non resta niente', uguali(pulito.dopo.demo, { utenti: 0, espositori: 0, stand: 0, contratti: 0, visite_orarie: 0 }) && uguali(pulito.dopo.veri, prima.veri));
+} catch (errore) {
+  // Una prova interrotta non lascia dati di prova nel database: il rilancio ripartirebbe da «Ci sono già dati di prova».
+  if (creato) {
+    try { await lancia(['--togli'], c); console.error('La prova si è fermata: ho tolto i dati di prova che aveva creato.'); }
+    catch (e) { console.error(`La prova si è fermata e non sono riuscito a togliere i dati di prova: ${e.message}`); }
+  }
+  throw errore;
 } finally {
   await c.end();
 }

@@ -6,26 +6,27 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 /**
- * Un contratto o un preventivo, come la definizione {@code Contratto} della specifica 1.1.0. Un preventivo è un
+ * Un contratto o un preventivo, come la definizione {@code Contratto} della specifica 1.2.0. Un preventivo è un
  * contratto in uno stato. I campi vuoti non compaiono nel JSON (la specifica non li dichiara nulli).
  *
  * <p>{@code stato} è quello della specifica: {@code acconto pagato} e {@code saldato} non si salvano, si ricavano
  * dalle date dei pagamenti; {@code bozza} esiste solo nell'app e l'API non la mostra.
  *
- * <p>{@code ivaEur}, {@code totaleConIvaEur} e {@code validoFinoAl} ci sono solo nella risposta di
- * {@code creaPreventivo}: contratti e pagamenti restano sull'imponibile.
+ * <p>{@code ivaEur} e {@code totaleConIvaEur} ci sono solo nella risposta di {@code creaPreventivo}: contratti e
+ * pagamenti restano sull'imponibile. {@code validoFinoAl} c'è in ogni preventivo non firmato (anche scaduto) e
+ * {@code approvatoDa} e {@code commentoApprovazione} in ogni contratto passato dall'approvazione (1.2.0).
  */
 public record Contratto(String idContratto, int edizione, String stato, String codiceStand, String idEspositore,
 		EspositoreDelContratto espositore, BigDecimal scontoPct, BigDecimal imponibileListinoEur,
 		BigDecimal imponibileEur, BigDecimal ivaEur, BigDecimal totaleConIvaEur, LocalDate validoFinoAl,
-		LocalDate dataFirma, String chiusore, boolean rinnovo, List<RigaDelContratto> righe,
-		List<Pagamento> pagamenti) {
+		LocalDate dataFirma, String chiusore, String approvatoDa, String commentoApprovazione, boolean rinnovo,
+		List<RigaDelContratto> righe, List<Pagamento> pagamenti) {
 
 	/** Lo stesso contratto con i campi che mostra solo un preventivo appena creato. */
 	public Contratto conIvaEValidita(BigDecimal iva, BigDecimal totaleConIva, LocalDate validoFino) {
 		return new Contratto(idContratto, edizione, stato, codiceStand, idEspositore, espositore, scontoPct,
-				imponibileListinoEur, imponibileEur, iva, totaleConIva, validoFino, dataFirma, chiusore, rinnovo,
-				righe, pagamenti);
+				imponibileListinoEur, imponibileEur, iva, totaleConIva, validoFino, dataFirma, chiusore, approvatoDa,
+				commentoApprovazione, rinnovo, righe, pagamenti);
 	}
 
 	/** L'espositore con l'indirizzo del referente, che serve ai flussi di M5 e non si mostra nell'app. */

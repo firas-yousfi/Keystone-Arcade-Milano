@@ -24,6 +24,8 @@ Spostare il connector dall'API finta all'API vera e provare che crea un preventi
 - Il preventivo è l'operazione che serve al SAL 2 del 13/11: un contratto 2026 venduto.
 - **Piano B per il SAL 2 (aggiunta del 31/10, `docs/decisioni/2026-10-31-correzioni-al-piano-e-passaporto.md`).** Se l'API vera di M3 - T9 non è pronta l'11/11, per il SAL 2 (13/11) il contratto 2026 si vende sull'API finta (M3 - T6), a cui il connector (M3 - T7) è già collegato: lo si dichiara al cliente e M3 - T10 sposta il connector sull'API vera appena c'è.
 
+- **Novità del 21/11 per Andrea Comin (contratto 1.2.0, `docs/decisioni/2026-11-21-contratto-1-2-0.md`).** Il contratto è la 1.2.0: l'email dell'utente non è più una definizione di sicurezza ma un parametro obbligatorio di ogni operazione (`X-Utente-Email`, nell'intestazione). Nel connector: aggiorna la definizione dal file `api/specifica/arcade-openapi-2.0.json` (host e chiave API come ora), **togli il criterio «Set HTTP header»** per `X-Utente-Email` (con il valore fisso tutti gli utenti risultavano lo stesso), riesporta `power-platform/connettore/ARCADE-Milano.swagger.json` e riprova `chiSonoIo`, `creaPreventivo` e `registraEsitoApprovazione` passando email diverse (una di ruolo `commerciale` e una di ruolo `amministratore`). Nel file esportato il 19/11 il criterio ha `commerciale@esempio.test`, mentre `connettore-prove.md` e il LEGGIMI dicono `amministratore@esempio.test`: con la 1.2.0 il problema non esiste più. Il contratto porta anche `approvato_da`, `commento_approvazione` e, in ogni preventivo non firmato, `valido_fino_al`.
+
 ## Input
 
 | Cosa | Dove |

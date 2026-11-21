@@ -102,3 +102,5 @@ Il controllo conta le righe perse e non confronta i totali: l'uguaglianza «grez
 6. **Il motivo vuoto** non è vietato dal database (la colonna è obbligatoria ma accetta anche testo vuoto): lo cattura il controllo 2. Vincolarlo è un cambio di schema.
 7. **Nome della tabella**: la scheda della task e il suo comando di prova citano `quarantena.riga`, ma la tabella è `quarantena.riga_quarantena`.
 8. **Righe tolte dalla quarantena**: gli adattatori di biglietteria e tornelli, a ogni caricamento, tolgono le righe ancora `da_gestire` che le regole non trovano più (per esempio perché il file è stato corretto). La task dice di non cancellare righe dalla quarantena e di cambiare lo stato. Le righe già gestite restano. Se vale la regola alla lettera, serve decidere con Firas uno stato per queste righe e cambiare gli adattatori.
+
+**Aggiornamento del 21/11/2026.** Il sì di Firas per V010 (la vista `quarantena.righe_da_gestire` e le 29 regole che mancavano), che questo documento dà come necessario, c'è: l'ha confermato (`docs/decisioni/2026-11-21-contratto-1-2-0.md`).

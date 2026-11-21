@@ -70,7 +70,13 @@ final class ValidatoreSpecifica {
 		return errori;
 	}
 
-	private JsonNode risolvi(JsonNode nodo) {
+	/** La specifica intera, per le prove che ne controllano la forma (versione, parametri, sicurezza). */
+	JsonNode specifica() {
+		return specifica;
+	}
+
+	/** Segue un {@code $ref} locale; un nodo senza riferimento resta com'è. */
+	JsonNode risolvi(JsonNode nodo) {
 		JsonNode rif = nodo.get("$ref");
 		if (rif == null) {
 			return nodo;

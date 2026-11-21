@@ -370,7 +370,11 @@ async function impronta(client) {
 // ------------------------------------------------------------------ difetti da rimettere
 // Ogni difetto si applica dentro una transazione che si annulla; i controlli devono accorgersene.
 const DIFETTI = [
-  ['manca un biglietto nel pulito', `DELETE FROM pulito.biglietto WHERE id_biglietto = (SELECT min(id_biglietto) FROM pulito.biglietto)`, 'nessuna riga si perde'],
+  // Il biglietto tolto non deve essere richiamato da un ingresso o da una visita (M2 - T7, M2 - T12): con i tornelli caricati
+  // la cancellazione del primo biglietto sbatteva contro fk_ingresso_biglietto e la prova si interrompeva.
+  ['manca un biglietto nel pulito', `DELETE FROM pulito.biglietto WHERE id_biglietto = (SELECT min(b.id_biglietto) FROM pulito.biglietto b
+    WHERE NOT EXISTS (SELECT 1 FROM pulito.ingresso i WHERE i.codice_biglietto = b.id_biglietto)
+      AND NOT EXISTS (SELECT 1 FROM pulito.visita v WHERE v.codice_biglietto = b.id_biglietto))`, 'nessuna riga si perde'],
   ['un Family con una persona sola', `UPDATE pulito.biglietto SET persone = 1 WHERE id_biglietto = (SELECT min(id_biglietto) FROM pulito.biglietto WHERE codice_tipo = 'family')`, 'somma di Persone'],
   ['il grezzo non è più una copia fedele (un prezzo cambiato)', `UPDATE grezzo.biglietteria SET prezzo = '99,99' WHERE file_origine = 'biglietteria_2025.csv' AND numero_riga = 10`, 'grezzo:'],
   ['un acquisto spostato di un\'ora (ora italiana dimenticata)', `UPDATE pulito.ordine SET data_acquisto = data_acquisto + interval '1 hour' WHERE id_ordine = (SELECT min(id_ordine) FROM pulito.ordine)`, 'pulito.ordine'],
@@ -386,16 +390,33 @@ const DIFETTI = [
 const RIGA_BASE = (ordine, biglietto, resto) => `${ordine};${biglietto};21/12/2025 10:00;Cassa;${resto}`;
 const RIGHE_PROVA = {
   tipoInventato: [RIGA_BASE('O25990001', 'T25990001', 'Tipo Inventato;21/12/2025;20,00;1;25-34;MI;')],
-  varie: [
+  // `idRipetuto` è l'identificativo di un biglietto vero che la riga inventata ripete (vedi `bigliettoDaRipetere`).
+  varie: (idRipetuto) => [
     RIGA_BASE('O25990001', 'T25990001', 'Tipo Inventato;21/12/2025;20,00;1;25-34;MI;'),
     RIGA_BASE('O25990002', 'T25990002', 'Giornaliero intero;21/12/2025;22,00;1;25-34;Atlantide;'),
     RIGA_BASE('O25990003', 'T25990003', 'Giornaliero intero;21/12/2025;;1;25-34;MI;'),
     RIGA_BASE('O25990004', 'T25990004', 'Giornaliero intero;21/12/2025;abc;x;25-34;MI;'),
-    RIGA_BASE('O25990005', 'T25000002', 'Giornaliero intero;21/12/2025;22,00;1;25-34;MI;'),
+    RIGA_BASE('O25990005', idRipetuto, 'Giornaliero intero;21/12/2025;22,00;1;25-34;MI;'),
     RIGA_BASE('O25990006', 'T25990006', 'Giornaliero intero;21/12/2025;22,00;1;25-34;MI;'),
     `O25990006;T25990007;21/12/2025 10:00;Online;Giornaliero intero;21/12/2025;22,00;1;25-34;MI;`,
   ],
 };
+
+// Il biglietto che una riga inventata ripete: il primo del file 2025 che nessun ingresso e nessuna visita richiama.
+// Ripetere un identificativo manda in quarantena anche la riga vera (Q-BIG-22) e la toglie dal pulito: se un ingresso
+// punta a quel biglietto la chiave esterna ferma il caricamento, com'è giusto (nessun ingresso perde il suo biglietto
+// di nascosto). Con la sola biglietteria caricata è la riga 2 (T25000002), come prima; con i tornelli caricati è il
+// primo biglietto che non è mai entrato (M2 - T7).
+async function bigliettoDaRipetere(client) {
+  const riga = (await client.query(`
+    SELECT g.id_biglietto AS id, g.numero_riga AS riga FROM grezzo.biglietteria g
+     WHERE g.file_origine = 'biglietteria_2025.csv'
+       AND NOT EXISTS (SELECT 1 FROM pulito.ingresso i WHERE i.codice_biglietto = g.id_biglietto)
+       AND NOT EXISTS (SELECT 1 FROM pulito.visita v WHERE v.codice_biglietto = g.id_biglietto)
+     ORDER BY g.numero_riga LIMIT 1`)).rows[0];
+  if (!riga) throw new Error('Tutti i biglietti del 2025 sono richiamati da un ingresso o da una visita: non so quale ripetere.');
+  return { id: riga.id, riga: Number(riga.riga) };
+}
 
 async function provaConCopia(client, nome, righeInPiu, dopo, stampa) {
   const cartella = mkdtempSync(join(tmpdir(), 'biglietteria-prova-'));
@@ -493,10 +514,11 @@ async function main() {
     }, stampa);
     console.log('\n== Righe sbagliate di ogni tipo (copia di biglietteria_2025.csv)');
     const base2025 = DALLA_TASK[2025].righe;
-    await provaConCopia(client, 'varie', RIGHE_PROVA.varie, async () => {
+    const ripetuto = await bigliettoDaRipetere(client);
+    await provaConCopia(client, 'varie', RIGHE_PROVA.varie(ripetuto.id), async () => {
       const q = (await client.query(`SELECT riga_grezza, codice_regola, motivo FROM quarantena.riga_quarantena WHERE fonte = 'biglietteria_2025' ORDER BY riga_grezza, codice_regola`)).rows;
       const chiavi = q.map((x) => `${x.riga_grezza}|${x.codice_regola}`);
-      const attese = [`2|Q-BIG-22`, `${base2025 + 1}|Q-BIG-02`, `${base2025 + 2}|Q-BIG-08`, `${base2025 + 3}|Q-BIG-20`, `${base2025 + 4}|Q-BIG-21`, `${base2025 + 5}|Q-BIG-22`, `${base2025 + 6}|Q-BIG-22`, `${base2025 + 7}|Q-BIG-22`];
+      const attese = [`${ripetuto.riga}|Q-BIG-22`, `${base2025 + 1}|Q-BIG-02`, `${base2025 + 2}|Q-BIG-08`, `${base2025 + 3}|Q-BIG-20`, `${base2025 + 4}|Q-BIG-21`, `${base2025 + 5}|Q-BIG-22`, `${base2025 + 6}|Q-BIG-22`, `${base2025 + 7}|Q-BIG-22`];
       const pul = (await client.query(`SELECT count(*)::int AS n FROM pulito.biglietto b JOIN pulito.ordine o USING (id_ordine) WHERE o.edizione = 2025`)).rows[0].n;
       const motivo = (riga) => q.find((x) => Number(x.riga_grezza) === riga)?.motivo ?? '';
       stampa([

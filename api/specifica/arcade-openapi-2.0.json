@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "ARCADE Milano API",
-    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.1.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
-    "version": "1.1.0"
+    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.2.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino; la 1.2.0, del 21/11/2026, dichiara l'utente che chiama come parametro di ogni operazione e mostra nel contratto chi ha deciso lo sconto, il suo commento e fino a quando vale il preventivo): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
+    "version": "1.2.0"
   },
   "host": "api.example.invalid",
   "basePath": "/",
@@ -16,18 +16,11 @@
       "name": "X-Api-Key",
       "in": "header",
       "description": "Chiave API fornita in fase di configurazione."
-    },
-    "UtenteEmail": {
-      "type": "apiKey",
-      "name": "X-Utente-Email",
-      "in": "header",
-      "description": "Email dell'utente autenticato."
     }
   },
   "security": [
     {
-      "ApiKey": [],
-      "UtenteEmail": []
+      "ApiKey": []
     }
   ],
   "paths": {
@@ -36,6 +29,9 @@
         "operationId": "chiSonoIo",
         "summary": "Identifica l'utente corrente",
         "description": "Restituisce le informazioni dell'utente identificato dagli header di autenticazione.",
+        "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"}
+        ],
         "responses": {
           "200": {
             "description": "Utente identificato.",
@@ -58,6 +54,7 @@
         "summary": "Legge il listino",
         "description": "Restituisce parametri, voci e condizioni del listino per l'edizione richiesta.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "edizione",
             "in": "query",
@@ -92,6 +89,7 @@
         "summary": "Elenca gli stand",
         "description": "Restituisce gli stand disponibili per l'edizione e l'eventuale padiglione indicati.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "edizione",
             "in": "query",
@@ -136,6 +134,9 @@
         "operationId": "elencoEspositori",
         "summary": "Elenca gli espositori",
         "description": "Restituisce l'elenco degli espositori con i relativi dati anagrafici non personali previsti dall'operazione.",
+        "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"}
+        ],
         "responses": {
           "200": {
             "description": "Elenco degli espositori.",
@@ -161,6 +162,7 @@
         "summary": "Crea un preventivo",
         "description": "Crea un contratto in stato iniziale di preventivo. Il server calcola gli importi a partire dalle righe inviate. Con uno sconto fino al 10% il preventivo nasce «da firmare»; oltre il 10% e fino al 20% nasce «in approvazione» e serve il direttore commerciale. Il preventivo vale 30 giorni (valido_fino_al): se non viene firmato scade. La risposta ha anche IVA e totale con IVA, a parte: contratti e pagamenti restano sull'imponibile.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "preventivo",
             "in": "body",
@@ -202,6 +204,7 @@
         "summary": "Elenca i contratti",
         "description": "Restituisce i contratti applicando gli eventuali filtri indicati.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "edizione",
             "in": "query",
@@ -267,6 +270,7 @@
         "summary": "Registra l'esito dell'approvazione",
         "description": "Registra l'approvazione o il rifiuto di un contratto. Il commento è obbligatorio in entrambi i casi: senza commento risponde 422.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "id_contratto",
             "in": "path",
@@ -314,6 +318,7 @@
         "summary": "Registra la firma del contratto",
         "description": "Registra la data di firma del contratto. Se non indicata, la data viene impostata dal sistema. Se il preventivo è scaduto risponde 409 «Preventivo scaduto».",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "id_contratto",
             "in": "path",
@@ -364,6 +369,7 @@
         "summary": "Registra un pagamento",
         "description": "Registra il pagamento di un acconto o di un saldo relativo al contratto.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "id_contratto",
             "in": "path",
@@ -411,6 +417,7 @@
         "summary": "Elenca le anomalie",
         "description": "Restituisce le anomalie in quarantena, con eventuali filtri per stato e fonte.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "stato",
             "in": "query",
@@ -455,6 +462,7 @@
         "summary": "Aggiorna un'anomalia",
         "description": "Registra la gestione di un'anomalia impostandola come corretta o esclusa.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "id",
             "in": "path",
@@ -503,6 +511,7 @@
         "summary": "Legge le presenze",
         "description": "Restituisce i dati giornalieri delle presenze, distinguendo i dati reali da quelli del simulatore. Le presenze sono una stima: ogni lettura valida ai varchi è una persona, con una permanenza media regolabile (4 ore di default). Il varco dice da quale padiglione è entrata una persona, non dove si trova: il numero per padiglione è una stima. Capienze e soglia di avviso vengono dal database.",
         "parameters": [
+          {"$ref": "#/parameters/UtenteEmail"},
           {
             "name": "giorno",
             "in": "query",
@@ -542,6 +551,17 @@
           }
         }
       }
+    }
+  },
+  "parameters": {
+    "UtenteEmail": {
+      "name": "X-Utente-Email",
+      "in": "header",
+      "required": true,
+      "type": "string",
+      "format": "email",
+      "x-ms-summary": "Email dell'utente",
+      "description": "Email dell'utente che chiama: l'API ne ricava il ruolo (amministratore, commerciale…) e la scrive come chiusore o approvatore. Nell'app e nei flussi si passa a ogni chiamata, con l'email di chi usa l'app o di chi ha avviato il flusso."
     }
   },
   "responses": {
@@ -742,9 +762,11 @@
         "imponibile_eur": {"type": "number", "format": "double"},
         "iva_eur": {"type": "number", "format": "double", "description": "IVA sull'imponibile, mostrata a parte. Solo nella risposta di creaPreventivo: contratti e pagamenti restano sull'imponibile."},
         "totale_con_iva_eur": {"type": "number", "format": "double", "description": "Imponibile più IVA. Solo nella risposta di creaPreventivo."},
-        "valido_fino_al": {"type": "string", "format": "date", "description": "Ultimo giorno di validità del preventivo (30 giorni dalla creazione). Solo nella risposta di creaPreventivo; vuoto nei contratti già esistenti."},
+        "valido_fino_al": {"type": "string", "format": "date", "description": "Ultimo giorno di validità del preventivo (30 giorni dalla creazione). Nella risposta di creaPreventivo e, dalla 1.2.0, in ogni preventivo non ancora firmato (in approvazione o da firmare), anche quando la data è già passata; vuoto negli altri contratti."},
         "data_firma": {"type": "string", "format": "date"},
         "chiusore": {"type": "string", "description": "Email dell'utente che ha chiuso la vendita; vuoto nei contratti storici."},
+        "approvato_da": {"type": "string", "format": "email", "description": "Email di chi ha deciso lo sconto oltre la soglia (il direttore commerciale), anche quando lo ha rifiutato. Dalla 1.2.0; vuoto nei contratti che non sono passati dall'approvazione."},
+        "commento_approvazione": {"type": "string", "description": "Il commento di chi ha approvato o rifiutato lo sconto, sempre scritto. Dalla 1.2.0; vuoto nei contratti che non sono passati dall'approvazione."},
         "rinnovo": {"type": "boolean"},
         "righe": {
           "type": "array",

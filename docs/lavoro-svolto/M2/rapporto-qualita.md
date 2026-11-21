@@ -293,3 +293,5 @@ Totale: 105 voci da gestire.
 | 2024 → 2025 | 70 su 88 (79,5%) | 18 per 131.210 € | 40 per 195.684 € | nessuno |
 
 <!-- FINE RAPPORTO GENERATO -->
+
+**Aggiornamento del 21/11/2026.** Il sì di Firas per `qualita.riepilogo_fonti` e `qualita.rapporto` in V013 (punto 2 sopra) c'è: ha confermato V013 intera, con le tre viste (`docs/decisioni/2026-11-21-contratto-1-2-0.md`).

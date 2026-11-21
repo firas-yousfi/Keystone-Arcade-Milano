@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato all'8 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 21 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -96,7 +96,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Caricare i passaggi ai varchi del 2024 e del 2025 nel grezzo, unire i due formati, e produrre pulito e quarantena: rifiuti, doppie letture, rientri e codici assenti trattati con regole scritte.
 - [x] **M2 - T8** Aggancio dei contratti 2024 · Albert (BAD) · 3 h · entro 9/11 · fatto il 9/11
   - Cosa fare: Collegare i 88 contratti 2024, che non hanno `id_espositore` né `partita_iva`, all'anagrafica degli espositori, con un metodo che si può rilanciare e un campione verificato.
-- [ ] **M2 - T9** Dati commerciali 2024-26 caricati · Andrea Comin (BAD) · 4 h · entro 10/11
+- [x] **M2 - T9** Dati commerciali 2024-26 caricati · Andrea Comin (BAD) · 4 h · entro 10/11 · fatto il 18/11
   - Cosa fare: Caricare nel database i fogli commerciali dell'xlsx (anagrafica, planimetria, listino, contratti e righe) con le date convertite, l'aggancio dei contratti 2024 e le righe di pagamento anomale in quarantena.
 - [x] **M2 - T10** Regole di qualità e quarantena · Alessio (BID) · 5 h · entro 12/11 · fatto il 16/11
   - Cosa fare: Completare e verificare le regole di qualità e la quarantena in modo che valgano per tutte le fonti: una tabella delle regole, una tabella della quarantena con riga e motivo, stati chiari per chi gestisce le anomalie.
@@ -127,7 +127,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere la specifica OpenAPI 2.0 delle dodici operazioni che la Power Platform usa, sotto 1 MB e validata.
 - [x] **M3 - T5** Congelamento contratto API v1 · Firas (BID) · 1 h · entro 6/11 · fatto il 6/11
   - Cosa fare: Dopo il SAL 1 fissare la versione 1 del contratto API: la specifica OpenAPI 2.0 con le correzioni del SAL e il numero di versione.
-- [ ] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11
+- [x] **M3 - T6** API finta in HTTPS · Vincenzo (BID) · 3 h · entro 6/11 · fatto il 16/11 (da Firas)
   - Cosa fare: Mettere online un'API finta che risponde con dati d'esempio generati dalla specifica, nell'indirizzo HTTPS scelto in M3 - T1, così il connector si può provare senza aspettare l'API vera.
 - [x] **M3 - T7** Custom connector (12 operazioni) · Andrea Comin (BAD) · 5 h · entro 9/11 · fatto il 17/11
   - Cosa fare: Creare il custom connector con le dodici operazioni, collegato all'API finta, provando ogni operazione.
@@ -137,7 +137,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.
 - [x] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
-- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11  · fatto il 19/11
+- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · consegnata il 19/11, restano la prova della modifica minima e una nuova esportazione (nota del 21/11 nella task)
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
 - [ ] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11
   - Cosa fare: Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, il documento Word per il cliente.
