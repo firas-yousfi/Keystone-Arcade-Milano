@@ -5,6 +5,25 @@ ne dà il dettaglio e permette di **firmare** un preventivo «da firmare»: il r
 l'app fa **una sola chiamata** `firmaContratto`. Data di firma, scadenze di acconto e saldo e stato dello stand li
 calcola l'API.
 
+## Aggiornamento del 21/11 (sera)
+
+Il file della task è stato aggiornato da Firas il 21/11 alle 17:14, con la «Novità del 21/11» sul
+[contratto 1.2.0](../../decisioni/2026-11-21-contratto-1-2-0.md): il ramo di questa task era partito dalla mattina e non
+aveva quella nota. Cosa cambia rispetto al resto di questo documento:
+
+- **I contratti di prova sono stati cancellati.** `P1-A07` è lo stand del preventivo di controllo della demo e deve
+  restare libero, quindi i quattro contratti di prova (`C2026-0001`, firmato, `C2026-0002`, `C2026-0003` e `C2026-0004`,
+  su P1-A08) sono stati tolti dal database condiviso la sera del 21/11 da Andrea Asselle, da Cloud Shell con `psql`.
+  Prima due `SELECT` di controllo: solo quei quattro contratti nel 2026, 2 pagamenti e 13 righe. Poi, in una
+  transazione, `DELETE 2` da `commerciale.pagamento`, `DELETE 13` da `commerciale.riga_contratto` e `DELETE 4` da
+  `commerciale.contratto`, e `COMMIT`. Il conteggio dei contratti 2026 è 0 e l'app mostra 130 stand liberi. Le immagini
+  di questo documento mostrano quindi dati che non esistono più.
+- **Per le prove di firma** si crea un preventivo su un altro stand, lo si firma e lo si cancella a fine prova, con la
+  stessa sequenza. Non c'è più nessun contratto firmato su cui contare.
+- **Contratto 1.2.0.** La specifica è fatta; il connector nel repository è ancora 1.1.0 e ha l'email fissa. Quando
+  Andrea Comin lo aggiorna (M3 - T10), l'app passa `User().Email` a ogni chiamata, mostra il commento dell'approvatore e
+  riconosce un preventivo scaduto da `valido_fino_al`: vedi «Cosa resta aperto», punti 4 e 7.
+
 ## Cosa ho fatto
 
 - **Costruito `ContrattiScreen`** (74 controlli, senza contenitori) al posto del segnaposto di M4 - T1.
@@ -92,7 +111,8 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 1. **Contratto firmato: `C2026-0001`, sconto 10%, non il 5% della task.** La task chiedeva un preventivo al 5% su
    P1-A07, ma lo stand era già occupato da `C2026-0001` (sconto 10%, creato in M4 - T2 per il caso di controllo): un
    secondo preventivo avrebbe dato 409. Il «Fatto quando» ammette fino al 10% e il caso coincide con quello di
-   [dati-di-prova.md](../M8/dati-di-prova.md) (imponibile 30.704,40 €).
+   [dati-di-prova.md](../M8/dati-di-prova.md) (imponibile 30.704,40 €). **Poi cancellato** il 21/11 sera, come ha deciso
+   Firas (vedi «Aggiornamento»).
 2. **La firma disegnata non viene salvata, e va bene così (scelta di Andrea).** Il contratto registra già la data di
    firma (`data_firma`, scritta dal server), il chiusore e l'espositore (`id_espositore`), e nei documenti del progetto
    «firma» vuol dire proprio questo. `firmaContratto` accetta solo `data_firma` e nel database non c'è un campo per
@@ -108,6 +128,7 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 5. **Finestra centrata** per la firma e non dentro il dettaglio: lo schermo è fisso a 1366 × 768 e, per i miei conti, col
    riquadro il dettaglio non ci sta.
 6. **«Valido fino al» non c'è:** `elencoContratti` lo restituisce vuoto per i contratti già creati (specifica 1.1.0).
+   Con il contratto 1.2.0 lo restituisce per ogni preventivo non firmato (vedi «Cosa resta aperto», punto 4).
 7. **Evidenziazione della riga** con il confronto del numero di contratto con la riga scelta: `ThisItem.IsSelected`
    evidenziava tutte le righe. **Dopo la firma** la riga si aggiorna con `Patch` sulla raccolta e non con una nuova
    lettura, perché una nuova lettura rischia di riportare la selezione alla prima riga (non l'ho provata). Con `Patch` la
@@ -129,14 +150,11 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 1. **Salvare la firma disegnata: non serve per ora.** Sarebbe una funzione nuova: servirebbero un campo nel contratto e
    la versione 1.2.0 dell'API (la stessa che serve per l'email, punto 4), e il cliente dovrebbe approvarla. Una firma a
    mano è anche un dato personale: andrebbe deciso come trattarla. Si fa solo se il cliente la chiede, e decide Firas.
-2. **`C2026-0001` resta firmato nel database condiviso:** la disdetta non c'è (fuori dalla prima versione) e il contratto
-   conta nei numeri 2026 di M6 - T4 e nella demo. Il chiusore è `amministratore@esempio.test`, che non è tra gli utenti
-   `demo.*` dello script di M8 - T11: da verificare con Alessio se `--togli` lo vede. Dall'app e dall'API non si
-   annulla, ma dal database sì: bisogna togliere le sue righe da `commerciale.pagamento` e `commerciale.riga_contratto`
-   (le chiavi esterne non hanno `ON DELETE CASCADE`) e poi il contratto da `commerciale.contratto`; lo stand P1-A07 torna
-   libero, perché il suo stato viene dai contratti. **Non l'ho fatto:** M4 - T4 ha bisogno di un contratto firmato, e il
-   numero del prossimo contratto riparte da `C2026-0001` solo se si tolgono tutti i contratti di prova del 2026.
-   **Decide Firas** se, quando e come toglierlo (o lasciarlo come contratto dimostrativo).
+2. **I contratti di prova sono stati cancellati (21/11 sera).** Una firma non si annulla dall'app né dall'API (la
+   disdetta è fuori dalla prima versione), ma si toglie dal database: prima le righe da `commerciale.pagamento` e
+   `commerciale.riga_contratto` (le chiavi esterne non hanno `ON DELETE CASCADE`), poi il contratto da
+   `commerciale.contratto`. L'ordine e i numeri sono nell'«Aggiornamento». `P1-A07` è libero e deve restare tale. Il
+   prossimo contratto del 2026 dovrebbe ripartire da `C2026-0001`, perché l'API assegna il numero dopo il più alto.
 3. **Documento e comportamento delle scadenze non coincidono.** In
    [operazioni-api.md](../M1/operazioni-api.md) l'acconto si «taglia al giorno del saldo» (18/11); il codice
    (`RegolePagamenti`) mette **entrambe le scadenze a firma + 15 giorni** quando l'acconto cadrebbe dopo il saldo, e così
@@ -144,9 +162,14 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
    specifica usano il 10%. **L'API ha ragione e il documento è vecchio:** la soglia del 10% è la risposta del cliente del
    5/11 ([decisione](../../decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md)) e le scadenze seguono la risposta C8
    citata nel codice. Il documento M1 va aggiornato: lo fa Firas.
-4. **Email fissa nel connector e ruolo di prova nell'app** (già aperto in M4 - T2): l'API vede sempre
-   `amministratore@esempio.test`, qualunque sia l'utente di Power Apps, e `varRuolo` è una variabile d'esempio. Serve il
-   contratto 1.2.0 con `X-Utente-Email` come parametro e il ruolo letto da `chiSonoIo`. Decide Firas prima del 27/11.
+4. **Email fissa nel connector e ruolo di prova nell'app** (già aperto in M4 - T2). Firas ha deciso il contratto 1.2.0
+   il 21/11 ([decisione](../../decisioni/2026-11-21-contratto-1-2-0.md)): `X-Utente-Email` diventa un parametro
+   obbligatorio di tutte le operazioni e il contratto espone `approvato_da`, `commento_approvazione` e `valido_fino_al`.
+   La specifica è 1.2.0, ma **il connector nel repository è ancora 1.1.0** e ha l'email fissa: lo aggiorna Andrea Comin
+   (M3 - T10). Finché non è fatto, l'API vede sempre `amministratore@esempio.test`, qualunque sia l'utente di Power Apps,
+   e `varRuolo` resta una variabile d'esempio. **Da fare nell'app dopo l'aggiornamento del connector, per tutte le
+   schermate insieme** (il parametro diventa obbligatorio in ogni chiamata): passare `User().Email`, leggere il ruolo da
+   `chiSonoIo`, mostrare il commento dell'approvatore e riconoscere un preventivo scaduto da `valido_fino_al`.
 5. **Non provato su un tablet vero.** Tutte le prove sono con il mouse nel browser. Microsoft scrive che nell'app per
    Windows mouse e touch tracciano a tratti. «Conferma firma» si accende con il tocco del riquadro: va provato con dito e
    penna prima della demo.
@@ -154,9 +177,9 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
    raggiunge la schermata (punto 11). Diventerebbe l'unica barriera se si aggiungesse un'altra strada verso «Contratti».
 7. **Dopo un 409 «Contratto già firmato»** l'elenco non si rilegge: mostra lo stato vecchio finché non si riapre la
    schermata. Un preventivo scaduto resta «da firmare» nell'elenco e dà 409 «Preventivo scaduto» alla firma: non provato
-   dal vivo, perché non ce ne sono.
-8. **Contratti di prova rimasti:** `C2026-0002` (in approvazione: si sblocca con M5 - T1), `C2026-0003` e `C2026-0004`
-   (da firmare).
+   dal vivo, perché non ce ne sono. Con la 1.2.0 l'elenco dà `valido_fino_al` e l'app potrà riconoscerlo (punto 4).
+8. **Niente più contratti di prova nel database** (punto 2). Per M4 - T4 e per ogni prova di firma: un preventivo su un
+   altro stand (non P1-A07), da firmare e da cancellare a fine prova.
 9. **«Approvazione sconti»** (solo amministratore) nella Home apre ancora questa schermata: la sua schermata è di M5 - T1.
 10. **I sorgenti `.pa.yaml` dell'app** non sono nel repository e la soluzione in `power-platform/ARCADE/` non è stata
     esportata di nuovo: la task non lo chiede, decide Firas quando farlo per tutta M4.
