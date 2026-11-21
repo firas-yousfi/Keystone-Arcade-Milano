@@ -148,7 +148,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Creare l'app canvas del back-office nell'ambiente Developer, con la struttura delle schermate, i pulsanti diversi per ruolo, la schermata del listino e quella della planimetria, con dati d'esempio pronti per essere sostituiti dal connector.
 - [x] **M4 - T2** Preventivo · Andrea Asselle (BAD) · 6 h · entro 12/11 · fatto il 20/11
   - Cosa fare: Costruire nell'app la schermata del preventivo: stand dalla planimetria, maggiorazione, extra, sponsorizzazioni, sconto e totale in anteprima.
-- [ ] **M4 - T3** Contratto · Andrea Asselle (BAD) · 3 h · entro 12/11
+- [x] **M4 - T3** Contratto · Andrea Asselle (BAD) · 3 h · entro 12/11 · fatto il 21/11
   - Cosa fare: Costruire la schermata del contratto: firma con data e stato dello stand.
 - [ ] **M4 - T4** Acconti e saldi · Andrea Asselle (BAD) · 5 h · entro 20/11
   - Cosa fare: Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scadenze e i ritardi.
