@@ -93,9 +93,11 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
    P1-A07, ma lo stand era già occupato da `C2026-0001` (sconto 10%, creato in M4 - T2 per il caso di controllo): un
    secondo preventivo avrebbe dato 409. Il «Fatto quando» ammette fino al 10% e il caso coincide con quello di
    [dati-di-prova.md](../M8/dati-di-prova.md) (imponibile 30.704,40 €).
-2. **La firma disegnata non viene salvata.** `firmaContratto` accetta solo `data_firma` e nel database non c'è un campo
-   per un'immagine: aggiungerlo cambia schema e contratto dopo il congelamento del 6/11, quindi **decide Firas**. Il
-   riquadro è un gesto di conferma al posto di una finestra di sola conferma. Lo dice la schermata stessa.
+2. **La firma disegnata non viene salvata, e va bene così (scelta di Andrea).** Il contratto registra già la data di
+   firma (`data_firma`, scritta dal server), il chiusore e l'espositore (`id_espositore`), e nei documenti del progetto
+   «firma» vuol dire proprio questo. `firmaContratto` accetta solo `data_firma` e nel database non c'è un campo per
+   un'immagine: aggiungerlo cambierebbe schema e contratto dopo il congelamento del 6/11. Il riquadro è un gesto di
+   conferma al posto di una finestra di sola conferma, e lo dice la schermata stessa.
 3. **Come si capisce che il riquadro è stato usato.** `IsBlank(Image)` dà sempre `false` e `Strokes` sempre vuoto
    (provato in Studio); l'indirizzo di `Image` cambia a ogni azione, quindi non dice se il riquadro è vuoto. Invece `OnSelect` del riquadro
    scatta a ogni tratto (contatore provato: 1, 2, 3…). Quindi `OnSelect` imposta `ctxFirmaDisegnata`, e «Cancella»,
@@ -124,8 +126,9 @@ Scelte di Andrea Asselle (21/11), da confermare dove segnato:
 
 ## Cosa resta aperto
 
-1. **Salvare la firma disegnata.** Servono un campo nel contratto e la versione 1.2.0 dell'API (la stessa che serve per
-   l'email, punto 4). Una firma a mano è un dato personale: va deciso come trattarla. **Decide Firas.**
+1. **Salvare la firma disegnata: non serve per ora.** Sarebbe una funzione nuova: servirebbero un campo nel contratto e
+   la versione 1.2.0 dell'API (la stessa che serve per l'email, punto 4), e il cliente dovrebbe approvarla. Una firma a
+   mano è anche un dato personale: andrebbe deciso come trattarla. Si fa solo se il cliente la chiede, e decide Firas.
 2. **`C2026-0001` resta firmato nel database condiviso:** la disdetta non c'è (fuori dalla prima versione) e il contratto
    conta nei numeri 2026 di M6 - T4 e nella demo. Il chiusore è `amministratore@esempio.test`, che non è tra gli utenti
    `demo.*` dello script di M8 - T11: da verificare con Alessio se `--togli` lo vede. Dall'app e dall'API non si
