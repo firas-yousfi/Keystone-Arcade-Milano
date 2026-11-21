@@ -139,7 +139,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
 - [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · consegnata il 19/11, restano la prova della modifica minima e una nuova esportazione (nota del 21/11 nella task)
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
-- [ ] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11
+- [x] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11 · fatto il 21/11 (con M3 - T11 ancora aperta, motivata nel riepilogo)
   - Cosa fare: Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, il documento Word per il cliente.
 
 ## M4 — Back-office Power Apps
