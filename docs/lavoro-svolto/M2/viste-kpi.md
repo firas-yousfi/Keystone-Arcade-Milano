@@ -110,3 +110,7 @@ Su un database PostgreSQL 16 ricreato da zero con V001–V015 (compresa la V014,
 4. **Saturazione come frazione**, non in percentuale: la formattazione spetta a Power BI e alle app.
 5. **Cartella delle prove.** La task cita `db/prove/` ed è quella usata qui, ma nei lavori di M2 - T9 e T10 ho messo `controlli-commerciale.sql` e `controlli-quarantena.sql` in una cartella `db/prova/` che non esisteva: da spostare in `db/prove/` (e correggere i due documenti), se Firas è d'accordo.
 6. **Costo per contatto e picco di presenza** sono nella seconda parte, qui sopra (M2 - T13).
+
+## Aggiornamento del 21/11/2026: «venduto» vuol dire firmato
+
+`kpi.saturazione` (V011) e `kpi.ricavo_per_mq` (V011, V014) contavano come venduto ogni contratto non annullato, quindi anche un preventivo «da firmare» o «in approvazione», scaduto o no (l'assunzione 2 di «Saturazione» e il testo sopra: «un contratto non annullato»). `kpi.rinnovi` (V013) e `kpi.costo_per_contatto` (V015) contavano già solo i firmati, e l'API e l'app danno libero lo stand di un preventivo scaduto: con i contratti 2026 i numeri non tornavano. Sul 2024 e sul 2025 non cambia niente, perché sono tutti firmati. Firas ha deciso il 21/11 (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`) che «venduto» vuol dire contratto firmato: lo fa la migrazione `V018__kpi_solo_contratti_firmati.sql` (stesse colonne, solo il filtro). La prova è `db/prove/kpi_solo_firmati.sql`: prima di V018 fallisce (stand 2 invece di 0 e 20 m² invece di 0, per un preventivo da firmare e uno scaduto), dopo passa.

@@ -12,6 +12,14 @@
 | **Dipende da** | M2 - T5, M2 - T7, M2 - T13, M3 - T8 |
 | **Sblocca** | M5 - T4, M7 - T5, M7 - T6 |
 
+## Da fare per prima (nota del 21/11)
+
+**Per Vincenzo.** Questa è la tua prima task aperta (scade lunedì 23/11) e non era ancora iniziata il 21/11: blocca M5 - T4, M7 - T5, M7 - T6, M8 - T7 e la prova di `leggiPresenze` dal connector. Parti lunedì mattina. Decisioni di Firas del 21/11 (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`):
+
+- [ ] **Lunedì 23/11: crea il ramo e comincia da qui** (nota «Novità del 21/11» sotto: il parametro `X-Utente-Email` del contratto 1.2.0, i permessi del database che ci sono già).
+- [ ] **Quando la pull request è unita, avvisa Andrea Comin** perché ripubblichi l'API vera con le presenze e gli ingressi (mercoledì 25/11): finché non lo fa, sull'API vera le due operazioni non ci sono e M5 - T4 e M7 - T6 non si possono provare.
+- [ ] **Dopo, M7 - T9** (pagina di scansione) con le tre scelte di Firas scritte nella nota «Novità del 21/11» di quella task: lo stand dall'indirizzo (`?stand=P1-A12`), il Family conta una visita per stand e giorno, il biglietto non ancora nel database resta «da verificare». I passi e il «Fatto quando» di M7 - T9 vanno letti con la variante del personale, non con quella del visitatore.
+
 ## Obiettivo
 
 Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GET /api/presenze?giorno=` con la stima delle persone presenti.
@@ -24,6 +32,7 @@ Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GE
 - **Attenzione al calendario.** La stima delle presenze è la vista `kpi.presenze_stimate` di M2 - T13 (entro 20/11) e questa task è entro 23/11, dopo la vista (dal 31/10: prima era entro 17/11, cioè prima della vista). Se la vista non c'è ancora, **fermati** e avvisa Firas.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Per il 2026 i varchi mandano le letture **a blocchi ogni pochi minuti** (il cliente le vuole durante la giornata: lo staff guarda l'affluenza in diretta); il formato è quello del 2025. Regola nuova delle presenze: ogni lettura valida è una persona, quindi il picco di persone entrate in un'ora (20/12/2025, ore 10) è 7.544 e le presenze stimate a 13:30 con 4 ore sono 19.243. Capienze (provvisorie) e soglia di avviso (0,90) vengono dal database.
 - **Novità del 6/11 per Vincenzo, da M7 - T3 (login e ruoli).** `GET /api/presenze` ha già la sua regola in `api/arcade/.../accesso/ConfigurazioneSicurezza.java`: amministratore (con la chiave del connector) e staff (con il login web) sì, commerciale ed espositore `403`; tu scrivi solo l'operazione. `POST /api/ingressi` invece **non ha ancora né la sua chiave né la sua regola**: la chiave dei varchi è diversa da quella del connector, e oggi quella richiesta riceve `401`. Aggiungi la regola per `POST /api/ingressi` e un controllo per la chiave dei varchi, sul modello di `FiltroChiaveApi` (variabile d'ambiente propria, per esempio `ARCADE_CHIAVE_VARCHI`; mai nel repository; confronto a tempo costante). I varchi non hanno sessione né cookie e mandano `X-Api-Key`: la CSRF non si applica. Come si provano gli accessi: `ProvaBase` e `SessioneWeb` in `api/arcade/src/test` e `api/arcade/LEGGIMI.md`, «Il login web».
+- **Novità del 21/11 per Vincenzo (contratto 1.2.0, `docs/decisioni/2026-11-21-contratto-1-2-0.md`).** (1) `leggiPresenze` ha ora il parametro `X-Utente-Email` nella specifica (1.2.0): le operazioni restano conformi, la prova `ValidatoreSpecifica` controlla ogni risposta. (2) La task non era iniziata il 21/11 (nessun ramo) e blocca M5 - T4, M7 - T5, M7 - T6, M8 - T7 e la prova di `leggiPresenze` dal connector: parti lunedì 23/11. I permessi del database ci sono (`INSERT` su `grezzo.ingressi_api` e `pulito.ingresso` da V007, su `quarantena.riga_quarantena` da V017); se ne serve un altro è una migrazione nuova (V018) e il sì di Firas. (3) Dopo il merge l'API vera va ripubblicata (Andrea Comin, 25/11): fino ad allora sull'API vera le due operazioni non ci sono.
 
 ## Input
 

@@ -12,6 +12,18 @@
 | **Dipende da** | M1 - T10, M3 - T1, M3 - T3 |
 | **Sblocca** | M8 - T9, M9 - T2 |
 
+## Da fare per prima (nota del 21/11)
+
+**Per Andrea Comin.** Questa è la tua prima task aperta (scadenza 13/11). Oltre a questa, queste cose vengono prima del resto, perché le altre persone ci aspettano (decisioni di Firas del 21/11, `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md` e `docs/decisioni/2026-11-21-contratto-1-2-0.md`):
+
+- [ ] **Lunedì 23/11: le due strade per la decisione di questa task** (nota «Novità del 21/11» sotto), con costi e licenze verificati sulla documentazione. Firas riunisce il team lunedì.
+- [ ] **Lunedì 23/11: ripubblica l'API vera con la 1.2.0, le anomalie e le visite** (procedura di Cloud Shell di `docs/lavoro-svolto/M3/connettore-prove.md`). Poi aggiorna il connector alla 1.2.0 (importa `api/specifica/arcade-openapi-2.0.json` con l'host dell'API vera e la chiave API, **togli il criterio «Set HTTP header»** per `X-Utente-Email`) e riesporta `power-platform/connettore/ARCADE-Milano.swagger.json`. Riprova dal connector `chiSonoIo`, `elencoAnomalie` e `aggiornaAnomalia` con due email diverse (`commerciale@esempio.test` e `amministratore@esempio.test`, che ci sono già sul database di Azure): ruolo e `chiusore` ora cambiano con l'email.
+- [ ] **Mercoledì 25/11: ripubblica con le presenze e gli ingressi**, quando M7 - T4 di Vincenzo è unita, e riprova `leggiPresenze`.
+- [ ] **Venerdì 27/11: ripubblica con le pagine** (cruscotto, portale, pagina di scansione: la fotocamera del telefono vuole HTTPS).
+- [ ] **M3 - T11:** la prova della modifica minima e una nuova esportazione della soluzione dopo M4 - T2 e dopo il connector 1.2.0 (nota «Novità del 21/11» in quella task; `pac` è approvato da Firas).
+
+Dopo ogni ripubblicazione scrivi data ed esito in `docs/lavoro-svolto/M3/connettore-prove.md`.
+
 ## Obiettivo
 
 Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12. Andrea Comin porta le opzioni, il team decide.
@@ -23,6 +35,7 @@ Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove g
 - Il connettore PostgreSQL e il custom connector sono premium: in produzione servono licenze Power Apps o Power Automate; le cifre dei piani non sono verificate.
 - Dopo il 15/12 serve un posto per: la soluzione (app, flussi, connector), l'API in HTTPS e il database, almeno fino al 20/12 e fino a quando il cliente vorrà usare il sistema.
 - Il docente può dare indicazioni (D4): la risposta arriva al SAL 1 (6/11).
+- **Novità del 21/11.** La finestra si è chiusa: dal 15/11/2026 non si creano più ambienti Developer non gestiti, quelli esistenti si sospendono il 15/12 (app, flussi e dati non sono più raggiungibili) e si cancellano dal 15/1/2027 (Microsoft Learn, «Important changes (deprecations) coming in Power Platform», https://learn.microsoft.com/en-us/power-platform/important-changes-coming, consultata il 21/11). Restano due strade: **A)** convertire `ARCADE-dev` in ambiente gestito, che tiene tutto com'è ma richiede licenze premium per chi lo usa; **B)** esportare la soluzione (`pac`, M3 - T11) e importarla in un altro ambiente (sandbox o altro), rifacendo le connessioni (M9 - T2). Il database e l'API su Azure non sono toccati. La task è scaduta il 13/11 e l'edizione (18–20/12) cade dopo la sospensione: porta al team le due strade con costi e licenze, verificati sulla documentazione e non a memoria, entro lunedì 23/11. La scelta è del team e si scrive in `docs/decisioni/`.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

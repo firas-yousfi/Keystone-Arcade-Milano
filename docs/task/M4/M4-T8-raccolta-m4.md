@@ -22,6 +22,7 @@ Scrivere il riepilogo di M4 e produrre `docs/lavoro-svolto/M4/README-M4.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M4/`: per primo `riepilogo-M4.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M4: `app-backoffice.md`, `preventivo.md`, `contratto.md`, `acconti-e-saldi.md`, `prelazione-e-rinnovo.md`, `coda-anomalie.md` e `sconti-rinnovo-e-piu-stand.md` (solo se il cliente approva la proposta P4 e la task è fatta).
+- **Novità del 21/11.** M4 - T7 (proposta P4) non è stata approvata il 5/11 e non si fa: la raccolta non la aspetta. Si chiude quando M4 - T3, T4, T5 e T6 sono fatte e documentate (i codici non si rinumerano).
 
 ## Input
 

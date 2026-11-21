@@ -23,6 +23,7 @@ Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le es
 - Il mockup ha già una tabella d'esempio (fonte, riga, motivo, proposta, azione): è il punto di partenza.
 - I motivi vanno scritti in italiano chiaro per l'ufficio (M1 - T4, M2 - T10).
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** La coda ha meno righe di quelle previste: i 3 collegamenti dei contratti 2024 sono confermati dal cliente e gli 8 saldi senza data sono crediti aperti (si vedono in M4 - T4), quindi non sono in quarantena. In coda restano, fra le altre, la riga da 912 scansioni, i codici assenti nei tornelli, gli 8 acconti senza data e i 2 acconti pagati dopo il saldo.
+- **Novità del 21/11 per Andrea Asselle (contratto 1.2.0, `docs/decisioni/2026-11-21-contratto-1-2-0.md`).** `elencoAnomalie` e `aggiornaAnomalia` sono in `main` dal 20/11 (M7 - T8), ma l'API vera pubblicata il 18/11 non le ha: dopo la ripubblicazione (Andrea Comin, 23/11) riprovale dal connector e scrivilo nel documento (in M3 - T10 erano «da riprovare»). Le chiama anche un utente `commerciale` (per la demo `demo.commerciale@esempio.test`); `X-Utente-Email` è un parametro di ogni operazione.
 
 **Domande collegate** (testo intero, dall'analisi §11):
 

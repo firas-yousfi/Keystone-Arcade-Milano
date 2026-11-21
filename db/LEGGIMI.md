@@ -43,6 +43,7 @@ bash applica.sh
 | `V015__viste_kpi_2.sql` | Aggiunta dopo il congelamento (M2 - T13): la tabella `kpi.parametro` (permanenza 240 minuti e chiusura 19:00) e le viste `kpi.presenze_stimate`, `kpi.picco_presenza` e `kpi.costo_per_contatto`. Con il sì di Firas, applicata su Azure il 20/11/2026 |
 | `V016__accesso_espositore.sql` | Aggiunta dopo il congelamento (M2 - T14): lo schema `portale` con la vista `portale.visite_mio_stand` (ogni espositore vede solo le visite del suo stand), il ruolo di gruppo `ruolo_espositore` e la tabella `accesso.ruolo_database_espositore`. Con il sì di Firas, applicata su Azure il 20/11/2026 |
 | `V017__quarantena_visite_api.sql` | Aggiunta dopo il congelamento (M7 - T7): le regole `Q-API-01` (scansione rifiutata) e `Q-API-02` (biglietto non ancora nel database, «da verificare») in `qualita.regola` e il permesso `INSERT` su `quarantena.riga_quarantena` a `ruolo_api`, per `POST /api/visite`. Con il sì di Firas, applicata su Azure il 20/11/2026. |
+| `V018__kpi_solo_contratti_firmati.sql` | Aggiunta dopo il congelamento (decisione di Firas del 21/11): `kpi.saturazione` e `kpi.ricavo_per_mq` contano come venduto solo un contratto firmato, e non più ogni contratto non annullato (un preventivo non firmato o scaduto non è un contratto venduto). Stesse colonne, solo il filtro; sul 2024 e sul 2025 i valori non cambiano. Con il sì di Firas; da applicare anche sul database di Azure (Cloud Shell) |
 
 Non si modifica mai una migrazione già unita. Dal 6/11 lo schema è v1 e si cambia solo con una migrazione nuova (`V010__…`) e il sì di Firas: la regola è in `docs/decisioni/2026-11-06-congelamento-schema-v1.md`. Una capienza, una data o una soglia sono dati, non schema: si cambiano con un aggiornamento dei dati.
 
@@ -65,6 +66,8 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$D
 
 Ogni riga dell'esito dice `ok` oppure `ERRORE`; l'ultima riga è «TUTTE LE PROVE SONO RIUSCITE».
 - `prove/isolamento.sql`: prova che un espositore vede solo le visite del suo stand e che il ruolo degli espositori non legge nessuna tabella (M2 - T14). Crea dentro una transazione due espositori d'esempio e tre ruoli e alla fine annulla tutto: si può lanciare anche con i dati caricati. Si lancia come la precedente, con `prove/isolamento.sql`; nessun errore e «TUTTE LE PROVE SONO RIUSCITE» in fondo = l'isolamento regge.
+
+- `prove/kpi_solo_firmati.sql` (V018): prova che un preventivo «da firmare» o «in approvazione» non conta come venduto in `kpi.saturazione` e in `kpi.ricavo_per_mq` e che un contratto firmato sì. Crea dentro una transazione quattro stand e quattro contratti 2026 inventati e alla fine annulla tutto: si lancia con o senza i dati caricati, con lo stesso comando delle altre (`… -f - < prove/kpi_solo_firmati.sql`). Prima di V018 fallisce («kpi.saturazione conta come venduti i preventivi non firmati»).
 
 ## Perché uno script `psql` e non Flyway
 
