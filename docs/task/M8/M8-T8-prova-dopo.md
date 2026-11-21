@@ -12,6 +12,13 @@
 | **Dipende da** | M4 - T5, M5 - T3, M6 - T4, M7 - T10, M8 - T11 |
 | **Sblocca** | M8 - T9, M8 - T10 |
 
+## Da fare per prima (nota del 21/11)
+
+**Per Alessio.** Questa è la tua unica task aperta, e scade il 2/12. Ma due cose vengono prima, perché altri aspettano (decisioni di Firas del 21/11, `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`):
+
+- [ ] **Entro lunedì 23/11: gli utenti di demo sul database di Azure.** M8 - T11 non è stata provata lì. Lancia `npm run demo` (cartella `caricamento/`) contro il database condiviso: serve `pgcrypto` consentito in `azure.extensions`; se non lo è, crea gli utenti con `api/arcade/crea-utente.sh`. Se non riesci a collegarti, chiedi ad Andrea Asselle di aprire il tuo indirizzo nel firewall, o lancia da Cloud Shell. Servono: `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test` (app e flussi), `demo.staff@esempio.test` e i due espositori (M8 - T5, T7). Scrivi l'esito in `docs/lavoro-svolto/M8/dati-di-prova.md` («Cosa resta aperto», Azure).
+- [ ] **Entro martedì 24/11 (M4 - T5 è del 25/11): l'edizione 2027 e il listino 2027, provvisori.** Oggi nel database non ci sono e `creaPreventivo` per il 2027 risponde che manca il listino. Uno script ripetibile e senza modifiche allo schema, come gli altri adattatori (una transazione, rilanciabile con gli stessi numeri): `caricamento/edizione-2027/carica.mjs` con il suo `LEGGIMI.md`. Scrive una riga in `pulito.edizione` per il 2027 con date provvisorie e `date_confermate` falso (**ASSUNZIONE** da dire nel documento: 17–19/12/2027, venerdì–domenica come il 2026, e `data_limite_vendite` quindici giorni prima dell'apertura) e copia le voci di `commerciale.voce_listino` del 2026 con `edizione = 2027` (prezzi del 2026, da confermare con il cliente). Prova: su un database di prova `GET /api/listino?edizione=2027` risponde e `creaPreventivo` sul 2027 non dice più «manca il listino»; poi caricalo sul database di Azure. Documento: `docs/lavoro-svolto/M8/edizione-2027.md` (cosa hai fatto, come l'hai provato, cosa hai deciso, cosa resta aperto). Servono a M4 - T5, M5 - T3 e a questa task.
+
 ## Obiettivo
 
 Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
@@ -22,6 +29,7 @@ Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rin
 - Valori di controllo: `P1-A12` 1.005 visite nel 2025 (268, 412, 325); rinnovi 2024→2025: 70 su 88 (79,5%), 18 persi per 131.210 €, 40 nuovi per 195.684 €; crescita 2025 su 2024: biglietti +19,1%, presenze +19,5%, imponibile +16,3%, contratti +25%.
 - La campagna di rinnovo si prova con indirizzi del team.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** La fase «dopo» riguarda il rinnovo per l'edizione **2027**. Nelle prove le e-mail vanno a indirizzi del team, non a quelli dell'anagrafica. Non c'è classifica degli stand: l'espositore vede solo le visite del proprio stand.
+- **Novità del 21/11 per Alessio (decisione di Firas del 21/11: `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).** Il rinnovo 2027 ha bisogno nel database dell'edizione e del listino 2027, che oggi non ci sono (`creaPreventivo` per il 2027 risponde che manca il listino). Li carichi tu, come dati provvisori, prima di M4 - T5 (25/11): una riga in `pulito.edizione` con date provvisorie e le voci del listino con `edizione = 2027`, copia di quelle del 2026 (prezzi da confermare con il cliente). Nessuna modifica allo schema.
 
 ## Input
 

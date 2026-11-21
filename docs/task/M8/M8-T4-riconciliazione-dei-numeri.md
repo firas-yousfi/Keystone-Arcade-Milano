@@ -22,6 +22,7 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 - Riconciliazione del 2025: persone con biglietto 51.259 → entrate almeno una volta 49.441 (96,4%) → presenze 54.619. Per il 2024: 42.979 → 41.434 → 45.670.
 - Valori di controllo (M1 - T2, M2 - T11 e T13): saturazione 66,1% e 70,8%; ricavo per m² (area e maggiorazioni dopo lo sconto) 159 € e 171 €; picco a 4 ore circa 19.200 sabato 20/12 verso le 13:30; stand `P1-A12` 1.005 visite nel 2025.
 - Un numero che non torna non si «sistema» nel report: si trova la causa (vista, regola, dato) e la si corregge nel posto giusto.
+- **Novità del 21/11 per Andrea Comin (decisione di Firas del 21/11: `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).** Per il 2026 `kpi.saturazione` e `kpi.ricavo_per_mq` contano come venduto ogni contratto non annullato (anche un preventivo non firmato o scaduto), mentre l'API e l'app contano solo i firmati: sul 2024 e sul 2025 nessuna differenza, con i contratti 2026 sì. Firas ha deciso il 21/11 di contare solo i firmati: la migrazione è `db/migrazioni/V018__kpi_solo_contratti_firmati.sql` e va applicata anche sul database di Azure (Andrea Asselle o Vincenzo, da Cloud Shell). Finché non è applicata, ogni differenza sul 2026 ha questa causa e si scrive nella tabella. Il comando di prova qui sotto usava `psql`, che sul computer non c'è (c'è Docker): corretto con il comando dell'`db/LEGGIMI.md`.
 
 ## Input
 
@@ -61,7 +62,8 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 
 ```
 # comando esatto nel LEGGIMI.md di db/
-psql -f db/prove/riconciliazione.sql   # estrae i valori dalle viste da confrontare con report, cruscotto e portale
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/riconciliazione.sql   # (dalla cartella db/; psql non è sul computer, è nel contenitore)
+# estrae i valori dalle viste da confrontare con report, cruscotto e portale
 ```
 
 ## Cosa NON fare

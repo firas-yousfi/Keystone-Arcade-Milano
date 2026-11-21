@@ -23,6 +23,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 - Il cliente valuta un prodotto che dovrà usare, non un esercizio: sistema end-to-end, numeri che tornano, anomalie gestite, isolamento degli espositori, minori tutelati, qualità del codice e collaborazione tra i team (commessa p. 4). Il copione deve far vedere questi punti.
 - Piano B senza rete: se manca la rete o un servizio, la demo continua con quello che gira in locale (database, API e pagine) o con registrazioni dello schermo fatte nelle prove.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Nel «prima» l'approvazione si mostra con uno sconto del 15% (il 10% non la richiede). Non promettere il passaporto: il cliente lo valuta come proposta per il futuro e solo se esiste un prototipo si può citare come tale. La fase «dopo» riguarda il 2027.
+- **Novità del 21/11 per Babacar.** Le due prove con il cronometro cadono dopo M8 - T6, T7 e T8, che finiscono il 2/12: la prima prova il pomeriggio del 2/12, la seconda la mattina del 3/12, una delle due con il piano B. Se una fase non è pronta, il copione la mostra con le registrazioni dello schermo fatte nelle prove.
 
 ## Input
 

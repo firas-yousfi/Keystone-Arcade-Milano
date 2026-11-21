@@ -27,6 +27,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
   - cerca anche `contatti_2025` e `contatto` in ogni risposta dell'API e nelle viste esposte;
   - controlla che nessuna tabella dei contatti abbia una colonna `email`;
   - controlla che l'espositore non veda i contatti, nemmeno del proprio stand (`docs/lavoro-svolto/M1/matrice-ruolo-dato.md`, riga 19).
+- **Novità del 21/11.** I dati di demo di M8 - T11 (gli utenti `demo.*`, gli espositori `ESP9001` e `ESP9002`) non sono ancora sul database di Azure: non è stato provato lì. Li crea Alessio, che ha scritto lo script, prima di questa prova (con `npm run demo`; serve `pgcrypto` consentito in `azure.extensions`, se no `api/arcade/crea-utente.sh`). La task resta a Babacar per ora: Firas la passerà ad Alessio più avanti, se serve (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).
 
 ## Input
 

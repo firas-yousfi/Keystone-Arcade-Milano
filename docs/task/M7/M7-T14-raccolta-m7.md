@@ -22,6 +22,7 @@ Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M7/`: per primo `riepilogo-M7.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M7: `decisione-autenticazione-staff-ed-espositori.md`, `decisione-variante-della-pagina-di-scansione.md`, `login-ruoli-accessi.md`, `api-ingressi-e-presenze.md`, `simulatore.md`, `cruscotto-staff.md`, `api-visite-e-portale.md`, `api-anomalie.md`, `pagina-di-scansione.md`, `portale-espositori.md`, `qr-per-stand.md`, `passaporto-sconto-classifica.md` e `codici-sconto-2027.md` (gli ultimi tre non ci saranno: il cliente non ha approvato il passaporto il 5/11; se avanza tempo e si fa un prototipo si aggiungono).
+- **Novità del 21/11.** M7 - T11, T12 e T13 (le proposte del passaporto) non sono state approvate il 5/11 e non si fanno: la raccolta non le aspetta. Si chiude quando M7 - T4, T5, T6, T9 e T10 sono fatte e documentate (i codici non si rinumerano).
 
 ## Input
 
