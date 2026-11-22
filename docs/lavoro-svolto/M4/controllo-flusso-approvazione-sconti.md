@@ -201,4 +201,5 @@ ricontrollato. Negli screenshot da cui ho letto i passi compaiono nome ed email 
    verifica»); il punto 6 dopo l'aggiornamento del connector di Andrea Comin.
 5. **Il documento di M5 - T1** (`approvazione-sconti.md`) è ancora vuoto: finché non ci sono il documento e la data, la
    casella della task non vale (nota di Firas in M5 - T1).
-6. **L'esportazione in Git** del flusso (M3 - T11), a cura di Andrea Comin: ora che il flusso è corretto va avvisato.
+6. **L'esportazione in Git** del flusso (M3 - T11), a cura di Andrea Comin, **avvisato il 22/11**. L'export va fatto dopo che Babacar ha salvato e pubblicato il flusso e dopo
+   il connector 1.2.0.

@@ -242,8 +242,8 @@ prima di incollare, e controllare l'esito con una query.
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar l'ha corretto e il 22/11
    l'ho verificato: approva un preventivo al 15% fino alla registrazione dell'esito. Restano da provare il rifiuto (si può usare
-   `C2026-0002`, ancora «in approvazione») e gli sconti fino al 10% e oltre il 20%. Ora si può avvisare Andrea Comin
-   per l'esportazione in Git (M3 - T11).
+   `C2026-0002`, ancora «in approvazione») e gli sconti fino al 10% e oltre il 20%. Andrea Comin è stato avvisato il
+   22/11 per l'esportazione in Git (M3 - T11).
 2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
    firmare»; l'ha creato un'altra persona del team per provare il flusso, che l'ha approvato il 22/11: è un dato
    fittizio). Vanno tolti **entro il 1/12**
