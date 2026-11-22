@@ -185,8 +185,9 @@ I sei problemi del 21/11:
 | 5 | Testo con «0,15 %» | **Non verificabile**: il testo della richiesta non l'ho visto |
 | 6 | Manca `X-Utente-Email` | **Resta aperto** fino al connector 1.2.0 (Andrea Comin) |
 
-Non provati: il rifiuto, lo sconto fino al 10% e quello oltre il 20%. Non visti: i passi dopo «Registra l'esito». Il collegamento del flusso all'app non l'ho
-ricontrollato. Negli screenshot da cui ho letto i passi compaiono nome ed email di una persona: non sono scritti qui.
+Non provati: il rifiuto, lo sconto fino al 10% e quello oltre il 20%. Non visti: i passi dopo «Registra l'esito». Il collegamento all'app l'ho ricontrollato la sera del 22/11: l'app non ha nessuna chiamata al flusso, e il pulsante
+«Approvazione sconti» della Home apre solo la schermata Contratti. La prova del 22/11 è quindi partita da Power
+Automate e non dall'app. Negli screenshot da cui ho letto i passi compaiono nome ed email di una persona: non sono scritti qui.
 
 ## Cosa resta aperto
 
