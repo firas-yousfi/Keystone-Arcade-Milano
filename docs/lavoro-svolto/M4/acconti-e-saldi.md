@@ -136,7 +136,8 @@ separato). Qui il riepilogo:
   `X-Utente-Email` del contratto 1.2.0.
 - **Non è collegato all'app** e io non posso collegarlo (non ho i permessi sulle connessioni di Babacar): nessuna task
   prevede il pulsante «Chiedi approvazione».
-- **Esito:** la sera del 21/11 ho scritto a Firas; a Babacar non ancora.
+- **Esito:** la sera del 21/11 ho scritto a Firas. Ho poi avvisato Babacar di correggere il flusso e di leggere il
+  documento: il 22/11 mi ha risposto di averlo sistemato. **Non l'ho ancora verificato** (vedi «Cosa resta aperto»).
 
 ### 2. V018 sul database di Azure
 
@@ -235,7 +236,10 @@ prima di incollare, e controllare l'esito con una query.
 
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
-   [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Da fare qui: **avvisare Babacar**.
+   [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar è stato avvisato e il
+   22/11 ha detto di averlo corretto: **da verificare** (cronologia delle esecuzioni in Power Automate e stato di
+   `C2026-0002`, il preventivo al 15% ancora «in approvazione»). Poi avvisare Andrea Comin per l'esportazione in Git
+   (M3 - T11).
 2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
    firmare»; l'ha creato un'altra persona del team per una prova, è un dato fittizio). Vanno tolti **entro il 1/12**
    con lo stesso SQL di [contratto.md](contratto.md), salvo che serva ancora a chi li ha creati; poi controllo che i

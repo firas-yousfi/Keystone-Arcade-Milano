@@ -145,6 +145,10 @@ La sera del 21/11 ho scritto a Firas quello che ho trovato; a Babacar, proprieta
 Il flusso esiste nell'ambiente `ARCADE-dev` e non nel repository; alla data del controllo non è collegato all'app e dal disegno non arriva mai alla richiesta di
 approvazione.
 
+**Aggiornamento del 22/11.** Ho poi avvisato Babacar di correggere il flusso e di leggere questo documento; il 22/11
+mi ha risposto di averlo sistemato. Non l'ho ancora verificato: i punti qui sotto restano da controllare sul flusso
+corretto.
+
 ## Cosa resta aperto
 
 1. **Provare il flusso su un preventivo nuovo al 15%**, su uno stand che non sia P1-A07 (nota di Firas), e guardare se lo
