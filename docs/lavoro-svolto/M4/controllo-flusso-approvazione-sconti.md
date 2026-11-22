@@ -164,11 +164,12 @@ L'esecuzione delle 14:24, passo per passo:
 | «Applica a ogni» (1 di 1), «Condizione» | `true` |
 | «Avvia e attendi un'approvazione» | riuscito, 5 minuti: ha risposto una persona del team |
 | «Condizione 2» | `true` |
-| «Registra l'esito dell'approvazione» | **riuscito**: `id_contratto` `C2026-0003`, `esito` `approvato`, `commento` «Sconto 15% approvato», `approvato_da` un indirizzo email |
+| «Registra l'esito dell'approvazione» | **riuscito**: `id_contratto` `C2026-0003`, `esito` `approvato`, `commento` «Sconto 15% approvato», `approvato_da` un indirizzo email (lo screenshot era tagliato sotto `approvato_da`) |
 | Ramo «Se no» (rifiuto): «Applica a ogni 3» | **ignorato**, non eseguito |
 
-**Cosa dice.** Il flusso **approva fino in fondo un preventivo al 15%** e `registraEsitoApprovazione` ha accettato la
-chiamata (passo verde). Sul database `C2026-0003` risulta «da firmare» (controllo da Cloud Shell, 22/11), come dopo
+**Cosa dice.** Il flusso **approva un preventivo al 15% fino alla registrazione dell'esito** e `registraEsitoApprovazione`
+ha accettato la chiamata (passo verde, esecuzione «Riuscita»). Lo screenshot del ramo «Se sì» di «Condizione 2» era
+tagliato in basso: **non vedo** i campi dopo `approvato_da`, il codice di risposta né gli eventuali passi successivi. Sul database `C2026-0003` risulta «da firmare» (controllo da Cloud Shell, 22/11), come dopo
 un'approvazione. L'ha creato un'altra persona del team per provare il flusso.
 
 I sei problemi del 21/11:
@@ -182,7 +183,7 @@ I sei problemi del 21/11:
 | 5 | Testo con «0,15 %» | **Non verificabile**: il testo della richiesta non l'ho visto |
 | 6 | Manca `X-Utente-Email` | **Resta aperto** fino al connector 1.2.0 (Andrea Comin) |
 
-Non provati: il rifiuto, lo sconto fino al 10% e quello oltre il 20%. Il collegamento del flusso all'app non l'ho
+Non provati: il rifiuto, lo sconto fino al 10% e quello oltre il 20%. Non visti: i passi dopo «Registra l'esito». Il collegamento del flusso all'app non l'ho
 ricontrollato. Negli screenshot da cui ho letto i passi compaiono nome ed email di una persona: non sono scritti qui.
 
 ## Cosa resta aperto

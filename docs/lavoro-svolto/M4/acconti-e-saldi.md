@@ -139,7 +139,8 @@ separato). Qui il riepilogo:
 - **Esito del 21/11:** la sera ho scritto a Firas.
 - **Aggiornamento del 22/11:** ho avvisato Babacar di correggere il flusso e di leggere il documento, e il 22/11 mi ha
   risposto di averlo sistemato. **L'ho verificato** dalla cronologia delle esecuzioni: quella delle 14:24 è riuscita e
-  ha approvato `C2026-0003` (sconto 15%) fino alla registrazione dell'esito, con `approvato_da` ora valido. Il rifiuto,
+  ha approvato `C2026-0003` (sconto 15%) fino alla registrazione dell'esito, con `approvato_da` ora valido (nello
+  screenshot il ramo finale era tagliato: i passi dopo la registrazione non li ho visti). Il rifiuto,
   lo sconto fino al 10% e quello oltre il 20% non sono provati (vedi il documento a parte, «Seconda verifica»).
 
 ### 2. V018 sul database di Azure
@@ -240,7 +241,7 @@ prima di incollare, e controllare l'esito con una query.
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar l'ha corretto e il 22/11
-   l'ho verificato: approva fino in fondo un preventivo al 15%. Restano da provare il rifiuto (si può usare
+   l'ho verificato: approva un preventivo al 15% fino alla registrazione dell'esito. Restano da provare il rifiuto (si può usare
    `C2026-0002`, ancora «in approvazione») e gli sconti fino al 10% e oltre il 20%. Ora si può avvisare Andrea Comin
    per l'esportazione in Git (M3 - T11).
 2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
