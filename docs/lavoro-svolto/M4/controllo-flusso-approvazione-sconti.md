@@ -165,7 +165,7 @@ L'esecuzione delle 14:24, passo per passo:
 | «Avvia e attendi un'approvazione» | riuscito, 5 minuti: ha risposto una persona del team |
 | «Condizione 2» | `true` |
 | «Registra l'esito dell'approvazione» | **riuscito**: `id_contratto` `C2026-0003`, `esito` `approvato`, `commento` «Sconto 15% approvato», `approvato_da` un indirizzo email (lo screenshot era tagliato sotto `approvato_da`) |
-| Ramo «Se no» (rifiuto): «Applica a ogni 3» | **ignorato**, non eseguito |
+| Ramo «Se no» (rifiuto): «Applica a ogni 3» e una condizione (vista aprendo l'esecuzione, non è nello screenshot) | **ignorato**, non eseguito: cliccandoci sopra dice «Ignorato» |
 
 **Cosa dice.** Il flusso **approva un preventivo al 15% fino alla registrazione dell'esito** e `registraEsitoApprovazione`
 ha accettato la chiamata (passo verde, esecuzione «Riuscita»). Lo screenshot del ramo «Se sì» di «Condizione 2» era
