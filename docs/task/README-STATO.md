@@ -150,7 +150,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire nell'app la schermata del preventivo: stand dalla planimetria, maggiorazione, extra, sponsorizzazioni, sconto e totale in anteprima.
 - [x] **M4 - T3** Contratto · Andrea Asselle (BAD) · 3 h · entro 12/11 · fatto il 21/11
   - Cosa fare: Costruire la schermata del contratto: firma con data e stato dello stand.
-- [ ] **M4 - T4** Acconti e saldi · Andrea Asselle (BAD) · 5 h · entro 20/11
+- [x] **M4 - T4** Acconti e saldi · Andrea Asselle (BAD) · 5 h · entro 20/11 · fatto il 22/11
   - Cosa fare: Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scadenze e i ritardi.
 - [ ] **M4 - T5** Prelazione e rinnovo · Andrea Asselle (BAD) · 5 h · entro 25/11
   - Cosa fare: Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stato della prelazione.

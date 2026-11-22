@@ -1,9 +1,112 @@
 # Acconti e saldi (M4 - T4)
 
-**Stato: in corso, aggiornato il 22/11/2026.** Per ora questo documento racconta solo le tre cose «da fare per prima» che Firas ha
-scritto nella task ([decisione del 21/11](../../decisioni/2026-11-21-controllo-delle-task-aperte.md)). La schermata dei
-pagamenti non è ancora fatta: le sue sezioni (come si registra un pagamento, cosa si considera in ritardo, come si
-trattano le date mancanti) si aggiungono qui quando sarà pronta.
+**Stato: fatta e provata il 22/11/2026.**
+Schermata «Pagamenti» dell'app ARCADE Back-office (ambiente ARCADE-dev, soluzione ARCADE), al posto del segnaposto di
+M4 - T1. Elenca i contratti firmati con lo stato di acconto e saldo, mostra scadenze e ritardi del contratto scelto e
+permette di **registrare un pagamento** con una sola chiamata, `registraPagamento`. Un pagamento senza data non si
+registra mai e non si inventa nessuna data.
+
+In fondo, nella sezione «Da fare per prima», ci sono le tre cose che Firas ha scritto nella task prima della schermata
+([decisione del 21/11](../../decisioni/2026-11-21-controllo-delle-task-aperte.md)): il controllo del flusso, V018 e i
+contratti di prova.
+
+## Cosa ho fatto
+
+- **Costruito `PagamentiScreen`** (69 controlli, senza contenitori, nessuna variabile globale nuova).
+- **Elenco** dei contratti con stato «firmato», «acconto pagato» o «saldato», dal più recente: contratto, stand,
+  espositore e due badge, uno per l'acconto e uno per il saldo. **Menu «Edizione»** (2026, 2025, 2024) e **filtro**
+  «Tutti», «Da registrare» (c'è un pagamento senza data) e «Crediti in ritardo» (senza data e in ritardo).
+- **Dettaglio** del contratto scelto: stand, espositore e due schede, **Acconto** e **Saldo**, ognuna con scadenza,
+  importo previsto, data di pagamento, stato e una nota («Scade tra 14 giorni», «Pagato con 45 giorni di ritardo»…).
+  Se acconto e saldo scadono lo stesso giorno, la schermata lo scrive.
+- **Modulo «Registra un pagamento»**: tipo (solo quelli ancora da registrare), data e pulsante. Esito in un riquadro
+  verde, errori in un riquadro rosso (stesso schema di «Contratti»).
+- **Nessuna nuova operazione dell'API**: `elencoContratti` dà per ogni pagamento scadenza, `pagato_il`, importo
+  previsto, `in_ritardo` e `giorni_di_ritardo`; `registraPagamento` risponde con `{pagamento, contratto}`. Non ho
+  toccato API, schema, connector né le altre schermate (i loro file risultano uguali a prima, confronto con una copia
+  presa all'inizio).
+
+## Come si registra un pagamento
+
+1. Home → **Pagamenti**. Si apre sull'edizione 2026 e legge i contratti (`elencoContratti`).
+2. Si sceglie un contratto dall'elenco. Le due schede mostrano a che punto sono acconto e saldo.
+3. Nel modulo si sceglie **Acconto** o **Saldo** (il menu propone solo i pagamenti ancora senza data), si sceglie la
+   **data di pagamento** (non oltre oggi) e si preme **Registra pagamento**.
+4. L'app chiama `registraPagamento(id_contratto, tipo, pagato_il)`. Se va a buon fine: riquadro verde («Acconto
+   registrato: pagato il 22/11/2026. Il contratto è ora «acconto pagato».»), la scheda diventa «Pagato» con la data, il
+   contratto passa a «acconto pagato» dopo l'acconto e a «saldato» dopo il saldo, e la riga dell'elenco si aggiorna con
+   la risposta dell'API **senza rileggere tutto** (la riga resta selezionata).
+5. Registrano solo `commerciale` e `amministratore`; chi ha un altro ruolo legge il motivo al posto del modulo.
+6. **Non si registra** su un'edizione passata («Edizione 2025: sola lettura»), e il modulo sparisce quando acconto e
+   saldo hanno già la data («Nessun pagamento da registrare per questo contratto.»).
+
+## Cosa si considera «in ritardo»
+
+Il ritardo **non lo calcola l'app**: lo dà l'API (`in_ritardo` e `giorni_di_ritardo`), così app, flussi di M5 e Power BI
+dicono la stessa cosa. L'app lo traduce in cinque stati:
+
+| Badge | Quando | Nota nella scheda |
+|---|---|---|
+| **Da pagare** (azzurro) | senza data, scadenza non ancora passata | «Scade tra N giorni» o «Scade oggi» |
+| **In ritardo** (rosso) | senza data, scadenza passata: credito aperto | «In ritardo di N giorni · data non registrata» |
+| **Pagato in ritardo** (ambra) | data di pagamento dopo la scadenza | «Pagato con N giorni di ritardo» |
+| **Pagato** (verde) | data di pagamento entro la scadenza | «Pagato entro la scadenza» |
+| **Non presente** (grigio) | il contratto non ha la riga di quel pagamento | «Non presente: riga in quarantena (vedi Anomalie).» |
+
+Le scadenze le decide l'API: acconto **15 giorni dopo la firma**, saldo **30 giorni prima del primo giorno** di
+edizione. Se l'acconto cadrebbe dopo il saldo, scadono tutti e due 15 giorni dopo la firma: per `C2026-0001` è il
+06/12/2026 per entrambi, e la schermata lo segnala. «Pagato in ritardo» conta anche gli acconti pagati dopo la scadenza,
+come nei dati (circa il 61%, in media 18 giorni): la stessa etichetta `in_ritardo` serve alla lettura e al sollecito.
+
+## Date mancanti
+
+- **Dall'app non si registra mai un pagamento senza data.** Se si preme il pulsante senza data, l'app **non chiama
+  l'API** e mostra «Dati non validi: Manca la data di pagamento: senza data il pagamento non si registra.». Chi usasse
+  l'API senza l'app avrebbe lo stesso rifiuto (`422`). La data massima scelta è oggi, e l'app non propone mai una data.
+- **Nei dati già caricati** i saldi senza data sono 8 (3 nel 2024, 5 nel 2025). Per il cliente sono **crediti aperti**
+  (C8, punto c) e non dati mancanti: compaiono come «In ritardo» con la nota «data non registrata», e il filtro
+  «Crediti in ritardo» li elenca. Le righe non si perdono e non si correggono.
+- **Gli 8 acconti senza data con saldo pagato e i 2 con acconto dopo il saldo** restano in quarantena (M2 - T9): non
+  hanno la riga del pagamento, quindi la scheda dice «Non presente» e rimanda alle Anomalie. **Non provato**: non ho
+  aperto un contratto di questo tipo.
+
+## Cosa dipende da C8
+
+Risposta del cliente del 5/11 (domanda 11), scritta come confermata e non più «in attesa»:
+
+- **a) Scadenza dell'acconto a 15 giorni dalla firma**, come nei contratti: è la scadenza che le schede mostrano.
+- **b) Bastano le date:** il modulo non ha il campo importo e `registraPagamento` non riceve `importo_eur`. Le schede
+  mostrano l'**importo previsto**: acconto 30% dell'imponibile dopo lo sconto, saldo per differenza
+  ([decisione del 5/11](../../decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md)).
+- **c) I saldi senza data sono crediti aperti** e devono comparire come tali: vedi «Date mancanti».
+
+## Come l'ho provato (22/11/2026)
+
+Contratto `C2026-0001` (stand P1-A07, 10% di sconto, imponibile 30.704,40 €, acconto 9.211,32 € e saldo 21.493,08 €,
+firmato, scadenze 06/12/2026), da Studio in anteprima.
+
+| # | Prova | Esito |
+|---|---|---|
+| 1 | Apertura sul 2026 | una riga, due badge «Da pagare», scadenze e importi corretti, nota «scadono lo stesso giorno» |
+| 2 | «Registra pagamento» senza data | riquadro rosso «Dati non validi» con il motivo; **nessuna chiamata all'API** |
+| 3 | Edizione 2025, filtro «Crediti in ritardo» | 5 contratti con il saldo «In ritardo»; «Pagato in ritardo» sull'acconto, «sola lettura» nel modulo |
+| 3b | Edizione 2024, stesso filtro | 3 contratti, tutti con il saldo «In ritardo» (i 5 + 3 saldi senza data della task) |
+| 4 | Acconto con data 22/11/2026 | riquadro verde, scheda «Pagato» con la data, contratto «acconto pagato», menu che passa a «Saldo» |
+| 5 | Saldo con data 22/11/2026 | contratto «saldato», modulo sostituito da «Nessun pagamento da registrare» |
+
+**Tre difetti grafici trovati con le prove, corretti e riprovati con un secondo screenshot:** le etichette «Edizione» e
+«Mostra» andavano a capo; il conteggio «N contratti firmati» finiva sotto il menu dell'edizione (nella versione salvata
+in Studio mancava la sua posizione: non so perché, nel file che avevo generato c'era); la nota del saldo in ritardo
+usciva dalla scheda (ora «In ritardo di 368 giorni · data non registrata»). Dopo la correzione ho riletto la schermata da
+Studio e la posizione del conteggio c'è.
+
+Controlli tecnici: compilazione pulita due volte, ordine dei controlli riletto da Studio (69 su 69), nessun nome doppio
+nell'app, accessibilità senza segnalazioni nuove, App Checker con le 5 avvertenze `CollectingReadOnlyTable` di
+`App.OnStart` che c'erano già (le 2 segnalazioni su `penContrFirma` sono della firma di M4 - T3).
+
+**Non provato:** un pagamento «pagato in ritardo» sul 2026 (le scadenze di `C2026-0001` sono il 06/12 e il modulo non
+accetta date future: si vede solo sui dati del 2025), gli errori `403`/`409` dell'API e il ruolo `staff`.
+Gli screenshot delle prove non sono nel repository: mostrano ragioni sociali degli espositori.
 
 ## Da fare per prima (nota del 21/11)
 
@@ -74,10 +177,25 @@ prima di incollare, e controllare l'esito con una query.
   prova; entro il **1/12** si controlla che i contratti 2026 siano zero.
 - **Cosa ho ricreato dopo:** per provare il flusso e preparare i pagamenti ho creato dall'app un preventivo al 10% su
   P1-A07, che ha preso `C2026-0001`, e uno al 15% su P1-A09, `C2026-0002`, «in approvazione». Li ho creati **prima di
-  leggere** la regola delle 18:43: quello su P1-A07 va quindi tolto (vedi «Cosa resta aperto»).
+  leggere** la regola delle 18:43.
+- **Per le prove di questa task ho usato `C2026-0001`**, già firmato, invece di crearne uno nuovo su un altro stand:
+  è su P1-A07, ma andava comunque tolto entro il 1/12 e i due pagamenti che ci ho registrato li toglie lo stesso SQL.
+  Va detto a Firas (vedi «Cosa resta aperto»).
 
 ## Cosa ho deciso
 
+- **Menu «Edizione» e sola lettura sul passato.** Senza, non si vedrebbero gli 8 saldi senza data che la task chiede di
+  mostrare come in ritardo, e non si proverebbe il ritardo prima del 6/12. Registrare si può solo sul 2026, per non
+  toccare per sbaglio lo storico caricato.
+- **Nessun campo importo**, per la risposta C8 (b): bastano le date.
+- **Data obbligatoria nell'app e non oltre oggi.** Il controllo è nell'app prima della chiamata, perché la task chiede
+  un messaggio chiaro e un pagamento senza data non deve nemmeno partire. Resta anche il `422` dell'API.
+- **Filtri «Tutti», «Da registrare», «Crediti in ritardo»** e non «con pagamenti in ritardo»: con quest'ultima formula
+  molti contratti compaiono per un acconto già pagato in ritardo, e il filtro non servirebbe a chi deve incassare.
+- **La data parte come testo `aaaa-mm-gg`** con `Text(data, "yyyy-mm-dd", "en-US")`: il terzo parametro (la lingua) non
+  è tra le funzioni del corso; serve perché i simboli del formato cambiano con la lingua dell'ambiente. Provato: il
+  database ha registrato la data scelta.
+- **L'app non calcola il ritardo**: lo prende dall'API, per avere un solo calcolo per app, flussi e Power BI.
 - **Non correggo il flusso e non lo collego all'app.** È di Babacar (M5 - T1) e nessuna task assegna il pulsante
   «Chiedi approvazione»; io segnalo, e la decisione su chi lo costruisce è di Firas.
 - **Non l'ho lanciato** per non registrare esiti su un contratto, finché non è chiaro cosa fa il primo ramo.
@@ -91,7 +209,13 @@ prima di incollare, e controllare l'esito con una query.
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Da fare qui: **avvisare Babacar**.
-2. **Tolgo `C2026-0001`, su P1-A07**, e i contratti di prova che resteranno dopo le prove di questa task, entro il 1/12,
-   con lo stesso SQL; poi controllo che i contratti 2026 siano zero. Da scrivere qui.
-3. **La schermata dei pagamenti** non è ancora iniziata. Per provarla serve un contratto firmato su uno stand che non
-   sia P1-A07.
+2. **Tolgo `C2026-0001`** (ora con acconto e saldo registrati: 2 pagamenti) e `C2026-0002`, entro il 1/12, con lo
+   stesso SQL di [contratto.md](contratto.md); poi controllo che i contratti 2026 siano zero. **Da dire a Firas** che le
+   prove dei pagamenti sono state fatte su `C2026-0001` (stand P1-A07) e non su un nuovo contratto su un altro stand.
+3. **`C2026-0001` ora è «saldato»:** per provare il sollecito di M5 - T2, che parte da un pagamento in ritardo, serve un
+   altro contratto o i dati del 2025. Con le scadenze al 06/12/2026 un ritardo vero sul 2026 si vede solo dal 7/12.
+4. **Contratto 1.2.0:** quando Andrea Comin aggiorna il connector, anche `registraPagamento` deve passare
+   `X-Utente-Email`, insieme a tutte le altre chiamate dell'app, con l'email dell'utente demo scelto dal «Ruolo di
+   prova». Va fatto in un colpo solo e non è in nessuna task.
+5. **Non provato** il ruolo `staff`, gli errori `403`/`409` e un contratto con l'acconto in quarantena (vedi «Date
+   mancanti»).
