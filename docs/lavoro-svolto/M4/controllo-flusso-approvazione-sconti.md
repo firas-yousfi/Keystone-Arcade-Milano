@@ -126,8 +126,9 @@ richiesta di approvazione: lo conferma la prova su un preventivo nuovo.
 
 ## Non è collegato all'app
 
-Nell'app non c'è nessuna chiamata a un flusso e nessun pulsante «Chiedi approvazione»; nessuna task di M4 lo prevede (lo
-cita solo il passo 3 di M5 - T1). Ho provato ad aggiungere il flusso dall'app in Studio e non si può: «Non hai le
+Nell'app non c'è nessuna chiamata a un flusso e nessun pulsante «Chiedi approvazione»; nessuna task di M4 lo assegna. Lo prevedono però il passo 3 di M5 - T1 («avvio dall'app (pulsante «Chiedi
+approvazione» sul preventivo con sconto oltre il 10%)») e lo scenario di M8 - T6 («chiedi l'approvazione»): il flusso
+è pensato per partire dall'app, e va collegato prima del congelamento delle funzioni (27/11). Ho provato ad aggiungere il flusso dall'app in Studio e non si può: «Non hai le
 autorizzazioni per una o più connessioni nel flusso», perché le connessioni sono di Babacar e non sono condivise con
 me. Il tentativo non ha cambiato niente: ho riletto la sessione dell'app e i file erano identici, senza flussi né fonti
 di dati nuove. Per partire dall'app, il flusso vuole due valori: l'id del contratto e l'email dell'approvatore.
@@ -141,20 +142,66 @@ di dati nuove. Per partire dall'app, il flusso vuole due valori: l'id del contra
 
 ## Esito
 
-La sera del 21/11 ho scritto a Firas quello che ho trovato; a Babacar, proprietario del flusso, non ho ancora scritto.
+La sera del 21/11 ho scritto a Firas quello che ho trovato; a Babacar, proprietario del flusso, ho scritto dopo (vedi l'aggiornamento del 22/11, più sotto).
 Il flusso esiste nell'ambiente `ARCADE-dev` e non nel repository; alla data del controllo non è collegato all'app e dal disegno non arriva mai alla richiesta di
 approvazione.
 
+**Aggiornamento del 22/11.** Ho poi avvisato Babacar di correggere il flusso e di leggere questo documento; il 22/11
+mi ha risposto di averlo sistemato. L'ho verificato lo stesso giorno: vedi «Seconda verifica» qui sotto.
+
+## Seconda verifica, 22/11 (dopo la correzione)
+
+Da Power Automate, **in sola lettura**: non ho lanciato né modificato niente. La cronologia delle esecuzioni degli
+ultimi 28 giorni mostra cinque esecuzioni, tutte del 22/11 tra le 13:22 e le 14:31: un «Test non riuscito» (13:22, 41
+minuti), tre «Annullato» (14:13, 14:16 e 14:31, da 14 a 20 minuti: rimaste in attesa della risposta all'approvazione) e
+una **«Riuscito»** (14:24, 5 minuti e mezzo). Il disegno nuovo parte ancora da «Power Apps (V2)» e ora ha come secondo
+passo «Elenca i contratti»; non l'ho riletto per intero, quindi non so dire cos'altro è cambiato.
+
+L'esecuzione delle 14:24, passo per passo:
+
+| Passo | Esito |
+|---|---|
+| Power Apps (V2), «Elenca i contratti» | riusciti, 0 secondi |
+| «Applica a ogni» (1 di 1), «Condizione» | `true` |
+| «Avvia e attendi un'approvazione» | riuscito, 5 minuti: ha risposto una persona del team |
+| «Condizione 2» | `true` |
+| «Registra l'esito dell'approvazione» | **riuscito**: `id_contratto` `C2026-0003`, `esito` `approvato`, `commento` «Sconto 15% approvato», `approvato_da` un indirizzo email (lo screenshot era tagliato sotto `approvato_da`) |
+| Ramo «Se no» (rifiuto): «Applica a ogni 3» e una condizione (vista aprendo l'esecuzione, non è nello screenshot) | **ignorato**, non eseguito: cliccandoci sopra dice «Ignorato» |
+
+**Cosa dice.** Il flusso **approva un preventivo al 15% fino alla registrazione dell'esito** e `registraEsitoApprovazione`
+ha accettato la chiamata (passo verde, esecuzione «Riuscita»). Lo screenshot del ramo «Se sì» di «Condizione 2» era
+tagliato in basso: **non vedo** il codice di risposta né gli eventuali passi successivi. Un'altra schermata dello stesso ramo mostra il
+record del contratto di P1-A02 (sconto 0,15, imponibile 10.357,25 €, cioè 12.185 € meno il 15%, `pagamenti` vuoto), con
+ogni probabilità la risposta della registrazione: mancano il titolo del passo e lo `stato`. Sul database `C2026-0003` risulta «da firmare» (controllo da Cloud Shell, 22/11), come dopo
+un'approvazione. L'ha creato un'altra persona del team per provare il flusso.
+
+I sei problemi del 21/11:
+
+| # | Problema | Dopo la correzione |
+|---|---|---|
+| 1 | Soglie 10 e 20 contro una frazione | **Non verificabile**: per il 15% il risultato è `true` anche con il disegno vecchio. Serve una prova con uno sconto fino al 10% (non deve chiedere approvazione) |
+| 2 | `approvato_da` non è un'email | **Risolto**: ora è un indirizzo email e la chiamata riesce |
+| 3 | Il ramo fino al 10% registra un esito su un preventivo già «da firmare» | **Non verificabile**: non eseguito |
+| 4 | «Approvato» fuori dalla condizione | **La struttura è cambiata**: «Condizione 2» ha un ramo «Se sì» che registra l'approvazione e un ramo «Se no» separato per il rifiuto. **Il rifiuto non è provato** |
+| 5 | Testo con «0,15 %» | **Non verificabile**: il testo della richiesta non l'ho visto |
+| 6 | Manca `X-Utente-Email` | **Resta aperto** fino al connector 1.2.0 (Andrea Comin) |
+
+Non provati: il rifiuto, lo sconto fino al 10% e quello oltre il 20%. Non visti: i passi dopo «Registra l'esito». Il collegamento all'app l'ho ricontrollato la sera del 22/11: l'app non ha nessuna chiamata al flusso, e il pulsante
+«Approvazione sconti» della Home apre solo la schermata Contratti. La prova del 22/11 è quindi partita da Power
+Automate e non dall'app. Negli screenshot da cui ho letto i passi compaiono nome ed email di una persona: non sono scritti qui.
+
 ## Cosa resta aperto
 
-1. **Provare il flusso su un preventivo nuovo al 15%**, su uno stand che non sia P1-A07 (nota di Firas), e guardare se lo
-   approva o lo rifiuta. Con quello che ho letto mi aspetto un `422` al primo ramo. Da fare solo se «Esegui» funziona
-   per un utente che non è comproprietario: le connessioni sono di Babacar.
+1. **Provare il rifiuto e gli sconti fino al 10% e oltre il 20%**, e rileggere il disegno nuovo per intero (soglie e
+   testo della richiesta). L'approvazione del 15% è provata (sopra). Per il rifiuto si può usare `C2026-0002`, che è
+   ancora «in approvazione». «Esegui» funziona solo per chi ha i permessi sulle connessioni, che sono di Babacar.
 2. **Chi collega il flusso all'app**, e dove: oggi non c'è né il pulsante né la chiamata. Decide Firas.
 3. **L'approvatore della demo** deve essere una persona reale con una casella che riceve e risponde alle richieste di
    approvazione: gli utenti `demo.*@esempio.test` sono utenti del database e non è detto che abbiano una casella. Da
    chiarire con Firas e Babacar.
-4. **Le correzioni** dei punti 1-5 sono di Babacar; il punto 6 dopo l'aggiornamento del connector di Andrea Comin.
+4. **Le correzioni** dei punti 1-5 sono di Babacar: fatte il 22/11 e verificate solo in parte (vedi «Seconda
+   verifica»); il punto 6 dopo l'aggiornamento del connector di Andrea Comin.
 5. **Il documento di M5 - T1** (`approvazione-sconti.md`) è ancora vuoto: finché non ci sono il documento e la data, la
    casella della task non vale (nota di Firas in M5 - T1).
-6. **L'esportazione in Git** del flusso (M3 - T11), a cura di Andrea Comin, dopo le correzioni.
+6. **L'esportazione in Git** del flusso (M3 - T11), a cura di Andrea Comin, **avvisato il 22/11**. L'export va fatto dopo che Babacar ha salvato e pubblicato il flusso e dopo
+   il connector 1.2.0.
