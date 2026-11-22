@@ -35,7 +35,9 @@ contratti di prova.
 4. L'app chiama `registraPagamento(id_contratto, tipo, pagato_il)`. Se va a buon fine: riquadro verde («Acconto
    registrato: pagato il 22/11/2026. Il contratto è ora «acconto pagato».»), la scheda diventa «Pagato» con la data, il
    contratto passa a «acconto pagato» dopo l'acconto e a «saldato» dopo il saldo, e la riga dell'elenco si aggiorna con
-   la risposta dell'API **senza rileggere tutto** (la riga resta selezionata).
+   la risposta dell'API **senza rileggere tutto** (la riga resta selezionata). Gli stati «acconto pagato» e «saldato»
+   li calcola l'API dai pagamenti: nel database la colonna `stato` del contratto resta «firmato» (provato il 22/11, con
+   tutti e due i pagamenti registrati).
 5. Registrano solo `commerciale` e `amministratore`; chi ha un altro ruolo legge il motivo al posto del modulo.
 6. **Non si registra** su un'edizione passata («Edizione 2025: sola lettura»), e il modulo sparisce quando acconto e
    saldo hanno già la data («Nessun pagamento da registrare per questo contratto.»).
@@ -69,6 +71,11 @@ come nei dati (circa il 61%, in media 18 giorni): la stessa etichetta `in_ritard
 - **Gli 8 acconti senza data con saldo pagato e i 2 con acconto dopo il saldo** restano in quarantena (M2 - T9): non
   hanno la riga del pagamento, quindi la scheda dice «Non presente» e rimanda alle Anomalie. **Non provato**: non ho
   aperto un contratto di questo tipo.
+- **I 25 saldi pagati dopo l'apertura** non sono date mancanti: la data c'è, quindi la scheda li mostra «Pagato in
+  ritardo» con i giorni di ritardo (più di 30). Nessun trattamento speciale.
+- **Controllo sul file del cliente** (`ARCADE_Commerciale.xlsx`, foglio `Contratti`, solo conteggi): 8 saldi senza data
+  (3 nel 2024, 5 nel 2025), 8 acconti senza data con il saldo pagato, 2 acconti pagati dopo il saldo e 25 saldi pagati
+  dopo l'apertura. I numeri sono quelli della task, e l'app mostra gli stessi 3 e 5 crediti aperti.
 
 ## Cosa dipende da C8
 
@@ -179,8 +186,20 @@ prima di incollare, e controllare l'esito con una query.
   P1-A07, che ha preso `C2026-0001`, e uno al 15% su P1-A09, `C2026-0002`, «in approvazione». Li ho creati **prima di
   leggere** la regola delle 18:43.
 - **Per le prove di questa task ho usato `C2026-0001`**, già firmato, invece di crearne uno nuovo su un altro stand:
-  è su P1-A07, ma andava comunque tolto entro il 1/12 e i due pagamenti che ci ho registrato li toglie lo stesso SQL.
-  Va detto a Firas (vedi «Cosa resta aperto»).
+  era su P1-A07, ma andava comunque tolto. Va detto a Firas (vedi «Cosa resta aperto»).
+- **L'ho tolto la sera del 22/11, a fine prova**, da Cloud Shell con la stessa sequenza di
+  [contratto.md](contratto.md). Prima il controllo: nel 2026 c'erano tre contratti (`C2026-0001` firmato il 21/11 su
+  P1-A07, `C2026-0002` «in approvazione» su P1-A09 e `C2026-0003` «da firmare» su P1-A02) e per `C2026-0001` 2
+  pagamenti e 4 righe. Poi, in una transazione, `DELETE 2` da `commerciale.pagamento`, `DELETE 4` da
+  `commerciale.riga_contratto` e `DELETE 1` da `commerciale.contratto`, e `COMMIT`. P1-A07 è di nuovo libero, come vuole
+  il caso di controllo di M8 - T6. Restano `C2026-0002` e `C2026-0003`, da togliere entro il 1/12 (vedi «Cosa resta
+  aperto»).
+- **La cancellazione è riuscita al terzo tentativo**, e dei primi due non è rimasta traccia nei dati. Nel primo ho
+  premuto Ctrl+Z, che sospende `psql` e non annulla niente (l'ho chiuso con `kill -9 %1` e ho controllato che
+  contratto, pagamenti e righe fossero ancora 1, 2 e 4). Nel secondo un `COMMIT` senza punto e virgola si è unito al
+  successivo e l'errore di sintassi ha annullato la transazione (prompt `arcade=!>`): `ROLLBACK;` e di nuovo 1, 2 e 4.
+  **Regola per Cloud Shell:** ogni comando finisce con `;` (anche `BEGIN;` e `COMMIT;`), una `DELETE` per volta con il
+  numero letto prima della successiva, mai Ctrl+Z (per cancellare una riga scritta male: Ctrl+C).
 
 ## Cosa ho deciso
 
@@ -209,11 +228,13 @@ prima di incollare, e controllare l'esito con una query.
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Da fare qui: **avvisare Babacar**.
-2. **Tolgo `C2026-0001`** (ora con acconto e saldo registrati: 2 pagamenti) e `C2026-0002`, entro il 1/12, con lo
-   stesso SQL di [contratto.md](contratto.md); poi controllo che i contratti 2026 siano zero. **Da dire a Firas** che le
-   prove dei pagamenti sono state fatte su `C2026-0001` (stand P1-A07) e non su un nuovo contratto su un altro stand.
-3. **`C2026-0001` ora è «saldato»:** per provare il sollecito di M5 - T2, che parte da un pagamento in ritardo, serve un
-   altro contratto o i dati del 2025. Con le scadenze al 06/12/2026 un ritardo vero sul 2026 si vede solo dal 7/12.
+2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
+   firmare»). Vanno tolti **entro il 1/12** con lo stesso SQL di [contratto.md](contratto.md), e poi controllo che i
+   contratti 2026 siano zero. **Da dire a Firas** che le prove dei pagamenti sono state fatte su `C2026-0001` (stand
+   P1-A07, già tolto) e non su un nuovo contratto su un altro stand.
+3. **`C2026-0001` non c'è più:** per provare il sollecito di M5 - T2, che parte da un pagamento in ritardo, serve un
+   altro contratto o i dati del 2025. Con le scadenze a 15 giorni dalla firma un ritardo vero sul 2026 si vede solo
+   dopo quella scadenza.
 4. **Contratto 1.2.0:** quando Andrea Comin aggiorna il connector, anche `registraPagamento` deve passare
    `X-Utente-Email`, insieme a tutte le altre chiamate dell'app, con l'email dell'utente demo scelto dal «Ruolo di
    prova». Va fatto in un colpo solo e non è in nessuna task.
