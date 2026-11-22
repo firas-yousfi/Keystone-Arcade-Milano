@@ -69,8 +69,9 @@ come nei dati (circa il 61%, in media 18 giorni): la stessa etichetta `in_ritard
   (C8, punto c) e non dati mancanti: compaiono come «In ritardo» con la nota «data non registrata», e il filtro
   «Crediti in ritardo» li elenca. Le righe non si perdono e non si correggono.
 - **Gli 8 acconti senza data con saldo pagato e i 2 con acconto dopo il saldo** restano in quarantena (M2 - T9): non
-  hanno la riga del pagamento, quindi la scheda dice «Non presente» e rimanda alle Anomalie. **Non provato**: non ho
-  aperto un contratto di questo tipo.
+  hanno la riga del pagamento, quindi la scheda dice «Non presente» e rimanda alle Anomalie. **Provato il 22/11** su
+  `C2025-0093` (acconto senza data e saldo pagato: acconto «Non presente», saldo «Pagato in ritardo» con 25 giorni) e su
+  `C2025-0116` (acconto dopo il saldo: acconto «Non presente», saldo «Pagato»).
 - **I 25 saldi pagati dopo l'apertura** non sono date mancanti: la data c'è, quindi la scheda li mostra «Pagato in
   ritardo» con i giorni di ritardo (più di 30). Nessun trattamento speciale.
 - **Controllo sul file del cliente** (`ARCADE_Commerciale.xlsx`, foglio `Contratti`, solo conteggi): 8 saldi senza data
@@ -100,6 +101,8 @@ firmato, scadenze 06/12/2026), da Studio in anteprima.
 | 3b | Edizione 2024, stesso filtro | 3 contratti, tutti con il saldo «In ritardo» (i 5 + 3 saldi senza data della task) |
 | 4 | Acconto con data 22/11/2026 | riquadro verde, scheda «Pagato» con la data, contratto «acconto pagato», menu che passa a «Saldo» |
 | 5 | Saldo con data 22/11/2026 | contratto «saldato», modulo sostituito da «Nessun pagamento da registrare» |
+| 6 | Edizione 2026 dopo la cancellazione di `C2026-0001` | elenco vuoto, «0 contratti firmati» e «Scegli un contratto dall'elenco per vedere i pagamenti.» |
+| 7 | Edizione 2025, `C2025-0093` e `C2025-0116` | acconto «Non presente» con la nota sulla quarantena, saldo pagato |
 
 **Tre difetti grafici trovati con le prove, corretti e riprovati con un secondo screenshot:** le etichette «Edizione» e
 «Mostra» andavano a capo; il conteggio «N contratti firmati» finiva sotto il menu dell'edizione (nella versione salvata
@@ -229,7 +232,8 @@ prima di incollare, e controllare l'esito con una query.
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Da fare qui: **avvisare Babacar**.
 2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
-   firmare»). Vanno tolti **entro il 1/12** con lo stesso SQL di [contratto.md](contratto.md), e poi controllo che i
+   firmare»; l'ha creato un'altra persona del team per una prova, è un dato fittizio). Vanno tolti **entro il 1/12**
+   con lo stesso SQL di [contratto.md](contratto.md), salvo che serva ancora a chi li ha creati; poi controllo che i
    contratti 2026 siano zero. **Da dire a Firas** che le prove dei pagamenti sono state fatte su `C2026-0001` (stand
    P1-A07, già tolto) e non su un nuovo contratto su un altro stand.
 3. **`C2026-0001` non c'è più:** per provare il sollecito di M5 - T2, che parte da un pagamento in ritardo, serve un
@@ -238,5 +242,4 @@ prima di incollare, e controllare l'esito con una query.
 4. **Contratto 1.2.0:** quando Andrea Comin aggiorna il connector, anche `registraPagamento` deve passare
    `X-Utente-Email`, insieme a tutte le altre chiamate dell'app, con l'email dell'utente demo scelto dal «Ruolo di
    prova». Va fatto in un colpo solo e non è in nessuna task.
-5. **Non provato** il ruolo `staff`, gli errori `403`/`409` e un contratto con l'acconto in quarantena (vedi «Date
-   mancanti»).
+5. **Non provato** il ruolo `staff` e gli errori `403`/`409` dell'API.
