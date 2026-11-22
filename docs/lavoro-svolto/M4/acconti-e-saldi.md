@@ -1,6 +1,6 @@
 # Acconti e saldi (M4 - T4)
 
-**Stato: in corso, 21/11/2026.** Per ora questo documento racconta solo le tre cose «da fare per prima» che Firas ha
+**Stato: in corso, aggiornato il 22/11/2026.** Per ora questo documento racconta solo le tre cose «da fare per prima» che Firas ha
 scritto nella task ([decisione del 21/11](../../decisioni/2026-11-21-controllo-delle-task-aperte.md)). La schermata dei
 pagamenti non è ancora fatta: le sue sezioni (come si registra un pagamento, cosa si considera in ritardo, come si
 trattano le date mancanti) si aggiungono qui quando sarà pronta.
@@ -9,76 +9,21 @@ trattano le date mancanti) si aggiungono qui quando sarà pronta.
 
 ### 1. Il flusso «Approvazione sconti» di M5 - T1 nell'ambiente ARCADE-dev
 
-Il controllo è in **sola lettura**: ho guardato i dettagli del flusso, la cronologia delle esecuzioni e, aprendo
-l'editor solo per leggere, il disegno. Non l'ho lanciato e non l'ho modificato.
+Controllo in **sola lettura** fatto la sera del 21/11. **Il risultato completo, con ogni azione del flusso e i problemi
+trovati, è nel documento a parte
+[controllo-flusso-approvazione-sconti.md](controllo-flusso-approvazione-sconti.md)** (Firas ha chiesto di averlo
+separato). Qui il riepilogo:
 
-**Cosa c'è**
-
-| | |
-|---|---|
-| Flusso | «Approvazione sconti», nella soluzione ARCADE di `ARCADE-dev` |
-| Proprietario | Babacar Sy: proprietario principale e unico comproprietario |
-| Date | creato il 19/11/2026 alle 13:24, ultima modifica il 20/11/2026 alle 17:18 |
-| Stato e tipo | acceso; istantaneo, con avvio «Power Apps (V2)» |
-| Input | `contrattoId` (testo) e `approvatoreEmail` (email): l'approvatore è un **parametro**, come chiede M5 - T1 |
-| Connessioni | «ARCADE Milano» e «Standard approvals», tutte e due valide |
-| Esecuzioni in 28 giorni | **una sola**, il 20/11 alle 17:17 (663 ms): fallita |
-| Altri flussi | nessuno per M5 - T2, T3 e T4 nell'elenco della soluzione |
-
-L'esecuzione fallita è una prova con un id inventato, `CTR-001`: il primo passo («Elenca i contratti», cioè
-`elencoContratti`) ha avuto dall'API `404` «Contratto non trovato.», che è la risposta giusta. Quindi **nessuna
-esecuzione è mai arrivata oltre il primo passo**, e l'ultima modifica è di un minuto dopo: il flusso non è mai stato
-provato su un contratto vero.
-
-**Com'è fatto**
-
-```
-Avvio: Power Apps (V2), con contrattoId e approvatoreEmail
-1. Elenca i contratti (id_contratto = contrattoId)
-2. Per ogni contratto letto:
-   Componi: sconto_pct
-   Condizione: sconto ≤ 10
-     Sì → Registra esito: approvato, «Approvazione automatica…», approvato_da = «Sistema (approvazione automatica)»
-     No → Condizione 2: sconto ≤ 20
-            Sì → Avvia e attendi un'approvazione (primo a rispondere, assegnata a approvatoreEmail)
-                 Condizione 3: Risultato = Approve
-                    Sì → (vuoto)
-                    No → Per ogni risposta: Registra esito: rifiutato (commento dell'approvatore, approvato_da = approvatoreEmail)
-                 Per ogni risposta: Registra esito: approvato (commento, approvato_da = approvatoreEmail)   ← fuori dalla condizione
-            No → Registra esito: rifiutato, «Sconto non ammesso: supera il 20%», approvato_da = «Sistema (rifiuto automatico)»
-```
-
-**Cosa funziona:** l'approvatore è un parametro e non un nome scritto nel flusso; il commento dell'approvatore arriva
-all'API (obbligatorio sempre, anche se approva); dopo un rifiuto registra «rifiutato», e l'API porta il preventivo ad
-«annullato».
-
-**Cosa non funziona** (letto dal disegno, non provato sul flusso):
-
-1. **Le soglie sono 10 e 20, ma `sconto_pct` è una frazione** (0,10 e 0,20). Ogni sconto possibile è «≤ 10»: il flusso
-   prende sempre il primo ramo e non arriva mai alla richiesta di approvazione.
-2. **`approvato_da` nei due rami automatici** è «Sistema (…)», che non è un'email: l'API risponde `422` «Indirizzo
-   dell'approvatore non valido» (controllo in `ServizioContratti.approva`).
-3. **Il ramo «fino al 10%» è sbagliato anche nell'idea.** Fino al 10% il preventivo nasce già «da firmare», non «in
-   approvazione», quindi registrare un esito darebbe `409`; per M5 - T1 con sconto fino al 10% il flusso non serve.
-4. **«Per ogni risposta → approvato» sta fuori dalla «Condizione 3»**: dopo un rifiuto il flusso registra «rifiutato» e
-   subito dopo prova a registrare «approvato» (`409`). L'esito resta giusto, ma l'esecuzione finisce in errore.
-5. **Il testo dell'approvazione** dice «Sconto richiesto: `sconto_pct` %» e mostrerebbe «0,15 %» invece di «15 %».
-6. **Manca `X-Utente-Email`** del contratto 1.2.0: il connector nel repository è ancora 1.1.0. Quando Andrea Comin lo
-   aggiorna, ogni chiamata a `registraEsitoApprovazione` vuole l'email di un amministratore attivo di `accesso.utente`
-   (`demo.approvatore@esempio.test`).
-
-Per l'1 e il 2 la lettura più probabile è che il primo ramo fallisca con `422` anche per uno sconto del 15%: lo
-conferma la prova su un preventivo nuovo (vedi «Cosa resta aperto»).
-
-**Non è collegato all'app.** Nell'app non c'è nessuna chiamata a un flusso e nessun pulsante «Chiedi approvazione»;
-nessuna task di M4 lo prevede (lo cita solo il passo 3 di M5 - T1). Ho provato ad aggiungere il flusso dall'app in
-Studio e non si può: «Non hai le autorizzazioni per una o più connessioni nel flusso», perché le connessioni sono di
-Babacar e non sono condivise. Il tentativo non ha cambiato niente: ho riletto la sessione dell'app e i file erano
-identici, senza flussi né fonti di dati nuove.
-
-**Esito.** La sera del 21/11 ho scritto a Firas quello che ho trovato; da riferire anche a Babacar, che è il
-proprietario del flusso. Il flusso è nell'ambiente e non nel repository: l'esportazione in Git (M3 - T11) spetta ad
-Andrea Comin.
+- **Il flusso esiste** in `ARCADE-dev`: è di Babacar (creato il 19/11, ultima modifica il 20/11 alle 17:18), acceso, con
+  avvio «Power Apps (V2)» e l'approvatore come parametro.
+- **Una sola esecuzione** in 28 giorni, fallita con `404` per un id inventato (`CTR-001`): non è mai stato provato su un
+  contratto vero. Non l'ho lanciato né modificato.
+- **6 problemi**, letti dal disegno: soglie 10 e 20 contro una frazione (sempre il primo ramo), `approvato_da` che non è
+  un'email, ramo «fino al 10%» sbagliato, «approvato» fuori dalla condizione, testo con «0,15 %», e manca
+  `X-Utente-Email` del contratto 1.2.0.
+- **Non è collegato all'app** e io non posso collegarlo (non ho i permessi sulle connessioni di Babacar): nessuna task
+  prevede il pulsante «Chiedi approvazione».
+- **Esito:** la sera del 21/11 ho scritto a Firas; a Babacar non ancora.
 
 ### 2. V018 sul database di Azure
 
@@ -138,21 +83,15 @@ prima di incollare, e controllare l'esito con una query.
 - **Non l'ho lanciato** per non registrare esiti su un contratto, finché non è chiaro cosa fa il primo ramo.
 - **V018 rilanciata per intero** dopo l'incidente, invece di completare a mano la sola vista mancante: è più semplice
   da controllare, e gli md5 provano che il risultato è quello del file.
-- **Il flusso nel documento è descritto a parole e non con screenshot**, perché le schermate mostrano il nome di una
-  persona e il lavoro è di Babacar.
+- **Il flusso è descritto a parole e non con screenshot**, nel documento a parte, perché le schermate mostrano il nome
+  di una persona e il lavoro è di Babacar.
 
 ## Cosa resta aperto
 
-1. **Provare il flusso su un preventivo nuovo al 15%** (nota di Firas in M4 - T4), su uno stand che non sia P1-A07. Con
-   quello che ho letto mi aspetto un errore `422` al primo ramo, senza richiesta di approvazione. Da fare solo se
-   «Esegui» funziona per un utente che non è comproprietario: le connessioni sono di Babacar.
-2. **Chi collega il flusso all'app**, e dove: oggi non c'è né il pulsante né la chiamata. Decide Firas.
-3. **L'approvatore della demo** deve essere una persona reale con una casella che riceve e risponde alle richieste di
-   approvazione: gli utenti `demo.*@esempio.test` sono utenti del database e non è detto che abbiano una casella. Da
-   chiarire con Firas e Babacar.
-4. **Correzioni al flusso** (punti 1-6 sopra): le fa Babacar; l'email del contratto 1.2.0 dopo l'aggiornamento del
-   connector di Andrea Comin.
-5. **Tolgo `C2026-0001`, su P1-A07**, e i contratti di prova che resteranno dopo le prove di questa task, entro il
-   1/12, con lo stesso SQL; poi controllo che i contratti 2026 siano zero. Da scrivere qui.
-6. **La schermata dei pagamenti** non è ancora iniziata. Per provarla serve un contratto firmato su uno stand che non
+1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
+   all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
+   [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Da fare qui: **avvisare Babacar**.
+2. **Tolgo `C2026-0001`, su P1-A07**, e i contratti di prova che resteranno dopo le prove di questa task, entro il 1/12,
+   con lo stesso SQL; poi controllo che i contratti 2026 siano zero. Da scrivere qui.
+3. **La schermata dei pagamenti** non è ancora iniziata. Per provarla serve un contratto firmato su uno stand che non
    sia P1-A07.
