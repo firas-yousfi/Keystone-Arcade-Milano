@@ -126,8 +126,9 @@ richiesta di approvazione: lo conferma la prova su un preventivo nuovo.
 
 ## Non è collegato all'app
 
-Nell'app non c'è nessuna chiamata a un flusso e nessun pulsante «Chiedi approvazione»; nessuna task di M4 lo prevede (lo
-cita solo il passo 3 di M5 - T1). Ho provato ad aggiungere il flusso dall'app in Studio e non si può: «Non hai le
+Nell'app non c'è nessuna chiamata a un flusso e nessun pulsante «Chiedi approvazione»; nessuna task di M4 lo assegna. Lo prevedono però il passo 3 di M5 - T1 («avvio dall'app (pulsante «Chiedi
+approvazione» sul preventivo con sconto oltre il 10%)») e lo scenario di M8 - T6 («chiedi l'approvazione»): il flusso
+è pensato per partire dall'app, e va collegato prima del congelamento delle funzioni (27/11). Ho provato ad aggiungere il flusso dall'app in Studio e non si può: «Non hai le
 autorizzazioni per una o più connessioni nel flusso», perché le connessioni sono di Babacar e non sono condivise con
 me. Il tentativo non ha cambiato niente: ho riletto la sessione dell'app e i file erano identici, senza flussi né fonti
 di dati nuove. Per partire dall'app, il flusso vuole due valori: l'id del contratto e l'email dell'approvatore.

@@ -134,8 +134,9 @@ separato). Qui il riepilogo:
 - **6 problemi**, letti dal disegno: soglie 10 e 20 contro una frazione (sempre il primo ramo), `approvato_da` che non è
   un'email, ramo «fino al 10%» sbagliato, «approvato» fuori dalla condizione, testo con «0,15 %», e manca
   `X-Utente-Email` del contratto 1.2.0.
-- **Non è collegato all'app** e io non posso collegarlo (non ho i permessi sulle connessioni di Babacar): nessuna task
-  prevede il pulsante «Chiedi approvazione».
+- **Non è collegato all'app** e io non posso collegarlo (non ho i permessi sulle connessioni di Babacar): nessuna task di M4
+  assegna il pulsante «Chiedi approvazione», che pure è previsto dal passo 3 di M5 - T1 (avvio dall'app) e dallo scenario di
+  M8 - T6.
 - **Esito del 21/11:** la sera ho scritto a Firas.
 - **Aggiornamento del 22/11:** ho avvisato Babacar di correggere il flusso e di leggere il documento, e il 22/11 mi ha
   risposto di averlo sistemato. **L'ho verificato** dalla cronologia delle esecuzioni: quella delle 14:24 è riuscita e
@@ -228,8 +229,9 @@ prima di incollare, e controllare l'esito con una query.
   è tra le funzioni del corso; serve perché i simboli del formato cambiano con la lingua dell'ambiente. Provato: il
   database ha registrato la data scelta.
 - **L'app non calcola il ritardo**: lo prende dall'API, per avere un solo calcolo per app, flussi e Power BI.
-- **Non correggo il flusso e non lo collego all'app.** È di Babacar (M5 - T1) e nessuna task assegna il pulsante
-  «Chiedi approvazione»; io segnalo, e la decisione su chi lo costruisce è di Firas.
+- **Non correggo il flusso e non lo collego all'app.** È di Babacar (M5 - T1) e nessuna task di M4 assegna il pulsante
+  «Chiedi approvazione» (lo prevedono il passo 3 di M5 - T1 e M8 - T6); io segnalo, e la decisione su chi lo costruisce è
+  di Firas.
 - **Non l'ho lanciato** per non registrare esiti su un contratto, finché non è chiaro cosa fa il primo ramo.
 - **V018 rilanciata per intero** dopo l'incidente, invece di completare a mano la sola vista mancante: è più semplice
   da controllare, e gli md5 provano che il risultato è quello del file.
