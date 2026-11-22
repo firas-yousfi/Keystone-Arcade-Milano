@@ -190,6 +190,11 @@ prima di incollare, e controllare l'esito con una query.
   leggere** la regola delle 18:43.
 - **Per le prove di questa task ho usato `C2026-0001`**, già firmato, invece di crearne uno nuovo su un altro stand:
   era su P1-A07, ma andava comunque tolto. Va detto a Firas (vedi «Cosa resta aperto»).
+- **Non con `demo.commerciale`, come chiede la task.** Il connector nel repository è ancora 1.1.0 e manda **un'email
+  fissa**, quella dell'utente amministratore di prova del database (lo stesso che risulta come chiusore in
+  [contratto.md](contratto.md)). Preventivo, firma e registrazione dei pagamenti sono quindi fatti con quell'utente.
+  Con la 1.2.0 (Andrea Comin) l'email dovrà essere quella dell'utente demo scelto dall'app: vedi «Cosa resta aperto»,
+  punto 4.
 - **L'ho tolto la sera del 22/11, a fine prova**, da Cloud Shell con la stessa sequenza di
   [contratto.md](contratto.md). Prima il controllo: nel 2026 c'erano tre contratti (`C2026-0001` firmato il 21/11 su
   P1-A07, `C2026-0002` «in approvazione» su P1-A09 e `C2026-0003` «da firmare» su P1-A02) e per `C2026-0001` 2
