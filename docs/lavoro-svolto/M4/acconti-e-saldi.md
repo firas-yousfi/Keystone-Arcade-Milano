@@ -136,8 +136,11 @@ separato). Qui il riepilogo:
   `X-Utente-Email` del contratto 1.2.0.
 - **Non è collegato all'app** e io non posso collegarlo (non ho i permessi sulle connessioni di Babacar): nessuna task
   prevede il pulsante «Chiedi approvazione».
-- **Esito:** la sera del 21/11 ho scritto a Firas. Ho poi avvisato Babacar di correggere il flusso e di leggere il
-  documento: il 22/11 mi ha risposto di averlo sistemato. **Non l'ho ancora verificato** (vedi «Cosa resta aperto»).
+- **Esito del 21/11:** la sera ho scritto a Firas.
+- **Aggiornamento del 22/11:** ho avvisato Babacar di correggere il flusso e di leggere il documento, e il 22/11 mi ha
+  risposto di averlo sistemato. **L'ho verificato** dalla cronologia delle esecuzioni: quella delle 14:24 è riuscita e
+  ha approvato `C2026-0003` (sconto 15%) fino alla registrazione dell'esito, con `approvato_da` ora valido. Il rifiuto,
+  lo sconto fino al 10% e quello oltre il 20% non sono provati (vedi il documento a parte, «Seconda verifica»).
 
 ### 2. V018 sul database di Azure
 
@@ -236,12 +239,13 @@ prima di incollare, e controllare l'esito con una query.
 
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
-   [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar è stato avvisato e il
-   22/11 ha detto di averlo corretto: **da verificare** (cronologia delle esecuzioni in Power Automate e stato di
-   `C2026-0002`, il preventivo al 15% ancora «in approvazione»). Poi avvisare Andrea Comin per l'esportazione in Git
-   (M3 - T11).
+   [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar l'ha corretto e il 22/11
+   l'ho verificato: approva fino in fondo un preventivo al 15%. Restano da provare il rifiuto (si può usare
+   `C2026-0002`, ancora «in approvazione») e gli sconti fino al 10% e oltre il 20%. Ora si può avvisare Andrea Comin
+   per l'esportazione in Git (M3 - T11).
 2. **Contratti di prova ancora nel database:** `C2026-0002` (P1-A09, «in approvazione») e `C2026-0003` (P1-A02, «da
-   firmare»; l'ha creato un'altra persona del team per una prova, è un dato fittizio). Vanno tolti **entro il 1/12**
+   firmare»; l'ha creato un'altra persona del team per provare il flusso, che l'ha approvato il 22/11: è un dato
+   fittizio). Vanno tolti **entro il 1/12**
    con lo stesso SQL di [contratto.md](contratto.md), salvo che serva ancora a chi li ha creati; poi controllo che i
    contratti 2026 siano zero. **Da dire a Firas** che le prove dei pagamenti sono state fatte su `C2026-0001` (stand
    P1-A07, già tolto) e non su un nuovo contratto su un altro stand.
