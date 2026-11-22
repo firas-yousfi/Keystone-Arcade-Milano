@@ -169,7 +169,9 @@ L'esecuzione delle 14:24, passo per passo:
 
 **Cosa dice.** Il flusso **approva un preventivo al 15% fino alla registrazione dell'esito** e `registraEsitoApprovazione`
 ha accettato la chiamata (passo verde, esecuzione «Riuscita»). Lo screenshot del ramo «Se sì» di «Condizione 2» era
-tagliato in basso: **non vedo** i campi dopo `approvato_da`, il codice di risposta né gli eventuali passi successivi. Sul database `C2026-0003` risulta «da firmare» (controllo da Cloud Shell, 22/11), come dopo
+tagliato in basso: **non vedo** il codice di risposta né gli eventuali passi successivi. Un'altra schermata dello stesso ramo mostra il
+record del contratto di P1-A02 (sconto 0,15, imponibile 10.357,25 €, cioè 12.185 € meno il 15%, `pagamenti` vuoto), con
+ogni probabilità la risposta della registrazione: mancano il titolo del passo e lo `stato`. Sul database `C2026-0003` risulta «da firmare» (controllo da Cloud Shell, 22/11), come dopo
 un'approvazione. L'ha creato un'altra persona del team per provare il flusso.
 
 I sei problemi del 21/11:
