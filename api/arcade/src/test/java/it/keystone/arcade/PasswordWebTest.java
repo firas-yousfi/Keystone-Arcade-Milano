@@ -52,10 +52,10 @@ class PasswordWebTest extends ProvaBase {
 		assertThat(improntaDopo).isNotEqualTo(improntaPrima).startsWith("{bcrypt}$2").doesNotContain(nuova);
 		assertThat(fixture.deveCambiarePassword(STAFF_NUOVO)).isFalse();
 
-		// nella sessione: l'identificatore è nuovo e lo staff ha di nuovo il suo ruolo (404 = ammesso, la chiamata
-		// arriva con M7 - T4)
+		// nella sessione: l'identificatore è nuovo e lo staff ha di nuovo il suo ruolo (422 = ammesso, ma
+		// manca il giorno)
 		assertThat(sessione.idSessione()).isNotEqualTo(idPrima);
-		assertThat(sessione.get("/api/presenze").getResponse().getStatus()).isEqualTo(404);
+		assertThat(sessione.get("/api/presenze").getResponse().getStatus()).isEqualTo(422);
 		assertThat(albero(corpo(sessione.get("/web/sessione"))).path("deve_cambiare_password").asBoolean()).isFalse();
 
 		// la password vecchia non entra più, la nuova sì

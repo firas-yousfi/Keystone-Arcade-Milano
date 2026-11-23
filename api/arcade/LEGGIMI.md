@@ -21,7 +21,7 @@ Serve solo Docker (acceso) e `db/.env` (vedi `db/LEGGIMI.md`). Java e Maven gira
 bash avvia.sh
 ```
 
-Accende il database di `db/` se è spento, scrive una chiave per questa esecuzione (o usa `ARCADE_CHIAVE_API` se l'hai esportata) e avvia l'API su `http://localhost:8080`, raggiungibile solo da questo computer. Si ferma con Ctrl+C. Poi, da un altro terminale:
+Accende il database di `db/` se è spento, scrive una chiave del connector e una dei varchi per questa esecuzione (o usa `ARCADE_CHIAVE_API` e `ARCADE_CHIAVE_VARCHI` se le hai esportate) e avvia l'API su `http://localhost:8080`, raggiungibile solo da questo computer. Si ferma con Ctrl+C. Poi, da un altro terminale:
 
 ```
 curl -s -H 'X-Api-Key: <la chiave scritta da avvia.sh>' -H 'X-Utente-Email: <email di un utente di accesso.utente>' http://localhost:8080/api/listino | head -c 300
@@ -34,14 +34,17 @@ Gli utenti stanno in `accesso.utente` (i quattro ruoli sono già in `accesso.ruo
 | Variabile | Cosa è | Se manca |
 |---|---|---|
 | `ARCADE_CHIAVE_API` | La chiave condivisa del connector (header `X-Api-Key`) | L'API non parte |
+| `ARCADE_CHIAVE_VARCHI` | La chiave dei varchi e del simulatore per `POST /api/ingressi` (header `X-Api-Key`), diversa da quella del connector | L'API non parte (e non parte se le due chiavi sono uguali) |
 | `ARCADE_DB_PASSWORD` | La password di `ruolo_api` nel database | L'API non parte |
 | `ARCADE_DB_URL` | Indirizzo JDBC del database | `jdbc:postgresql://localhost:5432/arcade` |
 | `ARCADE_DB_UTENTE` | Utente del database | `ruolo_api` (quello con i permessi pensati per l'API, `db/migrazioni/V007`) |
 | `ARCADE_PASSWORD_COSTO` | Costo di bcrypt per le password nuove (da 4 a 16): ogni punto in più raddoppia il tempo di un controllo | 12 |
 | `ARCADE_COOKIE_SICURO` | `true`: i cookie viaggiano solo su HTTPS. Si mette `false` solo per provare in locale su `http` | `true` |
 | `ARCADE_SESSIONE_DURATA` | Durata di una sessione del login web dall'ultima richiesta (per esempio `12h`) | `12h` |
+| `ARCADE_FINESTRA_DOPPIE_SECONDI` | La finestra delle doppie letture ai varchi (Q-TOR-09), la stessa dell'adattatore dei tornelli | 10 |
+| `ARCADE_CAPIENZE_PROVVISORIE` | `true` finché il cliente non comunica le capienze ufficiali dei padiglioni (`capienze_provvisorie` di `GET /api/presenze`) | `true` |
 
-Chiave e password non hanno un valore predefinito e non stanno mai nel repository. Le legge `ProprietaArcade`, che rifiuta il valore vuoto. `avvia.sh` passa all'API `ARCADE_COOKIE_SICURO`, `ARCADE_PASSWORD_COSTO` e `ARCADE_SESSIONE_DURATA` se le hai esportate. Per provare il login web con `curl` su `http://localhost` serve `ARCADE_COOKIE_SICURO=false bash avvia.sh`: un cookie «solo HTTPS» su `http` non viene rimandato.
+Chiavi e password non hanno un valore predefinito e non stanno mai nel repository. Le legge `ProprietaArcade`, che rifiuta il valore vuoto. `avvia.sh` passa all'API le ultime cinque della tabella se le hai esportate; con `ARCADE_DB_BASE=nome` usa un altro database. Il pacchetto si costruisce dal repository intero: le regole dei tornelli arrivano da `caricamento/tornelli/sql/03-regole.sql` (vedi `pom.xml`) e senza quel file l'API non parte. Per provare il login web con `curl` su `http://localhost` serve `ARCADE_COOKIE_SICURO=false bash avvia.sh`: un cookie «solo HTTPS» su `http` non viene rimandato.
 
 ## Come si provano i test
 
@@ -57,7 +60,8 @@ I test sono di questi tipi, tutti su un database vero:
 - **Le quattro operazioni di lettura** (`IoTest`, `ListinoTest`, `StandTest`, `EspositoriTest`): il contenuto delle risposte su uno scenario di dati inventati (`src/test/resources/scenario.sql`), compresi i casi di un preventivo scaduto, annullato o in bozza.
 - **Le operazioni di vendita** (`PreventiviTest`, `ApprovazioneTest`, `FirmaTest`, `PagamentiTest`, `ContrattiTest`, tutte sulla base `ProvaVendita`): lo scenario di base più `src/test/resources/scenario-vendite.sql` (altri due stand, il resto del listino, tre contratti 2025). Provano le cifre (il preventivo di controllo su `P1-A07`), ogni errore, la transazione (una riga che fallisce non lascia niente nel database, nemmeno l'annullamento di un preventivo scaduto), le scadenze, i ritardi e i ruoli. `CalcoloPreventivoTest` e `RegolePagamentiTest` provano i calcoli da soli, senza database.
 - **Conformità alla specifica** (`ValidatoreSpecifica`): ogni risposta, anche gli errori, si controlla contro `api/specifica/arcade-openapi-2.0.json` (la 1.2.0). Il codice deve essere fra quelli dichiarati per l'operazione e ogni campo deve essere dichiarato, con il tipo giusto: un campo di troppo (per esempio un'email) o un nome sbagliato fa fallire la prova.
-- **Configurazione** (`ConfigurazioneTest`): chiave e password vuote sono rifiutate.
+- **La fiera** (`IngressiTest`, `PresenzeTest`, sulla base `ProvaFiera`; `LettureInRitardoTest` e `ServizioPresenzeTest` senza database): la lettura rinviata, il codice sconosciuto, le regole dei tornelli anche a cavallo di due blocchi, il blocco da 1.000, le due origini, le letture in ritardo, la chiave dei varchi, le presenze e la soglia. Regole e varchi li scrive il file SQL dell'adattatore dei tornelli; i dati sono in `scenario-ingressi.sql`.
+- **Configurazione** (`ConfigurazioneTest`): chiavi e password vuote, o due chiavi uguali, sono rifiutate.
 
 I test scrivono i dati dello scenario con l'utente amministratore del database di prova (`ARCADE_TEST_ADMIN_*`), mentre l'API gira come `ruolo_api`, come in esercizio. Lo scenario comincia cancellando le tabelle: per questo si rifiuta di lavorare su un database il cui nome non finisce con `_test`.
 
@@ -76,6 +80,8 @@ Tutte rispondono `application/json`. Un errore ha sempre il corpo `{"errore": "t
 | `POST /api/contratti/{id}/approvazione` (`registraEsitoApprovazione`) | solo `amministratore` | `200` con il contratto: `approvato` lo porta a `da firmare`, `rifiutato` lo annulla. Il commento è obbligatorio sempre |
 | `POST /api/contratti/{id}/firma` (`firmaContratto`) | `amministratore`, `commerciale` | `200` con il contratto `firmato`: `data_firma` (oggi se manca), `chiusore` (l'utente che chiama) e i due pagamenti con le scadenze |
 | `POST /api/contratti/{id}/pagamenti` (`registraPagamento`) | `amministratore`, `commerciale` | `201` con `{pagamento, contratto}`: la data di pagamento di un acconto o di un saldo; il contratto passa a `acconto pagato` e poi a `saldato` |
+| `POST /api/ingressi` (`registraIngressi`, non è nel connector) | chi ha la chiave dei varchi | `200` con `ricevute`, `accettate`, `gia_viste` e le `scartate` con il motivo. Fino a 1.000 letture; una lettura rinviata non conta due volte. Le regole sono quelle dell'adattatore dei tornelli, lo stesso file SQL |
+| `GET /api/presenze?giorno=&origine=` (`leggiPresenze`) | `amministratore`, `staff` | Le presenze stimate per padiglione con capienza e soglia, il picco e l'ora con più ingressi. Dettagli delle due operazioni: `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md` |
 
 `edizione` vale 2026 se manca (non nei filtri di `GET /api/contratti`, dove manca = tutte). Errori comuni: `401` «Non autenticato: manca la chiave o l'utente.»; `403` «Utente non riconosciuto: non ha un ruolo.» (email sconosciuta o utente disattivato) oppure «Il tuo ruolo non può fare questa operazione.»; `404` «Non c'è un listino per l'edizione 2025.» (listino), «Edizione non trovata.» e «Padiglione non trovato.» (stand), «Risorsa non trovata.» (percorso sconosciuto); `405` per un metodo non ammesso.
 
@@ -133,7 +139,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 - **Password temporanea.** Un utente creato da `crea-utente.sh` ha `deve_cambiare_password` vero: dopo il login può solo chiedere chi è (`/web/sessione`, `/api/io`), cambiare la password e uscire; ogni altra chiamata riceve `403` «Devi cambiare la password prima di continuare.».
 - **Limiti noti** (decisione del 3/11): il recupero della password è manuale (l'amministratore ne scrive una temporanea nuova); nella prima versione non c'è un blocco dopo i tentativi sbagliati; i cookie viaggiano solo su HTTPS (in locale su `http` servono `ARCADE_COOKIE_SICURO=false`).
 
-**Chi può chiamare cosa** (matrice ruolo × dato, M1 - T3, e `docs/lavoro-svolto/M1/operazioni-api.md`). Le regole sono scritte per tutte le operazioni, anche per quelle che arrivano dopo (le anomalie e le presenze rispondono `404` finché non esistono):
+**Chi può chiamare cosa** (matrice ruolo × dato, M1 - T3, e `docs/lavoro-svolto/M1/operazioni-api.md`). Le regole sono scritte per tutte le operazioni:
 
 | Chiamata | amministratore | commerciale | staff | espositore |
 |---|---|---|---|---|
@@ -144,7 +150,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 | `GET /api/espositori/me/visite` | no | no | no | sì |
 | `POST /web/password`, `GET /web/sessione` | solo chi è entrato dal web | | sì | sì |
 
-Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione.». Un **espositore** vede soltanto le visite del proprio stand, e lo stand è sempre quello del login (`id_espositore` della sua riga di `accesso.utente`): `GET /api/espositori/me/visite` non ha un parametro che scelga lo stand (criterio CA-42). Qualsiasi altra chiamata che lasci chiedere uno stand (per esempio `GET /api/stand`) è dei ruoli commerciali e per lui è `403`. Il percorso `POST /api/ingressi` (la chiave dei varchi, un'altra chiave) lo configura M7 - T4: oggi non ha regole proprie e va incontro a `anyRequest().authenticated()`. `POST /api/visite` è senza login (M7 - T7, `permitAll` in `ConfigurazioneSicurezza`): il controllo è nell'operazione, e senza cookie di sessione la CSRF non si applica.
+Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione.». Un **espositore** vede soltanto le visite del proprio stand, e lo stand è sempre quello del login (`id_espositore` della sua riga di `accesso.utente`): `GET /api/espositori/me/visite` non ha un parametro che scelga lo stand (criterio CA-42). Qualsiasi altra chiamata che lasci chiedere uno stand (per esempio `GET /api/stand`) è dei ruoli commerciali e per lui è `403`. `POST /api/ingressi` vuole la chiave dei varchi (M7 - T4, `FiltroChiaveVarchi`), che non è di un utente e apre solo quella chiamata: senza, `401`; con la chiave del connector e un'email, o con il login web, `403`. `POST /api/visite` è senza login (M7 - T7, `permitAll` in `ConfigurazioneSicurezza`): il controllo è nell'operazione, e senza cookie di sessione la CSRF non si applica.
 
 **Pagine statiche.** `/`, `/*.html`, `/css/**`, `/js/**` e `/immagini/**` sono pubblici (solo `GET`): non contengono dati. Come si costruiscono le pagine: `docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`.
 
@@ -162,7 +168,8 @@ Scrive l'utente in `accesso.utente` con la password temporanea (la dice una volt
 ```
 src/main/java/it/keystone/arcade/
   ArcadeApplication, ProprietaArcade      avvio e impostazioni (segreti, costo di bcrypt, cookie)
-  accesso/    FiltroChiaveApi (chiave + email, solo amministratore e commerciale),
+  accesso/    FiltroChiaveApi (chiave + email, solo amministratore e commerciale), FiltroChiaveVarchi (solo POST /api/ingressi),
+              ChiaveSegreta (il confronto a tempo costante),
               ConfigurazioneSicurezza (matrice dei ruoli, CSRF, login, logout, password bcrypt),
               ControllerAccessoWeb (/web/sessione, /web/password), FiltroCookieCsrf,
               ServizioUtentiWeb + RepositoryUtenti (utenti), UtenteAutenticato
@@ -170,10 +177,13 @@ src/main/java/it/keystone/arcade/
               CalcoloPreventivo (i conti del preventivo, senza database), RegolePagamenti (importi e scadenze di acconto e saldo)
   contratti/  GET /api/contratti, approvazione, firma e pagamenti: controller, servizio con le transazioni, repository, Contratto (la risposta)
   preventivi/ POST /api/preventivi: controller, servizio (una transazione sola), repository, NuovoPreventivo (il corpo)
+  ingressi/   POST /api/ingressi: controller, servizio (un blocco, una transazione), repository, RegoleTornelli (lancia il file SQL
+              dell'adattatore), LettureInRitardo
+  presenze/   GET /api/presenze: controller, servizio, repository (legge kpi.presenze_stimate), Presenze (la risposta)
   errori/     GestoreErrori: ogni errore diventa {"errore": "..."}
   io/ listino/ stand/ espositori/        un controller e un repository per operazione
 strumenti/Impronta.java                   calcola un'impronta bcrypt (la usa crea-utente.sh)
 src/test/                                 test e scenario di prova; SessioneWeb è un browser finto con cookie e token
 ```
 
-Le altre operazioni del connector arrivano con M7 - T8 (anomalie) e M7 - T4 (presenze); gli ingressi con M7 - T4. Le visite (`POST /api/visite` e `GET /api/espositori/me/visite`, M7 - T7) non sono nella specifica OpenAPI per scelta: il loro contratto è in `docs/lavoro-svolto/M1/operazioni-api.md` (schede 14 e 15) e la descrizione dell'implementazione in `docs/lavoro-svolto/M7/api-visite-e-portale.md`.
+`POST /api/ingressi` (M7 - T4) non è nella specifica OpenAPI, come le visite: il suo contratto è la scheda 13 di `docs/lavoro-svolto/M1/operazioni-api.md`. Le visite (`POST /api/visite` e `GET /api/espositori/me/visite`, M7 - T7) non sono nella specifica OpenAPI per scelta: il loro contratto è in `docs/lavoro-svolto/M1/operazioni-api.md` (schede 14 e 15) e la descrizione dell'implementazione in `docs/lavoro-svolto/M7/api-visite-e-portale.md`.

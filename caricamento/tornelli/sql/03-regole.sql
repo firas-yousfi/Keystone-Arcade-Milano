@@ -6,6 +6,9 @@
 --   in_quarantena  = la regola manda la lettura in quarantena, con il motivo di `qualita.regola` e il dettaglio.
 -- Una lettura conta in ogni regola che la riguarda; in quarantena si conta una volta sola (04-scrivi.sql).
 -- Parametro: arcade.finestra_secondi, la finestra delle doppie letture (Q-TOR-09), 10 secondi se non si cambia.
+-- Lo usano in due: l'adattatore dei file (carica.mjs) e l'API per le letture dei varchi (POST /api/ingressi, M7 - T4),
+-- che lo porta nel suo pacchetto. Un solo codice per le regole: chi lo cambia prova tutti e due (npm run
+-- tornelli:prova -- --tutto e bash api/arcade/prova.sh).
 
 -- Q-TOR-01 · un solo formato (correggi): ogni riga dei due file.
 INSERT INTO t_esito SELECT numero_riga, 'Q-TOR-01', true, false, NULL FROM t_lettura;

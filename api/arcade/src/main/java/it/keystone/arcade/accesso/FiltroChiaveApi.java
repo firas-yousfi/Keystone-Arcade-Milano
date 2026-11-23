@@ -1,9 +1,6 @@
 package it.keystone.arcade.accesso;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.Optional;
 
 import jakarta.servlet.FilterChain;
@@ -38,11 +35,11 @@ public class FiltroChiaveApi extends OncePerRequestFilter {
 	static final String INTESTAZIONE_CHIAVE = "X-Api-Key";
 	static final String INTESTAZIONE_EMAIL = "X-Utente-Email";
 
-	private final byte[] improntaChiaveAttesa;
+	private final ChiaveSegreta chiaveAttesa;
 	private final RepositoryUtenti utenti;
 
 	public FiltroChiaveApi(String chiaveAttesa, RepositoryUtenti utenti) {
-		this.improntaChiaveAttesa = impronta(chiaveAttesa);
+		this.chiaveAttesa = new ChiaveSegreta(chiaveAttesa);
 		this.utenti = utenti;
 	}
 
@@ -52,7 +49,7 @@ public class FiltroChiaveApi extends OncePerRequestFilter {
 		String chiave = richiesta.getHeader(INTESTAZIONE_CHIAVE);
 		String email = richiesta.getHeader(INTESTAZIONE_EMAIL);
 
-		if (chiaveGiusta(chiave) && email != null && !email.isBlank()) {
+		if (chiaveAttesa.corrisponde(chiave) && email != null && !email.isBlank()) {
 			Optional<UtenteAutenticato> utente = utenti.trovaAttivoDelConnector(email);
 			if (utente.isEmpty()) {
 				RisposteErrore.scrivi(risposta, HttpServletResponse.SC_FORBIDDEN,
@@ -71,18 +68,5 @@ public class FiltroChiaveApi extends OncePerRequestFilter {
 	/** Vero per una chiamata che porta la chiave: chi la manda non si identifica con un cookie, quindi la CSRF non si applica. */
 	static boolean portaLaChiave(HttpServletRequest richiesta) {
 		return richiesta.getHeader(INTESTAZIONE_CHIAVE) != null;
-	}
-
-	/** Confronto a tempo costante, fra le impronte SHA-256 così le lunghezze sono uguali. */
-	private boolean chiaveGiusta(String chiave) {
-		return chiave != null && MessageDigest.isEqual(impronta(chiave), improntaChiaveAttesa);
-	}
-
-	private static byte[] impronta(String testo) {
-		try {
-			return MessageDigest.getInstance("SHA-256").digest(testo.getBytes(StandardCharsets.UTF_8));
-		} catch (NoSuchAlgorithmException e) {
-			throw new IllegalStateException("SHA-256 non disponibile", e);
-		}
 	}
 }

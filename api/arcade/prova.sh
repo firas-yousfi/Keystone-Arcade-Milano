@@ -2,8 +2,8 @@
 # Lancia i test dell'API (./mvnw test) dentro Docker: sul computer non servono Java né Maven.
 #
 # Cosa fa: accende il database di db/ (se è spento), crea un database di prova arcade_test con tutte le
-# migrazioni di db/migrazioni/ (V001 e seguenti), lancia i test con una chiave dell'API casuale (non c'è nessuna
-# chiave nel repository) e alla fine cancella arcade_test. Il database vero (arcade) non si tocca.
+# migrazioni di db/migrazioni/ (V001 e seguenti), lancia i test con le chiavi dell'API e dei varchi casuali (non c'è
+# nessuna chiave nel repository) e alla fine cancella arcade_test. Il database vero (arcade) non si tocca.
 #
 # Uso: bash prova.sh            (tutti i test)
 #      bash prova.sh -Dtest=ListinoTest   (argomenti in più per Maven)
@@ -39,14 +39,17 @@ export ARCADE_DB_URL="jdbc:postgresql://db:5432/$BASE_DI_PROVA"
 export ARCADE_DB_UTENTE="ruolo_api"
 export ARCADE_DB_PASSWORD="$DB_PASSWORD_API"
 export ARCADE_CHIAVE_API="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+export ARCADE_CHIAVE_VARCHI="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 export ARCADE_TEST_ADMIN_URL="$ARCADE_DB_URL"
 export ARCADE_TEST_ADMIN_UTENTE="$DB_AMMINISTRATORE"
 export ARCADE_TEST_ADMIN_PASSWORD="$DB_PASSWORD_AMMINISTRATORE"
 
 # Si monta api/ (non solo api/arcade) perché i test leggono la specifica in api/specifica/.
+# caricamento/tornelli/ si monta in sola lettura: le regole dei tornelli dell'API sono quelle dell'adattatore.
 # arcade-m2 è un volume di Docker con le librerie scaricate: si cancella con `docker volume rm arcade-m2`.
 docker run --rm --network "$RETE" \
   -v "$(cd .. && (pwd -W 2>/dev/null || pwd)):/lavoro/api" -v arcade-m2:/root/.m2 -w /lavoro/api/arcade \
-  -e ARCADE_DB_URL -e ARCADE_DB_UTENTE -e ARCADE_DB_PASSWORD -e ARCADE_CHIAVE_API \
+  -v "$(cd ../../caricamento/tornelli && (pwd -W 2>/dev/null || pwd)):/lavoro/caricamento/tornelli:ro" \
+  -e ARCADE_DB_URL -e ARCADE_DB_UTENTE -e ARCADE_DB_PASSWORD -e ARCADE_CHIAVE_API -e ARCADE_CHIAVE_VARCHI \
   -e ARCADE_TEST_ADMIN_URL -e ARCADE_TEST_ADMIN_UTENTE -e ARCADE_TEST_ADMIN_PASSWORD \
   "$IMMAGINE_JAVA" ./mvnw -B test "$@"

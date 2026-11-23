@@ -1,5 +1,11 @@
 package it.keystone.arcade;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Statement;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -7,6 +13,7 @@ import java.util.UUID;
 import javax.sql.DataSource;
 
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
@@ -58,6 +65,32 @@ final class FixtureDatabase {
 	/** Esegue un altro script di prova (in {@code src/test/resources}) sopra lo scenario di base. */
 	void eseguiScript(String risorsa) {
 		new ResourceDatabasePopulator(new ClassPathResource(risorsa)).execute(amministratore);
+	}
+
+	/**
+	 * Scrive le regole {@code Q-TOR-…} e i varchi con il file SQL dell'adattatore dei tornelli (M2 - T7), così i testi
+	 * delle regole non sono ripetuti nei test. I nomi dei padiglioni sono quelli dello scenario.
+	 */
+	void caricaRegoleDeiTornelli() {
+		String regoleEVarchi;
+		try {
+			regoleEVarchi = Files.readString(Path.of("../../caricamento/tornelli/sql/01-regole-e-varchi.sql"),
+					StandardCharsets.UTF_8);
+		} catch (IOException errore) {
+			throw new UncheckedIOException(errore);
+		}
+		jdbc.execute((ConnectionCallback<Void>) connessione -> {
+			try (Statement istruzione = connessione.createStatement()) {
+				istruzione.execute("""
+						CREATE TEMP TABLE t_varchi AS
+						SELECT v.varco, replace(v.varco, '-', ' ') AS nome_2024, p.codice AS padiglione, p.nome AS nome_padiglione
+						  FROM unnest(ARRAY['P1-Nord', 'P1-Sud', 'P2-Ovest', 'P3-Est']) AS v (varco)
+						  JOIN pulito.padiglione AS p ON p.codice = left(v.varco, 2)
+						""");
+				istruzione.execute(regoleEVarchi);
+			}
+			return null;
+		});
 	}
 
 	/** Una sola cifra o un solo testo letto dal database, con l'utente amministratore: serve a controllare cosa è stato scritto. */

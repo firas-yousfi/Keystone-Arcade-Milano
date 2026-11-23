@@ -50,6 +50,9 @@ import tools.jackson.databind.json.JsonMapper;
  * CSRF, che la pagina legge dal cookie {@code XSRF-TOKEN} e rimanda nell'intestazione {@code X-XSRF-TOKEN}.</li>
  * </ul>
  *
+ * I varchi e il simulatore non sono utenti: mandano le letture a {@code POST /api/ingressi} con una chiave loro, che
+ * apre solo quella chiamata (vedi {@link FiltroChiaveVarchi}).
+ *
  * Chi ha una password temporanea ({@code deve_cambiare_password}) non ha il suo ruolo ma solo l'autorità
  * {@link UtenteAutenticato#PASSWORD_DA_CAMBIARE}: può cambiare la password, uscire e chiedere chi è.
  */
@@ -100,6 +103,9 @@ class ConfigurazioneSicurezza {
 						// La visita a uno stand (M7 - T7): la pagina di scansione e il simulatore non hanno un utente.
 						// Il controllo è nell'operazione (stand noto, biglietto entrato quel giorno).
 						.requestMatchers(HttpMethod.POST, "/api/visite").permitAll()
+						// Le letture dei varchi e del simulatore (M7 - T4): solo con la chiave dei varchi, che non è di
+						// nessun utente e non apre nient'altro.
+						.requestMatchers(HttpMethod.POST, "/api/ingressi").hasRole(FiltroChiaveVarchi.RUOLO)
 						.requestMatchers(HttpMethod.GET, "/web/sessione").authenticated()
 						.requestMatchers(HttpMethod.POST, "/web/password").authenticated()
 						// La matrice ruolo × dato (M1 - T3) e la colonna «Chi può chiamarla» di operazioni-api.md.
@@ -144,6 +150,7 @@ class ConfigurazioneSicurezza {
 												: richiesta.getRequestURI().startsWith("/api/espositori/me/") ? SOLO_ESPOSITORI
 														: RUOLO_NON_AMMESSO)))
 				.addFilterBefore(new FiltroChiaveApi(proprieta.chiaveApi(), utenti), AuthorizationFilter.class)
+				.addFilterBefore(new FiltroChiaveVarchi(proprieta.chiaveVarchi()), AuthorizationFilter.class)
 				.addFilterAfter(new FiltroCookieCsrf(), BasicAuthenticationFilter.class);
 		return http.build();
 	}

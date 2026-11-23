@@ -197,7 +197,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Preparare per il team la scelta della variante della pagina di scansione: il visitatore scansiona il QR dello stand e si identifica con il codice del biglietto (passaporto), oppure il personale scansiona il biglietto.
 - [x] **M7 - T3** API: login, ruoli, accessi · Firas (BID) · 4 h · entro 17/11 · fatto il 6/11
   - Cosa fare: Scrivere nell'API il login di staff ed espositori, i ruoli e il controllo degli accessi, compresa la chiave del connector.
-- [ ] **M7 - T4** API fiera: ingressi e presenze · Vincenzo (BID) · 6 h · entro 23/11
+- [x] **M7 - T4** API fiera: ingressi e presenze · Vincenzo (BID) · 6 h · entro 23/11 · fatto il 23/11
   - Cosa fare: Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GET /api/presenze?giorno=` con la stima delle persone presenti.
 - [ ] **M7 - T5** Simulatore · Vincenzo (BID) · 9 h · entro 30/11
   - Cosa fare: Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se arrivassero in diretta, a velocità 1×, 2× e 5×, e rimanda anche le visite agli stand.

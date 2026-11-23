@@ -68,6 +68,32 @@
 
 	<build>
 		<plugins>
+			<!-- Le regole dei tornelli sono un codice solo (M7 - T4): il file SQL dell'adattatore (M2 - T7) entra nel
+			     pacchetto così com'è. Per costruire l'API serve quindi il repository intero, non la sola api/arcade/. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>regole-dei-tornelli</id>
+						<phase>process-resources</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.outputDirectory}/regole-tornelli</outputDirectory>
+							<resources>
+								<resource>
+									<directory>../../caricamento/tornelli/sql</directory>
+									<includes>
+										<include>03-regole.sql</include>
+									</includes>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

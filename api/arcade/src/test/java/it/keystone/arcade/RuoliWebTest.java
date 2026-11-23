@@ -69,9 +69,9 @@ class RuoliWebTest extends ProvaBase {
 
 	@Test
 	void presenze_staffEAmministratoreSi_commercialeEdEspositoreNo() throws Exception {
-		// 404 = ruolo ammesso, ma l'operazione la scrive M7 - T4
+		// 404 = ruolo ammesso, ma in quel giorno non c'è nessuna lettura; 422 = ruolo ammesso, ma manca il giorno
 		assertThat(accedi(STAFF).get("/api/presenze?giorno=2026-12-18").getResponse().getStatus()).isEqualTo(404);
-		assertThat(chiamaConLaChiave(get("/api/presenze"), AMMINISTRATORE).getResponse().getStatus()).isEqualTo(404);
+		assertThat(chiamaConLaChiave(get("/api/presenze"), AMMINISTRATORE).getResponse().getStatus()).isEqualTo(422);
 		assertThat(chiamaConLaChiave(get("/api/presenze"), COMMERCIALE).getResponse().getStatus()).isEqualTo(403);
 		assertThat(accedi(ESPOSITORE).get("/api/presenze").getResponse().getStatus()).isEqualTo(403);
 	}
