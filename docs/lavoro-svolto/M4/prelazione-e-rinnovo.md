@@ -35,6 +35,14 @@ La scadenza è la formula con nome `ScadenzaPrelazione` in `App.Formulas`, oggi 
 la decisione del 21/11 (scelta 2) è un parametro del flusso uguale a quello dell'app, e la sua task indica questo
 documento come fonte.
 
+**Cosa abbiamo notato confrontando con il 2026 (23/11).** Nel 2026 la prelazione finiva il **31/03/2026**
+(`ARCADE_Commerciale.xlsx`, foglio `Listino_2026`, riga `COND-PRELAZ`: «fino al 31 marzo 2026 sullo stesso stand») e la
+fiera apriva il **18/12/2026** (Brief del cliente, risposta C3): **262 giorni prima**, circa otto mesi e mezzo. Per il 2027
+la stessa data di calendario è il 31/03/2027, che cade 261 giorni prima del 17/12/2027 (le date del 2027 sono provvisorie:
+le ha caricate Alessio); mantenendo invece la stessa distanza dalla fiera sarebbe il 30/03/2027. Le due letture di «stessa
+regola» differiscono di un giorno, quindi il valore pratico non cambia. Il confronto dice solo che il 31/03/2027 è coerente
+con il 2026: non dice se il cliente vuole una prelazione 2027 che finisce davvero a fine marzo.
+
 ## Cosa ho fatto
 
 - **Costruito `RinnoviScreen`** (39 controlli, senza contenitori). L'elenco legge `elencoContratti` con
@@ -132,6 +140,8 @@ ricapita, serve uno screenshot con il menu aperto.
   congelamento. Scartato anche un mini-preventivo dentro «Rinnovi», che duplicava più di mille righe.
 - **Scadenza 31/03/2027 provvisoria**, scritta in un solo punto (la formula con nome) e non sparsa nelle schermate: la data
   è un parametro e non va scritta nel codice (regola di M1 - T1, `processo-di-vendita.md` §6).
+- **La conferma della scadenza spetta a Firas, non a Babacar** (scelta di Andrea, 23/11). Nessun documento assegna questa
+  conferma: l'ha stabilito Andrea. M5 - T3 usa il valore, non lo decide.
 - **«Rinnova» solo con prelazione valida** (scelta di Andrea): dopo la scadenza non c'è più la precedenza sullo stesso stand
   e lo stand si vende dalla planimetria.
 - **«Esercitata» = un contratto 2027 non annullato dello stesso espositore.** La decisione del 21/11 dice «esiste un
@@ -146,12 +156,13 @@ ricapita, serve uno screenshot con il menu aperto.
 
 ## Cosa resta aperto
 
-1. **Scadenza della prelazione 2027: da confermare.** Il valore non l'ha dato il cliente e nessun documento dice chi lo
-   conferma né con chi: la decisione del 21/11 (scelta 2) dice solo che è una variabile dell'app e del flusso, e che date e
-   prezzi dell'edizione 2027 sono da confermare con il cliente. M5 - T3 legge lo stesso valore da questo documento.
-   **Da chiarire con Firas** (le decisioni in `docs/decisioni/` non si riscrivono: una correzione si propone a lui,
-   `AGENTS.md`): la decisione del 21/11
-   (scelta 2) e la task dicono che
+1. **Scadenza della prelazione 2027: da confermare, e la conferma spetta a Firas.** Il cliente non ha dato la data; il
+   confronto con il 2026 è in «La regola». Nessun documento dice chi la conferma: è una scelta di Andrea (23/11) che
+   spetti a Firas e non a Babacar. La decisione del 21/11 (scelta 2) dice solo che è una variabile dell'app e del flusso,
+   e che date e prezzi dell'edizione 2027 sono da confermare con il cliente. M5 - T3 (Babacar) usa lo stesso valore,
+   letto da questo documento, e lo aggiorna se Firas lo cambia; non lo decide.
+   **Da chiarire con Firas anche questo** (le decisioni in `docs/decisioni/` non si riscrivono: una correzione si propone
+   a lui, `AGENTS.md`): la decisione del 21/11 (scelta 2) e la task dicono che
    l'edizione non ha una colonna per la scadenza, ma `pulito.edizione.scadenza_prelazione` esiste dalla V003 e
    `GET /api/listino` la restituisce in `parametri_edizione.scadenza_prelazione` (il connector la espone; il test
    dell'API si aspetta `2026-03-31`). Il caricamento del 2027 di Alessio la lascia **vuota**, «come nel 2026»
