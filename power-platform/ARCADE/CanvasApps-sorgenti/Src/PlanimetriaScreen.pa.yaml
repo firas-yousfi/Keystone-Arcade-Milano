@@ -1,0 +1,557 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  PlanimetriaScreen:
+    Properties:
+      Fill: =RGBA(239, 242, 245, 1)
+      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+    Children:
+      - rectPlanFascia:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =72
+            TabIndex: =0
+            Width: =Parent.Width
+      - rectPlanFasciaLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width
+            Y: =72
+      - lblPlanTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Role: =TextRole.Heading1
+            Size: =20
+            TabIndex: =0
+            Text: ="Planimetria 2026"
+            Width: =240
+            X: =32
+            Y: =14
+      - bdgPlanSolaLettura:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="La planimetria è in sola lettura"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: ="Sola lettura"
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =28
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =110
+            X: =280
+            Y: =22
+      - lblPlanConteggio:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =44
+            Size: =12
+            TabIndex: =0
+            Text: =CountRows(colStand) & " stand in 3 padiglioni"
+            Width: =300
+            X: =406
+            Y: =14
+      - btnPlanIndietro:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Torna alla Home"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            Icon: ="ArrowLeft"
+            OnSelect: =Back()
+            Size: =14
+            Text: ="Indietro"
+            Width: =140
+            X: =Parent.Width - 32 - 140
+            Y: =14
+      - rectPlanFiltri:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =60
+            TabIndex: =0
+            Width: =Parent.Width - 48
+            X: =24
+            Y: =88
+      - tabPlanPadiglione:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: ="Filtro per padiglione"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Tutti"}
+            Height: =44
+            Items: =["Tutti", "P1", "P2", "P3"]
+            TabSize: =TabSize.Medium
+            Width: =280
+            X: =36
+            Y: =96
+      - bdgPlanLiberi:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "libero")) & " stand liberi"
+            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "libero")) & " liberi"
+            Fill: =RGBA(46, 139, 78, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =110
+            X: =328
+            Y: =103
+      - bdgPlanPreventivo:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "in preventivo")) & " stand in preventivo"
+            BorderColor: =RGBA(184, 125, 5, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "in preventivo")) & " in preventivo"
+            Fill: =RGBA(184, 125, 5, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =140
+            X: =450
+            Y: =103
+      - bdgPlanVenduti:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "venduto")) & " stand venduti"
+            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "venduto")) & " venduti"
+            Fill: =RGBA(195, 52, 45, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =110
+            X: =602
+            Y: =103
+      - cirPlanLegP1:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(13, 123, 133, 1)
+            Height: =10
+            TabIndex: =0
+            Width: =10
+            X: =cirPlanLegP2.X - 8 - 120 - 14
+            Y: =113
+      - lblPlanLegP1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =32
+            Size: =10
+            TabIndex: =0
+            Text: ="P1 Console & PC"
+            Width: =120
+            X: =cirPlanLegP1.X + 14
+            Y: =102
+      - cirPlanLegP2:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(176, 62, 134, 1)
+            Height: =10
+            TabIndex: =0
+            Width: =10
+            X: =lblPlanLegP2.X - 14
+            Y: =113
+      - lblPlanLegP2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =32
+            Size: =10
+            TabIndex: =0
+            Text: ="P2 Esports & Community"
+            Width: =170
+            X: =cirPlanLegP3.X - 8 - 170
+            Y: =102
+      - cirPlanLegP3:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(90, 79, 207, 1)
+            Height: =10
+            TabIndex: =0
+            Width: =10
+            X: =lblPlanLegP3.X - 14
+            Y: =113
+      - lblPlanLegP3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =32
+            Size: =10
+            TabIndex: =0
+            Text: ="P3 Indie, Retro & Cosplay"
+            Width: =180
+            X: =Parent.Width - 40 - 180
+            Y: =102
+      - rectPlanCartaMappa:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 164 - 20
+            TabIndex: =0
+            Width: =Parent.Width - 48 - 16 - 280
+            X: =24
+            Y: =164
+      - galPlanFile:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="File di stand della planimetria"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =rectPlanCartaMappa.Height - 24
+            Items: =SortByColumns(Filter(Distinct(colStand, Left(codice_stand, 4)), tabPlanPadiglione.Selected.Value = "Tutti" Or Left(Value, 2) = tabPlanPadiglione.Selected.Value), "Value", SortOrder.Ascending)
+            Selectable: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =52
+            Width: =rectPlanCartaMappa.Width - 24
+            X: =rectPlanCartaMappa.X + 12
+            Y: =rectPlanCartaMappa.Y + 12
+          Children:
+            - cirPlanFilaPad:
+                Control: Circle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =Switch(Left(ThisItem.Value, 2), "P1", RGBA(13, 123, 133, 1), "P2", RGBA(176, 62, 134, 1), RGBA(90, 79, 207, 1))
+                  Height: =12
+                  TabIndex: =0
+                  Width: =12
+                  X: =4
+                  Y: =(Parent.TemplateHeight - 12) / 2
+            - lblPlanFila:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.Value
+                  Width: =56
+                  X: =20
+            - galPlanTessere:
+                Control: Gallery@2.15.0
+                Variant: Horizontal
+                Properties:
+                  AccessibleLabel: ="Stand della fila " & ThisItem.Value
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =46
+                  Items: =Filter(colStand, Left(codice_stand, 4) = ThisItem.Value)
+                  Selectable: =false
+                  ShowScrollbar: =false
+                  TabIndex: =0
+                  TemplatePadding: =0
+                  TemplateSize: =58
+                  Width: =Parent.TemplateWidth - 80
+                  X: =80
+                  Y: =3
+                Children:
+                  - btnPlanTessera:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AutoDisableOnSelect: =false
+                        BorderColor: =If(ThisItem.codice_stand = standScelto.codice_stand, RGBA(11, 32, 72, 1), Switch(ThisItem.stato, "libero", RGBA(46, 139, 78, 1), "in preventivo", RGBA(184, 125, 5, 1), RGBA(195, 52, 45, 1)))
+                        BorderThickness: =If(ThisItem.codice_stand = standScelto.codice_stand, 3, 1)
+                        Color: =RGBA(11, 32, 72, 1)
+                        Fill: =Switch(ThisItem.stato, "libero", RGBA(46, 139, 78, 0.14), "in preventivo", RGBA(184, 125, 5, 0.14), RGBA(195, 52, 45, 0.14))
+                        FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                        FocusedBorderThickness: =2
+                        FontWeight: =FontWeight.Bold
+                        Height: =46
+                        HoverBorderColor: =RGBA(11, 32, 72, 1)
+                        HoverColor: =RGBA(11, 32, 72, 1)
+                        HoverFill: =Switch(ThisItem.stato, "libero", RGBA(46, 139, 78, 0.28), "in preventivo", RGBA(184, 125, 5, 0.28), RGBA(195, 52, 45, 0.28))
+                        OnSelect: |-
+                          =UpdateContext({standScelto: ThisItem})
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        PressedBorderColor: =RGBA(11, 32, 72, 1)
+                        PressedColor: =RGBA(11, 32, 72, 1)
+                        PressedFill: =Switch(ThisItem.stato, "libero", RGBA(46, 139, 78, 0.35), "in preventivo", RGBA(184, 125, 5, 0.35), RGBA(195, 52, 45, 0.35))
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =9
+                        Text: =Right(ThisItem.codice_stand, 3) & Char(10) & ThisItem.mq & " m²"
+                        Tooltip: =ThisItem.codice_stand & ", " & ThisItem.mq & " metri quadri, " & ThisItem.stato
+                        Width: =54
+      - rectPlanDettaglio:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =rectPlanCartaMappa.Height
+            TabIndex: =0
+            Width: =280
+            X: =Parent.Width - 24 - 280
+            Y: =164
+      - lblPlanDettTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Role: =TextRole.Heading2
+            Size: =14
+            TabIndex: =0
+            Text: ="Dettaglio stand"
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =180
+      - lblPlanDettVuoto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =60
+            Size: =12
+            TabIndex: =0
+            Text: ="Tocca uno stand per vederne i dati"
+            Visible: =IsBlank(standScelto)
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =216
+      - lblPlanDettCodice:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Live: =Live.Polite
+            Size: =18
+            TabIndex: =0
+            Text: =standScelto.codice_stand
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =216
+      - bdgPlanDettStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato " & standScelto.stato
+            BorderColor: =Switch(standScelto.stato, "libero", RGBA(46, 139, 78, 1), "in preventivo", RGBA(184, 125, 5, 1), RGBA(195, 52, 45, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =standScelto.stato
+            Fill: =Switch(standScelto.stato, "libero", RGBA(46, 139, 78, 0.14), "in preventivo", RGBA(184, 125, 5, 0.14), RGBA(195, 52, 45, 0.14))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =Not(IsBlank(standScelto))
+            Width: =130
+            X: =rectPlanDettaglio.X + 20
+            Y: =260
+      - lblPlanDettPadEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Padiglione"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =300
+      - lblPlanDettPad:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =standScelto.padiglione & " · " & standScelto.nome_padiglione
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =324
+      - lblPlanDettMqEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Superficie"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =350
+      - lblPlanDettMq:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =standScelto.mq & " m²"
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =374
+      - lblPlanDettPosEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Posizione"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =400
+      - lblPlanDettPos:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =standScelto.posizione
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =424
+      - lblPlanDettAnnoEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Attivo dal"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =450
+      - lblPlanDettAnno:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =Text(standScelto.attivo_dal, "0")
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =474
+      - lblPlanDettContrEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Contratto"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =500
+      - lblPlanDettContr:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =If(IsBlank(standScelto.id_contratto), "—", standScelto.id_contratto)
+            Visible: =Not(IsBlank(standScelto))
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =524
