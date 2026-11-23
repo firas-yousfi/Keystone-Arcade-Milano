@@ -28,9 +28,12 @@ Come l'app applica la regola:
 | **valida** | altrimenti, se oggi è entro la scadenza della prelazione |
 | **scaduta** | altrimenti |
 
-La scadenza è la formula con nome `ScadenzaPrelazione` in `App.Formulas`, oggi **31/03/2027**. Il cliente non ha detto
-la data del 2027: è dedotta dal 2026 (31 marzo per l'edizione di dicembre) ed è **provvisoria, da confermare**. Va
-passata a chi costruisce il flusso di M5 - T3, che deve usare lo stesso valore.
+La scadenza è la formula con nome `ScadenzaPrelazione` in `App.Formulas`, oggi **31/03/2027**. Il cliente ha risposto
+«per il 2027 varrà la stessa regola, sugli espositori 2026» e che va bene tenere la scadenza come parametro
+(`SAL 1/risposte-del-cliente-sal1.md`, domanda 13), ma **non ha detto la data del 2027**: il 31/03/2027 è dedotta dal
+2026 (31 marzo per l'edizione di dicembre) ed è **provvisoria, da confermare**. M5 - T3 deve usare lo stesso valore: per
+la decisione del 21/11 (scelta 2) è un parametro del flusso uguale a quello dell'app, e la sua task indica questo
+documento come fonte.
 
 ## Cosa ho fatto
 
@@ -143,13 +146,17 @@ ricapita, serve uno screenshot con il menu aperto.
 
 ## Cosa resta aperto
 
-1. **Scadenza della prelazione 2027:** confermare il 31/03/2027 con Firas (e col cliente, se serve) e passarla a Babacar per
-   M5 - T3, che deve usare lo stesso valore. **Da chiarire con Firas:** la decisione del 21/11 (scelta 2) e la task dicono che
+1. **Scadenza della prelazione 2027: da confermare.** Il valore non l'ha dato il cliente e nessun documento dice chi lo
+   conferma né con chi: la decisione del 21/11 (scelta 2) dice solo che è una variabile dell'app e del flusso, e che date e
+   prezzi dell'edizione 2027 sono da confermare con il cliente. M5 - T3 legge lo stesso valore da questo documento.
+   **Da chiarire con Firas** (le decisioni in `docs/decisioni/` non si riscrivono: una correzione si propone a lui,
+   `AGENTS.md`): la decisione del 21/11
+   (scelta 2) e la task dicono che
    l'edizione non ha una colonna per la scadenza, ma `pulito.edizione.scadenza_prelazione` esiste dalla V003 e
    `GET /api/listino` la restituisce in `parametri_edizione.scadenza_prelazione` (il connector la espone; il test
    dell'API si aspetta `2026-03-31`). Il caricamento del 2027 di Alessio la lascia **vuota**, «come nel 2026»
    ([edizione-2027.md](../M8/edizione-2027.md)), quindi l'app non ha niente da leggere e la costante in `App.Formulas`
-   resta l'unica fonte. Se Firas decide di scriverla nel database, il cambio per l'app è solo la formula
+   resta l'unica fonte. Se si decide di scriverla nel database, il cambio per l'app è solo la formula
    `ScadenzaPrelazione` (da `leggiListino({edizione: 2027})`), e M5 - T3 legge lo stesso valore dalla stessa chiamata.
 2. **La tabella `commerciale.prelazione`** (V005) è vuota e l'app non la usa: il suo commento dice che «valida»,
    «scaduta» ed «esercitata» si calcolano da `id_contratto_nuovo` e dalla scadenza, mentre la decisione del 21/11 le fa
