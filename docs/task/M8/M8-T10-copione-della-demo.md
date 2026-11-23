@@ -55,6 +55,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 - C'è il piano B senza rete e almeno dieci domande probabili con risposta.
 - Ogni numero del copione coincide con quello della prova relativa.
 - Il file `docs/lavoro-svolto/M8/copione-demo.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t10-copione-della-demo` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** esegui la demo seguendo il copione due volte con il cronometro, anche una volta in modalità piano B, e scrivi i tempi.
 

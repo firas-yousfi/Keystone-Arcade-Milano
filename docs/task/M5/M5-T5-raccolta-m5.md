@@ -53,6 +53,7 @@ Scrivere il riepilogo di M5 e produrre `docs/lavoro-svolto/M5/README-M5.docx`, i
 - Il riepilogo sta in una pagina e dice fatto, decisioni, limiti e cosa resta.
 - Tutte le task di M5 sono spuntate in `docs/task/README-STATO.md` o motivate nel riepilogo.
 - Nessun dato personale nel documento.
+- Dopo il merge in `main` il ramo `m5-t5-raccolta-m5` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

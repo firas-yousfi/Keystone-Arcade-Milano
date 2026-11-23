@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 6 |
-| **Entro** | venerdì 11/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
 | **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1 |
 | **Sblocca** | M9 - T3 |
@@ -18,7 +18,8 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 
 ## Contesto
 
-- L'ambiente Developer non gestito è sospeso dal 15/12: il trasloco va fatto dopo la presentazione del 4/12 e prima del 15/12 (analisi §10.1).
+- L'ambiente Developer non gestito è sospeso dal 15/12: il trasloco va fatto dopo la presentazione del 4/12 e prima della consegna dell'11/12, quindi prima del 15/12 (analisi §10.1).
+- **Novità del 23/11 (decisione di Firas, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** La consegna del progetto è venerdì 11/12. Per questo la task passa dall'11/12 a martedì 8/12 (M9 - T3 a mercoledì 9/12, M9 - T4 a giovedì 10/12): il trasloco comincia dopo la demo, lunedì 7/12, e M9 - T3 e M9 - T4 stanno prima della consegna con un giorno di margine; la sospensione resta il 15/12.
 - Dopo l'import in un altro ambiente le connessioni vanno rifatte (decisioni §5). Il connector contiene l'indirizzo dell'API: va aggiornato se l'API cambia posto.
 - La soluzione è già nel repository in formato scompattato (M3 - T11): si può ricomporre e importare.
 - L'edizione 2026 è il 18–20/12 (da confermare, C3): il sistema deve funzionare in quei giorni.
@@ -57,6 +58,7 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 - Il connector punta al nuovo indirizzo e Power BI legge dal nuovo database.
 - Il documento elenca ogni indirizzo cambiato e ogni cosa rifatta a mano.
 - Il file `docs/lavoro-svolto/M9/trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** apri l'app nel nuovo ambiente e crea il preventivo di controllo (`P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €); la prova completa è in M9 - T3.
 
@@ -65,7 +67,7 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 - Non spegnere l'ambiente vecchio prima che il nuovo funzioni.
 - Non copiare tabelle a mano: i dati arrivano dagli adattatori.
 - Non scrivere chiavi o password nei file o nel documento.
-- Non aspettare l'ultimo giorno: la sospensione è dal 15/12.
+- Non aspettare l'ultimo giorno: la consegna è l'11/12 e la sospensione dal 15/12.
 
 ## Dati
 
@@ -76,5 +78,5 @@ Pulito. Porti nel nuovo database i dati del cliente passando dagli adattatori, n
 - **Ramo:** `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `La soluzione, l'API e il database sono nel nuovo ambiente, pronti per l'edizione`
 - **Pull request:** titolo `M9 - T2 Soluzione e API portate nell'ambiente scelto`. Nel testo scrivi i passi fatti, gli indirizzi cambiati e cosa hai rifatto a mano.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 11/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 8/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

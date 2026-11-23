@@ -25,6 +25,7 @@ Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato s
 - `pac` richiede un'installazione sul computer (rischio R11 dell'analisi): serve il sì di Firas prima di installarlo. L'integrazione Git nativa di Power Platform non si usa (richiede Dataverse e ambienti gestiti).
 
 - **Novità del 21/11 per Andrea Comin.** (1) Firas ha approvato `pac` tramite `dotnet-tools.json` (21/11): solo dentro il progetto, nessuna installazione globale. (2) Restano da fare la prova della modifica minima (la sezione 11 del documento è una ricetta: non c'è scritto l'esito di una modifica, di una riesportazione e di un `git diff` che mostra solo quella modifica) e una nuova esportazione dopo M4 - T2 e dopo l'aggiornamento del connector alla 1.2.0 (M3 - T10): quella del 19/11 (app delle 10:14) non ha la schermata Preventivo. (3) L'app sta in Git come `.msapp`, un file binario: `git diff` non dice cosa è cambiato. Secondo la documentazione di Power Platform i sorgenti `.pa.yaml` stanno nella cartella `Src` dell'`.msapp` (è un archivio zip) e sono gli unici file fatti per il controllo di versione; `pac solution unpack` ha l'opzione `--processCanvasApps` (in anteprima) per aprire anche le app, e `pac canvas download -d <cartella>` le scarica dall'ambiente. Provala e, se funziona, scrivi nel documento i comandi e l'esito. (4) Aggiungi al documento «Cosa resta aperto».
+- **Novità del 23/11 per Andrea Comin (revisione del 23/11, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** La soluzione è in Git dal 23/11 (PR 202 e 204, con il flusso `Workflows/Approvazionesconti-…json`), ma la task non è chiusa. Aspetti la risposta di Andrea Asselle per fare l'ultima esportazione: finché non c'è, la casella resta vuota. Quando arriva, controlla in `power-platform/ARCADE/`: (1) `CanvasApps-sorgenti/Src/AnomalieScreen.pa.yaml` riga 43 dice ancora «Anomalie - TEST M3-T11» (anche dentro l'`.msapp`): in Studio il titolo è «Anomalie», quindi va riesportata l'app salvata e pubblicata; (2) `RinnoviScreen.pa.yaml` ha 4 controlli, quelli di M4 - T5 sono 39 (`varRinnovo`, `ScadenzaPrelazione` e le modifiche a `PreventiviScreen` e `PlanimetriaScreen` non ci sono); (3) la prova della modifica minima: due esportazioni di fila senza toccare niente (il `git diff` deve essere vuoto), poi la modifica di una riga, e il `git diff` mostra solo quella: l'esportazione del 23/11 viene dopo quattro giorni di lavoro sull'app (M4 - T2, T3, T4), quindi le differenze di `App.pa.yaml` e delle schermate sono lavoro vero e non rumore, ma la prova non lo dimostra; (4) riscrivi la sezione 16 («Cosa resta aperto») della procedura, che dice ancora di creare il commit e aprire la pull request. Poi riesporta dopo M4 - T6 (25/11) e dopo il connector 1.2.0, prima di M9 - T2.
 
 ## Input
 
@@ -42,12 +43,12 @@ Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato s
 
 ## Passi
 
-1. Chiedi a Firas il permesso di installare `pac` (Power Platform CLI) e dove; senza il sì non si va avanti con la riga di comando. In alternativa scrivi nella procedura l'export dall'interfaccia, ma senza `unpack` non c'è un formato testuale: dillo a Firas.
+1. Chiedi al team il permesso di installare `pac` (Power Platform CLI) e dove; senza il sì non si va avanti con la riga di comando. In alternativa scrivi nella procedura l'export dall'interfaccia, ma senza `unpack` non c'è un formato testuale: dillo al team.
 2. Crea il ramo `m3-t11-soluzione-arcade-in-git` da `origin/main` e spingilo.
 3. Controlla con `pac solution export --help` e `pac solution unpack --help` le opzioni esatte e scrivile nella procedura.
 4. Esporta la soluzione e scompattala in `power-platform/ARCADE/`. Aggiungi `ARCADE.zip` a `.gitignore`.
 5. Prova la sequenza completa due volte, la seconda dopo una piccola modifica nell'ambiente (per esempio rinomina una schermata): `git diff` deve mostrare solo quella modifica.
-6. Scrivi `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` con la regola «salva e pubblica prima dell'export» e cosa fare in caso di conflitto (non risolvere a mano le app canvas: chiama Firas).
+6. Scrivi `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` con la regola «salva e pubblica prima dell'export» e cosa fare in caso di conflitto (non risolvere a mano le app canvas: chiama il team).
 7. Commit, push e pull request.
 
 ## Fatto quando
@@ -57,6 +58,7 @@ Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato s
 - `ARCADE.zip` non è nel repository.
 - La procedura ha i comandi esatti e la regola di salvare prima di esportare.
 - Il file `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m3-t11-soluzione-arcade-in-git` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

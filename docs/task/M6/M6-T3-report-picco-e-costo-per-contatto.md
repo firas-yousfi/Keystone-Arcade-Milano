@@ -64,6 +64,7 @@ Aggiungere al report il picco di presenza per padiglione e il costo per contatto
 - La permanenza usata è scritta nella pagina.
 - Ogni numero è uguale a quello della vista SQL.
 - Il file `docs/lavoro-svolto/M6/report-power-bi.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m6-t3-report-picco-e-costo-per-contatto` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** controlla il picco e il costo per contatto contro le viste, e conta gli stand «nessun dato» (26).
 

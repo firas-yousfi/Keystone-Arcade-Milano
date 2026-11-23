@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 21 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 23 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -13,7 +13,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 
 - **Una task è un ramo e una pull request** (`m1-t3-entita-e-relazioni`). La successiva è la
   prima non spuntata che non ha già un ramo su `origin`. La pull request la apri e la unisci tu
-  quando la task è finita, poi cancelli il ramo (regola 6 di `AGENTS.md`).
+  quando la task è finita, poi cancelli il ramo, su GitHub e in locale: è l'ultimo passo, e un ramo già unito che resta su `origin` fa sembrare la task ancora presa (regola 6 di `AGENTS.md`).
 - **(BID)** o **(BAD)** dice quale squadra lavora alla task. Le ore sono al massimo circa 8 a task.
 - **«Decide il team»**: chi prepara porta le opzioni, la scelta è del team e lì ci si ferma.
 - **Proposta al cliente**: si costruisce solo se il cliente approva. Non conta nel carico.
@@ -36,6 +36,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 | Ven 20/11 e 27/11 | Stato scritto al cliente |
 | Ven 27/11 | Congelamento delle funzioni: da qui solo correzioni |
 | Ven 4/12 | Presentazione finale con demo sulle tre fasi |
+| Ven 11/12 | Consegna del progetto |
 | Mar 15/12 | Gli ambienti Developer non gestiti vengono sospesi |
 
 ## M0 — Avvio
@@ -137,7 +138,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.
 - [x] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
-- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · consegnata il 19/11, restano la prova della modifica minima e una nuova esportazione (nota del 21/11 nella task)
+- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · consegnata il 19/11 e riesportata il 23/11 (PR 202 e 204): restano il titolo di prova in «Anomalie», la schermata dei rinnovi e la prova della modifica minima; Andrea Comin aspetta la risposta di Andrea Asselle (note del 21/11 e del 23/11 nella task)
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
 - [x] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11 · fatto il 21/11 (con M3 - T11 ancora aperta, motivata nel riepilogo)
   - Cosa fare: Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, il documento Word per il cliente.
@@ -163,7 +164,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M5 — Flussi Power Automate
 
-- [x] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11 · da verificare: mancano «fatto il» e il documento, nessun flusso in Git (nota del 21/11 nella task)
+- [ ] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11 · il flusso è in Git dal 23/11 (PR 202); mancano il documento e «fatto il» (note del 21/11 e del 23/11 nella task)
   - Cosa fare: Costruire il flusso che fa approvare gli sconti: fino al 10% nessuna approvazione, dal 10% al 20% l'approvazione del direttore commerciale con commento, oltre il 20% non ammesso.
 - [ ] **M5 - T2** Scadenze e solleciti · Babacar (BAD) · 6 h · entro 20/11
   - Cosa fare: Costruire il flusso che manda un promemoria 7 giorni prima della scadenza di acconto e saldo, un sollecito il giorno dopo e, dopo altri 15 giorni, passa la pratica all'amministrazione, restando sotto le 750 esecuzioni al mese.
@@ -251,9 +252,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11
   - Cosa fare: Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
-- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 11/12
+- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 8/12
   - Cosa fare: Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.
-- [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 14/12
+- [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12
   - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nel nuovo ambiente, con gli stessi numeri di prima.
-- [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 15/12
+- [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.

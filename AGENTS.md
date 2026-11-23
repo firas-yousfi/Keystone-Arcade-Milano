@@ -45,7 +45,7 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
 - `dati/originali/` e `docs/cliente/`: non si modificano, non si correggono a mano, non si
   rinominano, non si cancellano. Se un dato è sbagliato lo si tratta nel sistema.
 - `docs/analisi/`, `docs/decisioni/`, `docs/piano/`: sono la memoria del progetto. Non si
-  riscrivono per comodità: una correzione si propone a Firas.
+  riscrivono per comodità: una correzione si propone al team.
 - Le intestazioni e le chiavi dei file del cliente (nomi di fogli, colonne, codici) si
   citano esattamente come sono.
 
@@ -95,15 +95,15 @@ Le cartelle di codice nascono con la task che le crea: non crearle prima.
    rinumerano.
 6. La pull request la apri e la unisci tu, quando la task è finita: hai riletto «Fatto quando»,
    il comando di prova dà l'esito atteso e hai spuntato la casella. Premi «Merge pull request»;
-   poi cancella il ramo, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`).
-   Se non sei sicuro che la task sia finita, non unire: chiedi a Firas. Le decisioni segnate
+   poi **cancella il ramo**, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): è l'ultimo passo della task, non un'opzione. Un ramo già unito che resta su `origin` fa sembrare la task ancora presa e fa perdere tempo a chi cerca la successiva. Per controllare: `git fetch origin --prune`, poi `git branch -r --merged origin/main` (elenca anche i rami appena creati e ancora vuoti: cancella solo il tuo, già unito).
+   Se non sei sicuro che la task sia finita, non unire: chiedi al team. Le decisioni segnate
    «decide il team» restano del team. La task successiva è la prima non spuntata che non ha
    già un ramo su `origin`.
-7. Non cambiare chi fa cosa, le ore o le date di una task: se non tornano, dillo a Firas.
+7. Non cambiare chi fa cosa, le ore o le date di una task: se non tornano, dillo al team.
 
 ## Quando fermarti e chiedere
 
-Fermati e chiedi a Firas, senza provare «per vedere», quando:
+Fermati e chiedi al team, senza provare «per vedere», quando:
 
 - la task è segnata «decide il team»: porti le opzioni con pro e contro, la scelta è del team;
 - una decisione cambia lo schema dei dati o il contratto dell'API dopo il loro
@@ -139,3 +139,4 @@ quello che l'assistente AI ha scritto. Se non lo sai spiegare, non è finito.
 | Venerdì 20/11 e 27/11 | Stato scritto al cliente |
 | Venerdì 27/11 | Congelamento delle funzioni: da qui solo correzioni |
 | Venerdì 4/12 | Presentazione finale con demo sulle tre fasi |
+| Venerdì 11/12 | Consegna del progetto |

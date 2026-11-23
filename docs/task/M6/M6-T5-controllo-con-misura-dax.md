@@ -51,6 +51,7 @@ Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e
 - Con un filtro cambiato nella misura, la differenza compare.
 - Il documento dice da quali dati sono ricalcolati.
 - Il file `docs/lavoro-svolto/M6/controllo-dax.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m6-t5-controllo-con-misura-dax` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** nella pagina «Controllo» le tre differenze sono zero; cambia un filtro e controlla che la differenza si veda.
 

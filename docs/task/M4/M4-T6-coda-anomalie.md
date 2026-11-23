@@ -12,6 +12,16 @@
 | **Dipende da** | M2 - T10, M3 - T7, M7 - T8 |
 | **Sblocca** | nessuna |
 
+## Da fare per prima (nota del 23/11)
+
+**Per Andrea Asselle.** Decisioni di Firas del 23/11 dopo la revisione (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`). Sono lavori in più rispetto a questa task: le ore di `README-STATO.md` non cambiano (le stime sono una ASSUNZIONE dell'assistente AI, da confermare).
+
+- [ ] **Oggi: rispondi ad Andrea Comin.** Aspetta la tua risposta per chiudere M3 - T11 (nota del 23/11 in quella task).
+- [ ] **Mer 25/11: le domande al cliente sul 2027** (circa 0,5 h). Scrivi per Firas, in italiano per il cliente e senza sigle interne, le domande per lo stato del 27/11 (M8 - T2): le date dell'edizione 2027 (oggi provvisorie, 17–19/12/2027), fino a quando vale la prelazione 2027 (oggi provvisoria, 31/03/2027) e il listino 2027 (oggi copia di quello del 2026). Le aggiunge Firas allo stato prima di inviarlo.
+- [ ] **Gio 26/11: il pulsante «Chiedi approvazione»** (circa 3 h). Nessuna task di M4 lo assegnava, ma lo chiedono M5 - T1 (passo 3) e M8 - T6 (passo 3), e il congelamento è il 27/11. Oggi l'app non chiama il flusso: il pulsante «Approvazione sconti» della Home apre solo Contratti (`HomeScreen.pa.yaml` riga 304). Sul contratto «in approvazione» (`ContrattiScreen`) il pulsante avvia il flusso «Approvazione sconti» con i suoi due ingressi, l'id del contratto (`contrattoId`) e l'email dell'approvatore (`approvatoreEmail`, per la demo `demo.approvatore@esempio.test`). Le connessioni del flusso sono di Babacar e il 21/11 non hai potuto aggiungerlo (`docs/lavoro-svolto/M4/controllo-flusso-approvazione-sconti.md`, «Non è collegato all'app»): prova con le tue, come amministratrice dell'ambiente; se non si può, dillo al team, che decide. Non si chiede lavoro a Babacar. Scrivi nel documento di questa task come l'hai provato partendo dall'app (non da Power Automate).
+- [ ] **Ven 27/11: la scadenza della prelazione dal database** (circa 1 h). Quando Alessio ha scritto il 31/03/2027 in `pulito.edizione` (24/11, nota in M8 - T8), la formula `ScadenzaPrelazione` di `App.Formulas` la legge da `leggiListino({edizione: 2027})`, campo `parametri_edizione.scadenza_prelazione`, e non ha più la data scritta dentro (la colonna c'è: correzione del 23/11 in M4 - T5). Riprova «Rinnovi» e correggi il punto 1 di «Cosa resta aperto» di `docs/lavoro-svolto/M4/prelazione-e-rinnovo.md`.
+- [ ] **Mar 1/12: i contratti 2026.** Il controllo è «solo `C2026-9001` e `C2026-9002`», i due dimostrativi di M8 - T11, non «zero» (nota del 23/11 in M8 - T6).
+
 ## Obiettivo
 
 Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude. Le azioni cambiano lo stato della coda, mai il file del cliente.
@@ -58,6 +68,7 @@ Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le es
 - Nessuna azione modifica i file del cliente.
 - Il conteggio per stato torna con la tabella di quarantena.
 - Il file `docs/lavoro-svolto/M4/coda-anomalie.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m4-t6-coda-anomalie` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** escludi una riga di prova e correggine un'altra; controlla il conteggio per stato e che la riga sparisca dall'elenco.
 

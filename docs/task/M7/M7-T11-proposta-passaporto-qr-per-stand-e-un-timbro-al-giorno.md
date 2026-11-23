@@ -63,6 +63,7 @@ Solo se il cliente approva il passaporto ARCADE: ogni stand ha un QR con un codi
 - Il segreto non è nel repository.
 - L'approvazione del cliente è citata nel documento.
 - Il file `docs/lavoro-svolto/M7/qr-per-stand.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m7-t11-proposta-passaporto-qr-per-stand-e-un-timbro-al-giorno` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** scansiona un QR con il codice di oggi (visita registrata), con quello di ieri (rifiutato) e due volte lo stesso giorno con lo stesso biglietto (un timbro).
 

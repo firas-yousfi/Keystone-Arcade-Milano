@@ -62,6 +62,7 @@ Costruire la pagina web da telefono che registra una visita allo stand, nella va
 - Provata su due telefoni e due browser, scritti nel documento.
 - Nessun dato personale salvato.
 - Il file `docs/lavoro-svolto/M7/pagina-di-scansione.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m7-t9-pagina-di-scansione` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** da un telefono, apri la pagina in HTTPS e scansiona il QR di `P1-A12`; poi nega il permesso della fotocamera e digita il codice.
 

@@ -67,6 +67,7 @@ Solo se il cliente approva il passaporto ARCADE: le soglie dello sconto sul bigl
 - Le regole del documento sono quelle approvate dal cliente, con la fonte.
 - `./mvnw test` passa.
 - Il file `docs/lavoro-svolto/M7/passaporto-sconto-classifica.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m7-t12-proposta-passaporto-sconto-2027-e-classifica-per-classe` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

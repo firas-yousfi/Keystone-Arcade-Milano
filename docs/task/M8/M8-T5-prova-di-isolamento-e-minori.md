@@ -21,13 +21,13 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 - Requisiti minimi trasversali (commessa p. 2): gli espositori non devono vedere i dati dei concorrenti; i dati dei minori devono essere tutelati. Il cliente valuta questi due punti (commessa p. 4).
 - Le regole sono in M1 - T3, il database le applica (M2 - T14) e l'API e il portale le rispettano (M7). Qui si tenta di violarle.
 - Si lavora con utenti di prova, non con dati personali veri.
-- Se un tentativo **riesce** (cioè c'è una perdita di dati), è un blocco: avvisa Firas subito, non aspettare la fine della task.
+- Se un tentativo **riesce** (cioè c'è una perdita di dati), è un blocco: avvisa il team subito, non aspettare la fine della task.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Il passaporto non si realizza: le prove su timbri e classifica non servono. Restano quelle sull'isolamento degli espositori e sui minori: nessun contatto raccolto dai minorenni e nessun dato dei minori che esce dal sistema. Il titolare del trattamento è Factory Studios.
 - **Novità del 16/11 (scelta del team e di Firas, `docs/decisioni/2026-11-16-contatti-2025.md`).** I contatti 2025 sono nel database in `grezzo.contatti_2025` e `pulito.contatto`, senza colonna `email`, e i 14–17 stanno solo in quarantena, senza e-mail. Al passo 6:
   - cerca anche `contatti_2025` e `contatto` in ogni risposta dell'API e nelle viste esposte;
   - controlla che nessuna tabella dei contatti abbia una colonna `email`;
   - controlla che l'espositore non veda i contatti, nemmeno del proprio stand (`docs/lavoro-svolto/M1/matrice-ruolo-dato.md`, riga 19).
-- **Novità del 21/11.** I dati di demo di M8 - T11 (gli utenti `demo.*`, gli espositori `ESP9001` e `ESP9002`) non sono ancora sul database di Azure: non è stato provato lì. Li crea Alessio, che ha scritto lo script, prima di questa prova (con `npm run demo`; serve `pgcrypto` consentito in `azure.extensions`, se no `api/arcade/crea-utente.sh`). La task resta a Babacar per ora: Firas la passerà ad Alessio più avanti, se serve (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).
+- **Novità del 21/11.** I dati di demo di M8 - T11 (gli utenti `demo.*`, gli espositori `ESP9001` e `ESP9002`) sono sul database di Azure dal 23/11 (Alessio, `docs/lavoro-svolto/M8/dati-di-prova.md`, voce 5 di «Cosa resta aperto»; `pgcrypto` non è consentita su Azure, quindi le impronte sono calcolate con `bcryptjs`). Su Azure il login è provato per lo staff e per l'espositore 1, non per l'espositore 2; `demo.commerciale` e `demo.approvatore` non hanno password: si provano dal connector con la chiave e l'email (prova di Andrea Comin dopo la ripubblicazione, nota del 23/11 in M9 - T1). La task resta a Babacar per ora: Firas la passerà ad Alessio più avanti, se serve (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).
 
 ## Input
 
@@ -49,7 +49,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 4. Tentativi sul portale: da una sessione di A apri a mano l'indirizzo di B; cambia un parametro nell'indirizzo; prova a scaricare dati di altri.
 5. Tentativi sul database: con il ruolo dell'espositore A leggi le visite di B e le tabelle; con il ruolo di sola lettura di Power BI prova a leggere le tabelle.
 6. Minori: cerca in ogni risposta dell'API e in ogni vista esposta le colonne `email`, nome o fascia d'età di singole persone; cerca `contatti_stand_2025` in qualsiasi risposta. Non devono esserci.
-7. Per ogni tentativo scrivi cosa ti aspettavi e cosa è successo. Se un tentativo riesce, avvisa Firas e fermati.
+7. Per ogni tentativo scrivi cosa ti aspettavi e cosa è successo. Se un tentativo riesce, avvisa il team e fermati.
 8. Scrivi `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md`: cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto. Va nella stessa pull request.
 9. Commit, push e pull request.
 
@@ -58,8 +58,9 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 - Almeno dieci tentativi scritti con atteso e ottenuto.
 - Tutti i tentativi di vedere quello che non si deve falliscono (403, zero righe o errore).
 - Nessuna risposta o vista esposta contiene email, nomi o fasce d'età di singole persone.
-- Se un tentativo è riuscito, c'è la segnalazione a Firas e la correzione.
+- Se un tentativo è riuscito, c'è la segnalazione al team e la correzione.
 - Il file `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t5-prova-di-isolamento-e-minori` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** esegui i tentativi con gli utenti di prova e riempi la tabella. La task è finita quando tutti i tentativi di violazione falliscono.
 
@@ -77,6 +78,6 @@ Pulito. Lavori con utenti e dati di prova. Anomalie da rispettare (analisi §9.3
 
 - **Ramo:** `m8-t5-prova-di-isolamento-e-minori`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `È provato che gli espositori non vedono i concorrenti e che i dati dei minori non escono`
-- **Pull request:** titolo `M8 - T5 Prova di isolamento e minori`. Nel testo scrivi la tabella dei tentativi e ogni segnalazione fatta a Firas.
+- **Pull request:** titolo `M8 - T5 Prova di isolamento e minori`. Nel testo scrivi la tabella dei tentativi e ogni segnalazione fatta al team.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T5** …` e aggiungi in fondo alla riga `· fatto il 30/11` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

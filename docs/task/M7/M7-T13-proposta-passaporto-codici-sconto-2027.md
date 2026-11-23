@@ -60,6 +60,7 @@ Solo se il cliente approva il passaporto ARCADE: a fine giornata, ogni biglietto
 - Rilanciando l'operazione i codici non cambiano e non si duplicano.
 - Il formato dei codici è quello concordato con la biglietteria, con la fonte.
 - Il file `docs/lavoro-svolto/M7/codici-sconto-2027.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m7-t13-proposta-passaporto-codici-sconto-2027` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** assegna i codici con le visite di prova, rilancia l'operazione e controlla che i codici siano gli stessi.
 
