@@ -1,0 +1,389 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ListinoScreen:
+    Properties:
+      Fill: =RGBA(239, 242, 245, 1)
+      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+    Children:
+      - rectListTestata:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =72
+            TabIndex: =0
+            Width: =Parent.Width
+      - rectListTestataLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width
+            Y: =72
+      - lblListTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Role: =TextRole.Heading1
+            Size: =20
+            TabIndex: =0
+            Text: ="Listino 2026"
+            Width: =200
+            X: =32
+            Y: =14
+      - bdgListSolaLettura:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Il listino è in sola lettura"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: ="Sola lettura"
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =28
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =110
+            X: =240
+            Y: =22
+      - lblListConteggio:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =44
+            Size: =12
+            TabIndex: =0
+            Text: =CountRows(colListino) & " voci · " & CountRows(colCondizioni) & " condizioni"
+            Width: =300
+            X: =366
+            Y: =14
+      - btnListIndietro:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Torna alla Home"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            Icon: ="ArrowLeft"
+            OnSelect: =Back()
+            Size: =14
+            Text: ="Indietro"
+            Width: =140
+            X: =Parent.Width - 32 - 140
+            Y: =14
+      - tabListTipo:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: ="Tipo di voce del listino"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Tutte"}
+            Height: =44
+            Items: =["Tutte", "Aree", "Maggiorazioni", "Sponsorizzazioni", "Extra"]
+            TabSize: =TabSize.Medium
+            Width: =560
+            X: =24
+            Y: =92
+      - txtListCerca:
+          Control: ModernTextInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Cerca nel listino per codice o voce"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =40
+            Placeholder: ="Cerca codice o voce"
+            Type: =TextInputType.Search
+            Width: =280
+            X: =rectListTabella.X + rectListTabella.Width - 280
+            Y: =94
+      - rectListTabella:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 148 - 20
+            TabIndex: =0
+            Width: =Parent.Width - 24 - 20 - 340 - 24
+            X: =24
+            Y: =148
+      - rectListIntestazione:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =40
+            TabIndex: =0
+            Width: =rectListTabella.Width - 2
+            X: =rectListTabella.X + 1
+            Y: =rectListTabella.Y + 1
+      - lblListIntCodice:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =10
+            TabIndex: =0
+            Text: ="Codice"
+            X: =rectListTabella.X + 16
+            Y: =rectListIntestazione.Y
+      - lblListIntVoce:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =10
+            TabIndex: =0
+            Text: ="Voce"
+            Width: =200
+            X: =rectListTabella.X + 178
+            Y: =rectListIntestazione.Y
+      - lblListIntUnita:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =10
+            TabIndex: =0
+            Text: ="Unità"
+            Width: =100
+            X: =rectListTabella.X + rectListTabella.Width - 16 - 110 - 12 - 130 - 12 - 100
+            Y: =rectListIntestazione.Y
+      - lblListIntPrezzo:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =10
+            TabIndex: =0
+            Text: ="Prezzo"
+            Width: =130
+            X: =rectListTabella.X + rectListTabella.Width - 16 - 110 - 12 - 130
+            Y: =rectListIntestazione.Y
+      - lblListIntDisp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =10
+            TabIndex: =0
+            Text: ="Disponibili"
+            Width: =110
+            X: =rectListTabella.X + rectListTabella.Width - 16 - 110
+            Y: =rectListIntestazione.Y
+      - galListVoci:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Voci del listino 2026"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =rectListTabella.Height - 42
+            Items: =Filter(Search(colListino, txtListCerca.Text, codice, voce), StartsWith(codice, Switch(tabListTipo.Selected.Value, "Aree", "SPAZIO-", "Maggiorazioni", "MAGG-", "Sponsorizzazioni", "SP-", "Extra", "EX-", "")))
+            Selectable: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =30
+            Width: =rectListTabella.Width
+            X: =rectListTabella.X
+            Y: =rectListTabella.Y + 41
+          Children:
+            - lblListCodice:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.codice
+                  X: =16
+            - lblListVoce:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.voce
+                  Width: =Parent.TemplateWidth - 178 - 16 - 110 - 12 - 130 - 12 - 100 - 12
+                  Wrap: =false
+                  X: =178
+            - lblListUnita:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.unita
+                  Width: =100
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 16 - 110 - 12 - 130 - 12 - 100
+            - lblListPrezzo:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(StartsWith(ThisItem.unita, "%"), Text(ThisItem.prezzo_unitario_eur * 100, "0") & "%", Text(ThisItem.prezzo_unitario_eur, "#,##0.00") & " €")
+                  Width: =130
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 16 - 110 - 12 - 130
+            - lblListDisp:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(IsBlank(ThisItem.disponibilita), "—", ThisItem.disponibili & " su " & ThisItem.disponibilita)
+                  Width: =110
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 16 - 110
+            - rectListSeparatore:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - rectListCondizioni:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =250
+            TabIndex: =0
+            Width: =340
+            X: =Parent.Width - 24 - 340
+            Y: =148
+      - lblListCondTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Role: =TextRole.Heading2
+            Size: =14
+            TabIndex: =0
+            Text: ="Condizioni"
+            Width: =300
+            X: =rectListCondizioni.X + 20
+            Y: =rectListCondizioni.Y + 16
+      - galListCondizioni:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Condizioni del listino"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =2 * 84
+            Items: =colCondizioni
+            Selectable: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =84
+            Width: =300
+            X: =rectListCondizioni.X + 20
+            Y: =rectListCondizioni.Y + 56
+          Children:
+            - rectListCondLinea:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+            - lblListCondCodice:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =30
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.codice
+                  Width: =Parent.TemplateWidth - 80
+                  Y: =6
+            - lblListCondValore:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =30
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(IsBlank(ThisItem.valore), "—", Text(ThisItem.valore * 100, "0") & "%")
+                  Width: =80
+                  X: =Parent.TemplateWidth - 80
+                  Y: =6
+            - lblListCondNota:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =44
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.nota
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Parent.TemplateWidth
+                  Y: =36

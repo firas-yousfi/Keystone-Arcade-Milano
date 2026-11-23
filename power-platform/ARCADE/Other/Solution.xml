@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26103.165" SolutionPackageVersion="9.2" languagecode="1040" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26103.165" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26103.00165">
+<ImportExportXml version="9.2.26104.157" SolutionPackageVersion="9.2" languagecode="1040" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26104.157" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26104.00157">
   <SolutionManifest>
     <UniqueName>ARCADE</UniqueName>
     <LocalizedNames>
@@ -78,8 +78,10 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="29" id="{2762ecb4-66e6-f111-84e9-70a8a57e96ce}" behavior="0" />
       <RootComponent type="300" schemaName="key_arcadebackoffice_310e8" behavior="0" />
       <RootComponent type="372" id="{c4d6a91b-ae31-44c6-a075-99e5adf6fb2a}" schemaName="key_arcade-20milano" behavior="0" />
+      <RootComponent type="66" schemaName="key_Keystone.PlanimetriaV1" behavior="0" />
     </RootComponents>
     <MissingDependencies />
   </SolutionManifest>

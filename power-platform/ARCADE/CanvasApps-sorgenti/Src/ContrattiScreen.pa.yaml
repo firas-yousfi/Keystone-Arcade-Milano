@@ -1,0 +1,60 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ContrattiScreen:
+    Properties:
+      Fill: =RGBA(239, 242, 245, 1)
+      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+    Children:
+      - rectContrTestata:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =72
+            TabIndex: =0
+            Width: =Parent.Width
+      - rectContrTestataLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width
+            Y: =72
+      - lblContrTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Role: =TextRole.Heading1
+            Size: =20
+            TabIndex: =0
+            Text: ="Contratti"
+            Width: =400
+            X: =32
+            Y: =14
+      - btnContrIndietro:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Torna alla Home"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            Icon: ="ArrowLeft"
+            OnSelect: =Back()
+            Size: =14
+            Text: ="Indietro"
+            Width: =140
+            X: =Parent.Width - 32 - 140
+            Y: =14

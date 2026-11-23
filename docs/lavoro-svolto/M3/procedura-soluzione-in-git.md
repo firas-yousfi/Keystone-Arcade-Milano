@@ -2,9 +2,11 @@
 
 ## 1. Obiettivo
 
-Mantenere la soluzione Power Platform `ARCADE` nel repository Git in formato non compresso, così da poterla versionare, consultare e confrontare nel tempo.
+Mantenere la soluzione Power Platform `ARCADE` nel repository Git in formato non compresso e leggibile, così da poterla versionare, consultare, confrontare e ripristinare nel tempo.
 
 L'ambiente di riferimento è `ARCADE-dev`. La soluzione deve essere esportata in formato non gestito.
+
+La procedura comprende anche l'estrazione del sorgente della Canvas App in formato YAML.
 
 ## 2. Prerequisiti
 
@@ -16,6 +18,7 @@ L'ambiente di riferimento è `ARCADE-dev`. La soluzione deve essere esportata in
 - Autorizzazione per accedere all'ambiente Developer.
 
 Versioni utilizzate durante il lavoro:
+
 - .NET SDK: `10.0.404`
 - Power Platform CLI: `2.15.1`
 
@@ -39,6 +42,8 @@ Aprire PowerShell nella cartella principale del repository:
 git pull
 ```
 
+Verificare di essere sul branch dedicato a M3-T11.
+
 ## 5. Verifica e selezione dell'ambiente Power Platform
 
 Nel progetto è stata installata PAC tramite manifest locale. Per richiamarla, è stato utilizzato il percorso completo di .NET:
@@ -53,7 +58,13 @@ Per visualizzare gli ambienti disponibili:
 & "C:\Program Files\dotnet\dotnet.exe" tool run pac -- env list
 ```
 
-Per selezionare l'ambiente `ARCADE-dev`:
+Per autenticarsi nell'ambiente `ARCADE-dev`, se necessario:
+
+```powershell
+& "C:\Program Files\dotnet\dotnet.exe" tool run pac -- auth create --environment b3056cae-63e4-e944-95ec-bdf6ac38e255
+```
+
+Per selezionare l'ambiente:
 
 ```powershell
 & "C:\Program Files\dotnet\dotnet.exe" tool run pac -- env select --environment b3056cae-63e4-e944-95ec-bdf6ac38e255
@@ -73,21 +84,75 @@ Il comando esporta la soluzione `ARCADE` nell'archivio temporaneo `ARCADE.zip`.
 
 L'esportazione deve terminare con esito positivo.
 
+Durante il lavoro il comando è stato eseguito correttamente sull'ambiente `ARCADE-dev`.
+
 ## 7. Estrazione della soluzione
 
 Convertire l'archivio ZIP nel formato non compresso:
 
 ```powershell
-& "C:\Program Files\dotnet\dotnet.exe" tool run pac -- solution unpack --zipfile ARCADE.zip --folder power-platform/ARCADE
+& "C:\Program Files\dotnet\dotnet.exe" tool run pac -- solution unpack --zipfile ARCADE.zip --folder power-platform/ARCADE --allowWrite
 ```
 
 I componenti estratti vengono salvati nella cartella:
 
 `power-platform/ARCADE/`
 
-La cartella contiene i componenti della soluzione, tra cui Canvas App, connettore e file XML/JSON.
+L'esportazione comprende i componenti della soluzione, tra cui:
 
-## 8. Esclusione dell'archivio temporaneo
+- Canvas App;
+- connettore personalizzato;
+- riferimenti alle connessioni;
+- flusso di approvazione degli sconti;
+- controllo personalizzato della planimetria;
+- file XML e JSON di configurazione.
+
+L'estrazione è stata eseguita correttamente tramite PAC.
+
+## 8. Estrazione del sorgente Canvas App
+
+La soluzione contiene la Canvas App `ARCADE Back-office`, identificata dal nome:
+
+`key_arcadebackoffice_310e8`
+
+Il file `.msapp` è presente in:
+
+`power-platform/ARCADE/CanvasApps/`
+
+Per ottenere i file sorgente leggibili in YAML, utilizzare:
+
+```powershell
+& "C:\Program Files\dotnet\dotnet.exe" tool run pac -- canvas unpack --msapp power-platform/ARCADE/CanvasApps/key_arcadebackoffice_310e8_DocumentUri.msapp --sources power-platform/ARCADE/CanvasApps-sorgenti --layout SourceCode --overwrite
+```
+
+Il sorgente viene estratto nella cartella:
+
+`power-platform/ARCADE/CanvasApps-sorgenti/`
+
+I file principali sono contenuti in:
+
+`power-platform/ARCADE/CanvasApps-sorgenti/Src/`
+
+Durante il lavoro sono stati generati i file YAML dell'applicazione, tra cui `App.pa.yaml` e le schermate:
+
+- `HomeScreen.pa.yaml`
+- `PlanimetriaScreen.pa.yaml`
+- `ListinoScreen.pa.yaml`
+- `AnomalieScreen.pa.yaml`
+- `ContrattiScreen.pa.yaml`
+- `PagamentiScreen.pa.yaml`
+- `PreventiviScreen.pa.yaml`
+- `RinnoviScreen.pa.yaml`
+
+È presente anche `_EditorState.pa.yaml`.
+
+La verifica effettuata ha confermato la presenza di contenuti e controlli nelle schermate. Le schermate più semplici contengono principalmente intestazione, titolo e pulsante per tornare alla schermata precedente.
+
+Il formato YAML consente di consultare e confrontare il sorgente. I file esportati contengono inoltre un avviso Microsoft: per creare e modificare l'applicazione è preferibile utilizzare Power Apps Studio.
+
+Durante l'estrazione PAC può generare un file intermedio `.msapr`. Nel lavoro svolto questo file è stato rimosso dopo l'estrazione e non è stato inserito tra i file da versionare.
+
+## 9. Esclusione dell'archivio temporaneo
 
 L'archivio ZIP non deve essere versionato.
 
@@ -106,7 +171,9 @@ git check-ignore -v ARCADE.zip
 
 Il comando deve mostrare la regola `.gitignore` che esclude l'archivio.
 
-## 9. Controlli prima del commit
+Durante il lavoro la regola è stata verificata correttamente.
+
+## 10. Controlli prima del commit
 
 Verificare le modifiche:
 
@@ -115,7 +182,7 @@ git status --short
 git diff --check
 ```
 
-Verificare che tutti i file JSON estratti siano validi:
+Verificare che i file JSON estratti siano validi:
 
 ```powershell
 Get-ChildItem .\power-platform\ARCADE -Recurse -Filter *.json | ForEach-Object {
@@ -129,15 +196,22 @@ Get-ChildItem .\power-platform\ARCADE -Recurse -Filter *.json | ForEach-Object {
 }
 ```
 
+Verificare che i file XML siano leggibili e ben formati.
+
 Controllare che non siano presenti credenziali o segreti reali nei file esportati. Non pubblicare chiavi API, token, password o informazioni riservate.
 
 La presenza di uno schema di autenticazione, di un nome di intestazione o di un parametro di connessione non significa necessariamente che sia presente una credenziale effettiva: verificare sempre i valori.
 
-## 10. File da includere e da escludere
+Durante il lavoro è stata effettuata anche una ricerca preliminare di stringhe riconducibili a credenziali e segreti. La ricerca non ha restituito corrispondenze, ma non sostituisce una verifica di sicurezza completa.
+
+È stato inoltre verificato che `git diff --check` non restituisse errori durante i controlli iniziali.
+
+## 11. File da includere e da escludere
 
 ### Da includere
 
 - La soluzione estratta in `power-platform/ARCADE/`.
+- Il sorgente Canvas App in `power-platform/ARCADE/CanvasApps-sorgenti/`.
 - Il manifest locale `dotnet-tools.json`, per rendere riproducibile l'installazione dello strumento PAC.
 - Il file `.gitignore` aggiornato.
 - La presente procedura.
@@ -145,54 +219,179 @@ La presenza di uno schema di autenticazione, di un nome di intestazione o di un 
 ### Da non includere
 
 - `ARCADE.zip`, perché è un archivio temporaneo.
+- File intermedi `.msapr` generati durante l'estrazione.
 - Chiavi API effettive, token, password o altri segreti.
 - File locali di autenticazione e configurazioni personali.
 
 Il connettore già presente in `power-platform/connettore/` deve essere mantenuto e non sostituito dalla nuova esportazione.
 
-## 11. Test della procedura
+## 12. Test della procedura
 
 Per verificare che la procedura sia ripetibile:
 
 1. Salvare e pubblicare le modifiche nell'ambiente `ARCADE-dev`.
 2. Eseguire nuovamente l'esportazione della soluzione.
 3. Eseguire nuovamente l'estrazione.
-4. Controllare le differenze con Git.
-5. Effettuare una piccola modifica controllata alla Canvas App nell'ambiente Developer, se autorizzata.
-6. Salvare e pubblicare la modifica.
-7. Ripetere esportazione ed estrazione.
-8. Verificare che Git mostri la modifica attesa e non modifiche estranee.
+4. Estrarre nuovamente il sorgente Canvas App.
+5. Controllare le differenze con Git.
+6. Effettuare una piccola modifica controllata nell'ambiente Developer, se autorizzata.
+7. Salvare e pubblicare la modifica.
+8. Ripetere esportazione ed estrazione.
+9. Verificare che Git mostri la modifica attesa e non modifiche estranee.
 
-La modifica di prova deve essere concordata e successivamente gestita in modo da non lasciare cambiamenti indesiderati nell'ambiente.
+### Test effettuato il 23 novembre 2026
 
-## 12. Gestione delle anomalie
+Il test è stato concordato e autorizzato da Firas.
+
+Nella Canvas App `ARCADE Back-office`, schermata `Anomalie`, è stato selezionato il controllo `lblAnomTitolo`.
+
+La proprietà `Text` è stata modificata temporaneamente da:
+
+`"Anomalie"`
+
+a:
+
+`"Anomalie - TEST M3-T11"`
+
+Successivamente:
+
+1. La modifica è stata salvata in Power Apps Studio.
+2. L'applicazione è stata pubblicata.
+3. È stata eseguita una nuova esportazione della soluzione tramite PAC.
+4. La soluzione è stata nuovamente estratta.
+5. Il sorgente Canvas App è stato nuovamente estratto in formato YAML.
+
+Il confronto Git ha mostrato la modifica attesa nel file:
+
+`power-platform/ARCADE/CanvasApps-sorgenti/Src/AnomalieScreen.pa.yaml`
+
+La riga relativa al titolo è risultata modificata da:
+
+```yaml
+- Text: ="Anomalie"
+```
+
+a:
+
+```yaml
+- Text: ="Anomalie - TEST M3-T11"
+```
+
+Questo ha confermato che la modifica effettuata in Power Apps Studio è stata riportata nel sorgente YAML.
+
+Al termine del test, il titolo è stato ripristinato a `Anomalie`, salvato e pubblicato nuovamente in Power Apps Studio.
+
+La modifica temporanea non deve essere mantenuta come modifica funzionale del progetto.
+
+### Differenze aggiuntive rilevate
+
+Durante il confronto della seconda esportazione sono state rilevate anche altre differenze nei file Canvas, tra cui:
+
+- modifiche in `App.pa.yaml`;
+- differenze in alcuni file delle schermate;
+- variazione delle dimensioni del file `.msapp`.
+
+Le differenze non sono state analizzate singolarmente e non è stato stabilito se derivino dalla modifica di prova, dalla pubblicazione dell'applicazione o dalla procedura di estrazione.
+
+Come concordato, non sono state effettuate correzioni manuali sui sorgenti Canvas. Le differenze restano da sottoporre alla revisione di Firas.
+
+Il test ha quindi confermato il trasferimento della modifica testuale nel sorgente YAML, ma la verifica completa della ripetibilità e dell'assenza di differenze estranee resta aperta.
+
+## 13. Gestione delle anomalie
 
 - Non esportare modifiche non salvate o non pubblicate.
 - Non inserire l'archivio ZIP nel repository.
 - Non inserire credenziali o segreti nei file versionati.
 - In caso di conflitti sui file della Canvas App, non risolverli manualmente: contattare Firas.
 - In caso di problemi di autenticazione o permessi, verificare il profilo PAC e l'ambiente selezionato.
+- In caso di differenze inattese nei file del connettore o nei riferimenti alle connessioni, chiedere conferma al responsabile prima di inserirle nel repository.
 - In caso di dubbi sulla configurazione o sulla sicurezza, chiedere supporto al responsabile del progetto.
 
-## 13. Versionamento e consegna
+### Configurazione dell'identità del connettore
 
-Dopo aver completato i controlli:
+Durante la prima esportazione è stata rilevata una differenza nel file:
+
+`power-platform/ARCADE/Connectors/key_arcade-20milano_policytemplateinstances.json`
+
+Il valore presente nell'ambiente `ARCADE-dev` era:
+
+`amministratore@esempio.test`
+
+mentre la versione già presente nel repository riportava:
+
+`commerciale@esempio.test`
+
+La differenza è stata sottoposta a Firas, che ha confermato di mantenere il valore `amministratore@esempio.test` presente nell'ambiente Developer. Il valore precedente era residuo di test sui ruoli.
+
+Firas ha inoltre chiarito che l'intestazione fissa rappresenta una soluzione provvisoria. L'evoluzione prevista è l'aggiornamento del connettore alla versione 1.2.0, con `X-Utente-Email` gestito come parametro delle singole operazioni anziché come intestazione fissa.
+
+Questo aggiornamento dovrà essere coordinato con Firas, perché richiede modifiche alle chiamate dell'applicazione. Non deve essere effettuato autonomamente nell'ambito di M3-T11.
+
+## 14. Versionamento e consegna
+
+Le modifiche devono essere gestite su un branch dedicato al task M3-T11.
+
+Prima del commit:
+
+```powershell
+git status --short
+git diff --check
+```
+
+Aggiungere soltanto i file verificati:
 
 ```powershell
 git add .gitignore dotnet-tools.json power-platform/ARCADE docs/lavoro-svolto/M3/procedura-soluzione-in-git.md
+```
+
+Verificare i file in staging:
+
+```powershell
+git status --short
+git diff --cached --check
+```
+
+Creare il commit con il messaggio:
+
+```powershell
 git commit -m "La soluzione della Power Platform è nel repository in formato leggibile, con la procedura per aggiornarla"
+```
+
+Pubblicare il branch:
+
+```powershell
 git push
 ```
 
-La consegna deve essere effettuata tramite Pull Request verso `main`.
+Aprire una Pull Request verso `main` e attendere la revisione e l'integrazione da parte di Firas.
 
-Non effettuare direttamente il merge: il merge deve essere gestito dal responsabile del progetto.
+Non effettuare commit direttamente su `main`.
 
-## 14. Ambiente utilizzato durante il task
+Prima di aggiungere i file al commit, verificare che non siano presenti modifiche temporanee del test o file generati non destinati al versionamento.
+
+## 15. Ambiente utilizzato
 
 - Ambiente: `ARCADE-dev`
+- URL: `https://orgaf0347f8.crm4.dynamics.com`
 - Soluzione: `ARCADE`
-- Tipo di soluzione: non gestita
-- Power Platform CLI: `2.15.1`
-- Cartella di destinazione: `power-platform/ARCADE/`
-- Archivio temporaneo: `ARCADE.zip`
+- Nome univoco della Canvas App: `key_arcadebackoffice_310e8`
+- Formato soluzione: non gestito
+- Strumenti: .NET SDK `10.0.404`, PAC `2.15.1`
+- Data delle operazioni e del test controllato: 23 novembre 2026
+
+## 16. Cosa resta aperto
+
+Al termine delle operazioni di esportazione, estrazione e test:
+
+- La soluzione ARCADE è stata esportata dall'ambiente `ARCADE-dev` e i componenti sono stati estratti nel repository.
+- Il sorgente Canvas App è stato estratto in formato YAML e sono state controllate le schermate principali.
+- Il test controllato ha confermato che una modifica testuale effettuata in Power Apps Studio viene riportata nel corrispondente file YAML dopo la nuova esportazione e l'estrazione.
+- Il titolo della schermata Anomalie è stato ripristinato al valore originale, salvato e pubblicato.
+- La seconda esportazione ha evidenziato ulteriori differenze nei sorgenti Canvas, in particolare in `App.pa.yaml` e in alcune schermate, oltre a una variazione del file `.msapp`. Queste differenze non sono state analizzate e restano da sottoporre alla revisione di Firas.
+- Firas ha confermato che il valore `amministratore@esempio.test` presente nell'ambiente Developer è quello da mantenere. Il valore `commerciale@esempio.test` presente nella versione precedente del repository era residuo di precedenti test sui ruoli.
+- L'aggiornamento del connettore alla versione 1.2.0 e la modifica delle chiamate dell'applicazione restano fuori da questa attività e dovranno essere coordinati con Firas.
+- Prima della consegna occorre completare la revisione delle differenze Canvas, verificare nuovamente lo stato Git, completare i controlli finali, creare il commit e aprire la Pull Request.
+- Il controllo `git diff --cached --check` ha segnalato spazi finali in alcuni commenti dei file YAML Canvas e nel file `bundle.js` del controllo personalizzato. Il controllo `git diff --check` sulle modifiche successive non ha invece segnalato errori di spazi finali. Le segnalazioni dello staging sono documentate per la revisione, senza modificare manualmente i sorgenti generati.
+- Il file intermedio `.msapr` generato durante l'estrazione è stato eliminato e non è presente tra i file da versionare.
+
+La procedura di esportazione e di estrazione è stata eseguita. Il test controllato ha confermato il trasferimento della modifica testuale nel sorgente YAML; la validazione completa della ripetibilità resta da concludere dopo la revisione delle ulteriori differenze Canvas.

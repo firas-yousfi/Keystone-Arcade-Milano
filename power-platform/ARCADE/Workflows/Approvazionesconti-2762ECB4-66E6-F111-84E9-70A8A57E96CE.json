@@ -1,0 +1,243 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedarcade20milano5f3bd310e4d74e5c645f6d32bc37d7752fe4_462eb"
+        },
+        "api": {
+          "name": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+          "logicalName": "key_arcade-20milano"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedapprovals_87680"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "8f18ecd2-18e1-4f94-b995-6e74a0b83f9a"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "contrattoId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Immettere l'input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "email": {
+                  "title": "approvatoreEmail",
+                  "type": "string",
+                  "format": "email",
+                  "x-ms-dynamically-added": true,
+                  "description": "Immettere un indirizzo di posta elettronica",
+                  "x-ms-content-hint": "EMAIL"
+                }
+              },
+              "required": [
+                "text",
+                "email"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Elenca_i_contratti": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "29ef6e82-bfeb-4393-a144-1b52d331c5fa"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+              "operationId": "elencoContratti",
+              "apiId": ""
+            },
+            "parameters": {
+              "id_contratto": "@triggerBody()['text']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Applica_a_ogni": {
+          "foreach": "@body('Elenca_i_contratti')",
+          "actions": {
+            "Condizione": {
+              "actions": {
+                "Avvia_e_attendi_un'approvazione": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "08f4e5d6-0213-49cd-8b07-dc98329a30db"
+                  },
+                  "type": "OpenApiConnectionWebhook",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_approvals",
+                      "operationId": "StartAndWaitForAnApproval",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                    },
+                    "parameters": {
+                      "approvalType": "Basic",
+                      "WebhookApprovalCreationInput/title": "Approvazione sconto contratto@{triggerBody()['text']}",
+                      "WebhookApprovalCreationInput/assignedTo": "@{triggerBody()['email']};",
+                      "WebhookApprovalCreationInput/details": "Espositore@{item()?['espositore/ragione_sociale']}- Sconto richiesto: % (inserire commento obbligatorio)@{item()?['sconto_pct']}",
+                      "WebhookApprovalCreationInput/enableNotifications": true,
+                      "WebhookApprovalCreationInput/enableReassignment": true
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Condizione_2": {
+                  "actions": {
+                    "Applica_a_ogni_2": {
+                      "foreach": "@outputs('Avvia_e_attendi_un''approvazione')?['body/responses']",
+                      "actions": {
+                        "Registra_l'esito_dell'approvazione": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "d621cac7-f330-4337-a2b6-5438a556d19c"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                              "operationId": "registraEsitoApprovazione",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                            },
+                            "parameters": {
+                              "id_contratto": "@triggerBody()['text']",
+                              "approvazione/esito": "approvato",
+                              "approvazione/commento": "@items('Applica_a_ogni_2')?['comments']",
+                              "approvazione/approvato_da": "@triggerBody()['email']"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "77e61a19-f392-4e70-a7e5-d3602214755c"
+                      },
+                      "type": "Foreach"
+                    }
+                  },
+                  "runAfter": {
+                    "Avvia_e_attendi_un'approvazione": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {
+                      "Applica_a_ogni_3": {
+                        "foreach": "@outputs('Avvia_e_attendi_un''approvazione')?['body/responses']",
+                        "actions": {
+                          "Registra_l'esito_dell'approvazione_2": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "d0db79dd-6372-4b88-8f56-8b423208f614"
+                            },
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "host": {
+                                "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                                "operationId": "registraEsitoApprovazione",
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                              },
+                              "parameters": {
+                                "id_contratto": "@triggerBody()['text']",
+                                "approvazione/esito": "rifiutato",
+                                "approvazione/commento": "@items('Applica_a_ogni_3')?['comments']",
+                                "approvazione/approvato_da": "@triggerBody()['email']"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "06c85480-64f2-4142-b888-e4a0a9039fc0"
+                        },
+                        "type": "Foreach"
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Avvia_e_attendi_un''approvazione')?['body/outcome']",
+                      "Approve"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8928e4f9-9988-418d-91be-815eb4204100"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {},
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@item()?['sconto_pct']",
+                      0.1
+                    ]
+                  },
+                  {
+                    "lessOrEquals": [
+                      "@item()?['sconto_pct']",
+                      0.2
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e3f297c0-77d5-4be9-8239-cd6d850baf6c"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Elenca_i_contratti": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fc8c9aa6-a3ca-4017-95d0-4ebe43e620c7"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

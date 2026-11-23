@@ -1,0 +1,550 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  HomeScreen:
+    Properties:
+      Fill: =RGBA(239, 242, 245, 1)
+      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+    Children:
+      - rectHomeTestata:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =76
+            TabIndex: =0
+            Width: =Parent.Width
+      - rectHomeTestataLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width
+            Y: =76
+      - btnHomeMenu:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: =If(menuChiuso, "Mostra menu", "Nascondi menu")
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            Height: =44
+            Icon: ="Navigation"
+            Layout: =ButtonLayout.IconOnly
+            OnSelect: |-
+              =UpdateContext({menuChiuso: !menuChiuso, avviaMenu: true})
+            Text: ="Menu"
+            Tooltip: =If(menuChiuso, "Mostra menu", "Nascondi menu")
+            Width: =44
+            X: =16
+            Y: =16
+      - lblHomeTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =20
+            TabIndex: =0
+            Text: ="ARCADE Back-office"
+            Width: =400
+            X: =72
+            Y: =10
+      - lblHomeSottotitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            PaddingBottom: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Ufficio commerciale · edizione 2026"
+            Width: =400
+            X: =72
+            Y: =44
+      - lblHomeNome:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            Width: =220
+            X: =bdgHomeRuolo.X - 12 - 220
+            Y: =18
+      - bdgHomeRuolo:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Ruolo " & varRuolo
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =varRuolo
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =28
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Width: =130
+            X: =rectHomeRuoloProva.X - 16 - 130
+            Y: =24
+      - rectHomeRuoloProva:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(239, 242, 245, 1)
+            Height: =60
+            TabIndex: =0
+            Visible: =CountRows(colUtente) > 1
+            Width: =430
+            X: =Parent.Width - 32 - 430
+            Y: =8
+      - lblHomeRuoloProva:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            PaddingBottom: =0
+            PaddingTop: =4
+            Size: =9
+            TabIndex: =0
+            Text: ="Ruolo di prova"
+            Visible: =rectHomeRuoloProva.Visible
+            Width: =200
+            X: =rectHomeRuoloProva.X + 8
+            Y: =rectHomeRuoloProva.Y + 2
+      - radHomeRuolo:
+          Control: Classic/Radio@2.3.0
+          Properties:
+            AccessibleLabel: ="Ruolo di prova"
+            Color: =RGBA(11, 32, 72, 1)
+            Default: =varRuolo
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =36
+            Items: =["amministratore", "commerciale", "staff"]
+            Items.Value: =Value
+            Layout: =Layout.Horizontal
+            OnChange: =Set(varRuolo, Self.Selected.Value)
+            PaddingBottom: =0
+            PaddingLeft: =8
+            PaddingTop: =0
+            RadioBorderColor: =RGBA(86, 99, 111, 1)
+            RadioSelectionFill: =RGBA(184, 66, 15, 1)
+            RadioSize: =20
+            Size: =11
+            Visible: =rectHomeRuoloProva.Visible
+            Width: =420
+            X: =rectHomeRuoloProva.X + 4
+            Y: =rectHomeRuoloProva.Y + 22
+      - rectHomeMenu:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 77
+            TabIndex: =0
+            Visible: =Not(menuChiuso) Or avviaMenu
+            Width: =If(avviaMenu, If(menuChiuso, 240 * (1 - tmrHomeMenu.Value / tmrHomeMenu.Duration), 240 * tmrHomeMenu.Value / tmrHomeMenu.Duration), If(menuChiuso, 0, 240))
+            Y: =77
+      - btnHomeListino:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri il listino 2026"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="DocumentTable"
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Listino"
+            Visible: =rectHomeMenu.Visible And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+            Width: =Max(rectHomeMenu.Width - 24, 0)
+            X: =12
+            Y: =97
+      - btnHomePlanimetria:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri la planimetria 2026"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="Location"
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Planimetria"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54
+      - btnHomePreventivi:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri i preventivi"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="Edit"
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Preventivi"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 2
+      - btnHomeContratti:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri i contratti"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="Document"
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Contratti"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 3
+      - btnHomePagamenti:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri i pagamenti"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="Money"
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Pagamenti"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 4
+      - btnHomeRinnovi:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri i rinnovi"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="ArrowSync"
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Rinnovi"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 5
+      - btnHomeAnomalie:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri le anomalie dei dati"
+            Align: =Align.Left
+            Appearance: =ButtonAppearance.Subtle
+            Color: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="Warning"
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Anomalie"
+            Visible: =btnHomeListino.Visible
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 6
+      - btnHomeSconti:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Apri l'approvazione degli sconti"
+            Align: =Align.Left
+            BasePaletteColor: =RGBA(11, 32, 72, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Icon: ="CheckmarkCircle"
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Approvazione sconti"
+            Visible: =rectHomeMenu.Visible And varRuolo = "amministratore"
+            Width: =btnHomeListino.Width
+            X: =12
+            Y: =97 + 54 * 7
+      - rectHomeRiepilogo:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =430
+            TabIndex: =0
+            Visible: =varRuolo = "amministratore" Or varRuolo = "commerciale"
+            Width: =Parent.Width - rectHomeMenu.Width - 64
+            X: =rectHomeMenu.Width + 32
+            Y: =101
+      - lblHomeRiepTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            PaddingLeft: =0
+            Role: =TextRole.Heading2
+            Size: =15
+            TabIndex: =0
+            Text: ="Stand 2026 per padiglione"
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =400
+            X: =rectHomeRiepilogo.X + 28
+            Y: =rectHomeRiepilogo.Y + 20
+      - bdgHomeTotale:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(colStand) & " stand in totale"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(colStand) & " stand"
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =110
+            X: =rectHomeRiepilogo.X + 28
+            Y: =rectHomeRiepilogo.Y + 60
+      - bdgHomeLiberi:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "libero")) & " stand liberi"
+            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "libero")) & " liberi"
+            Fill: =RGBA(46, 139, 78, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =110
+            X: =bdgHomeTotale.X + 110 + 12
+            Y: =bdgHomeTotale.Y
+      - bdgHomePreventivo:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "in preventivo")) & " stand in preventivo"
+            BorderColor: =RGBA(184, 125, 5, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "in preventivo")) & " in preventivo"
+            Fill: =RGBA(184, 125, 5, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =140
+            X: =bdgHomeLiberi.X + 110 + 12
+            Y: =bdgHomeTotale.Y
+      - bdgHomeVenduti:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: =CountRows(Filter(colStand, stato = "venduto")) & " stand venduti"
+            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =CountRows(Filter(colStand, stato = "venduto")) & " venduti"
+            Fill: =RGBA(195, 52, 45, 0.14)
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =110
+            X: =bdgHomePreventivo.X + 140 + 12
+            Y: =bdgHomeTotale.Y
+      - galHomePadiglioni:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Occupazione degli stand per padiglione"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =3 * 100
+            Items: =Distinct(colStand, padiglione)
+            Selectable: =false
+            ShowScrollbar: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =100
+            Visible: =rectHomeRiepilogo.Visible
+            Width: =rectHomeRiepilogo.Width - 56
+            X: =rectHomeRiepilogo.X + 28
+            Y: =rectHomeRiepilogo.Y + 106
+          Children:
+            - cirHomePad:
+                Control: Circle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =Switch(ThisItem.Value, "P1", RGBA(13, 123, 133, 1), "P2", RGBA(176, 62, 134, 1), RGBA(90, 79, 207, 1))
+                  Height: =12
+                  TabIndex: =0
+                  Width: =12
+                  Y: =21
+            - lblHomePadNome:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  TabIndex: =0
+                  Text: =ThisItem.Value & " · " & LookUp(colStand, padiglione = ThisItem.Value, nome_padiglione)
+                  Width: =Parent.TemplateWidth - 220
+                  X: =18
+                  Y: =7
+            - lblHomePadTotale:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Size: =12
+                  TabIndex: =0
+                  Text: =CountRows(Filter(colStand, padiglione = ThisItem.Value)) & " stand"
+                  Width: =200
+                  X: =Parent.TemplateWidth - 200
+                  Y: =7
+            - rectHomeBarraFondo:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =14
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =50
+            - rectHomeBarraVenduti:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(195, 52, 45, 1)
+                  Height: =14
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth * CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "venduto")) / Max(CountRows(Filter(colStand, padiglione = ThisItem.Value)), 1)
+                  Y: =50
+            - rectHomeBarraPreventivo:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(184, 125, 5, 1)
+                  Height: =14
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth * CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "in preventivo")) / Max(CountRows(Filter(colStand, padiglione = ThisItem.Value)), 1)
+                  X: =rectHomeBarraVenduti.Width
+                  Y: =50
+            - rectHomeBarraLiberi:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(46, 139, 78, 1)
+                  Height: =14
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth * CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "libero")) / Max(CountRows(Filter(colStand, padiglione = ThisItem.Value)), 1)
+                  X: =rectHomeBarraVenduti.Width + rectHomeBarraPreventivo.Width
+                  Y: =50
+            - lblHomePadStati:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =30
+                  PaddingLeft: =0
+                  Size: =11
+                  TabIndex: =0
+                  Text: =CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "libero")) & " liberi · " & CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "in preventivo")) & " in preventivo · " & CountRows(Filter(colStand, padiglione = ThisItem.Value, stato = "venduto")) & " venduti"
+                  Width: =Parent.TemplateWidth
+                  Y: =66
+      - rectHomeNessunRuolo:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =120
+            TabIndex: =0
+            Visible: =Not(rectHomeRiepilogo.Visible)
+            Width: =rectHomeRiepilogo.Width
+            X: =rectHomeRiepilogo.X
+            Y: =rectHomeRiepilogo.Y
+      - lblHomeNessunRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =48
+            Live: =Live.Polite
+            Size: =14
+            TabIndex: =0
+            Text: ="Questo utente non può usare il back-office"
+            Visible: =rectHomeNessunRuolo.Visible
+            Width: =500
+            X: =rectHomeNessunRuolo.X + 28
+            Y: =rectHomeNessunRuolo.Y + 36
+      - tmrHomeMenu:
+          Control: Timer@2.1.0
+          Properties:
+            Duration: =250
+            OnTimerEnd: |-
+              =UpdateContext({avviaMenu: false})
+            Reset: =Not(avviaMenu)
+            Start: =avviaMenu
+            Visible: =false
