@@ -80,12 +80,14 @@ Da Studio in anteprima. Nel database non c'erano contratti 2026 firmati: ho crea
 | 9 | «Rinnovi» dopo il salvataggio | conteggi 3 / 0 / 1; la riga di ESP002 ha il badge blu «esercitata» e la scritta «già rinnovato» al posto del pulsante; le altre tre restano «valida». Il contratto 2027 è `C2027-0001`, ma l'etichetta lo tagliava («rinnovo C…») |
 | 10 | Dopo aver accorciato il testo della riga e riavviato l'app | la riga di ESP002 si legge per intero, `ESP002 · C2026-0004 → C2027-0001`; le righe «Demo» ora mostrano m² e posizione (screenshot sotto) |
 | 11 | Dopo un rinnovo, Home → Planimetria → «Crea preventivo» su uno stand libero (senza salvare) | il titolo è «Edizione 2026», senza «rinnovo»: `varRinnovo` si azzera. Confermato da Andrea, senza screenshot |
+| 12 | «Rinnova» su un secondo espositore, `ESP9001` sullo stand `P1-Z91` (dati dimostrativi di Alessio), senza salvare | si apre il preventivo con titolo «Edizione 2027 · rinnovo», stand P1-Z91 «libero» (12 m², linea), espositore `ESP9001` già scelto e anteprima di 2.280,00 € (12 m² × 190,00 €, linea senza maggiorazione). Con la prova 7 sono due espositori e due stand diversi, come chiede la prova a mano della task |
 
 ![Elenco con due espositori e senza edizione 2027](immagini/rinnovi-elenco-senza-2027.png)
 ![Prelazione scaduta (data di prova 31/03/2026)](immagini/rinnovi-scaduta.png)
 ![Elenco dopo il caricamento del 2027: quattro righe valide](immagini/rinnovi-elenco-con-2027.png)
 ![Preventivo di rinnovo sullo stand P1-A03](immagini/rinnovi-preventivo-rinnovo.png)
 ![Elenco con una riga esercitata](immagini/rinnovi-esercitata.png)
+![Preventivo di rinnovo sul secondo espositore, stand P1-Z91](immagini/rinnovi-preventivo-rinnovo-p1-z91.png)
 
 Nelle immagini i nomi degli espositori sono coperti (AGENTS.md).
 
@@ -110,7 +112,7 @@ formula con nome, ma leggerebbe i contratti una volta sola e non si aggiornerebb
 
 - il ruolo `staff`: il pulsante «Rinnova» è visibile solo per amministratore e commerciale, ma non l'ho provato con lo
   staff. Gli utenti demo con i loro ruoli arrivano con il connector 1.2.0 (Andrea Comin), che l'app non usa ancora;
-- «Rinnova» sulle righe «Demo» e su `ESP003` (non avrebbe aggiunto niente e scrive un altro preventivo nel database);
+- «Rinnova» sugli altri espositori (per esempio `ESP9002`): provato su due espositori (prove 7 e 12), non su tutti;
 - il caso in cui `elencoStand` del 2027 fallisca mentre si preme «Rinnova» (il messaggio c'è nella formula, ma non l'ho
   provocato);
 - la rilettura dello stato di uno stand 2027 dopo il `409`, per lo stesso motivo.
