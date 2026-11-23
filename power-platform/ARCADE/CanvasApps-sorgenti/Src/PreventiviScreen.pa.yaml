@@ -11,6 +11,22 @@ Screens:
     Properties:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      OnVisible: |-
+        =Clear(colRighe);
+        UpdateContext({ctxSconto: 0, ctxEsito: Blank(), ctxErrore: Blank()});
+        Reset(tabPrevSconto);
+        Reset(tabPrevAllaccio);
+        Reset(tglPrevFibra);
+        Reset(tglPrevArredo);
+        Reset(nmbPrevPass);
+        Reset(nmbPrevPark);
+        Reset(nmbPrevSp1);
+        Reset(nmbPrevSp2);
+        Reset(nmbPrevSp3);
+        Reset(nmbPrevSp4);
+        Reset(nmbPrevSp5);
+        Reset(nmbPrevSp6);
+        Reset(drpPrevEsp)
     Children:
       - rectPrevTestata:
           Control: Rectangle@2.3.0
@@ -40,14 +56,26 @@ Screens:
             Role: =TextRole.Heading1
             Size: =20
             TabIndex: =0
-            Text: ="Preventivi"
-            Width: =400
+            Text: ="Nuovo preventivo"
+            Width: =320
             X: =32
+            Y: =14
+      - lblPrevEdizione:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =44
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =300
+            X: =360
             Y: =14
       - btnPrevIndietro:
           Control: ModernButton@1.0.0
           Properties:
-            AccessibleLabel: ="Torna alla Home"
+            AccessibleLabel: ="Torna indietro"
             Appearance: =ButtonAppearance.Outline
             BasePaletteColor: =RGBA(184, 66, 15, 1)
             Height: =44
@@ -58,3 +86,1308 @@ Screens:
             Width: =140
             X: =Parent.Width - 32 - 140
             Y: =14
+      - rectPrevStand:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =150
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =400
+            X: =32
+            Y: =92
+      - lblPrevStandTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="STAND"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =100
+      - lblPrevStandCodice:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Size: =22
+            TabIndex: =0
+            Text: =varStandPreventivo.codice_stand
+            Visible: =HaStand
+            Width: =220
+            X: =48
+            Y: =124
+      - bdgPrevStandStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato " & varStandPreventivo.stato
+            BorderColor: =Switch(varStandPreventivo.stato, "libero", RGBA(46, 139, 78, 1), "in preventivo", RGBA(184, 125, 5, 1), RGBA(195, 52, 45, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =varStandPreventivo.stato
+            Fill: =Switch(varStandPreventivo.stato, "libero", RGBA(46, 139, 78, 0.14), "in preventivo", RGBA(184, 125, 5, 0.14), RGBA(195, 52, 45, 0.10))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =HaStand
+            Width: =130
+            X: =286
+            Y: =128
+      - lblPrevStandDett:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =varStandPreventivo.padiglione & " · " & varStandPreventivo.nome_padiglione & " · " & varStandPreventivo.mq & " m² · " & varStandPreventivo.posizione
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =166
+      - btnPrevCambiaStand:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Cambia stand dalla planimetria"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.Cover)
+            Size: =13
+            Text: ="Cambia stand dalla planimetria"
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =198
+      - rectPrevEspositore:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =98
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =400
+            X: =32
+            Y: =258
+      - lblPrevEspTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="ESPOSITORE"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =266
+      - rectPrevSconto:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =148
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =400
+            X: =32
+            Y: =372
+      - lblPrevScontoTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="SCONTO"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =380
+      - tabPrevSconto:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: ="Sconto sul totale a listino"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "0%"}
+            Height: =44
+            Items: =["0%", "5%", "10%", "15%", "20%"]
+            OnSelect: |-
+              =UpdateContext({ctxSconto: Value(Substitute(tabPrevSconto.Selected.Value, "%", "")) / 100})
+            TabSize: =TabSize.Medium
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =408
+      - lblPrevScontoNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =48
+            Live: =Live.Polite
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              =If(ctxSconto > SogliaSconto, "Oltre il " & Text(SogliaSconto * 100, "0") & "%: serve l'approvazione del direttore commerciale.", "Fino al " & Text(SogliaSconto * 100, "0") & "% decide chi vende.")
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =460
+      - rectPrevNota:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =196
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =400
+            X: =32
+            Y: =536
+      - lblPrevNotaTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="COME SI LEGGE"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =544
+      - lblPrevNotaTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =140
+            Size: =12
+            TabIndex: =0
+            Text: ="L'anteprima è una stima fatta nell'app con i prezzi del listino. Dopo Salva compaiono i valori calcolati dall'API, che sono quelli che contano. Se i due imponibili non coincidono, l'app lo dice."
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =574
+      - drpPrevEsp:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Espositore"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =40
+            ItemDisplayText: =ThisItem.id_espositore & " · " & ThisItem.ragione_sociale
+            Items: =colEspositori
+            Visible: =HaStand
+            Width: =368
+            X: =48
+            Y: =296
+      - rectPrevExtra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =296
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =440
+            X: =448
+            Y: =92
+      - lblPrevExtraTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="EXTRA"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =408
+            X: =464
+            Y: =100
+      - lblPrevAllaccioEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Size: =12
+            TabIndex: =0
+            Text: ="Allaccio elettrico"
+            Visible: =HaStand
+            Width: =170
+            X: =464
+            Y: =136
+      - tabPrevAllaccio:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: ="Allaccio elettrico"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Nessuno"}
+            Height: =44
+            Items: =["Nessuno", "3 kW", "6 kW"]
+            OnSelect: |-
+              =RemoveIf(colRighe, StartsWith(codice_voce, "EX-EL"));
+              If(tabPrevAllaccio.Selected.Value <> "Nessuno", Collect(colRighe, {codice_voce: If(tabPrevAllaccio.Selected.Value = "3 kW", "EX-EL3", "EX-EL6"), quantita: 1}))
+            TabSize: =TabSize.Medium
+            Visible: =HaStand
+            Width: =232
+            X: =640
+            Y: =134
+      - tglPrevFibra:
+          Control: ModernToggle@1.0.1
+          Properties:
+            AccessibleLabel: ="Fibra dedicata"
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =40
+            Label: ="Fibra dedicata · " & Text(LookUp(colListino, codice = "EX-FIBRA", prezzo_unitario_eur), "#,##0") & " € cad."
+            OnCheck: |-
+              =Collect(colRighe, {codice_voce: "EX-FIBRA", quantita: 1})
+            OnUncheck: =RemoveIf(colRighe, codice_voce = "EX-FIBRA")
+            Size: =12
+            Visible: =HaStand
+            Width: =408
+            X: =464
+            Y: =184
+      - tglPrevArredo:
+          Control: ModernToggle@1.0.1
+          Properties:
+            AccessibleLabel: ="Arredo base"
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =40
+            Label: ="Arredo base · " & varStandPreventivo.mq & " m² × " & Text(LookUp(colListino, codice = "EX-ARR", prezzo_unitario_eur), "#,##0") & " € al m²"
+            OnCheck: |-
+              =Collect(colRighe, {codice_voce: "EX-ARR", quantita: varStandPreventivo.mq})
+            OnUncheck: =RemoveIf(colRighe, codice_voce = "EX-ARR")
+            Size: =12
+            Visible: =HaStand
+            Width: =408
+            X: =464
+            Y: =232
+      - lblPrevPassEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Size: =12
+            TabIndex: =0
+            Text: ="Pass aggiuntivi · " & Text(LookUp(colListino, codice = "EX-PASS", prezzo_unitario_eur), "#,##0") & " € cad."
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =280
+      - nmbPrevPass:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: |-
+              ="Quantità: " & "Pass aggiuntivi · " & Text(LookUp(colListino, codice = "EX-PASS", prezzo_unitario_eur), "#,##0") & " € cad."
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =20
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "EX-PASS");
+              If(nmbPrevPass.Value > 0, Collect(colRighe, {codice_voce: "EX-PASS", quantita: nmbPrevPass.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =282
+      - lblPrevParkEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Size: =12
+            TabIndex: =0
+            Text: ="Parcheggio · " & Text(LookUp(colListino, codice = "EX-PARK", prezzo_unitario_eur), "#,##0") & " € cad."
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =328
+      - nmbPrevPark:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: |-
+              ="Quantità: " & "Parcheggio · " & Text(LookUp(colListino, codice = "EX-PARK", prezzo_unitario_eur), "#,##0") & " € cad."
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =3
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "EX-PARK");
+              If(nmbPrevPark.Value > 0, Collect(colRighe, {codice_voce: "EX-PARK", quantita: nmbPrevPark.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =330
+      - rectPrevSpons:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =328
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =440
+            X: =448
+            Y: =404
+      - lblPrevSponsTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="SPONSORIZZAZIONI"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =408
+            X: =464
+            Y: =412
+      - lblPrevSp1Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-STAGE", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-STAGE", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-STAGE", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =442
+      - nmbPrevSp1:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-STAGE", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-STAGE", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-STAGE");
+              If(nmbPrevSp1.Value > 0, Collect(colRighe, {codice_voce: "SP-STAGE", quantita: nmbPrevSp1.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =445
+      - lblPrevSp2Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-TORNEO", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-TORNEO", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-TORNEO", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =488
+      - nmbPrevSp2:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-TORNEO", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-TORNEO", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-TORNEO");
+              If(nmbPrevSp2.Value > 0, Collect(colRighe, {codice_voce: "SP-TORNEO", quantita: nmbPrevSp2.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =491
+      - lblPrevSp3Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-COSPLAY", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-COSPLAY", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-COSPLAY", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =534
+      - nmbPrevSp3:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-COSPLAY", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-COSPLAY", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-COSPLAY");
+              If(nmbPrevSp3.Value > 0, Collect(colRighe, {codice_voce: "SP-COSPLAY", quantita: nmbPrevSp3.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =537
+      - lblPrevSp4Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-BADGE", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-BADGE", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-BADGE", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =580
+      - nmbPrevSp4:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-BADGE", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-BADGE", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-BADGE");
+              If(nmbPrevSp4.Value > 0, Collect(colRighe, {codice_voce: "SP-BADGE", quantita: nmbPrevSp4.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =583
+      - lblPrevSp5Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-SOCIAL", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-SOCIAL", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-SOCIAL", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =626
+      - nmbPrevSp5:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-SOCIAL", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-SOCIAL", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-SOCIAL");
+              If(nmbPrevSp5.Value > 0, Collect(colRighe, {codice_voce: "SP-SOCIAL", quantita: nmbPrevSp5.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =629
+      - lblPrevSp6Et:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =42
+            Size: =11
+            TabIndex: =0
+            Text: =LookUp(colListino, codice = "SP-INDIE", voce) & Char(10) & Text(LookUp(colListino, codice = "SP-INDIE", prezzo_unitario_eur), "#,##0") & " € a pacchetto" & " · " & LookUp(colListino, codice = "SP-INDIE", disponibili) & " disponibili"
+            Visible: =HaStand
+            Width: =290
+            X: =464
+            Y: =672
+      - nmbPrevSp6:
+          Control: ModernNumberInput@1.1.2
+          Properties:
+            AccessibleLabel: ="Quantità " & LookUp(colListino, codice = "SP-INDIE", voce)
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =36
+            Max: =LookUp(colListino, codice = "SP-INDIE", disponibili)
+            Min: =0
+            OnChange: |-
+              =RemoveIf(colRighe, codice_voce = "SP-INDIE");
+              If(nmbPrevSp6.Value > 0, Collect(colRighe, {codice_voce: "SP-INDIE", quantita: nmbPrevSp6.Value}))
+            Visible: =HaStand
+            Width: =110
+            X: =762
+            Y: =675
+      - rectPrevAnteprima:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 92 - 36
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =430
+            X: =Parent.Width - 462
+            Y: =92
+      - lblPrevAnteTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="ANTEPRIMA"
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaStand
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =100
+      - lblPrevAreaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Area · " & varStandPreventivo.mq & " m² × " & Text(LookUp(colListino, codice = "SPAZIO-" & varStandPreventivo.padiglione, prezzo_unitario_eur), "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =126
+      - lblPrevAreaImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(AreaPreventivo, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =126
+      - lblPrevMaggEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Maggiorazione " & varStandPreventivo.posizione & If(IsBlank(PercMaggiorazione), " (nessuna)", " (" & Text(PercMaggiorazione * 100, "0") & "%)")
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =152
+      - lblPrevMaggImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(MaggiorazionePreventivo, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =152
+      - lblPrevExtraEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Extra"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =178
+      - lblPrevExtraImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(ExtraPreventivo, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =178
+      - lblPrevSponsEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Sponsorizzazioni"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =204
+      - lblPrevSponsImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(SponsorPreventivo, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =204
+      - rectPrevAnteSep1:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =232
+      - lblPrevTotaleEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Totale a listino"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =236
+      - lblPrevTotaleImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(TotaleListino, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =236
+      - lblPrevScontoEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Sconto " & Text(ctxSconto * 100, "0") & "%"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =262
+      - lblPrevScontoImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="− " & Text(TotaleListino * ctxSconto, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =262
+      - rectPrevAnteSep2:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Visible: =HaStand
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =292
+      - lblPrevImponibileEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Imponibile"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =296
+      - lblPrevImponibileImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(TotaleListino * (1 - ctxSconto), "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =296
+      - lblPrevIvaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="IVA " & Text(AliquotaIva * 100, "0") & "% · a parte"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =322
+      - lblPrevIvaImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(TotaleListino * (1 - ctxSconto) * AliquotaIva, "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =322
+      - lblPrevTotIvaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: ="Totale con IVA"
+            Visible: =HaStand
+            Width: =258
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16
+            Y: =348
+      - lblPrevTotIvaImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =12
+            TabIndex: =0
+            Text: =Text(TotaleListino * (1 - ctxSconto) * (1 + AliquotaIva), "#,##0.00") & " €"
+            Visible: =HaStand
+            Width: =140
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 258
+            Y: =348
+      - bdgPrevStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato del preventivo alla creazione"
+            BorderColor: =If(ctxSconto > SogliaSconto, RGBA(184, 125, 5, 1), RGBA(46, 139, 78, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =If(ctxSconto > SogliaSconto, "In approvazione", "Da firmare")
+            Fill: =If(ctxSconto > SogliaSconto, RGBA(184, 125, 5, 0.14), RGBA(46, 139, 78, 0.14))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =13
+            Visible: =HaStand
+            Width: =150
+            X: =rectPrevAnteprima.X + 16
+            Y: =386
+      - lblPrevValidita:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =30
+            Size: =11
+            TabIndex: =0
+            Text: ="Valido " & ValiditaGiorni & " giorni dalla creazione"
+            Visible: =HaStand
+            Width: =240
+            Wrap: =false
+            X: =rectPrevAnteprima.X + 16 + 158
+            Y: =386
+      - lblPrevApprovazione:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(184, 125, 5, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: ="Serve l'approvazione del direttore commerciale prima della firma."
+            Visible: =HaStand And ctxSconto > SogliaSconto
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =420
+      - btnPrevSalva:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Salva il preventivo"
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            DisplayMode: =If(IsBlank(drpPrevEsp.Selected) Or Not(IsBlank(ctxEsito)) Or varStandPreventivo.stato <> "libero", DisplayMode.Disabled, DisplayMode.Edit)
+            Height: =44
+            OnSelect: |-
+              =UpdateContext({ctxErrore: Blank(), ctxEsito: Blank()});
+              UpdateContext({ctxEsito: IfError(
+                  ARCADEMilanoAPI.creaPreventivo(Edizione, varStandPreventivo.codice_stand, drpPrevEsp.Selected.id_espositore, {sconto_pct: ctxSconto, righe: colRighe}),
+                  UpdateContext({ctxErrore: {stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile salvare il preventivo. Riprova tra poco.", m))}});
+                  If(FirstError.Details.HttpStatusCode = 409, ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)));
+                  Blank()
+              )});
+              If(Not(IsBlank(ctxEsito)), ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)))
+            Size: =14
+            Text: ="Salva"
+            Visible: =HaStand And IsBlank(ctxEsito)
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =460
+      - btnPrevNuovo:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: |-
+              ="Nuovo preventivo: scegli un altro stand"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            OnSelect: |-
+              =Set(varStandPreventivo, Blank());
+              Navigate(PlanimetriaScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Nuovo preventivo"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =460
+      - rectPrevErrore:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderThickness: =1
+            Fill: =RGBA(195, 52, 45, 0.10)
+            Height: =130
+            TabIndex: =0
+            Visible: =HaStand And Not(IsBlank(ctxErrore))
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =516
+      - lblPrevErroreTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(195, 52, 45, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            Live: =Live.Polite
+            TabIndex: =0
+            Text: =Switch(ctxErrore.stato, 409, "Conflitto con lo stato attuale", 422, "Dati non validi", 403, "Operazione non consentita", 401, "Accesso non riuscito", "Errore")
+            Visible: =HaStand And Not(IsBlank(ctxErrore))
+            Width: =374
+            X: =rectPrevErrore.X + 12
+            Y: =524
+      - lblPrevErroreTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =88
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =ctxErrore.messaggio
+            Visible: =HaStand And Not(IsBlank(ctxErrore))
+            Width: =374
+            X: =rectPrevErrore.X + 12
+            Y: =552
+      - rectPrevServer:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderThickness: =1
+            Fill: =RGBA(46, 139, 78, 0.10)
+            Height: =204
+            TabIndex: =0
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =398
+            X: =rectPrevAnteprima.X + 16
+            Y: =516
+      - lblPrevServerTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(46, 139, 78, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            Live: =Live.Polite
+            TabIndex: =0
+            Text: =ctxEsito.id_contratto & " creato · " & ctxEsito.stato
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =374
+            X: =rectPrevServer.X + 12
+            Y: =524
+      - lblPrevSrvListinoEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="Imponibile a listino (API)"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =230
+            X: =rectPrevServer.X + 12
+            Y: =554
+      - lblPrevSrvListinoImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: =Text(ctxEsito.imponibile_listino_eur, "#,##0.00") & " €"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =144
+            X: =rectPrevServer.X + 12 + 230
+            Y: =554
+      - lblPrevSrvImponibileEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="Imponibile (API)"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =230
+            X: =rectPrevServer.X + 12
+            Y: =578
+      - lblPrevSrvImponibileImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: =Text(ctxEsito.imponibile_eur, "#,##0.00") & " €"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =144
+            X: =rectPrevServer.X + 12 + 230
+            Y: =578
+      - lblPrevSrvIvaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="IVA (API)"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =230
+            X: =rectPrevServer.X + 12
+            Y: =602
+      - lblPrevSrvIvaImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: =Text(ctxEsito.iva_eur, "#,##0.00") & " €"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =144
+            X: =rectPrevServer.X + 12 + 230
+            Y: =602
+      - lblPrevSrvTotIvaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="Totale con IVA (API)"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =230
+            X: =rectPrevServer.X + 12
+            Y: =626
+      - lblPrevSrvTotIvaImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: =Text(ctxEsito.totale_con_iva_eur, "#,##0.00") & " €"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =144
+            X: =rectPrevServer.X + 12 + 230
+            Y: =626
+      - lblPrevSrvValidoEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="Valido fino al"
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =230
+            X: =rectPrevServer.X + 12
+            Y: =650
+      - lblPrevSrvValidoImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: =Text(DateValue(ctxEsito.valido_fino_al), DateTimeFormat.ShortDate)
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =144
+            X: =rectPrevServer.X + 12 + 230
+            Y: =650
+      - lblPrevSrvConfronto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Live: =Live.Polite
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              =If(Text(ctxEsito.imponibile_eur, "0.00") = Text(TotaleListino * (1 - ctxSconto), "0.00"), "L'anteprima coincide con il valore dell'API.", "Attenzione: l'anteprima e l'API danno importi diversi.")
+            Visible: =HaStand And Not(IsBlank(ctxEsito))
+            Width: =374
+            X: =rectPrevServer.X + 12
+            Y: =680
+      - rectPrevVuoto:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =200
+            TabIndex: =0
+            Visible: =Not(HaStand)
+            Width: =Parent.Width - 64
+            X: =32
+            Y: =100
+      - lblPrevVuotoTit:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Size: =18
+            TabIndex: =0
+            Text: ="Nessuno stand scelto"
+            Visible: =Not(HaStand)
+            Width: =Parent.Width - 64
+            X: =32
+            Y: =150
+      - lblPrevVuotoTesto:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =28
+            TabIndex: =0
+            Text: ="Un preventivo parte da uno stand libero della planimetria."
+            Visible: =Not(HaStand)
+            Width: =Parent.Width - 64
+            X: =32
+            Y: =188
+      - btnPrevVuotoScegli:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Scegli lo stand dalla planimetria"
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Scegli dalla planimetria"
+            Visible: =Not(HaStand)
+            Width: =260
+            X: =(Parent.Width - 260) / 2
+            Y: =232

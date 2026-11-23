@@ -11,6 +11,9 @@ Screens:
     Properties:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      OnVisible: |-
+        =ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}));
+        UpdateContext({standScelto: Blank()})
     Children:
       - rectPlanFascia:
           Control: Rectangle@2.3.0
@@ -86,6 +89,20 @@ Screens:
             Text: ="Indietro"
             Width: =140
             X: =Parent.Width - 32 - 140
+            Y: =14
+      - tabPlanVista:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: ="Vista della planimetria"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "2D"}
+            Height: =44
+            Items: =["2D", "3D"]
+            TabSize: =TabSize.Medium
+            Width: =148
+            X: =Parent.Width - 32 - 140 - 16 - 220
             Y: =14
       - rectPlanFiltri:
           Control: Rectangle@2.3.0
@@ -235,7 +252,7 @@ Screens:
           Properties:
             AccessibleLabel: ="A"
             BorderColor: =RGBA(214, 220, 226, 1)
-            BorderThickness: =1
+            BorderThickness: =If(tabPlanVista.Selected.Value = "3D", 0, 1)
             Fill: =RGBA(255, 255, 255, 1)
             Height: =Parent.Height - 164 - 20
             TabIndex: =0
@@ -255,6 +272,7 @@ Screens:
             TabIndex: =0
             TemplatePadding: =0
             TemplateSize: =52
+            Visible: =tabPlanVista.Selected.Value = "2D"
             Width: =rectPlanCartaMappa.Width - 24
             X: =rectPlanCartaMappa.X + 12
             Y: =rectPlanCartaMappa.Y + 12
@@ -332,6 +350,22 @@ Screens:
                         Text: =Right(ThisItem.codice_stand, 3) & Char(10) & ThisItem.mq & " m²"
                         Tooltip: =ThisItem.codice_stand & ", " & ThisItem.mq & " metri quadri, " & ThisItem.stato
                         Width: =54
+      - cmpPlanV1:
+          Control: CodeComponent
+          ComponentName: key_Keystone.PlanimetriaV1
+          Properties:
+            Height: =rectPlanCartaMappa.Height - 2
+            OnChange: |-
+              =UpdateContext({standScelto: LookUp(colStand, codice_stand = cmpPlanV1.standScelto)})
+            Tooltip: |-
+              ="Planimetria 3D: tocca un padiglione per entrarci, tocca uno stand per il dettaglio"
+            Visible: =tabPlanVista.Selected.Value = "3D"
+            Width: =rectPlanCartaMappa.Width - 2
+            X: =26
+            Y: =176
+            filtroPadiglione: =tabPlanPadiglione.Selected.Value
+            stand: =Concat(colStand, codice_stand & ";" & padiglione & ";" & nome_padiglione & ";" & mq & ";" & posizione & ";" & stato, "|")
+            standEvidenziato: =standScelto.codice_stand
       - rectPlanDettaglio:
           Control: Rectangle@2.3.0
           Properties:
@@ -555,3 +589,18 @@ Screens:
             Width: =240
             X: =rectPlanDettaglio.X + 20
             Y: =524
+      - btnPlanCreaPreventivo:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Crea un preventivo per lo stand " & standScelto.codice_stand
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            OnSelect: |-
+              =Set(varStandPreventivo, standScelto);
+              Navigate(PreventiviScreen, ScreenTransition.Cover)
+            Size: =14
+            Text: ="Crea preventivo"
+            Visible: =Not(IsBlank(standScelto)) And standScelto.stato = "libero" And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+            Width: =240
+            X: =rectPlanDettaglio.X + 20
+            Y: =566
