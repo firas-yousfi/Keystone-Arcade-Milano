@@ -1,0 +1,138 @@
+package it.keystone.arcade.presenze;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.DateTimeException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+import it.keystone.arcade.ProprietaArcade;
+import it.keystone.arcade.errori.ErroreApi;
+import it.keystone.arcade.presenze.Presenze.PerPadiglione;
+import it.keystone.arcade.presenze.Presenze.Picco;
+import it.keystone.arcade.presenze.Presenze.PiccoPersoneOra;
+import it.keystone.arcade.presenze.RepositoryPresenze.Adesso;
+import it.keystone.arcade.presenze.RepositoryPresenze.Padiglione;
+import it.keystone.arcade.presenze.RepositoryPresenze.Stima;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Le presenze stimate di un giorno (M7 - T4). Qui non si calcola nessuna stima: la fa la vista, con la permanenza e la
+ * chiusura di {@code kpi.parametro}. Qui si sceglie l'istante da mostrare e si confronta con capienza e soglia.
+ */
+@Service
+class ServizioPresenze {
+
+	private static final ZoneId MILANO = ZoneId.of("Europe/Rome");
+	private static final String REALE = "reale";
+	private static final String SIMULATORE = "simulatore";
+	private static final Set<String> ORIGINI = Set.of(REALE, SIMULATORE);
+
+	private final RepositoryPresenze presenze;
+	private final boolean capienzeProvvisorie;
+
+	ServizioPresenze(RepositoryPresenze presenze, ProprietaArcade proprieta) {
+		this.presenze = presenze;
+		this.capienzeProvvisorie = proprieta.capienzeProvvisorie();
+	}
+
+	/** Le letture sono più d'una: si leggono tutte sulla stessa fotografia, mentre i varchi scrivono. */
+	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+	public Presenze leggi(String giornoTesto, String origineTesto) {
+		LocalDate giorno = giorno(giornoTesto);
+		String origine = origineTesto == null || origineTesto.isBlank() ? REALE : origineTesto;
+		if (!ORIGINI.contains(origine)) {
+			throw ErroreApi.datiNonValidi("Origine non valida: reale o simulatore.");
+		}
+		List<Stima> stime = presenze.stime(giorno, origine);
+		if (stime.isEmpty()) {
+			throw ErroreApi.nonTrovato("Nessun dato per il giorno richiesto.");
+		}
+		TreeMap<Instant, Integer> totali = new TreeMap<>();
+		stime.forEach(s -> totali.merge(s.istante(), s.presenze(), Integer::sum));
+		Instant istantePicco = istanteDelPicco(totali);
+
+		Adesso adesso = presenze.adesso();
+		Instant daMostrare;
+		if (origine.equals(SIMULATORE)) {
+			daMostrare = primoNonPrimaDi(totali, presenze.ultimaLettura(giorno, origine));
+		} else if (giorno.equals(adesso.giorno())) {
+			daMostrare = primoNonPrimaDi(totali, adesso.istante());
+		} else {
+			daMostrare = istantePicco;
+		}
+
+		Map<String, Integer> presenti = stime.stream().filter(s -> s.istante().equals(daMostrare))
+				.collect(Collectors.toMap(Stima::padiglione, Stima::presenze));
+		BigDecimal soglia = presenze.soglia(stime.getFirst().edizione());
+		List<PerPadiglione> perPadiglione = presenze.padiglioni().stream()
+				.map(p -> perPadiglione(p, presenti.getOrDefault(p.codice(), 0), soglia)).toList();
+		PiccoPersoneOra oraDiPunta = presenze.oraDiPunta(giorno, origine)
+				.map(o -> new PiccoPersoneOra(oraDiMilano(o.inizio()), o.persone())).orElse(null);
+
+		return new Presenze(giorno.toString(), origine, ore(presenze.permanenzaMinuti()), perPadiglione,
+				capienzeProvvisorie, soglia, new Picco(oraDiMilano(istantePicco), totali.get(istantePicco)), oraDiPunta);
+	}
+
+	/** L'istante con più presenze in tutta la fiera; a parità, il primo (come {@code kpi.picco_presenza}). */
+	static Instant istanteDelPicco(TreeMap<Instant, Integer> totali) {
+		Instant picco = totali.firstKey();
+		for (Map.Entry<Instant, Integer> t : totali.entrySet()) {
+			if (t.getValue() > totali.get(picco)) {
+				picco = t.getKey();
+			}
+		}
+		return picco;
+	}
+
+	/**
+	 * Il primo istante della griglia non prima di questo momento (la vista porta ogni lettura ai 5 minuti che seguono,
+	 * quindi è il primo che le conta tutte); dopo la chiusura l'ultimo, che vale zero.
+	 */
+	static Instant primoNonPrimaDi(TreeMap<Instant, Integer> totali, Instant momento) {
+		Instant istante = totali.ceilingKey(momento);
+		return istante == null ? totali.lastKey() : istante;
+	}
+
+	static PerPadiglione perPadiglione(Padiglione padiglione, int presenti, BigDecimal soglia) {
+		Integer capienza = padiglione.capienza();
+		if (capienza == null || capienza <= 0) {
+			return new PerPadiglione(padiglione.codice(), presenti, null, null, null);
+		}
+		BigDecimal persone = BigDecimal.valueOf(presenti);
+		BigDecimal percentuale = persone.divide(BigDecimal.valueOf(capienza), 4, RoundingMode.HALF_UP);
+		// Il confronto si fa sulle persone, non sulla percentuale arrotondata: raggiunta vuol dire superata.
+		boolean superata = persone.compareTo(soglia.multiply(BigDecimal.valueOf(capienza))) >= 0;
+		return new PerPadiglione(padiglione.codice(), presenti, capienza, percentuale, superata);
+	}
+
+	private static LocalDate giorno(String testo) {
+		try {
+			LocalDate giorno = testo == null ? null : LocalDate.parse(testo);
+			if (giorno != null && giorno.getYear() >= 2000 && giorno.getYear() < 9999) {
+				return giorno;
+			}
+		} catch (DateTimeException errore) {
+			// Sotto: lo stesso messaggio di un giorno che manca.
+		}
+		throw ErroreApi.datiNonValidi("Giorno non valido.");
+	}
+
+	private static BigDecimal ore(int minuti) {
+		return BigDecimal.valueOf(minuti).divide(BigDecimal.valueOf(60), 4, RoundingMode.HALF_UP).stripTrailingZeros();
+	}
+
+	private static String oraDiMilano(Instant istante) {
+		return DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(istante.atZone(MILANO).toOffsetDateTime());
+	}
+}
