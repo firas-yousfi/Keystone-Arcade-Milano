@@ -23,6 +23,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M9: `decisione-dove-vive-la-soluzione-dopo-il-15-12.md`, `trasloco.md`, `prova-dopo-il-trasloco.md`.
 - **Novità del 23/11.** La consegna del progetto è venerdì 11/12: la raccolta passa dal 15/12 a giovedì 10/12, dopo M9 - T3 (9/12) e un giorno prima della consegna (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).
+- **Novità del 23/11 sera (Firas).** Il riepilogo dice che dopo la consegna dell'11/12 il sistema lo valuta Factory Studios, cosa contiene il pacchetto di consegna (M9 - T2) e che API e database stanno nell'abbonamento Azure for Students di Albert.
 
 ## Input
 

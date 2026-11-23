@@ -251,10 +251,10 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 ## M9 — Dopo la consegna
 
 - [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11
-  - Cosa fare: Preparare per il team la scelta di dove vive la soluzione dopo il 15/12 e dove girano API e database per l'edizione del 18–20/12.
+  - Cosa fare: Preparare per il team la scelta di cosa si consegna l'11/12 e in quale ambiente pulito si prova il pacchetto: dopo il 15/12 sarà Factory Studios a valutare come usare il sistema (nota del 23/11 nella task).
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 8/12
-  - Cosa fare: Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.
+  - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni) e installarlo nell'ambiente pulito scelto in M9 - T1, seguendo solo le istruzioni (nota del 23/11 nella task).
 - [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12
-  - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nel nuovo ambiente, con gli stessi numeri di prima.
+  - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nell'installazione di M9 - T2, con gli stessi numeri di prima.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
