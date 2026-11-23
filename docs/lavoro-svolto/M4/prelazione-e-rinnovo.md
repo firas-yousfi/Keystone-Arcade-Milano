@@ -79,6 +79,7 @@ Da Studio in anteprima. Nel database non c'erano contratti 2026 firmati: ho crea
 | 8 | «Salva» con sconto 0% | il preventivo 2027 è stato salvato: tornando su «Rinnovi» la riga di ESP002 risulta «esercitata». Non ho lo screenshot della schermata subito dopo «Salva» |
 | 9 | «Rinnovi» dopo il salvataggio | conteggi 3 / 0 / 1; la riga di ESP002 ha il badge blu «esercitata» e la scritta «già rinnovato» al posto del pulsante; le altre tre restano «valida». Il contratto 2027 è `C2027-0001`, ma l'etichetta lo tagliava («rinnovo C…») |
 | 10 | Dopo aver accorciato il testo della riga e riavviato l'app | la riga di ESP002 si legge per intero, `ESP002 · C2026-0004 → C2027-0001`; le righe «Demo» ora mostrano m² e posizione (screenshot sotto) |
+| 11 | Dopo un rinnovo, Home → Planimetria → «Crea preventivo» su uno stand libero (senza salvare) | il titolo è «Edizione 2026», senza «rinnovo»: `varRinnovo` si azzera. Confermato da Andrea, senza screenshot |
 
 ![Elenco con due espositori e senza edizione 2027](immagini/rinnovi-elenco-senza-2027.png)
 ![Prelazione scaduta (data di prova 31/03/2026)](immagini/rinnovi-scaduta.png)
@@ -152,11 +153,14 @@ ricapita, serve uno screenshot con il menu aperto.
    «scaduta» ed «esercitata» si calcolano da `id_contratto_nuovo` e dalla scadenza, mentre la decisione del 21/11 le fa
    ricavare dai contratti dell'edizione, senza nuove operazioni. Il flusso di M5 - T3 (Babacar) deve sapere che lo stato
    «esercitata» di «Rinnovi» nasce da un contratto 2027 non annullato, non da quella tabella.
-3. **Dati di prova nel database da togliere** (prima del 1/12; li toglie Andrea Asselle da Cloud Shell, con le due `SELECT`
-   di controllo e la transazione di `contratto.md`): `C2026-0004` (ESP002, P1-A03), `C2026-0005` (ESP003, P1-A04) e il
-   contratto 2027 nato dalla prova 8. Finché il contratto 2027 c'è, P1-A03 è occupato nel 2027 e ESP002 risulta
-   «esercitata»: le prove di Babacar per M5 - T3 ne sarebbero falsate. `C2026-9001` e `C2026-9002` sono di Alessio e si
-   tolgono con `npm run demo -- --togli`. Poi i contratti 2026 devono essere zero (M8 - T6 ha bisogno di P1-A07 libero).
+3. **Dati di prova nel database.** Il 23/11 Andrea Asselle ha tolto da Cloud Shell (`psql`) i contratti della prova:
+   `C2026-0004` (ESP002, P1-A03), `C2026-0005` (ESP003, P1-A04) e il contratto 2027 `C2027-0001`. Prima due controlli
+   (4 pagamenti, 5 righe, nessuna riga in `prelazione`), poi una transazione con `DELETE 4`, `DELETE 5` e `DELETE 3` e il
+   `COMMIT`; la `SELECT` dopo mostra quattro contratti 2026 e nessuno nel 2027, così P1-A03 non è più occupato nel 2027 e
+   le prove di Babacar per M5 - T3 non partono con ESP002 già «esercitata». **Restano** `C2026-0002` e `C2026-0003` (prove
+   di M4 - T4, da togliere entro il 1/12 dopo le prove di M5) e `C2026-9001` e `C2026-9002` (dimostrativi di Alessio, si
+   tolgono con `npm run demo -- --togli`). I contratti 2026 saranno zero solo quando saranno tolti tutti e quattro; M8 - T6
+   ha bisogno di P1-A07 libero e lo è.
 4. **Connector 1.2.0:** quando Andrea Comin lo aggiorna, ogni chiamata deve passare `X-Utente-Email` con l'utente demo.
    «Rinnovi» ne fa tre a ogni apertura (`elencoStand` 2027, `elencoContratti` 2027 e 2026) e una a ogni «Rinnova»
    (`elencoStand` 2027): vanno corrette insieme alle altre schermate.
