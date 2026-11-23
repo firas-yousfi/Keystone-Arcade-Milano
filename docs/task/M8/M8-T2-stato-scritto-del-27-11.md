@@ -24,6 +24,7 @@ Scrivere in quattro righe lo stato del progetto della settimana, da mandare al c
 - Destinatari dello stato settimanale (risposta C14 del cliente, 5/11): gli stessi della mail del cliente, cioè i due referenti per l'organizzazione indicati nella commessa (p. 1), con il tutor del corso in copia. Il formato in quattro righe va bene.
 - Il testo va al cliente: niente sigle interne (M3 - T4…), niente nomi di strumenti di assistenza, niente dati personali.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** **Destinatari e formato.** Destinatari: i due referenti per l'organizzazione indicati nella Commessa (p. 1), con il tutor del corso in copia; il formato in quattro righe è confermato. Nomi e indirizzi non si scrivono nel repository.
+- **Novità del 23/11 (revisione, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** Alla riga «Chiediamo al cliente» Firas aggiunge, prima di inviare, le domande sul 2027 scritte da Andrea Asselle (nota del 23/11 in M4 - T6): date dell'edizione 2027, fino a quando vale la prelazione 2027 e listino 2027. Non cambia il lavoro di Babacar: il testo gli arriva già scritto. Lo stato del 20/11 (M8 - T1) è stato scritto il 23/11 e contiene cose che il 20/11 non erano vere: se non è partito, questo stato lo sostituisce (vedi la decisione).
 
 **Domande collegate** (testo intero, dall'analisi §11):
 
@@ -57,6 +58,7 @@ Scrivere in quattro righe lo stato del progetto della settimana, da mandare al c
 - Le richieste al cliente sono domande complete.
 - Nessuna sigla interna, nessun dato personale.
 - Il file `docs/lavoro-svolto/M8/stato-2026-11-27.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t2-stato-scritto-del-27-11` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

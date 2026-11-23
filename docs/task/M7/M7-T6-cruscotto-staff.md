@@ -59,6 +59,7 @@ Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su u
 - Un espositore che apre il cruscotto riceve 403.
 - Le capienze provvisorie portano la dicitura «provvisoria».
 - Il file `docs/lavoro-svolto/M7/cruscotto-staff.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m7-t6-cruscotto-staff` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** apri il cruscotto a 1920×1080 sul giorno 20/12/2025 e guarda i numeri; poi prova con l'utente espositore.
 

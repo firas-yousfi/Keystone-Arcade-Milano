@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 3 |
-| **Entro** | lunedì 14/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t3-prova-dopo-il-trasloco` |
 | **Dipende da** | M8 - T6, M9 - T2 |
 | **Sblocca** | nessuna |
@@ -20,7 +20,7 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 
 - Il trasloco (M9 - T2) cambia ambiente, indirizzi e connessioni: una funzione che funzionava può non funzionare più. Si ripetono le prove principali.
 - Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; presenze a 13:30 del 20/12/2025 circa 19.200 (simulatore); `P1-A12` 1.005 visite.
-- Si prova prima del 15/12: dopo la sospensione l'ambiente vecchio non c'è più.
+- Si prova prima della consegna dell'11/12, quindi prima del 15/12: dopo la sospensione l'ambiente vecchio non c'è più. **Novità del 23/11:** la task passa dal 14/12 a mercoledì 9/12, perché la consegna del progetto è venerdì 11/12 (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).
 
 ## Input
 
@@ -52,12 +52,13 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 - Power BI, cruscotto e portale mostrano gli stessi numeri di prima.
 - Ogni problema ha una nota con chi lo risolve.
 - Il file `docs/lavoro-svolto/M9/prova-dopo-il-trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m9-t3-prova-dopo-il-trasloco` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** ripeti le funzioni principali nel nuovo ambiente e compila la tabella.
 
 ## Cosa NON fare
 
-- Non aspettare il 15/12 per provare.
+- Non aspettare la consegna dell'11/12 per provare.
 - Non lasciare contratti di prova nei dati.
 - Non correggere il codice dentro questa task: segnala il problema.
 
@@ -70,5 +71,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t3-prova-dopo-il-trasloco`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Dopo il trasloco app, flussi, connector, report e pagine web funzionano con gli stessi numeri`
 - **Pull request:** titolo `M9 - T3 Prova dopo il trasloco`. Nel testo scrivi le funzioni provate e i problemi trovati con chi li risolve.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T3** …` e aggiungi in fondo alla riga `· fatto il 14/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T3** …` e aggiungi in fondo alla riga `· fatto il 9/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

@@ -57,6 +57,7 @@ Scrivere il README finale del repository: architettura, scelte, strada A, nota o
 - Una persona che non conosce il progetto ha capito cosa fa e come si avvia in dieci minuti (nome e data nella pull request).
 - Nel README non ci sono password, chiavi o nomi di strumenti di assistenza.
 - Il file `docs/lavoro-svolto/M8/readme-finale.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t9-readme-finale` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

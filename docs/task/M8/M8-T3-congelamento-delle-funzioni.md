@@ -22,6 +22,7 @@ Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa s
 - Le proposte al cliente (passaporto con QR, timbri e sconto 2027, classifica, sconti, percentuale) si costruiscono solo se il cliente approva; quelle non approvate o non finite restano fuori e vanno dichiarate.
 - La demo del 4/12 deve coprire le tre fasi (commessa p. 2): prima, durante, dopo.
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Nell'elenco di «cosa non c'è» ci sono, con il motivo del cliente: il passaporto con QR, timbri e sconto sul biglietto 2027, la classifica degli stand, gli sconti per rinnovo e per più stand (M4 - T7) e la disdetta dei contratti firmati (fuori dalla prima versione). Il cliente li vuole come proposta per il futuro, anche come prototipo se avanza tempo.
+- **Novità del 23/11 (revisione, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** In «cosa si può ancora fare» vanno anche: il simulatore (M7 - T5, 30/11, 9 h: una funzione nuova dopo il congelamento, che la prova «durante» usa), le ripubblicazioni dell'API (27/11 con le pagine), il connector 1.2.0 con le chiamate dell'app e dei flussi da correggere insieme, la V019 (25/11) e il pulsante «Chiedi approvazione» (26/11). In «cosa non c'è» o «limiti noti»: le date e il listino 2027 sono provvisori (da confermare con il cliente), i biglietti venduti in giornata non contano nelle presenze in diretta finché non arriva il file (M7 - T5), e i contratti 2026 sul database sono due dimostrativi.
 
 ## Input
 
@@ -52,6 +53,7 @@ Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa s
 - Elenca le funzioni non fatte con il motivo.
 - Ha la regola «da qui solo correzioni».
 - Il file `docs/lavoro-svolto/M8/congelamento-delle-funzioni.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t3-congelamento-delle-funzioni` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

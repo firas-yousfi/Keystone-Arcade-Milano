@@ -58,6 +58,7 @@ Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progre
 - Un espositore al terzo anno consecutivo vede lo sconto previsto dalla regola approvata.
 - Nessuno sconto supera il 20%; sopra il 10% il preventivo va in approvazione.
 - Il file `docs/lavoro-svolto/M4/sconti-rinnovo-e-piu-stand.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m4-t7-proposta-p4-sconti-per-rinnovo-e-piu-stand` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** crea un preventivo di rinnovo per un espositore al terzo anno e uno con due stand: lo sconto proposto è quello della regola approvata.
 

@@ -54,6 +54,7 @@ Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, i
 - Il riepilogo sta in una pagina e dice fatto, decisioni, limiti e cosa resta.
 - Tutte le task di M7 sono spuntate in `docs/task/README-STATO.md` o motivate nel riepilogo.
 - Nessun dato personale nel documento.
+- Dopo il merge in `main` il ramo `m7-t14-raccolta-m7` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 

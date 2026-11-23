@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 1 |
-| **Entro** | martedì 15/12 |
+| **Entro** | giovedì 10/12 |
 | **Ramo** | `m9-t4-raccolta-m9` |
 | **Dipende da** | M9 - T1, M9 - T2, M9 - T3, M0 - T4 |
 | **Sblocca** | la macrotask successiva |
@@ -22,6 +22,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M9/`: per primo `riepilogo-M9.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M9: `decisione-dove-vive-la-soluzione-dopo-il-15-12.md`, `trasloco.md`, `prova-dopo-il-trasloco.md`.
+- **Novità del 23/11.** La consegna del progetto è venerdì 11/12: la raccolta passa dal 15/12 a giovedì 10/12, dopo M9 - T3 (9/12) e un giorno prima della consegna (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).
 
 ## Input
 
@@ -53,6 +54,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - Il riepilogo sta in una pagina e dice fatto, decisioni, limiti e cosa resta.
 - Tutte le task di M9 sono spuntate in `docs/task/README-STATO.md` o motivate nel riepilogo.
 - Nessun dato personale nel documento.
+- Dopo il merge in `main` il ramo `m9-t4-raccolta-m9` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Comando di prova** (Git Bash, dalla cartella del repository):
 
@@ -76,5 +78,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t4-raccolta-m9`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il cliente ha il documento di avanzamento di M9, dopo la consegna`
 - **Pull request:** titolo `M9 - T4 Raccolta M9`. Nel testo scrivi cosa contiene il riepilogo e cosa non era finito.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T4** …` e aggiungi in fondo alla riga `· fatto il 15/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T4** …` e aggiungi in fondo alla riga `· fatto il 10/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

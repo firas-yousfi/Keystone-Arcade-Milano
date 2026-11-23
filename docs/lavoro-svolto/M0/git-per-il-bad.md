@@ -1,7 +1,7 @@
 # Git per il BAD · come si consegna una task
 
 Una task è un ramo e una pull request. Qui ci sono solo i comandi per consegnarne una, da lanciare in un
-terminale aperto nella cartella del repository (Git Bash o PowerShell). Se Git non c'è sul tuo computer, dillo a Firas.
+terminale aperto nella cartella del repository (Git Bash o PowerShell). Se Git non c'è sul tuo computer, dillo al team.
 
 ## Una volta sola
 
@@ -64,7 +64,7 @@ Quando la pull request è unita (vedi «Come si unisce e si cancella il ramo»),
 
 ## Come si unisce e si cancella il ramo
 
-L'unione la fai tu, ma solo quando la task è finita: hai riletto «Fatto quando» nel file della task, il comando di prova dà l'esito atteso e la casella è spuntata nella pull request. Se non sei sicuro, non unire: scrivi a Firas.
+L'unione la fai tu, ma solo quando la task è finita: hai riletto «Fatto quando» nel file della task, il comando di prova dà l'esito atteso e la casella è spuntata nella pull request. Se non sei sicuro, non unire: scrivi al team.
 
 1. Sulla pagina della pull request premi «Merge pull request» e poi «Confirm merge».
 2. Premi «Delete branch»: cancella il ramo su GitHub.
@@ -80,7 +80,7 @@ git switch --detach origin/main
 ```
 git branch -d m1-t2-schede-dei-kpi
 ```
-Deve rispondere «Deleted branch». Se risponde «not fully merged», la pull request non risulta unita: fermati e chiedi a Firas. Non usare mai `-D`, che cancella anche quello che non è unito. Fai il passo 5 solo dopo il passo 2: finché il ramo esiste su GitHub, `-d` cancella anche un ramo non unito.
+Deve rispondere «Deleted branch». Se risponde «not fully merged», la pull request non risulta unita: fermati e chiedi al team. Non usare mai `-D`, che cancella anche quello che non è unito. Fai il passo 5 solo dopo il passo 2: finché il ramo esiste su GitHub, `-d` cancella anche un ramo non unito.
 
 ## Se qualcosa va storto
 
@@ -98,11 +98,11 @@ Vuoi mettere da parte le modifiche per un momento (per riaverle: `git stash pop`
 ```
 git stash
 ```
-Hai fatto un commit su `main` senza accorgertene e non hai spinto: crea un ramo da lì, il lavoro resta tuo, e chiedi a Firas come ripulire `main`:
+Hai fatto un commit su `main` senza accorgertene e non hai spinto: crea un ramo da lì, il lavoro resta tuo, e chiedi al team come ripulire `main`:
 ```
 git switch -c nome-del-ramo
 ```
-Se Git rifiuta un push o dà un errore che non capisci, fermati e chiedi a Firas con il testo dell'errore. Non si lavora su `main` e non si forza mai un push.
+Se Git rifiuta un push o dà un errore che non capisci, fermati e chiedi al team con il testo dell'errore. Non si lavora su `main` e non si forza mai un push.
 
 ## Cosa non si committa
 

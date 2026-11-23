@@ -70,7 +70,7 @@ Su PostgreSQL 16 con V001–V017 e i dati veri caricati dagli adattatori (135 es
 - **Difetto messo apposta**: nel `--togli` ho allargato la cancellazione delle visite a tutta l'edizione 2025: la prova è fallita (2 controlli: nei dati veri le visite orarie erano 0 invece di 2.450). Rimesso il file, torna tutto verde.
 - **Prova a mano con l'API (20/11/2026)**: su un database locale in Docker con V001–V017 ho creato gli utenti con `node demo/demo.mjs`, acceso l'API in Docker (`avvia.sh`, con `ARCADE_COOKIE_SICURO=false`) e fatto il login dal terminale con curl. Lo staff, l'espositore 1 e l'espositore 2 entrano (200). `GET /api/espositori/me/visite` dà all'espositore 1 solo `P1-Z91` con 1.102 visite (18, 19 e 20 dicembre) e all'espositore 2 solo `P1-Z92` con 729. Non ho provato a mano l'amministratore e il commerciale di prova (senza password: entrano dal connector con la chiave) e il 403 di un espositore sulle altre chiamate, che coprono i test dell'API;
 
-Non ho potuto fare in questo ambiente:
+Cosa non è stato provato: l'ultimo punto della prova a mano (amministratore, commerciale e il `403` di un espositore) e, su Azure, quanto scritto nella voce 5 di «Cosa resta aperto».
 
 ## Cosa ho deciso
 
@@ -81,7 +81,7 @@ Non ho potuto fare in questo ambiente:
 
 ## Cosa resta aperto
 
-1. **Prova a mano con l'API accesa** (login di ogni utente, un espositore vede solo il suo stand): da fare quando le migrazioni V015–V017 sono sul database di sviluppo.
+1. **Prova a mano con l'API accesa** (login di ogni utente, un espositore vede solo il suo stand): fatta il 20/11 su un database locale (vedi «Come l'ho provato») e il 23/11 su Azure per lo staff e per l'espositore 1 (voce 5); V014–V017 sono su Azure dal 20/11. Restano `demo.commerciale` e `demo.approvatore` (senza password: si provano dal connector con la chiave e l'email), l'espositore 2 e il `403` di un espositore, tutti su Azure.
 2. **Preventivi non firmati** creati nelle prove M8: non hanno chi li ha chiusi, quindi `--togli` non li vede. Non c'è un'operazione dell'API che li cancelli. Se serve ripulirli, serve una decisione di Firas (per esempio togliere i contratti 2026 non firmati di `P1-A07`).
 3. **Numerazione dei contratti** (vedi sopra): i contratti di prova alzano il prossimo numero. Se Firas preferisce numeri bassi, si può cambiare l'elenco nello script.
 4. **Indirizzi del team**: vanno impostati con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` prima che i flussi scrivano agli espositori di prova.

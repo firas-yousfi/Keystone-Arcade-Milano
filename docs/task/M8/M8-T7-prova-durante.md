@@ -54,6 +54,7 @@ Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite ag
 - Una visita registrata da telefono compare nel portale di `P1-A12` con l'ora del server.
 - Il flusso è spento e gli eventi del simulatore sono cancellati a fine prova.
 - Il file `docs/lavoro-svolto/M8/prova-durante.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m8-t7-prova-durante` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
 **Prova a mano:** esegui i passi con il simulatore acceso e compila la tabella.
 
