@@ -83,11 +83,23 @@ async function conta(c) {
 async function crea(c, passwordIniziale) {
   const nuove = [];
   const preesisteva = (await c.query("SELECT 1 FROM pg_extension WHERE extname = 'pgcrypto'")).rowCount > 0;
+  let calcolaImpronta = null; // se pgcrypto non si può accendere (Azure) l'impronta si calcola qui, con bcryptjs
   if (!preesisteva) {
+    await c.query('SAVEPOINT pgcrypto');
     try {
       await c.query('CREATE EXTENSION pgcrypto');
+      await c.query('RELEASE SAVEPOINT pgcrypto');
     } catch (errore) {
-      throw new Error(`Non riesco ad accendere pgcrypto (${errore.message}): serve per calcolare l'impronta delle password. In alternativa: bash api/arcade/crea-utente.sh per staff ed espositori.`);
+      await c.query('ROLLBACK TO SAVEPOINT pgcrypto');
+      let bcrypt;
+      try {
+        const modulo = await import('bcryptjs');
+        bcrypt = modulo.default ?? modulo;
+      } catch {
+        throw new Error(`Non riesco ad accendere pgcrypto (${errore.message}) e bcryptjs non è installato: lancia «npm install bcryptjs» e riprova. In alternativa: bash api/arcade/crea-utente.sh per staff ed espositori.`);
+      }
+      // stessa forma di pgcrypto e di crea-utente.sh: {bcrypt}$2a$12$…
+      calcolaImpronta = (password) => `{bcrypt}${bcrypt.hashSync(password, 12).replace(/^\$2b\$/, () => '$2a$')}`;
     }
   }
   try {
@@ -106,9 +118,9 @@ async function crea(c, passwordIniziale) {
     for (const u of UTENTI) {
       const esito = await c.query(
         `INSERT INTO accesso.utente (email, nome, codice_ruolo, id_espositore, password_hash, deve_cambiare_password)
-         VALUES ($1, $2, $3, $4, CASE WHEN $5::text IS NULL THEN NULL ELSE '{bcrypt}' || crypt($5::text, gen_salt('bf', 12)) END, false)
+         VALUES ($1, $2, $3, $4, ${calcolaImpronta ? '$5::text' : "CASE WHEN $5::text IS NULL THEN NULL ELSE '{bcrypt}' || crypt($5::text, gen_salt('bf', 12)) END"}, false)
          ON CONFLICT (email) DO NOTHING RETURNING id_utente`,
-        [u.email, u.nome, u.ruolo, u.espositore ?? null, u.password ? passwordIniziale : null]);
+        [u.email, u.nome, u.ruolo, u.espositore ?? null, u.password ? (calcolaImpronta ? calcolaImpronta(passwordIniziale) : passwordIniziale) : null]);
       if (esito.rowCount === 1) nuove.push(u.email);
     }
     const commerciale = (await c.query('SELECT id_utente FROM accesso.utente WHERE email = $1', [UTENTI[0].email])).rows[0].id_utente;
@@ -131,7 +143,7 @@ async function crea(c, passwordIniziale) {
       }
     }
   } finally {
-    if (!preesisteva) await c.query('DROP EXTENSION IF EXISTS pgcrypto');
+    if (!preesisteva && !calcolaImpronta) await c.query('DROP EXTENSION IF EXISTS pgcrypto');
   }
   return nuove;
 }

@@ -8,6 +8,9 @@ Node.js, come gli altri adattatori. Cosa fa, gli utenti e cosa resta aperto: `do
 - Node.js 20.12 o successivo e le librerie di `caricamento/` (`npm ci`).
 - Il database di sviluppo acceso e con le migrazioni fino a V017 (`db/LEGGIMI.md`), con il commerciale già caricato.
   Le credenziali sono quelle di `db/.env`, che non va nel repository.
+- Su Azure `pgcrypto` non è consentita (`azure.extensions`): se lo script non riesce ad accenderla calcola le impronte in Node con
+  `bcryptjs` (dipendenza opzionale, si installa con `npm ci` o `npm install bcryptjs`) e scrive la stessa forma `{bcrypt}$2a$12$…`.
+  La connessione cifrata si chiede con `DB_SSL=true`.
 - Per staff ed espositori una password di demo: `ARCADE_PASSWORD_UTENTE=...` nell'ambiente. Se manca, se ne inventa una e
   si stampa una sola volta. Mai una password vera, e mai nel repository.
 

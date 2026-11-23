@@ -71,7 +71,6 @@ Su PostgreSQL 16 con V001–V017 e i dati veri caricati dagli adattatori (135 es
 - **Prova a mano con l'API (20/11/2026)**: su un database locale in Docker con V001–V017 ho creato gli utenti con `node demo/demo.mjs`, acceso l'API in Docker (`avvia.sh`, con `ARCADE_COOKIE_SICURO=false`) e fatto il login dal terminale con curl. Lo staff, l'espositore 1 e l'espositore 2 entrano (200). `GET /api/espositori/me/visite` dà all'espositore 1 solo `P1-Z91` con 1.102 visite (18, 19 e 20 dicembre) e all'espositore 2 solo `P1-Z92` con 729. Non ho provato a mano l'amministratore e il commerciale di prova (senza password: entrano dal connector con la chiave) e il 403 di un espositore sulle altre chiamate, che coprono i test dell'API;
 
 Non ho potuto fare in questo ambiente:
-- la prova su Azure.
 
 ## Cosa ho deciso
 
@@ -86,4 +85,4 @@ Non ho potuto fare in questo ambiente:
 2. **Preventivi non firmati** creati nelle prove M8: non hanno chi li ha chiusi, quindi `--togli` non li vede. Non c'è un'operazione dell'API che li cancelli. Se serve ripulirli, serve una decisione di Firas (per esempio togliere i contratti 2026 non firmati di `P1-A07`).
 3. **Numerazione dei contratti** (vedi sopra): i contratti di prova alzano il prossimo numero. Se Firas preferisce numeri bassi, si può cambiare l'elenco nello script.
 4. **Indirizzi del team**: vanno impostati con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` prima che i flussi scrivano agli espositori di prova.
-5. **Azure**: non provato lì (V015–V017 ci sono dal 20/11/2026). `pgcrypto` deve poter essere acceso (su Azure serve averlo consentito in `azure.extensions`); altrimenti si usa `api/arcade/crea-utente.sh`.
+5. **Azure**: provato il 23/11/2026 da Cloud Shell. `pgcrypto` non è consentita (`azure.extensions`: «not allow-listed»), quindi `demo.mjs`, se non riesce ad accenderla, calcola le impronte in Node con `bcryptjs` (dipendenza opzionale; stessa forma `{bcrypt}$2a$12$…`). Questa parte l'ho provata prima su un database locale con `pgcrypto` spento apposta: le tre impronte sono di 68 caratteri e il database le accetta. Su Azure: prova a secco (`--senza-salvare`) e poi creazione, con 5 utenti, 2 espositori, 2 stand, 2 contratti e 54 conteggi orari di prova; i dati veri sono rimasti uguali e un secondo controllo (`--stato`) ha trovato gli stessi numeri. **Non ho provato il login degli utenti demo su Azure.** La password di staff ed espositori l'ho scelta io e la passo ai colleghi fuori dal repository.
