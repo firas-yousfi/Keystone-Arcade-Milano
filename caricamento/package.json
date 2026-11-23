@@ -14,6 +14,8 @@
     "visite:prova": "node visite/prova.mjs",
     "demo": "node demo/demo.mjs",
     "demo:prova": "node demo/prova.mjs",
+    "edizione-2027": "node edizione-2027/carica.mjs",
+    "edizione-2027:prova": "node edizione-2027/prova.mjs",
     "contatti": "node contatti/carica.mjs",
     "contatti:prova": "node contatti/prova.mjs",
     "rapporto": "node qualita/rapporto.mjs",
@@ -25,5 +27,8 @@
   },
   "dependencies": {
     "pg": "8.23.1"
+  },
+  "optionalDependencies": {
+    "bcryptjs": "3.0.2"
   }
 }
