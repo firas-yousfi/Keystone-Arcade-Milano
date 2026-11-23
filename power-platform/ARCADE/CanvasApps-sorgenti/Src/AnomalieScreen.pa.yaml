@@ -40,7 +40,7 @@ Screens:
             Role: =TextRole.Heading1
             Size: =20
             TabIndex: =0
-            Text: ="Anomalie"
+            Text: ="Anomalie - TEST M3-T11"
             Width: =400
             X: =32
             Y: =14

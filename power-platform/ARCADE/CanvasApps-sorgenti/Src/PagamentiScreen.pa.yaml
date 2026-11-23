@@ -11,6 +11,15 @@ Screens:
     Properties:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      OnVisible: |-
+        =Reset(drpPagEdizione);
+        Reset(drpPagFiltro);
+        Reset(datPagData);
+        UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
+        IfError(
+            ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti({edizione: Edizione})),
+            Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
+        )
     Children:
       - rectPagTestata:
           Control: Rectangle@2.3.0
@@ -58,3 +67,1009 @@ Screens:
             Width: =140
             X: =Parent.Width - 32 - 140
             Y: =14
+      - rectPagElenco:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =Parent.Width - 528
+            X: =32
+            Y: =92
+      - lblPagEdizioneEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =11
+            TabIndex: =0
+            Text: ="Edizione"
+            Width: =76
+            Wrap: =false
+            X: =rectPagElenco.X + 16
+            Y: =104
+      - lblPagMostraEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =11
+            TabIndex: =0
+            Text: ="Mostra"
+            Width: =68
+            Wrap: =false
+            X: =rectPagElenco.X + 204
+            Y: =104
+      - lblPagConta:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =36
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =galPagElenco.AllItemsCount & If(galPagElenco.AllItemsCount = 1, " contratto firmato", " contratti firmati")
+            Width: =220
+            X: =rectPagElenco.X + 602
+            Y: =104
+      - lblPagIntContratto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Contratto"
+            Width: =100
+            X: =rectPagElenco.X + 16
+            Y: =152
+      - lblPagIntStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Stand"
+            Width: =70
+            X: =rectPagElenco.X + 128
+            Y: =152
+      - lblPagIntEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Espositore"
+            Width: =270
+            X: =rectPagElenco.X + 212
+            Y: =152
+      - lblPagIntAcc:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Acconto"
+            X: =rectPagElenco.X + 494
+            Y: =152
+      - lblPagIntSal:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Saldo"
+            X: =rectPagElenco.X + 656
+            Y: =152
+      - rectPagIntLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =rectPagElenco.Width
+            X: =rectPagElenco.X
+            Y: =182
+      - galPagElenco:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Contratti firmati con i loro pagamenti"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =rectPagElenco.Height - 91
+            Items: |-
+              =SortByColumns(
+                  Filter(
+                      colPagamenti,
+                      (stato = "firmato" Or stato = "acconto pagato" Or stato = "saldato") And
+                      Switch(
+                          drpPagFiltro.Selected.Value,
+                          "Da registrare", CountRows(Filter(pagamenti, IsBlank(pagato_il))) > 0,
+                          "Crediti in ritardo", CountRows(Filter(pagamenti, IsBlank(pagato_il) And in_ritardo)) > 0,
+                          true
+                      )
+                  ),
+                  "id_contratto",
+                  SortOrder.Descending
+              )
+            OnSelect: =Reset(datPagData)
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =44
+            Width: =rectPagElenco.Width
+            X: =rectPagElenco.X
+            Y: =183
+          Children:
+            - rectPagRSelezione:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(232, 237, 245, 1)
+                  Height: =Parent.TemplateHeight
+                  TabIndex: =0
+                  Visible: =ThisItem.id_contratto = galPagElenco.Selected.id_contratto
+                  Width: =Parent.TemplateWidth
+            - lblPagRCodice:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.id_contratto
+                  Width: =100
+                  Wrap: =false
+                  X: =16
+            - lblPagRStand:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.codice_stand
+                  Width: =70
+                  Wrap: =false
+                  X: =128
+            - lblPagREsp:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(IsBlank(ThisItem.espositore.ragione_sociale), "—", ThisItem.espositore.ragione_sociale)
+                  Width: =270
+                  Wrap: =false
+                  X: =212
+            - lblPagRAccStato:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =20
+                  Size: =10
+                  TabIndex: =0
+                  Text: |-
+                    =With({p: LookUp(ThisItem.pagamenti, tipo = "acconto")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
+                  Visible: =false
+                  Width: =100
+            - lblPagRSalStato:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =20
+                  Size: =10
+                  TabIndex: =0
+                  Text: |-
+                    =With({p: LookUp(ThisItem.pagamenti, tipo = "saldo")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
+                  Visible: =false
+                  Width: =100
+                  Y: =20
+            - bdgPagRAcc:
+                Control: ModernBadge@1.0.0
+                Properties:
+                  AccessibleLabel: |-
+                    ="Acconto: " & lblPagRAccStato.Text
+                  BorderColor: =Switch(lblPagRAccStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(11, 32, 72, 1)
+                  Content: =lblPagRAccStato.Text
+                  Fill: =Switch(lblPagRAccStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
+                  Height: =28
+                  Shape: =BadgeShape.Rounded
+                  Size: =11
+                  Width: =150
+                  X: =494
+                  Y: =(Parent.TemplateHeight - 28) / 2
+            - bdgPagRSal:
+                Control: ModernBadge@1.0.0
+                Properties:
+                  AccessibleLabel: |-
+                    ="Saldo: " & lblPagRSalStato.Text
+                  BorderColor: =Switch(lblPagRSalStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(11, 32, 72, 1)
+                  Content: =lblPagRSalStato.Text
+                  Fill: =Switch(lblPagRSalStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
+                  Height: =28
+                  Shape: =BadgeShape.Rounded
+                  Size: =11
+                  Width: =150
+                  X: =656
+                  Y: =(Parent.TemplateHeight - 28) / 2
+            - rectPagRSeparatore:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - rectPagDettaglio:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =440
+            X: =Parent.Width - 472
+            Y: =92
+      - lblPagVuoto:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            TabIndex: =0
+            Text: ="Scegli un contratto dall'elenco per vedere i pagamenti."
+            Visible: =IsBlank(galPagElenco.Selected)
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =300
+      - lblPagDettId:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Role: =TextRole.Heading2
+            Size: =18
+            TabIndex: =0
+            Text: =galPagElenco.Selected.id_contratto
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =rectPagDettaglio.X + 20
+            Y: =108
+      - bdgPagDettStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato " & galPagElenco.Selected.stato
+            BorderColor: =Switch(galPagElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 1), "da firmare", RGBA(56, 96, 178, 1), "firmato", RGBA(46, 139, 78, 1), "acconto pagato", RGBA(14, 116, 144, 1), "saldato", RGBA(11, 32, 72, 1), RGBA(107, 119, 128, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =galPagElenco.Selected.stato
+            Fill: =Switch(galPagElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), RGBA(107, 119, 128, 0.14))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =12
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =130
+            X: =rectPagDettaglio.X + 290
+            Y: =108
+      - lblPagDettStandEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Stand"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =190
+            X: =rectPagDettaglio.X + 20
+            Y: =156
+      - lblPagDettStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({s: LookUp(colStand, codice_stand = galPagElenco.Selected.codice_stand)}, galPagElenco.Selected.codice_stand & If(IsBlank(s), "", " · " & s.mq & " m² · " & s.posizione))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =200
+            Wrap: =false
+            X: =rectPagDettaglio.X + 20
+            Y: =174
+      - lblPagDettEspEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Espositore"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =190
+            X: =rectPagDettaglio.X + 230
+            Y: =156
+      - lblPagDettEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =If(IsBlank(galPagElenco.Selected.espositore.ragione_sociale), "—", galPagElenco.Selected.espositore.ragione_sociale)
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectPagDettaglio.X + 230
+            Y: =174
+      - lblPagStessoGiorno:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(133, 88, 0, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =11
+            TabIndex: =0
+            Text: ="Acconto e saldo scadono lo stesso giorno."
+            Visible: |-
+              =Not(IsBlank(galPagElenco.Selected)) And With({a: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto"), s: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, Not(IsBlank(a)) And Not(IsBlank(s)) And a.scadenza = s.scadenza)
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =198
+      - rectPagAcc:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(239, 242, 245, 1)
+            Height: =124
+            TabIndex: =0
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =220
+      - lblPagAccTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            Size: =14
+            TabIndex: =0
+            Text: ="Acconto"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =160
+            X: =rectPagAcc.X + 16
+            Y: =230
+      - bdgPagAcc:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: |-
+              ="Acconto: " & lblPagAccStato.Text
+            BorderColor: =Switch(lblPagAccStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =lblPagAccStato.Text
+            Fill: =Switch(lblPagAccStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
+            Height: =28
+            Shape: =BadgeShape.Rounded
+            Size: =11
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =150
+            X: =rectPagAcc.X + 234
+            Y: =228
+      - lblPagAccEt1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Scadenza"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            X: =rectPagAcc.X + 16
+            Y: =266
+      - lblPagAccVal1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "—", Text(DateValue(p.scadenza), DateTimeFormat.ShortDate)))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            Wrap: =false
+            X: =rectPagAcc.X + 16
+            Y: =284
+      - lblPagAccEt2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Importo previsto"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            X: =rectPagAcc.X + 146
+            Y: =266
+      - lblPagAccVal2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "—", Text(p.importo_previsto_eur, "#,##0.00") & " €"))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            Wrap: =false
+            X: =rectPagAcc.X + 146
+            Y: =284
+      - lblPagAccEt3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Pagato il"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =110
+            X: =rectPagAcc.X + 276
+            Y: =266
+      - lblPagAccVal3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "—", If(IsBlank(p.pagato_il), "—", Text(DateValue(p.pagato_il), DateTimeFormat.ShortDate))))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =110
+            Wrap: =false
+            X: =rectPagAcc.X + 276
+            Y: =284
+      - lblPagAccNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Switch(lblPagAccStato.Text, "In ritardo", RGBA(195, 52, 45, 1), "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), RGBA(86, 99, 111, 1))
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")},
+                  Switch(
+                      lblPagAccStato.Text,
+                      "Non presente", "Non presente: riga in quarantena (vedi Anomalie).",
+                      "In ritardo", "In ritardo di " & p.giorni_di_ritardo & If(p.giorni_di_ritardo = 1, " giorno", " giorni") & " · data non registrata",
+                      "Pagato in ritardo", "Pagato con " & p.giorni_di_ritardo & If(p.giorni_di_ritardo = 1, " giorno", " giorni") & " di ritardo",
+                      "Pagato", "Pagato entro la scadenza",
+                      With({n: DateDiff(Today(), DateValue(p.scadenza), TimeUnit.Days)}, If(n <= 0, "Scade oggi", "Scade tra " & n & If(n = 1, " giorno", " giorni")))
+                  )
+              )
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =368
+            X: =rectPagAcc.X + 16
+            Y: =314
+      - lblPagAccStato:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
+            Visible: =false
+            Width: =100
+            X: =rectPagAcc.X + 16
+            Y: =320
+      - rectPagSal:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(239, 242, 245, 1)
+            Height: =124
+            TabIndex: =0
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =354
+      - lblPagSalTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            Size: =14
+            TabIndex: =0
+            Text: ="Saldo"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =160
+            X: =rectPagSal.X + 16
+            Y: =364
+      - bdgPagSal:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: |-
+              ="Saldo: " & lblPagSalStato.Text
+            BorderColor: =Switch(lblPagSalStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =lblPagSalStato.Text
+            Fill: =Switch(lblPagSalStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
+            Height: =28
+            Shape: =BadgeShape.Rounded
+            Size: =11
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =150
+            X: =rectPagSal.X + 234
+            Y: =362
+      - lblPagSalEt1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Scadenza"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            X: =rectPagSal.X + 16
+            Y: =400
+      - lblPagSalVal1:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "—", Text(DateValue(p.scadenza), DateTimeFormat.ShortDate)))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            Wrap: =false
+            X: =rectPagSal.X + 16
+            Y: =418
+      - lblPagSalEt2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Importo previsto"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            X: =rectPagSal.X + 146
+            Y: =400
+      - lblPagSalVal2:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "—", Text(p.importo_previsto_eur, "#,##0.00") & " €"))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =120
+            Wrap: =false
+            X: =rectPagSal.X + 146
+            Y: =418
+      - lblPagSalEt3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            Size: =10
+            TabIndex: =0
+            Text: ="Pagato il"
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =110
+            X: =rectPagSal.X + 276
+            Y: =400
+      - lblPagSalVal3:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "—", If(IsBlank(p.pagato_il), "—", Text(DateValue(p.pagato_il), DateTimeFormat.ShortDate))))
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =110
+            Wrap: =false
+            X: =rectPagSal.X + 276
+            Y: =418
+      - lblPagSalNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =Switch(lblPagSalStato.Text, "In ritardo", RGBA(195, 52, 45, 1), "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), RGBA(86, 99, 111, 1))
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")},
+                  Switch(
+                      lblPagSalStato.Text,
+                      "Non presente", "Non presente: riga in quarantena (vedi Anomalie).",
+                      "In ritardo", "In ritardo di " & p.giorni_di_ritardo & If(p.giorni_di_ritardo = 1, " giorno", " giorni") & " · data non registrata",
+                      "Pagato in ritardo", "Pagato con " & p.giorni_di_ritardo & If(p.giorni_di_ritardo = 1, " giorno", " giorni") & " di ritardo",
+                      "Pagato", "Pagato entro la scadenza",
+                      With({n: DateDiff(Today(), DateValue(p.scadenza), TimeUnit.Days)}, If(n <= 0, "Scade oggi", "Scade tra " & n & If(n = 1, " giorno", " giorni")))
+                  )
+              )
+            Visible: =Not(IsBlank(galPagElenco.Selected))
+            Width: =368
+            X: =rectPagSal.X + 16
+            Y: =448
+      - lblPagSalStato:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: |-
+              =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
+            Visible: =false
+            Width: =100
+            X: =rectPagSal.X + 16
+            Y: =454
+      - lblPagModuloAttivo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: =If(Not(IsBlank(galPagElenco.Selected)) And drpPagEdizione.Selected.Value = Edizione And (varRuolo = "amministratore" Or varRuolo = "commerciale") And CountRows(Filter(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))) > 0, "1", "0")
+            Visible: =false
+            Width: =100
+            X: =rectPagDettaglio.X + 20
+            Y: =470
+      - lblPagModuloTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            TabIndex: =0
+            Text: ="Registra un pagamento"
+            Visible: =lblPagModuloAttivo.Text = "1"
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =496
+      - lblPagModuloNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =If(varRuolo <> "amministratore" And varRuolo <> "commerciale", "Solo commerciale e amministratore possono registrare i pagamenti.", drpPagEdizione.Selected.Value <> Edizione, "Edizione " & drpPagEdizione.Selected.Value & ": sola lettura. I pagamenti si registrano sull'edizione " & Edizione & ".", "Nessun pagamento da registrare per questo contratto.")
+            Visible: =Not(IsBlank(galPagElenco.Selected)) And lblPagModuloAttivo.Text = "0"
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =496
+      - lblPagModuloHint:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =32
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              ="Si registra solo la data: gli importi sono quelli previsti (C8). Senza data il pagamento non si registra."
+            Visible: =lblPagModuloAttivo.Text = "1"
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =624
+      - rectPagErrore:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderThickness: =1
+            Fill: =RGBA(195, 52, 45, 0.10)
+            Height: =64
+            TabIndex: =0
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =664
+      - lblPagErroreTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(195, 52, 45, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =Switch(ctxErrore.stato, 409, "Conflitto con lo stato attuale", 422, "Dati non validi", 403, "Operazione non consentita", 401, "Accesso non riuscito", "Errore")
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
+            Width: =376
+            X: =rectPagDettaglio.X + 32
+            Y: =670
+      - lblPagErroreTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =34
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =ctxErrore.messaggio
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
+            Width: =376
+            X: =rectPagDettaglio.X + 32
+            Y: =692
+      - rectPagEsito:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderThickness: =1
+            Fill: =RGBA(46, 139, 78, 0.10)
+            Height: =56
+            TabIndex: =0
+            Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.contratto.id_contratto = galPagElenco.Selected.id_contratto
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =664
+      - lblPagEsito:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =48
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =Switch(ctxEsito.pagamento.tipo, "acconto", "Acconto", "Saldo") & " registrato: pagato il " & Text(DateValue(ctxEsito.pagamento.pagato_il), DateTimeFormat.ShortDate) & ". Il contratto è ora «" & ctxEsito.contratto.stato & "»."
+            Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.contratto.id_contratto = galPagElenco.Selected.id_contratto
+            Width: =376
+            X: =rectPagDettaglio.X + 32
+            Y: =668
+      - btnPagRegistra:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Registra il pagamento del contratto " & galPagElenco.Selected.id_contratto
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            OnSelect: |-
+              =UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
+              If(
+                  IsBlank(drpPagTipo.Selected),
+                  UpdateContext({ctxErrore: {id_contratto: galPagElenco.Selected.id_contratto, stato: 422, messaggio: "Scegli quale pagamento registrare."}}),
+                  IsBlank(datPagData.SelectedDate),
+                  UpdateContext({ctxErrore: {id_contratto: galPagElenco.Selected.id_contratto, stato: 422, messaggio: "Manca la data di pagamento: senza data il pagamento non si registra."}}),
+                  UpdateContext({ctxEsito: IfError(
+                      ARCADEMilanoAPI.registraPagamento(galPagElenco.Selected.id_contratto, drpPagTipo.Selected.tipo, Text(datPagData.SelectedDate, "yyyy-mm-dd", "en-US")),
+                      UpdateContext({ctxErrore: {id_contratto: galPagElenco.Selected.id_contratto, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile registrare il pagamento. Riprova tra poco.", m))}});
+                      Blank()
+                  )});
+                  If(Not(IsBlank(ctxEsito)),
+                      Patch(colPagamenti, LookUp(colPagamenti, id_contratto = ctxEsito.contratto.id_contratto), ctxEsito.contratto);
+                      Reset(datPagData)
+                  )
+              )
+            Size: =14
+            Text: ="Registra pagamento"
+            Visible: =lblPagModuloAttivo.Text = "1"
+            Width: =400
+            X: =rectPagDettaglio.X + 20
+            Y: =572
+      - drpPagFiltro:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Filtra i contratti"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Tutti"}
+            Height: =36
+            ItemDisplayText: =ThisItem.Value
+            Items: =["Tutti", "Da registrare", "Crediti in ritardo"]
+            OnChange: =Reset(datPagData)
+            Width: =250
+            X: =rectPagElenco.X + 276
+            Y: =104
+      - drpPagEdizione:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Edizione"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: Edizione}
+            Height: =36
+            ItemDisplayText: =ThisItem.Value
+            Items: =[2026, 2025, 2024]
+            OnChange: |-
+              =Reset(datPagData);
+              UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
+              IfError(
+                  ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti({edizione: drpPagEdizione.Selected.Value})),
+                  Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
+              )
+            Width: =92
+            X: =rectPagElenco.X + 96
+            Y: =104
+      - drpPagTipo:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Pagamento da registrare"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: =LookUp(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))
+            Height: =36
+            ItemDisplayText: =Switch(ThisItem.tipo, "acconto", "Acconto", "saldo", "Saldo", ThisItem.tipo)
+            Items: =Filter(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))
+            Visible: =lblPagModuloAttivo.Text = "1"
+            Width: =190
+            X: =rectPagDettaglio.X + 20
+            Y: =524
+      - datPagData:
+          Control: ModernDatePicker@1.0.2
+          Properties:
+            AccessibleLabel: ="Data di pagamento"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            DefaultDate: =Blank()
+            EndDate: =Today()
+            Format: =DatePickerFormat.Short
+            Height: =36
+            Placeholder: ="Data di pagamento"
+            StartOfWeek: =StartOfWeek.Monday
+            Visible: =lblPagModuloAttivo.Text = "1"
+            Width: =190
+            X: =rectPagDettaglio.X + 230
+            Y: =524

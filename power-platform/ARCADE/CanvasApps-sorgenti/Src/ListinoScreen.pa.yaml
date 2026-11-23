@@ -267,7 +267,7 @@ Screens:
                   Height: =Parent.TemplateHeight
                   Size: =11
                   TabIndex: =0
-                  Text: =If(StartsWith(ThisItem.unita, "%"), Text(ThisItem.prezzo_unitario_eur * 100, "0") & "%", Text(ThisItem.prezzo_unitario_eur, "#,##0.00") & " €")
+                  Text: =If(StartsWith(ThisItem.unita, "%"), Text(ThisItem.percentuale * 100, "0") & "%", Text(ThisItem.prezzo_unitario_eur, "#,##0.00") & " €")
                   Width: =130
                   Wrap: =false
                   X: =Parent.TemplateWidth - 16 - 110 - 12 - 130

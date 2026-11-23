@@ -11,6 +11,12 @@ Screens:
     Properties:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      OnVisible: |-
+        =UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false, ctxEsito: Blank(), ctxErrore: Blank()});
+        IfError(
+            ClearCollect(colContratti, ARCADEMilanoAPI.elencoContratti({edizione: Edizione})),
+            Notify("Non è stato possibile leggere i contratti. Riprova tra poco.", NotificationType.Error)
+        )
     Children:
       - rectContrTestata:
           Control: Rectangle@2.3.0
@@ -58,3 +64,1020 @@ Screens:
             Width: =140
             X: =Parent.Width - 32 - 140
             Y: =14
+      - rectContrElenco:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =Parent.Width - 528
+            X: =32
+            Y: =92
+      - lblContrStatoEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =11
+            TabIndex: =0
+            Text: ="Stato"
+            Width: =52
+            X: =rectContrElenco.X + 16
+            Y: =104
+      - lblContrConta:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =36
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =galContrElenco.AllItemsCount & If(galContrElenco.AllItemsCount = 1, " contratto 2026", " contratti 2026")
+            Width: =200
+            X: =rectContrElenco.X + rectContrElenco.Width - 16 - 200
+            Y: =104
+      - lblContrIntContratto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Contratto"
+            Width: =112
+            X: =rectContrElenco.X + 16
+            Y: =152
+      - lblContrIntStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Stand"
+            Width: =84
+            X: =rectContrElenco.X + 140
+            Y: =152
+      - lblContrIntEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Espositore"
+            Width: =200
+            X: =rectContrElenco.X + 236
+            Y: =152
+      - lblContrIntImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Imponibile"
+            Width: =120
+            X: =rectContrElenco.X + rectContrElenco.Width - 268
+            Y: =152
+      - lblContrIntStato:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =30
+            Size: =10
+            TabIndex: =0
+            Text: ="Stato"
+            Width: =120
+            X: =rectContrElenco.X + rectContrElenco.Width - 136
+            Y: =152
+      - rectContrIntLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(214, 220, 226, 1)
+            Height: =1
+            TabIndex: =0
+            Width: =rectContrElenco.Width
+            X: =rectContrElenco.X
+            Y: =182
+      - galContrElenco:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Contratti 2026"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =rectContrElenco.Height - 91
+            Items: |-
+              =SortByColumns(
+                  Filter(colContratti, IsBlank(drpContrStato.Selected) Or drpContrStato.Selected.Value = "Tutti" Or stato = drpContrStato.Selected.Value),
+                  "id_contratto",
+                  SortOrder.Descending
+              )
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =44
+            Width: =rectContrElenco.Width
+            X: =rectContrElenco.X
+            Y: =183
+          Children:
+            - rectContrRSelezione:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(232, 237, 245, 1)
+                  Height: =Parent.TemplateHeight
+                  TabIndex: =0
+                  Visible: =ThisItem.id_contratto = galContrElenco.Selected.id_contratto
+                  Width: =Parent.TemplateWidth
+            - lblContrRCodice:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.id_contratto
+                  Width: =112
+                  Wrap: =false
+                  X: =16
+            - lblContrRStand:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.codice_stand
+                  Width: =84
+                  Wrap: =false
+                  X: =140
+            - lblContrREsp:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(IsBlank(ThisItem.espositore.ragione_sociale), "—", ThisItem.espositore.ragione_sociale)
+                  Width: =Parent.TemplateWidth - 516
+                  Wrap: =false
+                  X: =236
+            - lblContrRImp:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Text(ThisItem.imponibile_eur, "#,##0.00") & " €"
+                  Width: =120
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 268
+            - bdgContrRStato:
+                Control: ModernBadge@1.0.0
+                Properties:
+                  AccessibleLabel: ="Stato " & ThisItem.stato
+                  BorderColor: =Switch(ThisItem.stato, "in approvazione", RGBA(184, 125, 5, 1), "da firmare", RGBA(56, 96, 178, 1), "firmato", RGBA(46, 139, 78, 1), "acconto pagato", RGBA(14, 116, 144, 1), "saldato", RGBA(11, 32, 72, 1), RGBA(107, 119, 128, 1))
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(11, 32, 72, 1)
+                  Content: =ThisItem.stato
+                  Fill: =Switch(ThisItem.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), RGBA(107, 119, 128, 0.14))
+                  Height: =28
+                  Shape: =BadgeShape.Rounded
+                  Size: =11
+                  Width: =120
+                  X: =Parent.TemplateWidth - 136
+                  Y: =(Parent.TemplateHeight - 28) / 2
+            - rectContrRSeparatore:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - drpContrStato:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Filtra i contratti per stato"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Tutti"}
+            Height: =36
+            ItemDisplayText: =ThisItem.Value
+            Items: =["Tutti", "in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato"]
+            Width: =220
+            X: =rectContrElenco.X + 72
+            Y: =104
+      - rectContrDettaglio:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =440
+            X: =Parent.Width - 472
+            Y: =92
+      - lblContrDettId:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Role: =TextRole.Heading2
+            Size: =18
+            TabIndex: =0
+            Text: =galContrElenco.Selected.id_contratto
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =108
+      - bdgContrDettStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato " & galContrElenco.Selected.stato
+            BorderColor: =Switch(galContrElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 1), "da firmare", RGBA(56, 96, 178, 1), "firmato", RGBA(46, 139, 78, 1), "acconto pagato", RGBA(14, 116, 144, 1), "saldato", RGBA(11, 32, 72, 1), RGBA(107, 119, 128, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =RGBA(11, 32, 72, 1)
+            Content: =galContrElenco.Selected.stato
+            Fill: =Switch(galContrElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), RGBA(107, 119, 128, 0.14))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =12
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =130
+            X: =rectContrDettaglio.X + rectContrDettaglio.Width - 20 - 130
+            Y: =108
+      - lblContrDettStandEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Stand"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20
+            Y: =156
+      - lblContrDettStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =With({s: LookUp(colStand, codice_stand = galContrElenco.Selected.codice_stand)}, galContrElenco.Selected.codice_stand & If(IsBlank(s), "", " · " & s.mq & " m² · " & s.posizione))
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =174
+      - lblContrDettScontoEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Sconto"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =156
+      - lblContrDettSconto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =Text(galContrElenco.Selected.sconto_pct * 100, "0") & "%"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =174
+      - lblContrDettEspEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Espositore"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =206
+      - lblContrDettEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =If(IsBlank(galContrElenco.Selected.espositore.ragione_sociale), "—", galContrElenco.Selected.id_espositore & " · " & galContrElenco.Selected.espositore.ragione_sociale)
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =224
+      - lblContrDettListinoEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Imponibile a listino"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20
+            Y: =256
+      - lblContrDettListino:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =Text(galContrElenco.Selected.imponibile_listino_eur, "#,##0.00") & " €"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =274
+      - lblContrDettImpEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Imponibile"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =256
+      - lblContrDettImp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =Text(galContrElenco.Selected.imponibile_eur, "#,##0.00") & " €"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =274
+      - lblContrDettEdizEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Edizione"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20
+            Y: =306
+      - lblContrDettEdiz:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =Text(galContrElenco.Selected.edizione, "0")
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =324
+      - lblContrDettFirmaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Data di firma"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =306
+      - lblContrDettFirma:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =If(IsBlank(galContrElenco.Selected.data_firma), "Non firmato", Text(DateValue(galContrElenco.Selected.data_firma), DateTimeFormat.ShortDate))
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =190
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20 + 210
+            Y: =324
+      - lblContrDettChiusoreEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            Size: =10
+            TabIndex: =0
+            Text: ="Chiuso da"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =356
+      - lblContrDettChiusore:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =26
+            Size: =12
+            TabIndex: =0
+            Text: =If(IsBlank(galContrElenco.Selected.chiusore), "—", galContrElenco.Selected.chiusore)
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            Wrap: =false
+            X: =rectContrDettaglio.X + 20
+            Y: =374
+      - lblContrRigheTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="Righe del contratto"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =408
+      - lblContrRigheIntVoce:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="Voce"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =230
+            X: =rectContrDettaglio.X + 20
+            Y: =430
+      - lblContrRigheIntQta:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="Q.tà"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =50
+            X: =rectContrDettaglio.X + 20 + 236
+            Y: =430
+      - lblContrRigheIntImp:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="Importo"
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =108
+            X: =rectContrDettaglio.X + 20 + 292
+            Y: =430
+      - rectContrRigheLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(230, 234, 238, 1)
+            Height: =1
+            TabIndex: =0
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =452
+      - galContrRighe:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Righe del contratto selezionato"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =120
+            Items: =galContrElenco.Selected.righe
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =24
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =454
+          Children:
+            - lblContrRgDescr:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.descrizione
+                  Width: =230
+                  Wrap: =false
+            - lblContrRgQta:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Text(ThisItem.quantita, "0")
+                  Width: =50
+                  Wrap: =false
+                  X: =236
+            - lblContrRgImp:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Text(ThisItem.importo_eur, "#,##0.00") & " €"
+                  Width: =108
+                  Wrap: =false
+                  X: =292
+            - rectContrRgSep:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - lblContrScadTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            Size: =10
+            TabIndex: =0
+            Text: ="Scadenze"
+            Visible: =Not(IsBlank(galContrElenco.Selected)) And CountRows(galContrElenco.Selected.pagamenti) > 0
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =586
+      - galContrScad:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Scadenze di acconto e saldo"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =48
+            Items: =galContrElenco.Selected.pagamenti
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =24
+            Visible: =Not(IsBlank(galContrElenco.Selected)) And CountRows(galContrElenco.Selected.pagamenti) > 0
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =608
+          Children:
+            - lblContrScTipo:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(ThisItem.tipo = "acconto", "Acconto", "Saldo")
+                  Width: =80
+                  Wrap: =false
+            - lblContrScData:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Text(DateValue(ThisItem.scadenza), DateTimeFormat.ShortDate)
+                  Width: =110
+                  Wrap: =false
+                  X: =90
+            - lblContrScImporto:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Text(ThisItem.importo_previsto_eur, "#,##0.00") & " €"
+                  Width: =100
+                  Wrap: =false
+                  X: =210
+            - lblContrScStato:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =If(IsBlank(ThisItem.pagato_il), RGBA(195, 52, 45, 1), RGBA(46, 139, 78, 1))
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =If(Not(IsBlank(ThisItem.pagato_il)), "pagato", If(ThisItem.in_ritardo, "in ritardo", ""))
+                  Width: =78
+                  Wrap: =false
+                  X: =322
+      - lblContrNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =56
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =Switch(galContrElenco.Selected.stato, "in approvazione", "In attesa dell'approvazione del direttore commerciale: finché non arriva non si può firmare.", "annullato", "Preventivo rifiutato dal direttore commerciale: non si può firmare.", "da firmare", If(varRuolo = "amministratore" Or varRuolo = "commerciale", "", "Solo commerciale e amministratore possono firmare."), "")
+            Visible: =Not(IsBlank(galContrElenco.Selected))
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =672
+      - rectContrErrore:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderThickness: =1
+            Fill: =RGBA(195, 52, 45, 0.10)
+            Height: =64
+            TabIndex: =0
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galContrElenco.Selected.id_contratto
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =672
+      - lblContrErroreTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(195, 52, 45, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =Switch(ctxErrore.stato, 409, "Conflitto con lo stato attuale", 422, "Dati non validi", 403, "Operazione non consentita", 401, "Accesso non riuscito", "Errore")
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galContrElenco.Selected.id_contratto
+            Width: =376
+            X: =rectContrDettaglio.X + 20 + 12
+            Y: =678
+      - lblContrErroreTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =34
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =ctxErrore.messaggio
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galContrElenco.Selected.id_contratto
+            Width: =376
+            X: =rectContrDettaglio.X + 20 + 12
+            Y: =700
+      - rectContrEsito:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderThickness: =1
+            Fill: =RGBA(46, 139, 78, 0.10)
+            Height: =48
+            TabIndex: =0
+            Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.id_contratto = galContrElenco.Selected.id_contratto
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =688
+      - lblContrEsito:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Live: =Live.Polite
+            Size: =12
+            TabIndex: =0
+            Text: =ctxEsito.id_contratto & " firmato il " & Text(DateValue(ctxEsito.data_firma), DateTimeFormat.ShortDate) & ". Lo stand " & ctxEsito.codice_stand & " risulta venduto."
+            Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.id_contratto = galContrElenco.Selected.id_contratto
+            Width: =376
+            X: =rectContrDettaglio.X + 20 + 12
+            Y: =692
+      - btnContrFirma:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Firma il contratto " & galContrElenco.Selected.id_contratto
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            DisplayMode: =If(galContrElenco.Selected.stato = "da firmare", DisplayMode.Edit, DisplayMode.Disabled)
+            Height: =44
+            OnSelect: |-
+              =Reset(penContrFirma);
+              UpdateContext({ctxConferma: true, ctxFirmaDisegnata: false, ctxErrore: Blank()})
+            Size: =14
+            Text: ="Firma"
+            Visible: =Not(IsBlank(galContrElenco.Selected)) And (galContrElenco.Selected.stato = "da firmare" Or galContrElenco.Selected.stato = "in approvazione") And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =620
+      - rectContrVelo:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(11, 32, 72, 0.45)
+            Height: =Parent.Height
+            TabIndex: =0
+            Visible: =ctxConferma
+            Width: =Parent.Width
+      - rectContrDialogo:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =440
+            TabIndex: =0
+            Visible: =ctxConferma
+            Width: =560
+            X: =Parent.Width / 2 - 280
+            Y: =Parent.Height / 2 - 220
+      - lblContrDialogoTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Role: =TextRole.Heading2
+            Size: =18
+            TabIndex: =0
+            Text: ="Firma di " & galContrElenco.Selected.id_contratto
+            Visible: =ctxConferma
+            Width: =512
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 20
+      - lblContrDialogoTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =56
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              ="Il referente firma nel riquadro con penna, dito o mouse. La firma non si annulla: lo stand " & galContrElenco.Selected.codice_stand & " risulterà venduto."
+            Visible: =ctxConferma
+            Width: =512
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 60
+      - lblContrDialogoPadTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Size: =10
+            TabIndex: =0
+            Text: ="Firma del referente"
+            Visible: =ctxConferma
+            Width: =300
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 126
+      - btnContrCancella:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Cancella la firma disegnata"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            OnSelect: |-
+              =Reset(penContrFirma);
+              UpdateContext({ctxFirmaDisegnata: false})
+            Size: =12
+            Text: ="Cancella"
+            Visible: =ctxConferma
+            Width: =110
+            X: =rectContrDialogo.X + 24 + 512 - 110
+            Y: =rectContrDialogo.Y + 122
+      - penContrFirma:
+          Control: PenInput@2.3.0
+          Properties:
+            AccessibleLabel: |-
+              ="Riquadro per la firma: disegna con penna, dito o mouse"
+            BorderColor: =RGBA(86, 99, 111, 1)
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =170
+            OnSelect: |-
+              =UpdateContext({ctxFirmaDisegnata: true})
+            ShowControls: =false
+            Visible: =ctxConferma
+            Width: =512
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 160
+      - lblContrDialogoNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =24
+            Size: =11
+            TabIndex: =0
+            Text: ="Il disegno serve a confermare la firma e non viene salvato."
+            Visible: =ctxConferma
+            Width: =512
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 336
+      - btnContrConferma:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Conferma la firma del contratto " & galContrElenco.Selected.id_contratto
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            DisplayMode: =If(ctxFirmaDisegnata, DisplayMode.Edit, DisplayMode.Disabled)
+            Height: =44
+            OnSelect: |-
+              =Reset(penContrFirma);
+              UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false, ctxErrore: Blank(), ctxEsito: Blank()});
+              UpdateContext({ctxEsito: IfError(
+                  ARCADEMilanoAPI.firmaContratto(galContrElenco.Selected.id_contratto),
+                  UpdateContext({ctxErrore: {id_contratto: galContrElenco.Selected.id_contratto, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile firmare il contratto. Riprova tra poco.", m))}});
+                  Blank()
+              )});
+              If(Not(IsBlank(ctxEsito)),
+                  Patch(colContratti, LookUp(colContratti, id_contratto = ctxEsito.id_contratto), ctxEsito);
+                  ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}))
+              )
+            Size: =14
+            Text: ="Conferma firma"
+            Visible: =ctxConferma
+            Width: =250
+            X: =rectContrDialogo.X + 24
+            Y: =rectContrDialogo.Y + 372
+      - btnContrAnnulla:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Annulla la firma"
+            Appearance: =ButtonAppearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Height: =44
+            OnSelect: |-
+              =Reset(penContrFirma);
+              UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false})
+            Size: =14
+            Text: ="Annulla"
+            Visible: =ctxConferma
+            Width: =250
+            X: =rectContrDialogo.X + 24 + 262
+            Y: =rectContrDialogo.Y + 372

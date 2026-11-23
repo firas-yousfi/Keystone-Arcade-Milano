@@ -8,172 +8,32 @@
 # ************************************************************************************************
 App:
   Properties:
+    Formulas: |-
+      =Edizione = 2026;
+      AliquotaIva = LookUp(colParametri, true).aliquota_iva;
+      SogliaSconto = LookUp(colParametri, true).soglia_sconto_senza_approvazione;
+      ValiditaGiorni = LookUp(colParametri, true).validita_preventivo_giorni;
+      HaStand = Not(IsBlank(varStandPreventivo));
+      AreaPreventivo = If(HaStand, varStandPreventivo.mq * LookUp(colListino, codice = "SPAZIO-" & varStandPreventivo.padiglione, prezzo_unitario_eur), 0);
+      CodiceMaggiorazione = If(HaStand, Switch(varStandPreventivo.posizione, "angolo", "MAGG-ANGOLO", "penisola", "MAGG-PENISOLA", "isola", "MAGG-ISOLA", ""), "");
+      PercMaggiorazione = LookUp(colListino, codice = CodiceMaggiorazione, percentuale);
+      MaggiorazionePreventivo = If(IsBlank(PercMaggiorazione), 0, AreaPreventivo * PercMaggiorazione);
+      ExtraPreventivo = Sum(Filter(colRighe, StartsWith(codice_voce, "EX-")), quantita * LookUp(colListino, codice = codice_voce, prezzo_unitario_eur)) + 0;
+      SponsorPreventivo = Sum(Filter(colRighe, StartsWith(codice_voce, "SP-")), quantita * LookUp(colListino, codice = codice_voce, prezzo_unitario_eur)) + 0;
+      TotaleListino = AreaPreventivo + MaggiorazionePreventivo + ExtraPreventivo + SponsorPreventivo;
     OnStart: |-
       =ClearCollect(colUtente,
           {nome: "Amministratore di prova", email: "amministratore.prova@example.org", ruolo: "amministratore", id_espositore: Blank()},
           {nome: "Commerciale di prova", email: "commerciale.prova@example.org", ruolo: "commerciale", id_espositore: Blank()},
           {nome: "Staff di prova", email: "staff.prova@example.org", ruolo: "staff", id_espositore: Blank()}
       );
-      ClearCollect(colListino,
-          {codice: "SPAZIO-P1", voce: "Area espositiva Console & PC", unita: "m²", prezzo_unitario_eur: 190, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "SPAZIO-P2", voce: "Area espositiva Esports & Community", unita: "m²", prezzo_unitario_eur: 170, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "SPAZIO-P3", voce: "Area espositiva Indie, Retro & Cosplay", unita: "m²", prezzo_unitario_eur: 125, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "MAGG-ANGOLO", voce: "Maggiorazione stand angolo", unita: "% su area", prezzo_unitario_eur: 0.1, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "MAGG-PENISOLA", voce: "Maggiorazione stand penisola", unita: "% su area", prezzo_unitario_eur: 0.15, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "MAGG-ISOLA", voce: "Maggiorazione stand isola", unita: "% su area", prezzo_unitario_eur: 0.25, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "SP-STAGE", voce: "Naming Main Stage", unita: "pacchetto", prezzo_unitario_eur: 40000, disponibilita: 1, venduti: 0, disponibili: 1},
-          {codice: "SP-TORNEO", voce: "Sponsor torneo esports", unita: "pacchetto", prezzo_unitario_eur: 15000, disponibilita: 3, venduti: 1, disponibili: 2},
-          {codice: "SP-COSPLAY", voce: "Sponsor contest cosplay", unita: "pacchetto", prezzo_unitario_eur: 8000, disponibilita: 1, venduti: 0, disponibili: 1},
-          {codice: "SP-BADGE", voce: "Logo su braccialetto d'ingresso", unita: "pacchetto", prezzo_unitario_eur: 12000, disponibilita: 1, venduti: 0, disponibili: 1},
-          {codice: "SP-SOCIAL", voce: "Pacchetto contenuti social", unita: "pacchetto", prezzo_unitario_eur: 3000, disponibilita: 10, venduti: 4, disponibili: 6},
-          {codice: "SP-INDIE", voce: "Sponsor Indie Showcase", unita: "pacchetto", prezzo_unitario_eur: 6000, disponibilita: 1, venduti: 0, disponibili: 1},
-          {codice: "EX-EL3", voce: "Allaccio elettrico 3 kW", unita: "cad.", prezzo_unitario_eur: 250, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "EX-EL6", voce: "Allaccio elettrico 6 kW", unita: "cad.", prezzo_unitario_eur: 420, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "EX-FIBRA", voce: "Connessione fibra dedicata", unita: "cad.", prezzo_unitario_eur: 600, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "EX-ARR", voce: "Arredo base (al m²)", unita: "m²", prezzo_unitario_eur: 25, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "EX-PASS", voce: "Pass espositore aggiuntivo", unita: "cad.", prezzo_unitario_eur: 20, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()},
-          {codice: "EX-PARK", voce: "Parcheggio carico/scarico", unita: "cad.", prezzo_unitario_eur: 60, disponibilita: Blank(), venduti: Blank(), disponibili: Blank()}
+      With({l: ARCADEMilanoAPI.leggiListino({edizione: Edizione})},
+          ClearCollect(colListino, l.voci);
+          ClearCollect(colCondizioni, l.condizioni);
+          ClearCollect(colParametri, l.parametri_edizione)
       );
-      ClearCollect(colCondizioni,
-          {codice: "COND-ACCONTO", valore: 0.3, nota: "saldo entro 30 giorni prima dell'apertura"},
-          {codice: "COND-PRELAZ", valore: Blank(), nota: "fino al 31 marzo 2026 sullo stesso stand"}
-      );
-      ClearCollect(colStand,
-          {codice_stand: "P1-A01", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0001"},
-          {codice_stand: "P1-A02", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0002"},
-          {codice_stand: "P1-A03", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0003"},
-          {codice_stand: "P1-A04", padiglione: "P1", nome_padiglione: "Console & PC", mq: 144, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0004"},
-          {codice_stand: "P1-A05", padiglione: "P1", nome_padiglione: "Console & PC", mq: 96, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0005"},
-          {codice_stand: "P1-A06", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0006"},
-          {codice_stand: "P1-A07", padiglione: "P1", nome_padiglione: "Console & PC", mq: 144, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A08", padiglione: "P1", nome_padiglione: "Console & PC", mq: 144, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A09", padiglione: "P1", nome_padiglione: "Console & PC", mq: 144, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A10", padiglione: "P1", nome_padiglione: "Console & PC", mq: 96, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A11", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A12", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A13", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A14", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "isola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-A15", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B01", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B02", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B03", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B04", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B05", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B06", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B07", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B08", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B09", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B10", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B11", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "isola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B12", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B13", padiglione: "P1", nome_padiglione: "Console & PC", mq: 48, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B14", padiglione: "P1", nome_padiglione: "Console & PC", mq: 64, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-B15", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C01", padiglione: "P1", nome_padiglione: "Console & PC", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C02", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C03", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C04", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C05", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C06", padiglione: "P1", nome_padiglione: "Console & PC", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C07", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C08", padiglione: "P1", nome_padiglione: "Console & PC", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C09", padiglione: "P1", nome_padiglione: "Console & PC", mq: 18, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C10", padiglione: "P1", nome_padiglione: "Console & PC", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C11", padiglione: "P1", nome_padiglione: "Console & PC", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C12", padiglione: "P1", nome_padiglione: "Console & PC", mq: 18, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C13", padiglione: "P1", nome_padiglione: "Console & PC", mq: 36, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C14", padiglione: "P1", nome_padiglione: "Console & PC", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P1-C15", padiglione: "P1", nome_padiglione: "Console & PC", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()}
-      );
-      Collect(colStand,
-          {codice_stand: "P2-A01", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0007"},
-          {codice_stand: "P2-A02", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 64, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0008"},
-          {codice_stand: "P2-A03", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 96, posizione: "penisola", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0009"},
-          {codice_stand: "P2-A04", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "isola", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0010"},
-          {codice_stand: "P2-A05", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "angolo", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0011"},
-          {codice_stand: "P2-A06", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 64, posizione: "angolo", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0012"},
-          {codice_stand: "P2-A07", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-A08", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-A09", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 64, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-A10", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-A11", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-A12", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 120, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B01", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B02", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B03", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B04", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B05", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B06", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B07", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 36, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B08", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B09", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B10", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B11", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B12", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 36, posizione: "penisola", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B13", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 48, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-B14", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C01", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C02", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C03", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C04", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C05", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C06", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 18, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C07", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 12, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C08", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C09", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C10", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C11", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C12", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C13", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 24, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P2-C14", padiglione: "P2", nome_padiglione: "Esports & Community", mq: 18, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()}
-      );
-      Collect(colStand,
-          {codice_stand: "P3-A01", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0013"},
-          {codice_stand: "P3-A02", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "in preventivo", id_contratto: "C2026-0014"},
-          {codice_stand: "P3-A03", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0015"},
-          {codice_stand: "P3-A04", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0016"},
-          {codice_stand: "P3-A05", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "angolo", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0017"},
-          {codice_stand: "P3-A06", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "venduto", id_contratto: "C2026-0018"},
-          {codice_stand: "P3-A07", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A08", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A09", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A10", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A11", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A12", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A13", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A14", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-A15", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B01", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B02", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B03", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B04", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B05", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B06", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B07", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "angolo", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B08", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B09", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 16, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B10", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B11", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B12", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B13", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B14", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 12, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-B15", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2024, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C01", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C02", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "angolo", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C03", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 4, posizione: "angolo", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C04", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 4, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C05", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C06", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "angolo", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C07", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 4, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C08", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C09", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C10", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "angolo", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C11", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C12", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C13", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 6, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C14", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 4, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()},
-          {codice_stand: "P3-C15", padiglione: "P3", nome_padiglione: "Indie, Retro & Cosplay", mq: 9, posizione: "linea", attivo_dal: 2025, stato: "libero", id_contratto: Blank()}
-      );
+      ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}));
+      ClearCollect(colEspositori, ARCADEMilanoAPI.elencoEspositori());
       Set(varRuolo, "commerciale")
     StartScreen: =HomeScreen
     Theme: =PowerAppsTheme
