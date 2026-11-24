@@ -181,7 +181,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Collegare Power BI al database di sviluppo, leggendo solo le viste dello schema `kpi`, e costruire il primo modello con i valori dei KPI già giusti.
 - [x] **M6 - T2** Report 2024-25 · Albert (BAD) · 8 h · entro 18/11 · fatto il 20/11
   - Cosa fare: Costruire il report per la direzione sulle edizioni 2024 e 2025: visitatori, presenze, saturazione, ricavo per m² e confronto fra le due edizioni.
-- [ ] **M6 - T3** Report picco e costo per contatto · Albert (BAD) · 6 h · entro 24/11
+- [x] **M6 - T3** Report picco e costo per contatto · Albert (BAD) · 6 h · entro 24/11 · fatto il 24/11
   - Cosa fare: Aggiungere al report il picco di presenza per padiglione e il costo per contatto e il costo per visita per stand, con «nessun dato» dove manca.
 - [ ] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11
   - Cosa fare: Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a confronto e i rinnovi.
