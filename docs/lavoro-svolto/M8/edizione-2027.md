@@ -20,7 +20,7 @@ Per lanciarlo su Azure ho aggiunto a `caricamento/comune/database.mjs` la variab
 | Giorni | 17, 18 e 19 dicembre 2027 | venerdì–domenica come il 2026 (18–20/12/2026) |
 | `date_confermate` | falso | le date non sono del cliente |
 | `data_limite_vendite` | 2/12/2027 | quindici giorni prima dell'apertura, come nel 2026 (3/12 per l'apertura del 18/12) |
-| `scadenza_prelazione` | vuota | come nel 2026 |
+| `scadenza_prelazione` | 31/3/2027 | provvisoria, chiesta da M4 - T5 (la domanda 5 al cliente è ancora aperta); l'API la dà in `leggiListino` e l'app e il flusso la leggono da lì. Nel 2026 è vuota |
 | Validità del preventivo, soglie, aliquota IVA | quelle del 2026 (30 giorni, 0,10, 0,90, 0,22) | copiate dall'edizione 2026 |
 | Listino | le 20 voci del 2026, prezzi del 2026 | provvisorio; le sponsorizzazioni portano anche la disponibilità del 2026 |
 
@@ -37,4 +37,5 @@ Gli stand non si copiano: la tabella ha già `attivo_dal` e un'edizione ha gli s
 
 - **Date e prezzi sono provvisori**: vanno confermati con il cliente. Quando le date saranno certe: aggiornare la riga e mettere `date_confermate` a vero; quando ci sarà il listino 2027, cambiare i prezzi (lo script non li sovrascrive).
 - **Non provato**: `POST /api/preventivi` per il 2027. Legge lo stesso listino e non dovrebbe più rispondere «manca il listino», ma non l'ho lanciato per non scrivere un preventivo nel database. Non ho provato nemmeno l'API che gira su Azure: ho controllato il database.
+- **La scadenza della prelazione (31/3/2027) è provvisoria**: va confermata con il cliente (domanda 5, ancora aperta). All'inizio l'avevo lasciata vuota, come nel 2026, ritenendo che fosse una variabile dell'app: era un errore mio, la decisione del 21/11 (corretta il 23/11) e il codice dell'API (`RepositoryListino`) la vogliono nel database. L'ho scritta su Azure il 24/11/2026 con un `UPDATE` (risposta `UPDATE 1`) e ho aggiornato lo script, che altrimenti al rilancio l'avrebbe rimessa a vuota.
 - La prelazione 2027 (`commerciale.prelazione`) non è stata toccata.
