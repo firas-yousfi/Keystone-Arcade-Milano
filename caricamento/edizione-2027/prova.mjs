@@ -4,7 +4,7 @@
 //
 //   node edizione-2027/prova.mjs
 import { collega } from '../comune/database.mjs';
-import { ANNO, ANNO_BASE, PRIMO_GIORNO, ULTIMO_GIORNO, lancia } from './carica.mjs';
+import { ANNO, ANNO_BASE, PRIMO_GIORNO, ULTIMO_GIORNO, SCADENZA_PRELAZIONE, lancia } from './carica.mjs';
 
 let errori = 0;
 function controlla(nome, ok, dettaglio = '') {
@@ -42,7 +42,8 @@ try {
   controlla('l\'edizione 2027 ha le date provvisorie e date_confermate falso', e.primo_giorno === PRIMO_GIORNO && e.ultimo_giorno === ULTIMO_GIORNO && e.date_confermate === false, JSON.stringify([e.primo_giorno, e.ultimo_giorno, e.date_confermate]));
   controlla('data_limite_vendite è quindici giorni prima dell\'apertura (2/12/2027)', e.data_limite_vendite === '2027-12-02', e.data_limite_vendite);
   const b = base.edizione[0];
-  controlla('validità, soglie, aliquota e prelazione sono quelle del 2026', ['validita_preventivo_giorni', 'soglia_sconto_senza_approvazione', 'soglia_avviso_presenze', 'aliquota_iva', 'scadenza_prelazione'].every((k) => e[k] === b[k]));
+  controlla('validità, soglie e aliquota sono quelle del 2026', ['validita_preventivo_giorni', 'soglia_sconto_senza_approvazione', 'soglia_avviso_presenze', 'aliquota_iva'].every((k) => e[k] === b[k]));
+  controlla('la scadenza della prelazione è 31/3/2027 (provvisoria) e non quella del 2026', e.scadenza_prelazione === SCADENZA_PRELAZIONE && e.scadenza_prelazione !== b.scadenza_prelazione, String(e.scadenza_prelazione));
   controlla('le voci del 2027 sono tutte quelle del 2026, uguali in ogni colonna', uguali(await voci(ANNO), base.voci), `${uno.dopo.voci_2027} voci`);
   controlla('il 2026 non è cambiato (edizione e listino)', uguali(await edizione(ANNO_BASE), base.edizione) && uguali(await voci(ANNO_BASE), base.voci));
   controlla('nessun contratto, stand o altra edizione è cambiato', uguali(await altro(), base.altro));

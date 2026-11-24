@@ -7,8 +7,9 @@ Cosa ho deciso, come l'ho provato e cosa resta aperto: `docs/lavoro-svolto/M8/ed
 ## Cosa scrive
 
 - Una riga in `pulito.edizione` per il 2027: 17, 18 e 19 dicembre 2027 (venerdì–domenica come il 2026), `date_confermate`
-  falso, `data_limite_vendite` quindici giorni prima dell'apertura (2/12/2027). Validità del preventivo, soglie, aliquota
-  IVA e scadenza della prelazione sono quelle del 2026. **Sono assunzioni, da confermare con il cliente.**
+  falso, `data_limite_vendite` quindici giorni prima dell'apertura (2/12/2027). Validità del preventivo, soglie e aliquota
+  IVA sono quelle del 2026. `scadenza_prelazione` è il 31/3/2027, provvisoria: l'API la dà in `leggiListino` e l'app e il flusso del
+  rinnovo la leggono da lì. **Sono assunzioni, da confermare con il cliente.**
 - Le voci di `commerciale.voce_listino` del 2026 copiate con `edizione = 2027`, con i **prezzi del 2026** (da confermare).
 
 Nessuna modifica allo schema. Una sola transazione. Rilanciato non cambia niente, e non sovrascrive mai quello che c'è già:

@@ -11,7 +11,9 @@
 // ASSUNZIONI (provvisorie, da confermare con il cliente):
 //   - date: venerdì 17, sabato 18 e domenica 19 dicembre 2027 (venerdì–domenica come il 2026), date_confermate falso;
 //   - data_limite_vendite: quindici giorni prima dell'apertura (come il 2026: 3/12 per l'apertura del 18/12), cioè 2/12/2027;
-//   - scadenza_prelazione, validità del preventivo, soglie e aliquota IVA: quelle dell'edizione 2026;
+//   - scadenza_prelazione: 31/3/2027, provvisoria (la domanda al cliente sulla prelazione è ancora aperta); l'API la dà in
+//     leggiListino e l'app e il flusso del rinnovo la leggono da lì;
+//   - validità del preventivo, soglie e aliquota IVA: quelle dell'edizione 2026;
 //   - listino: le voci del 2026 con edizione = 2027, con i prezzi del 2026.
 import { fileURLToPath } from 'node:url';
 import { collega } from '../comune/database.mjs';
@@ -21,6 +23,7 @@ export const ANNO_BASE = 2026;
 export const PRIMO_GIORNO = '2027-12-17';
 export const ULTIMO_GIORNO = '2027-12-19';
 export const GIORNI_LIMITE_VENDITE = 15;
+export const SCADENZA_PRELAZIONE = '2027-03-31';
 
 async function fotografia(c) {
   const una = async (sql, ...p) => (await c.query(sql, p)).rows[0];
@@ -53,14 +56,14 @@ export async function lancia(argomenti = [], clienteEsterno = null) {
         await c.query(
           `INSERT INTO pulito.edizione (anno, primo_giorno, ultimo_giorno, date_confermate, data_limite_vendite, scadenza_prelazione,
                                         validita_preventivo_giorni, soglia_sconto_senza_approvazione, soglia_avviso_presenze, aliquota_iva)
-           VALUES ($1, $2::date, $3::date, false, $2::date - $4::int, $5, $6, $7, $8, $9)
+           VALUES ($1, $2::date, $3::date, false, $2::date - $4::int, $5::date, $6, $7, $8, $9)
            ON CONFLICT (anno) DO UPDATE SET
              primo_giorno = EXCLUDED.primo_giorno, ultimo_giorno = EXCLUDED.ultimo_giorno, date_confermate = false,
              data_limite_vendite = EXCLUDED.data_limite_vendite, scadenza_prelazione = EXCLUDED.scadenza_prelazione,
              validita_preventivo_giorni = EXCLUDED.validita_preventivo_giorni,
              soglia_sconto_senza_approvazione = EXCLUDED.soglia_sconto_senza_approvazione,
              soglia_avviso_presenze = EXCLUDED.soglia_avviso_presenze, aliquota_iva = EXCLUDED.aliquota_iva`,
-          [ANNO, PRIMO_GIORNO, ULTIMO_GIORNO, GIORNI_LIMITE_VENDITE, base.scadenza_prelazione, base.validita_preventivo_giorni,
+          [ANNO, PRIMO_GIORNO, ULTIMO_GIORNO, GIORNI_LIMITE_VENDITE, SCADENZA_PRELAZIONE, base.validita_preventivo_giorni,
             base.soglia_sconto_senza_approvazione, base.soglia_avviso_presenze, base.aliquota_iva]);
       }
 
