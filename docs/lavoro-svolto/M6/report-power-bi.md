@@ -4,6 +4,8 @@ Autore: Albert Buche Spinu (BAD). Data: 20/11/2026.
 
 Il file `power-bi/arcade-direzione.pbix` ha quattro pagine nuove per la direzione: «Visitatori e presenze», «Saturazione», «Ricavo per m²» e «Confronto». Il report legge solo le quattro viste dello schema `kpi` (M2 - T11) con il modello di M6 - T1 e nessuna tabella. Le definizioni sono quelle concordate con il cliente il 5/11 (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`). I numeri vengono dal database di sviluppo su Azure e **sono da validare**. Il report è stato consegnato in due pull request: la prima (#184) senza imponibile e contratti, che la vista non aveva; la seconda li aggiunge dopo la migrazione V014 (colonne in euro di `kpi.ricavo_per_mq`, Alessio Bonina), applicata su Azure il 20/11. Il report lo consultano solo la direzione e l'ufficio commerciale di Factory Studios.
 
+Le pagine «Picco di presenza» e «Costo per contatto» sono di M6 - T3: sono descritte nell'ultima sezione di questo documento.
+
 ## Le pagine
 
 Le quattro pagine hanno lo stesso filtro di pagina: edizione 2024 e 2025. La 2026 è esclusa perché non ha ancora dati (M2 - T11, punto aperto 3). Ogni pagina ha una casella di testo con le definizioni dei suoi numeri e la riga «Fonte: viste `kpi.*`. Definizioni concordate con il cliente il 5/11; numeri da validare.» La pagina «Prova valori» di M6 - T1 resta com'era.
@@ -96,7 +98,7 @@ RETURN ( anno2025 - anno2024 ) * 100
 | In quali giorni il pubblico compra i biglietti | **Non coperta.** Non ha una vista e non si costruisce: è uno scarto dichiarato al SAL 1 (M1 - T8, decisione del 2/11). Nel report non c'è nessun numero al suo posto |
 | Quanti biglietti diventano ingressi | Pagina «Visitatori e presenze» (riconciliazione) |
 | Quali espositori tornano e quali si perdono | Non in questo report: rinnovi in M6 - T4 |
-| A che ora i padiglioni sono più pieni | Non in questo report: il picco di presenza è nella seconda parte delle viste (M2 - T13) |
+| A che ora i padiglioni sono più pieni | Pagina «Picco di presenza» (M6 - T3) |
 | Come va il 2025 rispetto al 2024 | Pagina «Confronto» |
 
 ## Confronto fra report e vista SQL
@@ -223,4 +225,202 @@ ORDER BY edizione, codice_padiglione
 5. **Consegna in ritardo:** la scadenza era il 18/11.
 6. **Password di `arcade_admin`:** usata per applicare V014; va cambiata insieme a quella di `ruolo_analisi` (M6 - T1, punto aperto 5).
 
-**Aggiornamento del 21/11/2026.** V014 (le colonne `contratti`, `imponibile_eur`, `ricavo_extra_eur` e `ricavo_sponsorizzazioni_eur` in `kpi.ricavo_per_mq`) ha il sì di Firas (`docs/decisioni/2026-11-21-contratto-1-2-0.md`). Le colonne nuove hanno ora una prova SQL, il controllo 4b di `db/prove/kpi_parte1.sql`: i valori di sopra tornano (2024: 88 contratti e 706.310,35 €; 2025: 110 contratti e 821.730,60 €).
+---
+
+## M6 - T3 · Picco di presenza e costo per contatto
+
+Autore: Albert Buche Spinu (BAD). Data: 24/11/2026.
+
+Due pagine nuove nello stesso file `power-bi/arcade-direzione.pbix`: «Picco di presenza» e «Costo per contatto». Leggono le tre viste della seconda parte di M2 - T13 (V015, Alessio Bonina): `kpi.presenze_stimate`, `kpi.picco_presenza` e `kpi.costo_per_contatto`, più la tabella `kpi.parametro`, da cui leggono la permanenza. Il report non ricalcola nessun KPI: ogni numero è una riga delle viste. Le definizioni sono quelle del 5/11 (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`) e, per i contatti, quella del 16/11 (`docs/decisioni/2026-11-16-contatti-2025.md`). I numeri vengono dal database di sviluppo su Azure e sono da validare.
+
+### Le pagine
+
+| Pagina | Cosa mostra | Vista | Domanda del brief (p. 8) |
+|---|---|---|---|
+| Picco di presenza | Presenze stimate nel giorno per padiglione, il picco con l'ora per giorno e padiglione, le persone entrate in un'ora, la permanenza usata | `kpi.presenze_stimate`, `kpi.picco_presenza`, `kpi.parametro` | A che ora i padiglioni sono più pieni |
+| Costo per contatto | Per stand: importo del contratto, visite, contatti, costo per visita e per contatto, con «nessun dato» dove manca; i valori della fiera | `kpi.costo_per_contatto` | Costo per contatto (C4) |
+
+Le due pagine hanno il filtro di pagina **edizione = 2025**. La pagina del picco ha anche **`origine` = `reale`** su `Picco presenza` e su `Presenze stimate`. Ogni pagina ha una casella di testo con le definizioni e la riga della fonte.
+
+#### Picco di presenza
+
+- **Scheda con cinque valori**, in alto:
+  - picco di presenze stimate, tutta la fiera: **19.243**, sabato 20/12 alle 13:30;
+  - massimo di persone entrate in un'ora: **7.544**, sabato 20/12 alle 10:00;
+  - «Stima delle presenze: **Permanenza usata: 4 ore**», letta da `kpi.parametro.permanenza_minuti` (240) e non scritta a mano.
+- **Filtro dei dati sul giorno** (selezione singola) e **grafico ad area in pila «Presenze stimate nel giorno, per padiglione»**: asse `istante`, somma di `presenze`, legenda `codice_padiglione`. Le aree dei padiglioni sono una sopra l'altra, quindi la cima è il totale della fiera. Il 20/12 arriva a 19.243 alle 13:30 e torna a zero alle 19:00.
+- **Matrice «Picco di presenze stimate per giorno e padiglione»**: righe i giorni, colonne P1, P2, P3 e `TUTTI`, valori picco e ora. Filtri dell'oggetto visivo: `ambito` = `giorno`, `misura` = `presenze_stimate`. Senza totali, perché `TUTTI` è già una colonna e sommare i giorni non dà un KPI. Il filtro del giorno non la tocca (lavora su `Presenze stimate`, che non ha relazioni con `Picco presenza`): mostra sempre i tre giorni.
+- **Casella di testo**: presenze stimate (solo ingressi, una persona per lettura valida, permanenza nel padiglione del varco, zero dalle 19:00, passo di 5 minuti, il picco della fiera è il massimo del totale nello stesso istante e non la somma dei picchi), persone entrate in un'ora (ora piena dell'orologio), la permanenza che si cambia solo nel database.
+
+#### Costo per contatto
+
+- **Scheda con cinque valori della fiera**, tutti dalla riga `TUTTI` della vista: costo per contatto utilizzabile **400,56 €**, costo per visita **18,90 €**, persone diverse che hanno lasciato un contatto **1.666**, visite agli stand **35.301**, stand venduti senza dati **26**.
+- **Tabella per stand**: stand, padiglione, importo del contratto, visite, contatti, costo per visita, costo per contatto. Filtro dell'oggetto visivo `codice_stand` non è `TUTTI`, senza totali. Gli stand senza dati mostrano la scritta **«nessun dato» in grigio** in visite, contatti e nei due costi; l'importo del contratto si vede sempre.
+- **Casella di testo**: contatto (lead lasciato allo stand da un visitatore con consenso e non minorenne, senza e-mail; 1.684 contatti degli stand e 1.666 persone diverse nel totale), visita (scansione del QR senza la riga di prova da 912 scansioni), costo (importo del contratto firmato; i valori della fiera solo sugli 84 stand con dati), «nessun dato» (dato mancante, non zero).
+
+### Modello
+
+- Le tre viste si chiamano nel modello `Presenze stimate`, `Picco presenza` e `Costo per contatto`; la tabella si chiama `Parametro`. Tutte usano i parametri `Server` e `Database` di M6 - T1.
+- **Relazioni:** solo `edizione` → `Edizioni[edizione]` (molti a uno, filtro singolo) per le tre viste. Nessuna relazione con `Padiglioni`, perché `Picco presenza` e `Costo per contatto` hanno le righe `TUTTI` (lo stesso problema di M6 - T2). `Parametro` è senza relazioni.
+- **Tipi e formati:** `edizione` numero intero, come in `Edizioni`; `giorno` data (formato «sabato 20 dicembre 2025»); `istante` data/ora con formato `hh:nn`; colonne numeriche con «Non riepilogare»; importi e costi in euro con 2 decimali; conteggi interi con il separatore delle migliaia.
+
+### Misure
+
+Ogni misura sta nella tabella della sua vista e legge una riga della vista con `SELECTEDVALUE`. Se il filtro lascia più righe (per esempio due edizioni) la misura resta vuota invece di dare un numero sbagliato, come in M6 - T2.
+
+**`Parametro`**
+
+```dax
+Permanenza testo =
+VAR ore = SELECTEDVALUE ( Parametro[permanenza_minuti] ) / 60
+RETURN
+    "Permanenza usata: "
+        & IF ( ore = INT ( ore ), FORMAT ( ore, "0" ), FORMAT ( ore, "0.0" ) )
+        & " ore"
+```
+
+**`Picco presenza`**: il picco dell'edizione per tutta la fiera, dati reali.
+
+```dax
+Picco fiera =
+CALCULATE (
+    SELECTEDVALUE ( 'Picco presenza'[valore] ),
+    'Picco presenza'[ambito] = "edizione",
+    'Picco presenza'[codice_padiglione] = "TUTTI",
+    'Picco presenza'[misura] = "presenze_stimate",
+    'Picco presenza'[origine] = "reale"
+)
+
+Picco fiera quando =
+VAR t = [Picco fiera istante]
+RETURN
+    IF ( ISBLANK ( t ), BLANK (), FORMAT ( t, "dddd dd/mm" ) & " alle " & FORMAT ( t, "hh:nn" ) )
+```
+
+Con lo stesso schema: `Picco fiera istante` (`istante` invece di `valore`), `Entrati in un'ora` e `Entrati in un'ora quando` (`misura` = `entrati_in_un_ora`).
+
+**`Costo per contatto`**: le misure «testo» della tabella per stand scrivono «nessun dato» se il valore della vista è vuoto, mai zero.
+
+```dax
+Costo per contatto testo =
+VAR v = SELECTEDVALUE ( 'Costo per contatto'[costo_per_contatto] )
+RETURN IF ( ISBLANK ( v ), "nessun dato", FORMAT ( v, "#,##0.00 €" ) )
+
+Colore riga =
+IF ( SELECTEDVALUE ( 'Costo per contatto'[dati] ) = "nessun dato", "#8A8A8A", "#252423" )
+
+Costo per contatto fiera =
+CALCULATE ( SELECTEDVALUE ( 'Costo per contatto'[costo_per_contatto] ), 'Costo per contatto'[codice_stand] = "TUTTI" )
+
+Stand nessun dato =
+CALCULATE (
+    COUNTROWS ( 'Costo per contatto' ),
+    'Costo per contatto'[dati] = "nessun dato",
+    'Costo per contatto'[codice_stand] <> "TUTTI"
+)
+```
+
+Con lo stesso schema: `Costo per visita testo`, `Visite testo` e `Contatti testo` (formato `#,##0`); `Costo per visita fiera`, `Persone diverse` (`contatti` della riga `TUTTI`) e `Visite fiera`. `Colore riga` è il colore del carattere, con la formattazione condizionale «Valore del campo», delle quattro colonne «testo» della tabella.
+
+### Confronto fra report e vista SQL
+
+Atteso: «Fatto quando» della task e `docs/lavoro-svolto/M2/viste-kpi.md` (seconda parte). Vista SQL: query 6–11 qui sotto, lanciate il 23/11 sul database di sviluppo su Azure. Report: valore letto sulla pagina.
+
+| Valore (2025) | Atteso | Vista SQL | Report | Esito |
+|---|---|---|---|---|
+| Permanenza, chiusura | 4 ore, 19:00 | 240 minuti, 19:00 | «Permanenza usata: 4 ore» | uguale |
+| Picco a 4 ore, tutta la fiera | ~19.200, sabato 20/12 verso le 13:30 (19.243 in M2 - T13) | 19.243, 20/12 13:30 | 19.243, sabato 20/12 alle 13:30 | uguale |
+| Picco P1 / P2 / P3 | ~13.400 / ~3.900 / ~1.900 (13.406 / 3.893 / 1.944) | 13.406 / 3.893 / 1.944, tutti alle 13:30 | uguale, nella riga del 20/12 della matrice | uguale |
+| Persone entrate in un'ora | 7.544, sabato 20/12 alle 10 | 7.544, 20/12 10:00 (P1 5.269, P2 1.485, P3 790) | 7.544, sabato 20/12 alle 10:00 | uguale |
+| Picco degli altri giorni, tutta la fiera | — | 19/12: 14.464 alle 13:10; 21/12: 15.451 alle 13:30 | uguale nella matrice | uguale |
+| Costo per contatto utilizzabile, fiera | 400,56 € | 400,56 € | 400,56 € | uguale |
+| Costo per visita, fiera | 18,90 € | 18,9 € | 18,90 € | uguale |
+| Persone diverse | 1.666 | 1.666 | 1.666 | uguale |
+| Visite | 35.301 | 35.301 | 35.301 | uguale |
+| Importo dei soli stand con dati | 667.335,95 € (M2 - T13) | 667.335,95 € | — (non mostrato) | — |
+| Stand con dati / «nessun dato» | 84 / 26 | 84 / 26 | 26 nella scheda e 26 righe «nessun dato» nella tabella | uguale |
+| Contatti degli stand con dati | 1.684 | 1.684 | somma non mostrata (la tabella non ha totali) | — |
+| Valori a zero | nessuno | 0 | nessuno | uguale |
+
+Il «Contesto» della task dà valori arrotondati («circa 19.200», «P1 circa 13.400»): il report mostra quelli esatti della vista. I 26 stand «nessun dato» hanno l'importo del contratto (`con_importo` = 26 nella query 11) e tutti gli altri valori vuoti.
+
+### Query di controllo
+
+Come le query 1–5: connettore PostgreSQL di Power BI Desktop, Opzioni avanzate, utente `ruolo_analisi`, senza `;`, «Annulla» sull'anteprima. `ruolo_analisi` legge anche `kpi.parametro` (privilegi di default di V007).
+
+```sql
+-- 6. Parametri
+SELECT id, permanenza_minuti, chiusura FROM kpi.parametro
+
+-- 7a. Nomi usati nella vista del picco
+SELECT DISTINCT origine, ambito, misura FROM kpi.picco_presenza
+
+-- 7b. Tipo di istante
+SELECT DISTINCT pg_typeof(istante)::text AS tipo FROM kpi.picco_presenza
+
+-- 7c. Padiglioni delle presenze stimate (nessuna riga TUTTI)
+SELECT DISTINCT codice_padiglione FROM kpi.presenze_stimate
+
+-- 8. Picco dell'edizione 2025
+SELECT ambito, giorno, codice_padiglione, misura, valore, istante
+FROM kpi.picco_presenza
+WHERE edizione = 2025 AND origine = 'reale' AND ambito = 'edizione'
+ORDER BY misura, codice_padiglione
+
+-- 9. Picco per giorno 2025
+SELECT giorno, codice_padiglione, misura, valore, istante
+FROM kpi.picco_presenza
+WHERE edizione = 2025 AND origine = 'reale' AND ambito = 'giorno'
+ORDER BY misura, giorno, codice_padiglione
+
+-- 10. Costo per contatto, riga della fiera
+SELECT edizione, importo_eur, visite, contatti, costo_per_visita, costo_per_contatto, dati
+FROM kpi.costo_per_contatto
+WHERE codice_stand = 'TUTTI'
+
+-- 11. Stand con dati e senza dati
+SELECT dati, COUNT(*) AS stand, SUM(visite) AS visite, SUM(contatti) AS contatti,
+       COUNT(importo_eur) AS con_importo, COUNT(costo_per_contatto) AS con_costo,
+       SUM(CASE WHEN costo_per_contatto = 0 OR costo_per_visita = 0 THEN 1 ELSE 0 END) AS a_zero
+FROM kpi.costo_per_contatto
+WHERE codice_stand <> 'TUTTI'
+GROUP BY dati
+```
+
+Risultati del 23/11: (6) una riga, 240 e 19:00; (7a) `origine` solo `reale`, `ambito` `edizione` e `giorno`, `misura` `presenze_stimate` ed `entrati_in_un_ora`; (7b) `timestamp with time zone`; (7c) P1, P2, P3; (8)–(11) i valori della tabella di confronto. La query 11 dà `nessun dato` 26 stand, visite e contatti vuoti, 26 con importo, 0 con costo, 0 a zero; `ok` 84 stand, 35.301 visite, 1.684 contatti, 0 a zero.
+
+### Come l'ho provato
+
+1. **Viste su Azure:** query 6–11 con `ruolo_analisi` il 23/11, prima di toccare il report. Tutti i valori sono uguali a quelli di M2 - T13. Alessio aveva scritto che `db/prove/kpi_parte2.sql` non è stato eseguito su Azure: queste query confermano almeno i valori che usa il report.
+2. **Misure:** ogni misura nuova messa per un momento in una tabella della pagina «Prova valori», con una riga per edizione, e confrontata con la vista, poi tolta. Il 2025 dà i valori della tabella di confronto. Il 2024 dà 15.859 (sabato 21/12 alle 13:30) e 6.281 (sabato 21/12 alle 10:00), uguali alla vista. Il 2026 non ha righe e le misure restano vuote.
+3. **Pagine:** ogni numero della tabella di confronto letto sulla sua pagina, colonna «Report». Il grafico del 20/12 arriva a 19.243 alle 13:30 e scende a zero alle 19:00.
+4. **«nessun dato»:** 26 nella scheda; nella tabella, ordinata per costo per contatto, le righe «nessun dato» sono 26, in grigio, e nessuna cella è a zero.
+5. **Totali:** i valori della fiera vengono dalla riga `TUTTI`. Prima di spegnere i totali, la tabella per stand sommava i contatti degli stand (1.684), non le persone diverse (1.666); la matrice del picco sommava i picchi dei tre giorni (34.259 per P1). Tutti e due i totali sono spenti.
+6. **Dati personali:** nessuna e-mail e nessun nome nel modello. `Costo per contatto` ha i codici del contratto e dell'espositore, che la pagina non mostra.
+
+**Prova a mano:** aprire il file, «Aggiorna», lanciare le query 6–11 con `ruolo_analisi` e confrontare i numeri con le due pagine; contare le righe «nessun dato» della tabella (26).
+
+### Cosa ho deciso
+
+- **«Contatto» secondo la decisione del 16/11**, non secondo il passo 4 della task («una visita, non un'email»): nella pagina il contatto è un lead lasciato allo stand da un visitatore con consenso e non minorenne, e nessuna e-mail arriva al report. Anche la riga «Non usare i contatti con email del 2025» di «Cosa NON fare» è superata dalla stessa decisione.
+- **Valori della fiera dalla riga `TUTTI`**, mai sommati in Power BI. Per gli stand i contatti sono le righe (1.684 in tutto); per la fiera sono le persone diverse (1.666). La somma degli stand darebbe un altro costo per contatto.
+- **«nessun dato» come testo**, con misure che scrivono la parola quando la vista ha il valore vuoto, e **in grigio** con la misura `Colore riga`. Le colonne di visite, contatti e costi sono quindi testo: ordinarle mette i valori in ordine alfabetico, non numerico. Si ordina per stand o per importo.
+- **La permanenza letta da `kpi.parametro`.** È una tabella e non una vista, ma è nello schema `kpi`, `ruolo_analisi` la legge e la task la indica come fonte della permanenza. Così la pagina scrive la permanenza vera senza scriverla a mano. **Nessun selettore**: la tabella ha un solo valore (240) e il report non la cambia.
+- **Solo il 2025** in tutte e due le pagine: è l'edizione con i valori attesi. La vista del picco ha anche il 2024, ma nessuno l'ha confrontato con un valore atteso; la vista del costo ha solo il 2025.
+- **`origine` = `reale`** sia nei filtri di pagina sia dentro le misure del picco, così i dati del simulatore non entrano nemmeno se un giorno saranno nelle viste.
+- **Relazioni solo con `Edizioni`**, non con `Padiglioni`, per le righe `TUTTI`. Per i padiglioni si usa la colonna `codice_padiglione` della vista.
+- **Una matrice per il picco per giorno e padiglione** invece di una tabella separata per il picco dell'edizione: nella query 8 i picchi di P1, P2 e P3 sono tutti alle 13:30 del 20/12, lo stesso istante del picco della fiera, quindi la riga del 20/12 della matrice dà già i valori del «Fatto quando».
+
+### Testi della task da allineare
+
+1. Il passo 4 («una visita, non un'email») e la riga «Non usare i contatti con email del 2025» sono superati dalla decisione del 16/11, come dice la task stessa nelle Novità.
+2. Il «Contesto» dà il picco arrotondato («circa 19.200»): il valore della vista è 19.243.
+
+### Cosa resta aperto
+
+1. **Fuso orario di `istante`.** La vista dà `timestamp with time zone`. Power Query l'ha caricata come data/ora nell'ora del PC (13:30 sul PC della scuola, in Italia). Se il report venisse aggiornato da un PC o da un servizio con un altro fuso orario, le ore si sposterebbero. Se servirà, si converte la colonna in Power Query a un fuso fisso.
+2. **Il 2024 del picco** (15.859 e 6.281) c'è nella vista ma non nel report, perché non è stato confrontato con nessun valore atteso.
+3. **Cambiare la permanenza dal cruscotto** richiede un permesso in più (M2 - T13, punto aperto 2; M7 - T4). Il report la mostra soltanto.
+4. **«Utilizzabile»** è una nostra definizione che il cliente deve ancora confermare (M2 - T12, punto aperto 7).
+5. **`db/prove/kpi_parte2.sql` su Azure** non è stato eseguito (M2 - T13). Le query 6–11 confermano i valori usati dal report, non tutta la prova.
+6. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
