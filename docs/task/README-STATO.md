@@ -164,9 +164,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M5 — Flussi Power Automate
 
-- [ ] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11 · il flusso è in Git dal 23/11 (PR 202); mancano il documento e «fatto il» (note del 21/11 e del 23/11 nella task)
+- [x] **M5 - T1** Approvazione sconti · Babacar (BAD) · 6 h · entro 13/11 · il flusso è in Git dal 23/11 (PR 202); mancano il documento e «fatto il» (note del 21/11 e del 23/11 nella task)
   - Cosa fare: Costruire il flusso che fa approvare gli sconti: fino al 10% nessuna approvazione, dal 10% al 20% l'approvazione del direttore commerciale con commento, oltre il 20% non ammesso.
-- [ ] **M5 - T2** Scadenze e solleciti · Babacar (BAD) · 6 h · entro 20/11
+- [x] **M5 - T2** Scadenze e solleciti · Babacar (BAD) · 6 h · entro 20/11
   - Cosa fare: Costruire il flusso che manda un promemoria 7 giorni prima della scadenza di acconto e saldo, un sollecito il giorno dopo e, dopo altri 15 giorni, passa la pratica all'amministrazione, restando sotto le 750 esecuzioni al mese.
 - [ ] **M5 - T3** Campagna di rinnovo · Babacar (BAD) · 5 h · entro 27/11
   - Cosa fare: Costruire il flusso che invita gli espositori a rinnovare, per l'edizione e con la prelazione stabilite dalla risposta del cliente (C6).
