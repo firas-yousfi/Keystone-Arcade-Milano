@@ -155,7 +155,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la schermata dei pagamenti: registra acconto e saldo, mostra le scadenze e i ritardi.
 - [x] **M4 - T5** Prelazione e rinnovo · Andrea Asselle (BAD) · 5 h · entro 25/11 · fatto il 23/11
   - Cosa fare: Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stato della prelazione.
-- [ ] **M4 - T6** Coda anomalie · Andrea Asselle (BAD) · 5 h · entro 25/11
+- [x] **M4 - T6** Coda anomalie · Andrea Asselle (BAD) · 5 h · entro 25/11 · fatto il 24/11
   - Cosa fare: Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude.
 - [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progressivo e per più stand, con un tetto del 20%.
