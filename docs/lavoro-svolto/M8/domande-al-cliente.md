@@ -1,12 +1,12 @@
 # Domande al cliente: raccolta
 
-**Aperta il 23/11/2026. Decisione di Firas del 23/11: si mandano tutte per iscritto, con lo stato, e si chiede la risposta entro venerdì 27/11. Stato: non è ancora partito niente.**
+**Aperta il 23/11/2026. Decisione di Firas del 23/11: si mandano tutte per iscritto, con lo stato, e si chiede la risposta entro venerdì 27/11. Stato: inviate il 25/11 da Firas, con lo stato di quella settimana; si aspettano le risposte.**
 
 Qui si raccolgono **tutte** le domande che dipendono dal cliente, quelle che servono per fare bene le task. Chi ne trova una nuova la aggiunge in fondo alla tabella e scrive il suo testo nella sezione «Parole per il cliente». Le righe della tabella non vanno al cliente così come sono: al cliente va il testo della sezione «Parole per il cliente», per le domande che partono (con la numerazione rifatta da 1; la 9 non c'è più).
 
 ## Cosa è stato deciso
 
-- **Partono tutte e dodici le domande** che il cliente può risolvere (1–8 e 10–13), in un file allegato allo stato (`docs/lavoro-svolto/M8/stato-2026-11-20.md`), con risposta richiesta entro venerdì 27/11. La data è quella dello stato del 27/11 (M8 - T2), che dice a che punto sono.
+- **Sono partite tutte e dodici le domande** che il cliente può risolvere (1–8 e 10–13) il 25/11, in un file allegato allo stato di M8 - T2 (`docs/lavoro-svolto/M8/stato-2026-11-27.md`) e non a quello del 23/11 (`docs/decisioni/2026-11-25-stato-e-domande-insieme.md`), con risposta richiesta entro venerdì 27/11.
 - **La 9 è stata tolta** (Firas, 23/11 sera): dopo il 15/12 sarà Factory Studios a valutare come usare il sistema, e il team lo consegna l'11/12 e basta. Non c'è un ambiente da chiedere al cliente. Il numero 9 resta vuoto per non rifare i rimandi delle altre domande.
 - **Il 4/12, all'incontro,** si chiede solo quello che è rimasto senza risposta, più le proposte (sezione «Da portare il 4/12»). Quante sono si sa il 27/11; se sono più di tre, il team lo dice a Babacar per il copione (M8 - T10), che ha 15 minuti (prima 5, durante 5, dopo 4, chiusura 1) e per le due prove con il cronometro del 2 e 3/12.
 - **Il rischio:** tre giorni per rispondere a dodici domande sono pochi. Per questo ogni domanda dice cosa usiamo se non arriva la risposta: nessuna blocca una task, e il valore provvisorio resta segnato come tale. Fanno eccezione la 3 (una definizione di indicatore: dopo il congelamento del 27/11 cambia solo con una decisione del team, `AGENTS.md`, «Quando fermarti e chiedere») e la 7 (Vincenzo porta le opzioni il 1/12, `docs/task/M7/M7-T5-simulatore.md`, anche senza risposta).
