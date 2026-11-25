@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| **Chi** | Babacar Sy |
-| **Squadra** | BAD |
+| **Chi** | Firas Yousfi |
+| **Squadra** | BID |
 | **Ore** | 1 |
 | **Entro** | venerdì 27/11 |
 | **Ramo** | `m8-t2-stato-scritto-del-27-11` |
@@ -17,6 +17,8 @@
 Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 27/11. Lo invia Firas.
 
 ## Contesto
+
+- **Novità del 25/11 (decisione di Firas, `docs/decisioni/2026-11-25-stato-e-domande-insieme.md`).** La task passa da Babacar Sy a Firas Yousfi. Lo stato è scritto il 25/11 e parte con le domande al cliente in un messaggio solo, al posto di quello del 23/11 mai partito.
 
 - Dal 16/11 al 4/12 i team lavorano in autonomia e i team leader tengono aggiornato il cliente con un breve stato scritto ogni settimana (commessa p. 2). Gli stati scritti sono venerdì 20/11 e venerdì 27/11; poi c'è la presentazione del 4/12 (analisi §10.1).
 - Chi lo scrive: Firas e Andrea Asselle (lead e vice; ASSUNZIONE, analisi §2). Questa task prepara il testo; lo invia Firas.

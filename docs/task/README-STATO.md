@@ -225,7 +225,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 - [x] **M8 - T1** Stato scritto del 20/11 · Babacar (BAD) · 1 h · entro 20/11 · fatto il 23/11
   - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 20/11.
-- [ ] **M8 - T2** Stato scritto del 27/11 · Babacar (BAD) · 1 h · entro 27/11
+- [x] **M8 - T2** Stato scritto del 27/11 · Firas (BID) · 1 h · entro 27/11 · fatto il 25/11
   - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 27/11.
 - [ ] **M8 - T3** Congelamento delle funzioni · Firas (BID) · 1 h · entro 27/11
   - Cosa fare: Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa si può ancora fare.
