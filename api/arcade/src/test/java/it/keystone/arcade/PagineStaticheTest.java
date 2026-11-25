@@ -23,6 +23,20 @@ class PagineStaticheTest extends ProvaBase {
 	}
 
 	@Test
+	void leAccessoEIlPortale_siApronoSenzaEntrare_eNonContengonoDati() throws Exception {
+		for (String indirizzo : new String[] { "/accedi.html", "/portale.html", "/css/arcade.css", "/js/api.js",
+				"/js/accedi.js", "/js/portale.js" }) {
+			MvcResult esito = mvc.perform(get(indirizzo)).andReturn();
+			assertThat(esito.getResponse().getStatus()).as(indirizzo).isEqualTo(200);
+			// Nessun codice di stand e nessun indirizzo email scritto nei file: arriva tutto dalle chiamate.
+			assertThat(corpo(esito)).as(indirizzo).doesNotContainPattern("P[123]-[A-C]\\d\\d")
+					.doesNotContainPattern("@[a-z0-9-]+\\.[a-z]{2,}");
+			// Niente da indirizzi esterni a runtime (decisione sulle pagine web, M7 - T3).
+			assertThat(corpo(esito)).as(indirizzo).doesNotContain("http://").doesNotContain("https://");
+		}
+	}
+
+	@Test
 	void l_apiResta_chiusa_senzaEntrare() throws Exception {
 		assertThat(mvc.perform(get("/api/io")).andReturn().getResponse().getStatus()).isEqualTo(401);
 		assertThat(mvc.perform(get("/web/sessione")).andReturn().getResponse().getStatus()).isEqualTo(401);

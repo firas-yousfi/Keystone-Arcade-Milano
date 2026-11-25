@@ -17,10 +17,11 @@ TRUNCATE grezzo.visite_api, quarantena.riga_quarantena RESTART IDENTITY CASCADE;
 INSERT INTO pulito.edizione (anno, primo_giorno, ultimo_giorno, date_confermate, data_limite_vendite, scadenza_prelazione) VALUES
     (2099, (now() AT TIME ZONE 'Europe/Rome')::date, (now() AT TIME ZONE 'Europe/Rome')::date, true, NULL, NULL);
 
+-- Misure e posizioni diverse per ogni stand: il portale le mostra, e una prova deve distinguere il proprio dagli altri.
 INSERT INTO commerciale.stand (codice_stand, codice_padiglione, mq, posizione, attivo_dal) VALUES
-    ('P1-A10', 'P1', 12, 'linea', 2024),
-    ('P1-A12', 'P1', 12, 'linea', 2024),
-    ('P1-A13', 'P1', 12, 'linea', 2024);
+    ('P1-A10', 'P1', 96, 'angolo', 2024),
+    ('P1-A12', 'P1', 48, 'penisola', 2024),
+    ('P1-A13', 'P1', 64, 'linea', 2024);
 
 INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, data_firma, imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato, creato_il) VALUES
     ('C2025-9001', 2025, 'ESP001', 'P1-A12', '2025-10-01', 1000.00, 0, 1000.00, false, 'firmato', NULL),

@@ -1,5 +1,6 @@
 package it.keystone.arcade.visite;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -17,6 +18,10 @@ import org.springframework.stereotype.Repository;
 class RepositoryVisiteEspositore {
 
 	record VisitaOraria(LocalDate data, LocalTime ora, int visite) {
+	}
+
+	/** Lo stand di chi guarda, con quello che il portale scrive in testa alla pagina. */
+	record StandProprio(String codiceStand, String padiglione, BigDecimal mq, String posizione) {
 	}
 
 	private final JdbcClient jdbc;
@@ -39,13 +44,18 @@ class RepositoryVisiteEspositore {
 	}
 
 	/** Lo stand dell'espositore in quell'edizione (contratto non annullato); vuoto se non ne ha. */
-	Optional<String> standDi(String idEspositore, int edizione) {
+	Optional<StandProprio> standDi(String idEspositore, int edizione) {
 		return jdbc.sql("""
-				SELECT codice_stand FROM commerciale.contratto
-				 WHERE id_espositore = :espositore AND edizione = :edizione AND stato <> 'annullato'
-				 ORDER BY codice_stand
+				SELECT s.codice_stand, s.codice_padiglione, s.mq, s.posizione
+				  FROM commerciale.contratto AS c
+				  JOIN commerciale.stand AS s ON s.codice_stand = c.codice_stand
+				 WHERE c.id_espositore = :espositore AND c.edizione = :edizione AND c.stato <> 'annullato'
+				 ORDER BY s.codice_stand
 				 LIMIT 1
-				""").param("espositore", idEspositore).param("edizione", edizione).query(String.class).optional();
+				""").param("espositore", idEspositore).param("edizione", edizione)
+				.query((riga, numero) -> new StandProprio(riga.getString("codice_stand"),
+						riga.getString("codice_padiglione"), riga.getBigDecimal("mq"), riga.getString("posizione")))
+				.optional();
 	}
 
 	List<VisitaOraria> perOra(String codiceStand, int edizione) {

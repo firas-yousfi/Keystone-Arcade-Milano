@@ -154,6 +154,8 @@ Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione
 
 **Pagine statiche.** `/`, `/*.html`, `/css/**`, `/js/**` e `/immagini/**` sono pubblici (solo `GET`): non contengono dati. Come si costruiscono le pagine: `docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`.
 
+**Le pagine che ci sono** (in `src/main/resources/static/`): `/accedi.html`, l'accesso di staff ed espositori con il cambio della password temporanea; `/portale.html`, le visite del proprio stand (M7 - T10, `docs/lavoro-svolto/M7/portale-espositori.md`). La pagina di ogni ruolo è scritta in `static/js/api.js`. Si entra da `/accedi.html`: `/` da sola risponde «Risorsa non trovata.».
+
 **Come si crea un utente di prova**
 
 ```

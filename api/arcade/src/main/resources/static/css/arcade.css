@@ -1,0 +1,96 @@
+/* Le pagine web di ARCADE Milano (accesso, portale, cruscotto). Colori, caratteri e componenti vengono dal mockup
+   mostrato al cliente (SAL 1/keystone-arcade-milano.html). Niente da indirizzi esterni: se Archivo e IBM Plex Sans non
+   sono sul computer si usano i caratteri di sistema indicati dopo. */
+:root {
+  --bg: #EFF2F5; --surface: #FFFFFF; --ink: #0B2048; --muted: #56636F; --line: #D6DCE2; --soft: #E6EAEE;
+  --accent: #D4511C; --accent-strong: #B8420F; --on-accent: #FFFFFF; --crit: #C3342D;
+  --f-disp: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E141A; --surface: #17202A; --ink: #E5EBF0; --muted: #98A5B1; --line: #2A3541; --soft: #1F2A35;
+    --accent: #F0733D; --accent-strong: #F0733D; --on-accent: #0E141A; --crit: #EC5B51;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body);
+  padding: 0 max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+h1, h2, h3 { font-family: var(--f-disp); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+h2 { font-size: 20px; font-weight: 750; font-stretch: 108%; }
+h3 { font-size: 15px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note { font-size: 12.5px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* testata */
+.barra { border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))) 24px;
+  padding: 0 max(16px, env(safe-area-inset-left)); }
+.barra-in { max-width: 900px; margin: 0 auto; min-height: 58px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 8px 16px; padding: 8px 0; }
+.marchio { font: 800 20px var(--f-disp); font-stretch: 112%; letter-spacing: -.01em; }
+.marchio span { font: 500 14px var(--f-body); color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.chi { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+
+main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px;
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+
+/* pulsanti e campi */
+.btn { font: 600 14px var(--f-body); background: var(--ink); color: var(--surface); border: 0; border-radius: 6px;
+  padding: 9px 16px; cursor: pointer; }
+.btn.sec { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; font-size: 13px; }
+.btn[disabled] { opacity: .55; cursor: default; }
+input, select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 5px; padding: 8px 10px; }
+
+/* accesso */
+.accesso { max-width: 360px; margin: 6vh auto 0; }
+.accesso form { display: flex; flex-direction: column; gap: 14px; }
+.accesso label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.accesso input { width: 100%; }
+.errore { border: 1px solid var(--crit); border-left-width: 4px; border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+
+/* riepilogo */
+.kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 0; }
+.kp > div { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column-reverse;
+  justify-content: flex-end; gap: 2px; }
+.kp dd { margin: 0; font: 750 24px var(--f-disp); font-variant-numeric: tabular-nums; }
+.kp dt { font-size: 12.5px; color: var(--muted); }
+
+/* visite per giorno */
+.giorni { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.giorni li { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 52px; gap: 10px; align-items: center;
+  font-size: 13.5px; }
+.giorni .t { height: 14px; background: var(--soft); border-radius: 3px; overflow: hidden; }
+.giorni .t i { display: block; height: 100%; background: var(--ink); }
+.giorni b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* visite per ora */
+.ore { list-style: none; margin: 0; padding: 8px 0 0; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr); gap: 6px; height: 190px; }
+.ore li { display: grid; grid-template-rows: 1fr auto; gap: 4px; min-width: 0; }
+.ore .colonna { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px;
+  min-height: 0; border-bottom: 1px solid var(--line); }
+.ore em { font-style: normal; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ore i { display: block; width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; flex: none; }
+.ore .punta em { font-weight: 700; }
+.ore span { font-size: 11.5px; color: var(--muted); text-align: center; }
+
+.nessun-dato { border: 1px dashed var(--line); border-radius: 8px; padding: 28px 18px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nessun-dato b { font: 800 30px var(--f-disp); color: var(--muted); }
+
+@media (max-width: 720px) {
+  .kp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ore { gap: 3px; }
+  .ore em, .ore span { font-size: 10.5px; }
+  .giorni li { grid-template-columns: minmax(0, 1fr) 52px; }
+  .giorni .t { grid-column: 1 / -1; grid-row: 2; }
+}

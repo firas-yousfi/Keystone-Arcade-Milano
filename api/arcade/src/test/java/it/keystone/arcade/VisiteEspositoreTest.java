@@ -54,6 +54,17 @@ class VisiteEspositoreTest extends ProvaBase {
 	}
 
 	@Test
+	void laRispostaDescriveIlProprioStand() throws Exception {
+		JsonNode a = leggi(ESPOSITORE, VISITE + "?edizione=2025", 200);
+		assertThat(a.path("padiglione").asString()).isEqualTo("P1");
+		assertThat(a.path("mq").asInt()).isEqualTo(48);
+		assertThat(a.path("posizione").asString()).isEqualTo("penisola");
+		JsonNode b = leggi(ESPOSITORE_B, VISITE + "?edizione=2025", 200);
+		assertThat(b.path("mq").asInt()).isEqualTo(64);
+		assertThat(b.path("posizione").asString()).isEqualTo("linea");
+	}
+
+	@Test
 	void senzaEdizione_siUsaL_ultimaConDati() throws Exception {
 		JsonNode r = leggi(ESPOSITORE, VISITE, 200);
 		assertThat(r.path("edizione").asInt()).isEqualTo(2025);
@@ -96,6 +107,9 @@ class VisiteEspositoreTest extends ProvaBase {
 		assertThat(r.has("ora_di_punta")).isFalse();
 		assertThat(r.path("per_giorno")).isEmpty();
 		assertThat(r.path("per_ora")).isEmpty();
+		// Senza visite lo stand si descrive lo stesso.
+		assertThat(r.path("mq").asInt()).isEqualTo(36);
+		assertThat(r.path("posizione").asString()).isEqualTo("linea");
 	}
 
 	@Test

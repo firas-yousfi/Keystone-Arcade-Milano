@@ -10,6 +10,7 @@ import java.util.Map;
 import it.keystone.arcade.accesso.UtenteAutenticato;
 import it.keystone.arcade.commerciale.Edizioni;
 import it.keystone.arcade.errori.ErroreApi;
+import it.keystone.arcade.visite.RepositoryVisiteEspositore.StandProprio;
 import it.keystone.arcade.visite.RepositoryVisiteEspositore.VisitaOraria;
 import it.keystone.arcade.visite.VisiteEspositore.VisiteGiorno;
 import it.keystone.arcade.visite.VisiteEspositore.VisiteOra;
@@ -47,11 +48,13 @@ class ControllerVisiteEspositore {
 		Integer richiesta = Edizioni.interpretaFiltro(parametroEdizione);
 		int edizione = richiesta != null ? richiesta
 				: repository.edizionePredefinita(idEspositore).orElseThrow(ControllerVisiteEspositore::senzaContratto);
-		String stand = repository.standDi(idEspositore, edizione).orElseThrow(ControllerVisiteEspositore::senzaContratto);
+		StandProprio stand = repository.standDi(idEspositore, edizione)
+				.orElseThrow(ControllerVisiteEspositore::senzaContratto);
 
-		List<VisitaOraria> righe = repository.perOra(stand, edizione);
+		List<VisitaOraria> righe = repository.perOra(stand.codiceStand(), edizione);
 		if (righe.isEmpty()) {
-			return new VisiteEspositore(stand, edizione, "ora", true, null, List.of(), null, List.of());
+			return new VisiteEspositore(stand.codiceStand(), stand.padiglione(), stand.mq(), stand.posizione(), edizione,
+					"ora", true, null, List.of(), null, List.of());
 		}
 		Map<String, Integer> perGiorno = new LinkedHashMap<>();
 		List<VisiteOra> perOra = new ArrayList<>();
@@ -65,7 +68,8 @@ class ControllerVisiteEspositore {
 				.map(voce -> new VisiteGiorno(voce.getKey(), voce.getValue())).toList();
 		// L'ora di punta: la più alta; a parità la prima (le righe sono in ordine di giorno e ora).
 		VisiteOra punta = perOra.stream().max(Comparator.comparingInt(VisiteOra::visite)).orElseThrow();
-		return new VisiteEspositore(stand, edizione, "ora", false, totale, giorni, punta, perOra);
+		return new VisiteEspositore(stand.codiceStand(), stand.padiglione(), stand.mq(), stand.posizione(), edizione,
+				"ora", false, totale, giorni, punta, perOra);
 	}
 
 	private static ErroreApi senzaContratto() {

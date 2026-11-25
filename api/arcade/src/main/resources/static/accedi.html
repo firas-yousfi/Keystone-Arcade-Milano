@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Accesso</title>
+  <link rel="stylesheet" href="css/arcade.css">
+  <script type="module" src="js/accedi.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-in"><div class="marchio">ARCADE Milano</div></div>
+  </header>
+
+  <main class="accesso">
+    <noscript><p class="errore">Per entrare serve JavaScript.</p></noscript>
+    <p id="avviso" class="errore" role="alert" hidden></p>
+
+    <section id="entra" class="panel" aria-labelledby="titolo-entra" hidden>
+      <h1 id="titolo-entra">Entra</h1>
+      <form id="modulo-entra">
+        <label>Email<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Entra</button>
+      </form>
+      <p class="note">Password dimenticata? Chiedine una nuova all'organizzazione della fiera.</p>
+    </section>
+
+    <section id="cambia" class="panel" aria-labelledby="titolo-cambia" hidden>
+      <h1 id="titolo-cambia">Scegli la tua password</h1>
+      <p class="note">Quella che hai ricevuto è temporanea. La nuova deve avere almeno 10 caratteri.</p>
+      <form id="modulo-cambia">
+        <label>Password attuale<input type="password" name="attuale" autocomplete="current-password" required></label>
+        <label>Password nuova<input type="password" name="nuova" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+        <label>Ripeti la password nuova<input type="password" name="ripetuta" autocomplete="new-password" required></label>
+        <button class="btn" type="submit">Salva ed entra</button>
+        <button class="btn sec" type="button" data-esci>Esci</button>
+      </form>
+    </section>
+
+    <section id="senza-pagina" class="panel" aria-labelledby="titolo-senza" hidden>
+      <h1 id="titolo-senza">Sei entrato</h1>
+      <p>Per questo accesso non c'è ancora una pagina.</p>
+      <button class="btn sec" type="button" data-esci>Esci</button>
+    </section>
+  </main>
+</body>
+</html>
