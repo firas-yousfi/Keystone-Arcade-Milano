@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Visite allo stand</title>
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/scansione.css">
+  <script src="js/librerie/jsQR.js" defer></script>
+  <script type="module" src="js/scansione.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-in"><div class="marchio">ARCADE Milano <span>Visite allo stand</span></div></div>
+  </header>
+
+  <main class="scansione">
+    <noscript><p class="errore">Per registrare le visite serve JavaScript.</p></noscript>
+    <p id="avviso" class="errore" role="alert" hidden></p>
+
+    <section id="scelta" class="panel" aria-labelledby="titolo-scelta" hidden>
+      <h1 id="titolo-scelta">Di quale stand sei?</h1>
+      <form id="modulo-stand">
+        <label>Codice dello stand
+          <input name="stand" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="10" required></label>
+        <button class="btn" type="submit">Usa questo stand</button>
+      </form>
+      <p class="note">È fatto di padiglione, trattino, fila e numero. Questo telefono lo ricorda.</p>
+    </section>
+
+    <section id="registra" class="panel" aria-labelledby="titolo-registra" hidden>
+      <div class="panel-testa">
+        <h1 id="titolo-registra">Stand <span id="stand"></span></h1>
+        <button class="btn sec" type="button" id="cambia-stand">Cambia stand</button>
+      </div>
+
+      <div id="esito" class="esito" role="status" tabindex="-1" hidden>
+        <b id="esito-titolo"></b>
+        <p id="esito-testo"></p>
+        <button class="btn" type="button" id="prossimo">Prossimo biglietto</button>
+      </div>
+
+      <div class="inquadratura" id="inquadratura" hidden><video id="video" muted playsinline></video></div>
+      <p class="note" id="suggerimento" role="status" hidden></p>
+      <button class="btn grande" type="button" id="accendi">Attiva la fotocamera</button>
+      <button class="btn sec" type="button" id="spegni" hidden>Spegni la fotocamera</button>
+
+      <form id="modulo-codice">
+        <label>Oppure digita il codice del biglietto
+          <input name="codice" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" required></label>
+        <button class="btn sec" type="submit">Registra la visita</button>
+      </form>
+      <p class="note">Il codice è stampato sul biglietto: una T seguita da numeri. Si salvano solo lo stand e il codice del biglietto, con l'ora del server: nessun nome e nessuna email.</p>
+    </section>
+  </main>
+</body>
+</html>
