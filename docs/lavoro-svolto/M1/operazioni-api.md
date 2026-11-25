@@ -453,6 +453,25 @@ Le presenze sono una stima: ogni persona è presente dalla prima lettura accetta
 
 - **Errori:** `404` «Nessun dato per il giorno richiesto.»; `422` «Giorno non valido.»
 
+**La curva della giornata: `GET /api/presenze/andamento?giorno=&origine=`** (`leggiAndamento`, aggiunta il 25/11 per il cruscotto, `docs/decisioni/2026-11-25-andamento-delle-presenze-per-il-cruscotto.md`). Non è nel connector né nella specifica. Stessi parametri, stessi ruoli e stessi errori di `leggiPresenze`. Risposta `200` (il 20/12/2025 sui dati veri, `punti` ridotto a un elemento):
+
+```json
+{
+  "giorno": "2025-12-20",
+  "origine": "reale",
+  "ora_dati": "2025-12-20T13:30:00+01:00",
+  "chiusura": "19:00",
+  "padiglioni": [
+    { "padiglione": "P1", "nome": "Console & PC" },
+    { "padiglione": "P2", "nome": "Esports & Community" },
+    { "padiglione": "P3", "nome": "Indie, Retro & Cosplay" }
+  ],
+  "punti": [ { "istante": "2025-12-20T13:30:00+01:00", "totale": 19243, "per_padiglione": { "P1": 13406, "P2": 3893, "P3": 1944 } } ]
+}
+```
+
+Un punto ogni 5 minuti, quelli di `kpi.presenze_stimate`. `ora_dati` è l'istante a cui si riferisce `leggiPresenze`. Per oggi e per il simulatore i punti si fermano lì: dopo non è ancora successo niente.
+
 ### 13. `POST /api/ingressi`
 
 - **Nome:** `registraIngressi`.

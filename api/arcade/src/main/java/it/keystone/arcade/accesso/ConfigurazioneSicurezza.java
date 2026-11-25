@@ -116,7 +116,7 @@ class ConfigurazioneSicurezza {
 						.requestMatchers("/api/listino", "/api/stand", "/api/espositori", "/api/preventivi",
 								"/api/contratti", "/api/contratti/**", "/api/anomalie", "/api/anomalie/**")
 						.hasAnyRole("amministratore", "commerciale")
-						.requestMatchers("/api/presenze").hasAnyRole("amministratore", "staff")
+						.requestMatchers("/api/presenze", "/api/presenze/**").hasAnyRole("amministratore", "staff")
 						.requestMatchers("/api/espositori/me/**").hasRole("espositore")
 						.anyRequest().authenticated())
 				.formLogin(login -> login

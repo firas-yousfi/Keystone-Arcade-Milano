@@ -4,7 +4,7 @@
 export const PAGINA_DI_ACCESSO = 'accedi.html';
 
 // La pagina di ogni ruolo. Un ruolo che non c'è qui non ha ancora una pagina.
-export const PAGINE_DEL_RUOLO = { espositore: 'portale.html' };
+export const PAGINE_DEL_RUOLO = { espositore: 'portale.html', staff: 'cruscotto.html' };
 
 const SERVER_IRRAGGIUNGIBILE = 'Non riesco a contattare il server. Controlla la rete e riprova.';
 

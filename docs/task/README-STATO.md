@@ -202,7 +202,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le operazioni della fiera: `POST /api/ingressi` (anche a blocchi) e `GET /api/presenze?giorno=` con la stima delle persone presenti.
 - [ ] **M7 - T5** Simulatore · Vincenzo (BID) · 9 h · entro 30/11
   - Cosa fare: Costruire un simulatore che rilegge gli ingressi 2025 e li invia all'API come se arrivassero in diretta, a velocità 1×, 2× e 5×, e rimanda anche le visite agli stand.
-- [ ] **M7 - T6** Cruscotto staff · Firas (BID) · 8 h · entro 26/11
+- [x] **M7 - T6** Cruscotto staff · Firas (BID) · 8 h · entro 26/11 · fatto il 25/11
   - Cosa fare: Costruire il cruscotto dello staff: presenze per padiglione, picco, soglie, su uno schermo unico che si legge da lontano.
 - [x] **M7 - T7** API visite e dati del portale · Alessio (BID) · 5 h · entro 24/11 · fatto il 20/11
   - Cosa fare: Scrivere `POST /api/visite` (la visita a uno stand) e `GET /api/espositori/me/visite` (le visite del proprio stand per il portale).
