@@ -210,7 +210,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le due operazioni della coda delle anomalie: `GET /api/anomalie` e `PATCH /api/anomalie/{id}`.
 - [ ] **M7 - T9** Pagina di scansione · Vincenzo (BID) · 6 h · entro 25/11
   - Cosa fare: Costruire la pagina web da telefono che registra una visita allo stand, nella variante scelta in M7 - T2, con l'ora del server.
-- [ ] **M7 - T10** Portale espositori · Firas (BID) · 8 h · entro 25/11
+- [x] **M7 - T10** Portale espositori · Firas (BID) · 8 h · entro 25/11 · fatto il 25/11
   - Cosa fare: Costruire il portale degli espositori: login, visite per ora del proprio stand, riepilogo.
 - [ ] **M7 - T11** Proposta passaporto: QR per stand e un timbro al giorno · Vincenzo (BID) · 4 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: ogni stand ha un QR con un codice che cambia ogni giorno, calcolato con l'ora del server, e il visitatore timbra lo stand con il codice del suo biglietto, un timbro per stand e per giorno.

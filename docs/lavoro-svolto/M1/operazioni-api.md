@@ -534,6 +534,9 @@ Una riga per scansione, con vincolo unico su biglietto, stand e giorno quando il
 ```json
 {
   "codice_stand": "P1-A12",
+  "padiglione": "P1",
+  "mq": 48.00,
+  "posizione": "penisola",
   "edizione": 2025,
   "granularita": "ora",
   "nessun_dato": false,
@@ -549,6 +552,8 @@ Una riga per scansione, con vincolo unico su biglietto, stand e giorno quando il
 ```
 
 Le visite 2025 sono conteggi orari; dal 2026 sono una riga per scansione: la risposta mostra per ora in tutti e due i casi. Per gli stand venduti senza dati `nessun_dato` è `true` e `totale` è vuoto: mai zero.
+
+`padiglione`, `mq` e `posizione` descrivono il proprio stand e ci sono anche senza visite (aggiunti il 25/11 per il portale, `docs/decisioni/2026-11-25-dati-dello-stand-nel-portale.md`).
 
 - **Errori:** `403` «Questa pagina è solo per gli espositori.»; `404` «Lo stand non ha un contratto in questa edizione.»
 

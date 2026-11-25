@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Portale espositori</title>
+  <link rel="stylesheet" href="css/arcade.css">
+  <script type="module" src="js/portale.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-in">
+      <div class="marchio">ARCADE Milano <span>Portale espositori</span></div>
+      <div class="chi" id="chi" hidden><span id="nome"></span><button class="btn sec" type="button" id="esci">Esci</button></div>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="errore">Per vedere le visite serve JavaScript.</p></noscript>
+    <p id="attesa" class="note">Carico le visite del tuo stand…</p>
+    <p id="avviso" class="errore" role="alert" hidden></p>
+
+    <section id="stand" class="panel" aria-labelledby="titolo-stand" hidden>
+      <div>
+        <h1 id="titolo-stand"></h1>
+        <p class="note" id="descrizione"></p>
+      </div>
+
+      <div id="nessun-dato" class="nessun-dato" hidden>
+        <b>nessun dato</b>
+        <p class="note" id="nessun-dato-testo"></p>
+      </div>
+
+      <dl id="riepilogo" class="kp" aria-label="Riepilogo" hidden></dl>
+    </section>
+
+    <section id="per-giorno" class="panel" aria-labelledby="titolo-giorni" hidden>
+      <h2 id="titolo-giorni">Visite per giorno</h2>
+      <ul class="giorni" id="giorni"></ul>
+    </section>
+
+    <section id="per-ora" class="panel" aria-labelledby="titolo-ore" hidden>
+      <div class="panel-testa">
+        <h2 id="titolo-ore">Visite per ora</h2>
+        <select id="giorno" aria-label="Giorno"></select>
+      </div>
+      <ol class="ore" id="ore"></ol>
+      <p class="note">Ora di inizio di ogni fascia. Dove c'è un trattino non c'è nessuna registrazione.</p>
+    </section>
+
+    <p class="note" id="promessa" hidden>Vedi solo le visite del tuo stand, mai i dati degli altri espositori.</p>
+  </main>
+</body>
+</html>
