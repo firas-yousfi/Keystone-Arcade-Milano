@@ -1,0 +1,25 @@
+/* La pagina di scansione (M7 - T9): una colonna sola, da usare con una mano sul telefono. Colori e componenti sono quelli
+   di arcade.css; qui c'è solo quello che le altre pagine non hanno. */
+:root { --ok: #1E7A46; }
+@media (prefers-color-scheme: dark) { :root { --ok: #4CC183; } }
+
+.scansione { max-width: 480px; }
+.scansione form { display: flex; flex-direction: column; gap: 10px; }
+.scansione label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+/* 16 px: con un carattere più piccolo l'iPhone ingrandisce la pagina quando si tocca il campo. */
+.scansione input { width: 100%; font-size: 16px; text-transform: uppercase; padding: 12px; }
+.scansione .btn { min-height: 44px; }
+.scansione .btn.grande { font-size: 17px; padding: 15px 16px; }
+
+.inquadratura { border-radius: 8px; overflow: hidden; background: #000; aspect-ratio: 1; }
+/* Si vede tutta l'immagine che si legge, senza tagli: quello che è inquadrato è quello che il lettore guarda. */
+.inquadratura video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* L'esito non si capisce solo dal colore: il titolo dice sempre a parole com'è andata. */
+.esito { border: 1px solid var(--line); border-left: 6px solid var(--muted); border-radius: 8px; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px; }
+.esito b { font: 800 22px var(--f-disp); }
+.esito.registrata { border-color: var(--ok); }
+.esito.registrata b { color: var(--ok); }
+.esito.rifiutata { border-color: var(--crit); }
+.esito.rifiutata b { color: var(--crit); }
