@@ -45,4 +45,13 @@ Su una copia del database con i dati veri (PostgreSQL 16, senza Docker):
 
 - `bash api/arcade/prova.sh`: nel mio ambiente non ci sono Java e Maven, quindi non l'ho potuta lanciare. V019 cambia solo due viste in lettura; da lanciare in locale prima di unire la pull request.
 - Le prove sono su PostgreSQL 16 locale partendo da V001–V017 più V019: V018 non cambia queste due viste, ma la catena completa V001–V019 non l'ho ricreata da zero.
-- **Azure**: non ancora applicata. Dopo il sì del team e l'unione: da Cloud Shell, poi controllare che il 2024 e il 2025 diano ancora 45.670 e 54.619 presenze, e scrivere qui il risultato.
+
+## Su Azure
+
+Applicata il 25/11/2026 da Cloud Shell sul database `arcade` (utente `arcade_admin`, connessione cifrata), con `psql -v ON_ERROR_STOP=1 --single-transaction`: due `CREATE VIEW` e due `COMMENT`, nessun errore. Il file usato aveva lo stesso SQL della migrazione (le due viste e i due commenti), senza le righe di commento in testa; l'ho controllato con un `md5sum` contro lo stesso testo preparato prima.
+
+- Prima e dopo: presenze 45.670 (2024) e 54.619 (2025), visitatori unici 41.434 e 49.441. Non cambia niente, come previsto: sul database di Azure non ci sono letture del simulatore.
+- Le due viste contengono il filtro `reale`.
+- `ruolo_analisi` e `ruolo_api` leggono ancora tutte e due le viste (`SELECT`).
+
+Non ho provato il simulatore su Azure: con la V019 applicata può partire (Vincenzo, M7 - T5).
