@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Cruscotto staff</title>
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/cruscotto.css">
+  <script type="module" src="js/cruscotto.js"></script>
+</head>
+<body class="cruscotto">
+  <header class="testata">
+    <div class="marchio">ARCADE Milano <span>Cruscotto staff</span></div>
+    <form class="scelte" id="scelte">
+      <label>Giorno <input type="date" id="giorno" required></label>
+      <fieldset class="seg">
+        <legend class="solo-lettori">Origine dei dati</legend>
+        <label><input type="radio" name="origine" value="reale"><span>Dati reali</span></label>
+        <label><input type="radio" name="origine" value="simulatore"><span>Simulati</span></label>
+      </fieldset>
+    </form>
+    <div class="chi" id="chi" hidden><span id="nome"></span><button class="btn sec" type="button" id="esci">Esci</button></div>
+  </header>
+
+  <main class="quadro">
+    <noscript><p class="errore">Il cruscotto ha bisogno di JavaScript.</p></noscript>
+    <p id="avviso" class="errore" role="alert" hidden></p>
+    <p id="vuoto" class="vuoto" role="status" hidden></p>
+
+    <dl class="numeri" id="numeri" hidden></dl>
+    <p class="soglia" id="soglia" role="alert" hidden></p>
+    <section class="padiglioni" id="padiglioni" aria-label="Padiglioni" hidden></section>
+
+    <section class="panel totale" id="totale" aria-labelledby="titolo-totale" hidden>
+      <div class="panel-testa">
+        <h2 id="titolo-totale">Presenze stimate in fiera nella giornata</h2>
+        <p class="nota-stima" id="nota"></p>
+      </div>
+      <div class="grafico" id="curva-totale"></div>
+      <!-- Il contenitore è nascosto alla vista: una tabella da sola non si lascia ridurre a un pixel. -->
+      <div class="solo-lettori"><table id="tabella"></table></div>
+    </section>
+  </main>
+</body>
+</html>

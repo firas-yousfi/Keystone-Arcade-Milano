@@ -146,7 +146,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 | `GET /api/io` | sì | sì | sì | sì |
 | listino, stand, espositori, preventivi, contratti, firma, pagamenti, anomalie | sì | sì | no | no |
 | `POST /api/contratti/{id}/approvazione` | sì | no | no | no |
-| `GET /api/presenze` | sì | no | sì | no |
+| `GET /api/presenze`, `GET /api/presenze/andamento` | sì | no | sì | no |
 | `GET /api/espositori/me/visite` | no | no | no | sì |
 | `POST /web/password`, `GET /web/sessione` | solo chi è entrato dal web | | sì | sì |
 
@@ -154,7 +154,7 @@ Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione
 
 **Pagine statiche.** `/`, `/*.html`, `/css/**`, `/js/**` e `/immagini/**` sono pubblici (solo `GET`): non contengono dati. Come si costruiscono le pagine: `docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`.
 
-**Le pagine che ci sono** (in `src/main/resources/static/`): `/accedi.html`, l'accesso di staff ed espositori con il cambio della password temporanea; `/portale.html`, le visite del proprio stand (M7 - T10, `docs/lavoro-svolto/M7/portale-espositori.md`). La pagina di ogni ruolo è scritta in `static/js/api.js`. Si entra da `/accedi.html`: `/` da sola risponde «Risorsa non trovata.».
+**Le pagine che ci sono** (in `src/main/resources/static/`): `/accedi.html`, l'accesso di staff ed espositori con il cambio della password temporanea; `/portale.html`, le visite del proprio stand (M7 - T10, `docs/lavoro-svolto/M7/portale-espositori.md`); `/cruscotto.html`, le presenze dello staff (M7 - T6, `docs/lavoro-svolto/M7/cruscotto-staff.md`), con la curva da `GET /api/presenze/andamento`, che non è nel connector né nella specifica. La pagina di ogni ruolo è scritta in `static/js/api.js`. Si entra da `/accedi.html`: `/` da sola risponde «Risorsa non trovata.».
 
 **Come si crea un utente di prova**
 
@@ -181,7 +181,7 @@ src/main/java/it/keystone/arcade/
   preventivi/ POST /api/preventivi: controller, servizio (una transazione sola), repository, NuovoPreventivo (il corpo)
   ingressi/   POST /api/ingressi: controller, servizio (un blocco, una transazione), repository, RegoleTornelli (lancia il file SQL
               dell'adattatore), LettureInRitardo
-  presenze/   GET /api/presenze: controller, servizio, repository (legge kpi.presenze_stimate), Presenze (la risposta)
+  presenze/   GET /api/presenze e /andamento: controller, servizio, repository (legge kpi.presenze_stimate), Presenze e Andamento (le risposte)
   errori/     GestoreErrori: ogni errore diventa {"errore": "..."}
   io/ listino/ stand/ espositori/        un controller e un repository per operazione
 strumenti/Impronta.java                   calcola un'impronta bcrypt (la usa crea-utente.sh)

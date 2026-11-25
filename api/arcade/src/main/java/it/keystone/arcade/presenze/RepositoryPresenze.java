@@ -7,6 +7,8 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 
+import it.keystone.arcade.presenze.Andamento.NomePadiglione;
+
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -92,6 +94,17 @@ class RepositoryPresenze {
 				.query((riga, numero) -> new Padiglione(riga.getString("codice"),
 						riga.getObject("capienza", Integer.class)))
 				.list();
+	}
+
+	List<NomePadiglione> nomiPadiglioni() {
+		return jdbc.sql("SELECT codice, nome FROM pulito.padiglione ORDER BY codice")
+				.query((riga, numero) -> new NomePadiglione(riga.getString("codice"), riga.getString("nome")))
+				.list();
+	}
+
+	/** L'ora di chiusura, come «19:00»: da lì in poi la vista dà zero. */
+	String chiusura() {
+		return jdbc.sql("SELECT to_char(chiusura, 'HH24:MI') FROM kpi.parametro").query(String.class).single();
 	}
 
 	int permanenzaMinuti() {

@@ -22,4 +22,11 @@ class ControllerPresenze {
 			@RequestParam(name = "origine", required = false) String origine) {
 		return presenze.leggi(giorno, origine);
 	}
+
+	/** La curva della giornata per il cruscotto (M7 - T6): stessi parametri, stessi errori, stessi ruoli. */
+	@GetMapping("/api/presenze/andamento")
+	Andamento leggiAndamento(@RequestParam(name = "giorno", required = false) String giorno,
+			@RequestParam(name = "origine", required = false) String origine) {
+		return presenze.andamento(giorno, origine);
+	}
 }

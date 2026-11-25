@@ -23,9 +23,9 @@ class PagineStaticheTest extends ProvaBase {
 	}
 
 	@Test
-	void leAccessoEIlPortale_siApronoSenzaEntrare_eNonContengonoDati() throws Exception {
-		for (String indirizzo : new String[] { "/accedi.html", "/portale.html", "/css/arcade.css", "/js/api.js",
-				"/js/accedi.js", "/js/portale.js" }) {
+	void lePagine_siApronoSenzaEntrare_eNonContengonoDati() throws Exception {
+		for (String indirizzo : new String[] { "/accedi.html", "/portale.html", "/cruscotto.html", "/css/arcade.css",
+				"/css/cruscotto.css", "/js/api.js", "/js/accedi.js", "/js/portale.js", "/js/cruscotto.js", "/js/curve.js" }) {
 			MvcResult esito = mvc.perform(get(indirizzo)).andReturn();
 			assertThat(esito.getResponse().getStatus()).as(indirizzo).isEqualTo(200);
 			// Nessun codice di stand e nessun indirizzo email scritto nei file: arriva tutto dalle chiamate.

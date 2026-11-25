@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -15,6 +16,8 @@ import java.util.stream.Collectors;
 
 import it.keystone.arcade.ProprietaArcade;
 import it.keystone.arcade.errori.ErroreApi;
+import it.keystone.arcade.presenze.Andamento.NomePadiglione;
+import it.keystone.arcade.presenze.Andamento.Punto;
 import it.keystone.arcade.presenze.Presenze.PerPadiglione;
 import it.keystone.arcade.presenze.Presenze.Picco;
 import it.keystone.arcade.presenze.Presenze.PiccoPersoneOra;
@@ -46,9 +49,15 @@ class ServizioPresenze {
 		this.capienzeProvvisorie = proprieta.capienzeProvvisorie();
 	}
 
-	/** Le letture sono più d'una: si leggono tutte sulla stessa fotografia, mentre i varchi scrivono. */
-	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
-	public Presenze leggi(String giornoTesto, String origineTesto) {
+	/**
+	 * Le stime di un giorno e l'istante a cui si riferiscono: {@code inCorso} è vero per oggi e per il simulatore, dove
+	 * dopo quell'istante non è ancora successo niente.
+	 */
+	private record Giornata(LocalDate giorno, String origine, List<Stima> stime, TreeMap<Instant, Integer> totali,
+			Instant picco, Instant daMostrare, boolean inCorso) {
+	}
+
+	private Giornata giornata(String giornoTesto, String origineTesto) {
 		LocalDate giorno = giorno(giornoTesto);
 		String origine = origineTesto == null || origineTesto.isBlank() ? REALE : origineTesto;
 		if (!ORIGINI.contains(origine)) {
@@ -71,17 +80,44 @@ class ServizioPresenze {
 		} else {
 			daMostrare = istantePicco;
 		}
+		boolean inCorso = origine.equals(SIMULATORE) || giorno.equals(adesso.giorno());
+		return new Giornata(giorno, origine, stime, totali, istantePicco, daMostrare, inCorso);
+	}
 
-		Map<String, Integer> presenti = stime.stream().filter(s -> s.istante().equals(daMostrare))
+	/** Le letture sono più d'una: si leggono tutte sulla stessa fotografia, mentre i varchi scrivono. */
+	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+	public Presenze leggi(String giornoTesto, String origineTesto) {
+		Giornata g = giornata(giornoTesto, origineTesto);
+		Map<String, Integer> presenti = g.stime().stream().filter(s -> s.istante().equals(g.daMostrare()))
 				.collect(Collectors.toMap(Stima::padiglione, Stima::presenze));
-		BigDecimal soglia = presenze.soglia(stime.getFirst().edizione());
+		BigDecimal soglia = presenze.soglia(g.stime().getFirst().edizione());
 		List<PerPadiglione> perPadiglione = presenze.padiglioni().stream()
 				.map(p -> perPadiglione(p, presenti.getOrDefault(p.codice(), 0), soglia)).toList();
-		PiccoPersoneOra oraDiPunta = presenze.oraDiPunta(giorno, origine)
+		PiccoPersoneOra oraDiPunta = presenze.oraDiPunta(g.giorno(), g.origine())
 				.map(o -> new PiccoPersoneOra(oraDiMilano(o.inizio()), o.persone())).orElse(null);
 
-		return new Presenze(giorno.toString(), origine, ore(presenze.permanenzaMinuti()), perPadiglione,
-				capienzeProvvisorie, soglia, new Picco(oraDiMilano(istantePicco), totali.get(istantePicco)), oraDiPunta);
+		return new Presenze(g.giorno().toString(), g.origine(), ore(presenze.permanenzaMinuti()), perPadiglione,
+				capienzeProvvisorie, soglia, new Picco(oraDiMilano(g.picco()), g.totali().get(g.picco())), oraDiPunta);
+	}
+
+	/** La curva della giornata (M7 - T6). In corso o simulata, si ferma all'istante mostrato. */
+	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+	public Andamento andamento(String giornoTesto, String origineTesto) {
+		Giornata g = giornata(giornoTesto, origineTesto);
+		List<NomePadiglione> padiglioni = presenze.nomiPadiglioni();
+		Map<Instant, Map<String, Integer>> perIstante = g.stime().stream().collect(
+				Collectors.groupingBy(Stima::istante, Collectors.toMap(Stima::padiglione, Stima::presenze)));
+		List<Punto> punti = g.totali().entrySet().stream()
+				.filter(t -> !g.inCorso() || !t.getKey().isAfter(g.daMostrare()))
+				.map(t -> {
+					// Tutti i padiglioni in ogni punto, anche quelli senza letture: zero.
+					Map<String, Integer> presenti = new LinkedHashMap<>();
+					padiglioni.forEach(p -> presenti.put(p.padiglione(),
+							perIstante.get(t.getKey()).getOrDefault(p.padiglione(), 0)));
+					return new Punto(oraDiMilano(t.getKey()), t.getValue(), presenti);
+				}).toList();
+		return new Andamento(g.giorno().toString(), g.origine(), oraDiMilano(g.daMostrare()), presenze.chiusura(),
+				padiglioni, punti);
 	}
 
 	/** L'istante con più presenze in tutta la fiera; a parità, il primo (come {@code kpi.picco_presenza}). */

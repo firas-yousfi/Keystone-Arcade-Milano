@@ -1,0 +1,91 @@
+/* Il cruscotto dello staff: una sola schermata a 1920×1080, da leggere da lontano. I colori dei padiglioni e degli
+   stati sono quelli del mockup; ogni padiglione ha la sua curva nel suo riquadro, così il colore non deve distinguere
+   da solo una linea dall'altra. */
+:root { --p1: #0D7B85; --p2: #B03E86; --p3: #5A4FCF; --ok: #2E8B4E; --warn: #B87D05; --su-stato: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root { --p1: #3DB2BC; --p2: #D873AF; --p3: #9B8EF2; --ok: #4DB873; --warn: #E2AA33; --su-stato: #0E141A; }
+}
+
+.solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+body.cruscotto { height: 100dvh; display: flex; flex-direction: column; gap: 12px; padding: 0 24px 16px; }
+.testata { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+  border-bottom: 1px solid var(--line); margin: 0 -24px; padding: 10px 24px; }
+.testata .marchio { font-size: 26px; }
+.testata .marchio span { font-size: 18px; }
+.scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 16px; }
+.scelte label { display: flex; align-items: center; gap: 8px; }
+.scelte input[type=date] { font-size: 17px; padding: 6px 10px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; padding: 0; margin: 0; overflow: hidden; }
+.seg label { gap: 0; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { padding: 8px 14px; }
+.seg input:checked + span { background: var(--ink); color: var(--surface); font-weight: 600; }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.quadro { max-width: none; width: 100%; margin: 0; flex: 1; min-height: 0; gap: 12px; }
+.vuoto { margin: auto; font: 800 40px var(--f-disp); color: var(--muted); text-align: center; max-width: none; }
+
+/* i numeri in testa */
+.numeri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.numeri > div { background: var(--surface); padding: 10px 20px; display: flex; flex-direction: column; }
+.numeri dt { font-size: clamp(15px, 1.9vh, 21px); color: var(--muted); }
+.numeri dd { margin: 0; font: 800 clamp(34px, 6.4vh, 70px)/1.1 var(--f-disp); }
+.numeri small { font: 500 clamp(14px, 1.8vh, 19px) var(--f-body); color: var(--muted); }
+
+/* l'avviso di soglia: pieno, si vede dall'altra parte della sala */
+.soglia { max-width: none; background: var(--crit); color: var(--su-stato); border-radius: 10px; padding: 10px 20px;
+  font: 750 clamp(20px, 2.8vh, 30px) var(--f-disp); }
+
+/* i padiglioni */
+.padiglioni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; flex: 1.25; min-height: 0; }
+.pad { background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
+.pad[data-stato=soglia] { border-color: var(--crit); }
+.pad h2 { font-size: clamp(18px, 2.4vh, 26px); display: flex; align-items: center; gap: 10px; }
+.pad h2 i { width: 16px; height: 16px; border-radius: 4px; background: var(--colore); flex: none; }
+.stato { font: 700 clamp(13px, 1.7vh, 18px) var(--f-body); border: 2px solid currentColor; border-radius: 999px;
+  padding: 2px 12px; white-space: nowrap; }
+.stato[data-stato=regolare] { color: var(--ok); }
+.stato[data-stato=affollato] { color: var(--warn); }
+.stato[data-stato=soglia] { color: var(--su-stato); background: var(--crit); border-color: var(--crit); }
+.pad-numero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pad-numero b { font: 800 clamp(48px, min(9.5vh, 5.2vw), 104px)/1 var(--f-disp); }
+.quota { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.quota > b { font: 750 clamp(26px, 4.4vh, 48px)/1 var(--f-disp); }
+.pad .che-cosa { font-size: clamp(13px, 1.6vh, 17px); color: var(--muted); max-width: none; }
+.barra-capienza { height: 14px; flex: none; border-radius: 7px; background: var(--soft); position: relative; }
+.barra-capienza i { display: block; height: 100%; border-radius: 7px; background: var(--ok); }
+.barra-capienza em { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--ink); }
+.pad[data-stato=affollato] .barra-capienza i { background: var(--warn); }
+.pad[data-stato=soglia] .barra-capienza i { background: var(--crit); }
+
+/* le curve */
+/* --colore lo mette il riquadro del padiglione; la curva del totale usa quello di partenza. */
+.grafico { position: relative; flex: 1; min-height: 70px; }
+#curva-totale { --colore: var(--ink); }
+.grafico svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.grafico text { font: 500 15px var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.grafico .forte { font-weight: 700; fill: var(--ink); font-size: 17px; }
+.grafico .griglia { stroke: var(--line); stroke-width: 1; }
+.grafico .area { fill: var(--colore); opacity: .12; }
+.grafico .linea { fill: none; stroke: var(--colore); stroke-width: 2.5; stroke-linejoin: round; }
+.grafico .limite { stroke: var(--crit); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.grafico .segno { fill: var(--colore); stroke: var(--surface); stroke-width: 2; }
+.grafico .mirino { stroke: var(--muted); stroke-width: 1; }
+.fumetto { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--surface);
+  border-radius: 6px; padding: 4px 10px; font-size: 15px; white-space: nowrap; transform: translateX(-50%); }
+
+.totale { flex: 1; min-height: 0; padding: 12px 18px; gap: 6px; }
+.totale h2 { font-size: clamp(17px, 2.2vh, 23px); }
+.nota-stima { font-size: clamp(13px, 1.6vh, 17px); color: var(--muted); max-width: none; }
+
+/* schermi piccoli o bassi: si scorre */
+@media (max-width: 1100px), (max-height: 700px) {
+  body.cruscotto { height: auto; min-height: 100dvh; }
+  .quadro, .padiglioni, .totale { flex: none; }
+  .grafico { flex: none; height: 180px; }
+  .padiglioni { grid-template-columns: minmax(0, 1fr); }
+  .numeri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
