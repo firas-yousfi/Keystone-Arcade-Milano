@@ -38,9 +38,14 @@ function esci(messaggio, codice = 1) {
 
 // ---------- Lettura dei file ----------
 
+// Controlli interni sul lavoro fra colleghi: stanno con il lavoro svolto, ma non vanno al cliente.
+const NON_PER_IL_CLIENTE = new Set(['controllo-flusso-approvazione-sconti.md', 'controllo-m5-t1-t2.md']);
+
 function leggiMacrotask(macrotask) {
   const cartella = path.join(RADICE, 'docs', 'lavoro-svolto', macrotask);
-  const nomi = existsSync(cartella) ? readdirSync(cartella).filter((n) => /\.md$/i.test(n)) : [];
+  const nomi = existsSync(cartella)
+    ? readdirSync(cartella).filter((n) => /\.md$/i.test(n) && !NON_PER_IL_CLIENTE.has(n))
+    : [];
   if (nomi.length === 0) {
     esci(`Errore: in docs/lavoro-svolto/${macrotask}/ non c'è nessun file .md, quindi la macrotask non ha ancora risultati.\n` +
       'Non creo un Word vuoto.');
