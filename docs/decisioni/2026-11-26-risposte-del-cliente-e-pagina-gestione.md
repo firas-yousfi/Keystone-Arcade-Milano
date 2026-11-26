@@ -168,8 +168,10 @@ cambiano le ore e le date di `README-STATO.md`.
 
 | Cosa | Chi | Dove è scritto | Stima |
 |---|---|---|---|
-| `V020` e `V021` sul database di Azure, appena la pull request è unita | Alessio | M8 - T8 | 0,5 h |
-| Ripubblicazione dell'API dopo le migrazioni; connector 1.3.0; ultima esportazione della soluzione | Andrea Comin | M3 - T11 | 1,5 h |
+| `V020` e `V021` sul database di Azure, subito e prima della ripubblicazione (Firas: nella prima task aperta) | Andrea Comin; se non entra, Alessio | M8 - T4, in cima | 0,5 h |
+| Utente `demo.amministrazione` su Azure (`npm run demo`) | Alessio | M8 - T8 | 0,5 h |
+| Nuova pubblicazione dell'API dopo le migrazioni; connector 1.3.0 | Andrea Comin | M8 - T4, in cima | 1,5 h |
+| Ultima esportazione della soluzione, con tutti i flussi | Andrea Comin | M9 - T2 | — |
 | App: stato `disdetto`, IVA del contratto, messaggio della prelazione; flussi che leggono i destinatari | Andrea Asselle | M8 - T6 | 3 h |
 | Report: 396,28 € e dicitura «stima» | Albert | M6 - T5 | 0,5 h |
 | Prove «durante» (passaggio senza biglietto, anomalie, capienze ufficiali) e simulatore | Vincenzo | M8 - T7, M7 - T5 | — |

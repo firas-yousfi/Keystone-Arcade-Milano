@@ -48,8 +48,9 @@ La pagina non è stata provata in Firefox né sull'ambiente di Azure.
 
 ## Cosa resta aperto
 
-- **Azure:** applicare `V020` e `V021`, ripubblicare l'API, creare il primo amministratore con la password
-  (`crea-utente.sh` lavora sul database locale: per Azure serve il passo nelle istruzioni di consegna).
+- **Azure:** l'API pubblicata il 26/11 non ha queste modifiche (`/gestione.html` risponde 404, controllato la sera del
+  26/11): applicare `V020` e `V021` e poi pubblicarla di nuovo (in cima a M8 - T4); creare il primo amministratore con
+  la password (`crea-utente.sh` lavora sul database locale: per Azure serve il passo nelle istruzioni di consegna).
 - **App di vendita:** mostrare lo stato `disdetto` e l'IVA del contratto; connector alla 1.3.0.
 - **Flussi:** leggere i destinatari da `GET /api/listino` invece di avere gli indirizzi scritti dentro.
 - **Power BI:** aggiornare i dati (costo per contatto 396,28 €) e controllare la dicitura «stima».
