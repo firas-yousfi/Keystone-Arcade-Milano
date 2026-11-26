@@ -29,6 +29,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
   - controlla che l'espositore non veda i contatti, nemmeno del proprio stand (`docs/lavoro-svolto/M1/matrice-ruolo-dato.md`, riga 19).
 - **Novità del 21/11.** I dati di demo di M8 - T11 (gli utenti `demo.*`, gli espositori `ESP9001` e `ESP9002`) sono sul database di Azure dal 23/11 (Alessio, `docs/lavoro-svolto/M8/dati-di-prova.md`, voce 5 di «Cosa resta aperto»; `pgcrypto` non è consentita su Azure, quindi le impronte sono calcolate con `bcryptjs`). Su Azure il login è provato per lo staff e per l'espositore 1, non per l'espositore 2; `demo.commerciale` e `demo.approvatore` non hanno password: si provano dal connector con la chiave e l'email (prova di Andrea Comin dopo la ripubblicazione, nota del 23/11 in M9 - T1). La task resta a Babacar per ora: Firas la passerà ad Alessio più avanti, se serve (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).
 - **Novità del 26/11 per Babacar (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** Solo fatti nuovi, nessun lavoro in più. C'è la pagina `gestione.html` con le chiamate `/web/gestione/**`: che staff, espositori e chiave del connector non la aprano lo provano già i test (`GestioneAccessoTest`). Nei database creati da adesso con `npm run demo` anche amministratori e commerciali di prova hanno una password, e c'è `demo.amministrazione`. **Su Azure** `demo.commerciale` e `demo.approvatore` restano senza password finché non gliela si dà dalla pagina Gestione, e `demo.amministrazione` arriva quando Alessio rilancia lo script (M8 - T8).
+- **Correzione del 26/11 sera (nessun lavoro in più).** L'ufficio (amministratore e commerciale) vede per scelta l'email del referente nei contratti e quelle degli utenti nella pagina Gestione: non è una perdita. Il «Fatto quando» è precisato così.
 
 ## Input
 
@@ -58,7 +59,7 @@ Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei mi
 
 - Almeno dieci tentativi scritti con atteso e ottenuto.
 - Tutti i tentativi di vedere quello che non si deve falliscono (403, zero righe o errore).
-- Nessuna risposta o vista esposta contiene email, nomi o fasce d'età di singole persone.
+- Nessuna risposta data a un espositore, allo staff o a Power BI contiene email, nomi o fasce d'età di singole persone, e nessuna risposta contiene dati di minori.
 - Se un tentativo è riuscito, c'è la segnalazione al team e la correzione.
 - Il file `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m8-t5-prova-di-isolamento-e-minori` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).

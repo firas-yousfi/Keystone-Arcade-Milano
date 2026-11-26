@@ -58,3 +58,13 @@ La sospensione dell'ambiente Developer Power Platform non comporta automaticamen
 Le fonti Microsoft consultate sono riportate nel documento decisionale:
 
 `docs/decisioni/2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`
+
+## 7. Correzioni del 26/11
+
+Fatte da Firas Yousfi con l'assistente AI, dopo il controllo delle task (`docs/decisioni/2026-11-26-controllo-delle-task.md`).
+
+**Cosa è cambiato.** La domanda è quella del 23/11 sera: cosa si consegna l'11/12 e in quale ambiente pulito si prova il pacchetto. Nel documento di decisione ci sono ora i candidati (compreso l'ambiente di prova standard), il costo delle licenze della sandbox, il credito Azure e l'aumento del listino di Power Apps Premium dal 2027.
+
+**Come è stato controllato.** Il 26/11 sono state rilette la pagina Microsoft sulle modifiche in arrivo (date di blocco, sospensione e cancellazione confermate; i Developer gestiti, le sandbox, le produzioni e i trial non sono toccati), le due pagine dei prezzi (17,30 € e 13,00 €, IVA esclusa), l'annuncio del nuovo prezzo e la pagina degli ambienti di prova. Nessun ambiente è stato creato o provato.
+
+**Cosa resta aperto.** La riga «Scelta:», che compila il team entro il 3/12; chi amministra la sandbox ITS; la prova che nell'ambiente scelto la soluzione si importi con i connettori premium. La casella di M9 - T1 resta vuota finché la scelta non c'è.

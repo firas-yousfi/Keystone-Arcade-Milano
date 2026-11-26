@@ -3,7 +3,20 @@
 **Preparato il:** 23/11/2026  
 **Progetto:** ARCADE Milano  
 **Task:** M9 - T1  
-**Stato:** opzioni preparate; decisione finale in attesa del team.
+**Stato:** opzioni preparate; decisione finale in attesa del team (entro il 3/12).
+
+## Aggiornamento del 26/11: cosa si decide adesso
+
+Aggiunto da Firas Yousfi con l'assistente AI. Dove questa sezione dice altro rispetto alle sezioni sotto, vale questa.
+
+- **La domanda è cambiata** (Firas, 23/11 sera): dopo il 15/12 il sistema lo valuta Factory Studios, il team lo consegna l'11/12. Non si sceglie dove tenerlo, ma **cosa si consegna** (soluzione esportata, API, database con migrazioni e adattatori, istruzioni: M9 - T2) e **in quale ambiente pulito si prova il pacchetto** (M9 - T2 e T3).
+- **Candidati per l'ambiente pulito:**
+  - **B**, sandbox ITS: chi è l'amministratore che può confermarla non risulta nei documenti del progetto, va chiesto;
+  - **C**, un ambiente di Factory Studios: dipende dal cliente e dai suoi tempi;
+  - **E**, un ambiente di prova standard (*trial*): dura 30 giorni, con una sola proroga di 30, e chi può crearlo lo decidono le impostazioni del tenant; il blocco dei Developer non lo tocca. Le pagine lette non dicono se lì funzionano connettori premium, custom connector e importazione della soluzione: **da provare prima di sceglierlo**;
+  - **A** non è un ambiente pulito (è quello di oggi) e **D** non permette di provare app e flussi.
+- **Licenze:** con la sandbox non si paga un ambiente in più, ma le licenze degli utenti sono le stesse di A (sette utenti: 121,10 € al mese).
+- **Azure:** API e database stanno nell'abbonamento Azure for Students di Albert. Il 16/11 il credito era di circa 79 € e il piano B1 costa circa 11,83 € al mese (`2026-11-16-regione-e-pubblicazione-dell-api-vera.md`, §5). Se dopo la consegna restano accesi, chi li paga e li gestisce lo decide Factory Studios.
 
 ## 1. Situazione
 
@@ -53,7 +66,7 @@ Si esporta la soluzione da ARCADE-dev e la si importa in un ambiente sandbox o a
 - I connettori premium continuano a richiedere licenze adeguate per gli utenti.
 
 **Costo indicativo**
-Nessun nuovo costo di ambiente se si riutilizza una sandbox già disponibile e con capacità sufficiente. Restano le licenze Power Apps necessarie per l'utilizzo dei connettori premium. Il prezzo pubblicato di Power Apps Premium è 17,30 € per utente al mese, pagamento annuale, IVA esclusa.
+Nessun nuovo costo di ambiente se si riutilizza una sandbox già disponibile e con capacità sufficiente. Restano le licenze Power Apps necessarie per l'utilizzo dei connettori premium, le stesse dell'opzione A. Il prezzo pubblicato di Power Apps Premium è 17,30 € per utente al mese, pagamento annuale, IVA esclusa (sette utenti: 121,10 € al mese).
 
 ### C. Importare la soluzione nel tenant di Factory Studios
 
@@ -96,6 +109,8 @@ Prezzi pubblici Microsoft consultati il 23/11/2026:
 - Power Apps Premium: 17,30 €/utente/mese, pagamento annuale, IVA esclusa.
 - Power Automate Premium: 13,00 €/utente/mese, pagamento annuale, IVA esclusa.
 
+Ricontrollati il 26/11 sulle stesse pagine: invariati. Microsoft ha annunciato il 9/9/2026 che dal 1/1/2027 il listino di Power Apps Premium passa da 20 a 22 dollari per utente al mese e che gli altri prodotti, quindi anche Power Automate Premium, restano al prezzo di oggi; il prezzo in euro del 2027 non è nelle pagine lette.
+
 I prezzi sono riferimenti pubblici e non un preventivo per il tenant ITS o per Factory Studios. Prima di acquistare licenze bisogna verificare gli utenti effettivi e le licenze già assegnate.
 
 ## 4. API e database
@@ -133,7 +148,7 @@ Non raccomando la conversione di ARCADE-dev senza una verifica preventiva dei co
 
 La decisione finale spetta al team.
 
-**Scelta: IN ATTESA DELLA DECISIONE DEL TEAM.**
+**Scelta: IN ATTESA DELLA DECISIONE DEL TEAM** (cosa si consegna e in quale ambiente pulito si prova il pacchetto, entro il 3/12).
 
 ## 7. Fonti ufficiali
 
@@ -151,3 +166,10 @@ Consultate il 23/11/2026.
   https://www.microsoft.com/it-it/power-platform/products/power-automate/pricing
 - Microsoft Learn, strategia degli ambienti Power Platform:
   https://learn.microsoft.com/power-platform/guidance/adoption/environment-strategy
+
+Consultate il 26/11/2026: la pagina delle modifiche in arrivo e le due pagine dei prezzi qui sopra, più:
+
+- Microsoft, «New pricing for Power Apps Premium»:
+  https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update
+- Microsoft Learn, ambienti di prova (*trial environments*):
+  https://learn.microsoft.com/en-us/power-platform/admin/trial-environments

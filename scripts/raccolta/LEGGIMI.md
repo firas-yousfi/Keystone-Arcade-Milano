@@ -7,6 +7,7 @@ node scripts/raccolta/raccolta.mjs M1
 Crea `docs/lavoro-svolto/M1/README-M1.docx`: copertina con logo, indice con i numeri di pagina, un capitolo per ogni file, tabelle, elenchi e codice impaginati, «Pagina X di Y» in fondo. La prima volta: `cd scripts/raccolta && npm install` (le librerie restano in quella cartella).
 
 - **Cosa unisce.** Solo i `.md` di `docs/lavoro-svolto/Mn/`: per primo `riepilogo-Mn.md`, poi gli altri in ordine alfabetico. Non unisce `docs/task/`, che sono istruzioni del team. Se la cartella non ha file `.md` si ferma con un errore e non crea il Word.
+- **Cosa lascia fuori.** I controlli interni sul lavoro fra colleghi, elencati per nome in `NON_PER_IL_CLIENTE` dentro `raccolta.mjs` (26/11/2026). Un controllo interno nuovo va aggiunto lì.
 - **Logo.** Lo legge da `_fuori-repository/LOGO/keystone-logo-ritagliato.png`, che sta solo sul computer di Firas: senza quel file la copertina è senza logo, senza errori. Per questo il Word è ignorato da Git e non va su GitHub: si rigenera con lo stesso comando.
 - **Immagini.** Entrano i PNG locali citati nei `.md`; le altre diventano la loro descrizione, con un avviso.
 - **Indice.** I numeri di pagina sono stimati dalla libreria. Se in Word un numero non torna, tasto destro sull'indice e «Aggiorna campo».

@@ -22,6 +22,7 @@ Scrivere il riepilogo di M5 e produrre `docs/lavoro-svolto/M5/README-M5.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M5/`: per primo `riepilogo-M5.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M5: `approvazione-sconti.md`, `scadenze-e-solleciti.md`, `campagna-di-rinnovo.md`, `allerta-soglia.md`.
+- **Novità del 26/11.** `controllo-m5-t1-t2.md` è un controllo interno: lo script non lo mette nel Word. Prima di generarlo controlla che nei documenti di M5 non ci siano più indirizzi email (li toglie Andrea Asselle con le correzioni dei flussi) e che il riepilogo non dia per fatto quello che non lo è.
 
 ## Input
 
