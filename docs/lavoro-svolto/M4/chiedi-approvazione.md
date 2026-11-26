@@ -48,7 +48,9 @@ della prova:
 | **Cosa cambia** | Le richieste di approvazione partono **a nome di Andrea Asselle** (lo dice la colonna «Richiesto da»). La logica del flusso e le chiamate all'API non sono cambiate |
 
 I riferimenti creati nei tentativi sono tre, tutti chiamati «Standard approvals»: con la prima e la terza i valori
-dinamici dell'azione diventavano illeggibili, con la seconda no. Ho usato la seconda.
+dinamici dell'azione diventavano illeggibili, con la seconda no. Ho usato la seconda. Gli altri due li ho eliminati il
+26/11 da Soluzioni → ARCADE, dopo aver controllato nell'azione quale riferimento usa il flusso (`ARCADE-296d6`); il
+flusso non segnala errori e resta acceso.
 
 ## Come l'ho provato (26/11)
 
@@ -61,6 +63,9 @@ Dall'app, in anteprima (F5), sull'API vera di Azure, con il contratto `C2026-000
 | 3 | Approvazioni di Power Automate | la richiesta «Approvazione sconto contratto C2026-0002» compare, ricevuta alle 12:41, «Richiesto da» Andrea Asselle |
 | 4 | Approvo con un commento | l'esecuzione finisce |
 | 5 | Riapro Contratti | `C2026-0002` risulta «da firmare» e «Firma» è di nuovo visibile |
+| 6 | **Rifiuto.** Da Planimetria creo un preventivo con sconto del 15% sullo stand `P1-C07` (36 m², angolo) | nasce `C2026-9003`, «in approvazione» |
+| 7 | «Chiedi approvazione» sul nuovo contratto; in Approvazioni lo rifiuto con un commento | la richiesta parte e si rifiuta come la prima |
+| 8 | Riapro Contratti, filtro «annullato» | `C2026-9003` è **«annullato»**, imponibile 6.395,40 € (7.524,00 € a listino meno il 15%), «Non firmato», e la nota dice «Preventivo rifiutato dal direttore commerciale: non si può firmare». Lo stand risulta di nuovo libero (confermato da Andrea) |
 
 Andrea Asselle ha confermato che tutti i passaggi sono andati come previsto. Non ho screenshot dell'app: nella nota
 compare l'email di prova.
@@ -95,15 +100,19 @@ perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al s
    Se un account scade o perde la licenza, le richieste non partono. Dopo il 15/12 vanno rifatte nell'ambiente di chi
    riceve il sistema. Se Babacar cambia le connessioni del flusso, il flusso va **tolto e riaggiunto all'app** (pagina
    Microsoft citata sopra). Babacar è stato avvisato del cambio il 26/11.
-3. **Due riferimenti «Standard approvals» inutilizzati** (quelli con i valori illeggibili) restano nella soluzione ARCADE:
-   vanno tolti da Soluzioni → ARCADE. A Babacar ho chiesto chi li toglie.
+3. **Il riferimento «Standard approvals ARCADE-87680»** è di Babacar e il flusso «Approvazione sconti» non lo usa più
+   (usa `ARCADE-296d6`, di Andrea Asselle). Non so se lo usa un altro flusso: decide Babacar se toglierlo. Gli altri due
+   riferimenti creati nei tentativi sono già stati tolti il 26/11.
 4. **Due difetti del flusso, di Babacar:** il titolo della richiesta è «Approvazione sconto contrattoC2026-0002» (manca lo
    spazio), e nei dettagli il valore dello sconto sta dopo la frase «Sconto richiesto: % (inserire commento
    obbligatorio)» invece che dentro. Il secondo era il punto 5 del controllo del 21/11. Gliel'ho scritto il 26/11.
-5. **Non provato:** il **rifiuto** (il contratto deve diventare «annullato»), lo **sconto fino al 10%** e **oltre il 20%**
-   (il flusso non dovrebbe partire), l'**avvio che fallisce** (il riquadro rosso) e i due ruoli separatamente: ho
-   provato con quello che l'app usa di base.
+5. **Non provato:** lo **sconto fino al 10%** e **oltre il 20%** (il flusso non dovrebbe partire), l'**avvio che
+   fallisce** (il riquadro rosso) e i due ruoli separatamente: ho provato con quello che l'app usa di base.
 6. **Più approvatori.** Non servono (C7). Se un giorno servissero, il flusso scrive nell'API l'indirizzo che riceve e
    non quello di chi risponde, e l'API accetta una sola email: andrebbe cambiato il flusso.
 7. **Sorgenti in Git:** l'app nel repository è ancora quella esportata il 23/11; va riesportata con M3 - T11 (Andrea
    Comin) dopo la pubblicazione.
+8. **Dati di prova rimasti nel database di Azure:** `C2026-9003` («annullato», stand `P1-C07`, numero dato dall'API come
+   massimo più uno), con `C2026-0002` (approvato il 26/11) e `C2026-0003`. Il 1/12 i contratti 2026 devono essere solo
+   `C2026-9001` e `C2026-9002`: si tolgono dopo le prove di Babacar per M5, con la sequenza di
+   [contratto.md](contratto.md), dopo una `SELECT` che dice cosa c'è.
