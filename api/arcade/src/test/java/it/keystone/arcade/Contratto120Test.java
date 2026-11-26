@@ -98,8 +98,8 @@ class Contratto120Test extends ProvaVendita {
 	private final JsonNode specifica = validatore.specifica();
 
 	@Test
-	void laSpecificaE_1_2_0() {
-		assertThat(specifica.path("info").path("version").asString()).isEqualTo("1.2.0");
+	void laSpecificaE_1_3_0() {
+		assertThat(specifica.path("info").path("version").asString()).isEqualTo("1.3.0");
 	}
 
 	@Test

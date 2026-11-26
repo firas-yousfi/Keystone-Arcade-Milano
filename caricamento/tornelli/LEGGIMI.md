@@ -184,7 +184,9 @@ Tutto dentro una sola transazione: se un controllo non torna o una query dà err
 3. Il formato unico (Q-TOR-01…04). Una riga che non si legge (data, ora, varco o esito fuori formato) ferma il
    caricamento con il numero della riga: nessuna regola di M1 dice come trattarla (nei file del cliente non ce n'è).
 4. Le regole, in quest'ordine:
-   - codice assente nella biglietteria dello stesso anno → quarantena (Q-TOR-06), qualunque sia l'esito;
+   - codice assente nella biglietteria dello stesso anno → quarantena (Q-TOR-06), qualunque sia l'esito (per le letture
+     dell'API, che usano le stesse regole, solo se respinte: quelle accettate contano subito, vedi `05-completa.sql` della
+     biglietteria);
    - lettura rifiutata → nel pulito come `rifiutato`, non conta (Q-TOR-05);
    - lettura accettata nel giorno sbagliato (Q-TOR-07) o Business Day fuori dal venerdì fino alle 12:00 (Q-TOR-08) →
      quarantena;

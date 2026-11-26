@@ -183,7 +183,7 @@ class RepositoryIngressi {
 				                                        motivo, proposta)
 				SELECT 'api', 'grezzo.ingressi_api', a.id_ricezione, a.contenuto, e.codice_regola, e.motivo,
 				       CASE e.codice_regola
-				            WHEN 'Q-TOR-06' THEN 'Se il biglietto è stato venduto in giornata, ricontrollare quando arriva il file della biglietteria; altrimenti escludere la riga.'
+				            WHEN 'Q-TOR-06' THEN 'Il varco ha respinto un codice sconosciuto: nessun ingresso da contare. Escludere la riga.'
 				            ELSE 'Controllare il biglietto con la biglietteria e l''orario con chi gestisce i varchi; se la lettura è giusta così, escludere la riga.'
 				       END
 				  FROM t_esito AS e

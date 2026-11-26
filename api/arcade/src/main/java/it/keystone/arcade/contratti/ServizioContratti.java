@@ -101,6 +101,7 @@ public class ServizioContratti {
 			case "firmato" -> throw ErroreApi.conflitto("Contratto già firmato.");
 			case "annullato" -> throw ErroreApi.conflitto("Il contratto è annullato: non si può firmare.");
 			case "bozza" -> throw ErroreApi.conflitto("Il preventivo è una bozza: non si può firmare.");
+			case "disdetto" -> throw ErroreApi.conflitto("Il contratto è disdetto: non si può firmare.");
 			default -> {
 			}
 		}
@@ -143,8 +144,13 @@ public class ServizioContratti {
 			throw ErroreApi.datiNonValidi("Importo non valido.");
 		}
 
-		if (!"firmato".equals(dati.stato())) {
+		// Dopo la disdetta si registra ancora quello che è dovuto: l'acconto sempre, il saldo solo se è dovuto tutto.
+		boolean disdetto = "disdetto".equals(dati.stato());
+		if (!"firmato".equals(dati.stato()) && !disdetto) {
 			throw ErroreApi.conflitto("Il contratto non è firmato.");
+		}
+		if (disdetto && "saldo".equals(tipo) && dati.dovutoDisdettaEur().compareTo(dati.imponibileEur()) < 0) {
+			throw ErroreApi.conflitto("Contratto disdetto entro i termini: il saldo non è dovuto.");
 		}
 		Optional<Boolean> giaPagato = contratti.pagamentoGiaRegistrato(idContratto, tipo);
 		if (giaPagato.isEmpty()) {

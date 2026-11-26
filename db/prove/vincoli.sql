@@ -1,4 +1,4 @@
--- Prova dei vincoli dello schema v1 (M2 - T3, passo 7; aggiornata in M2 - T4 per V008).
+-- Prova dei vincoli dello schema v1 (M2 - T3, passo 7; aggiornata in M2 - T4 per V008, e il 26/11 per V020 e V021).
 --
 -- Si lancia dopo le migrazioni (come nel LEGGIMI.md). Mette qualche riga di prova dentro una
 -- transazione e alla fine la annulla: nel database restano solo le quattro righe di `accesso.ruolo`,
@@ -278,10 +278,10 @@ SELECT pg_temp.deve_riuscire($q$
     INSERT INTO accesso.utente (email, nome, codice_ruolo, id_espositore, password_hash)
     VALUES ('esp2@esempio.test', 'Espositore di prova 2', 'espositore', 'ESP002', '{bcrypt}$2a$10$impronta.di.prova.non.una.password.vera')
 $q$, 'un espositore con password_hash e con il suo espositore');
-SELECT pg_temp.deve_fallire($q$
+SELECT pg_temp.deve_riuscire($q$
     INSERT INTO accesso.utente (email, nome, codice_ruolo, password_hash)
     VALUES ('amministratore1@esempio.test', 'Amministratore di prova', 'amministratore', '{bcrypt}$2a$10$x')
-$q$, 'ck_utente_password_assente');
+$q$, 'un amministratore con password_hash, per la pagina Gestione (V021)');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO accesso.utente (email, nome, codice_ruolo, password_hash)
     VALUES ('esp3@esempio.test', 'Espositore senza espositore', 'espositore', '{bcrypt}$2a$10$x')
@@ -329,6 +329,27 @@ SELECT pg_temp.deve_fallire($q$
     VALUES (2026, 'ALTRO-X', 'Prefisso sconosciuto', 10.00, 'extra')
 $q$, 'ck_voce_listino_codice');
 
+-- ---------------------------------------------------------------- disdetta, aliquota e destinatari (V021)
+
+SELECT pg_temp.deve_fallire($q$
+    UPDATE commerciale.contratto SET stato = 'disdetto' WHERE id_contratto = 'C2025-0001'
+$q$, 'ck_contratto_disdetta');
+SELECT pg_temp.deve_riuscire($q$
+    UPDATE commerciale.contratto SET stato = 'disdetto', disdetto_il = '2025-08-01', dovuto_disdetta_eur = 300.00
+     WHERE id_contratto = 'C2025-0001'
+$q$, 'un contratto firmato disdetto, con la data e quanto è dovuto');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice_stand, data_firma,
+        imponibile_listino_eur, sconto_pct, imponibile_eur, rinnovo, stato)
+    VALUES ('C2025-0008', 2025, 'ESP002', 'P1-A01', '2025-08-02', 1000.00, 0, 1000.00, false, 'firmato')
+$q$, 'lo stand di un contratto disdetto si può rivendere');
+SELECT pg_temp.deve_fallire($q$
+    UPDATE commerciale.contratto SET aliquota_iva = 1.5 WHERE id_contratto = 'C2025-0008'
+$q$, 'ck_contratto_aliquota_iva');
+SELECT pg_temp.deve_fallire($q$
+    INSERT INTO commerciale.destinatario (codice, email) VALUES ('sicurezza', 'sicurezza@esempio.test')
+$q$, 'ck_destinatario_codice');
+
 -- ---------------------------------------------------------------- fiera: biglietti, ingressi, visite
 
 SELECT pg_temp.deve_riuscire($q$
@@ -373,11 +394,11 @@ SELECT pg_temp.deve_fallire($q$
                                  accettato, tipo_passaggio, persone_contate)
     VALUES ('tornelli_2025', 1, 'T25-0001', 'P1-Nord', 'P1', '2025-12-19 09:05:00+01', '2025-12-19', true, 'rientro', 0)
 $q$, 'uq_ingresso_fonte_riga');
-SELECT pg_temp.deve_fallire($q$
-    INSERT INTO pulito.ingresso (fonte, riga_grezza, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
-                                 accettato, tipo_passaggio, persone_contate)
-    VALUES ('tornelli_2025', 7, 'T25-9999', 'P1-Nord', 'P1', '2025-12-19 09:00:00+01', '2025-12-19', true, 'ingresso', 1)
-$q$, 'fk_ingresso_biglietto');
+SELECT pg_temp.deve_riuscire($q$
+    INSERT INTO pulito.ingresso (fonte, riga_grezza, id_evento, codice_biglietto, codice_varco, codice_padiglione, istante,
+                                 giorno, accettato, tipo_passaggio, persone_contate)
+    VALUES ('api', 7, 'EVT-NUOVO', 'T25-9999', 'P1-Nord', 'P1', '2025-12-19 09:00:00+01', '2025-12-19', true, 'ingresso', 1)
+$q$, 'un passaggio con un codice che non è ancora in biglietteria (V020)');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO pulito.ingresso (fonte, riga_grezza, id_evento, codice_biglietto, codice_varco, codice_padiglione, istante, giorno,
                                  accettato, tipo_passaggio, persone_contate)
@@ -513,12 +534,12 @@ $q$, 'pk_tornelli_2024');
 
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO qualita.regola (codice, fonte, condizione, trattamento, motivo, stato, domanda) VALUES
-        ('Q-VIS-01', 'visite_stand_2025.csv, ora', 'ora fuori dall''orario degli stand', 'quarantena', 'Scansioni fuori orario', 'IN ATTESA', 'C12'),
-        ('Q-BIG-07', 'Provincia', 'provincia non di due lettere', 'correggi', NULL, 'ASSUNZIONE', NULL)
+        ('Q-ZZA-01', 'visite_stand_2025.csv, ora', 'ora fuori dall''orario degli stand', 'quarantena', 'Scansioni fuori orario', 'IN ATTESA', 'C12'),
+        ('Q-ZZA-03', 'Provincia', 'provincia non di due lettere', 'correggi', NULL, 'ASSUNZIONE', NULL)
 $q$, 'una regola di quarantena con il motivo e una di correzione senza');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.regola (codice, fonte, condizione, trattamento, motivo, stato)
-    VALUES ('Q-VIS-02', 'f', 'c', 'quarantena', NULL, 'IN ATTESA')
+    VALUES ('Q-ZZA-02', 'f', 'c', 'quarantena', NULL, 'IN ATTESA')
 $q$, 'ck_regola_motivo');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.regola (codice, fonte, condizione, trattamento, stato)
@@ -527,23 +548,23 @@ $q$, 'ck_regola_codice');
 
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, NULL, 'P1-A02,2025-12-19,08:00,912', 'Q-VIS-01', 'Scansioni fuori orario')
+    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, NULL, 'P1-A02,2025-12-19,08:00,912', 'Q-ZZA-01', 'Scansioni fuori orario')
 $q$, 'una riga in quarantena (stato da_gestire per predefinito)');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, NULL, 'P1-A02,2025-12-19,08:00,912', 'Q-VIS-01', 'Scansioni fuori orario')
+    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, NULL, 'P1-A02,2025-12-19,08:00,912', 'Q-ZZA-01', 'Scansioni fuori orario')
 $q$, 'uq_riga_quarantena_fonte_riga_parte_regola');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, 'saldo', 'P1-A02,2025-12-19,08:00,912', 'Q-VIS-01', 'Un''altra parte della stessa riga')
+    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 7, 'saldo', 'P1-A02,2025-12-19,08:00,912', 'Q-ZZA-01', 'Un''altra parte della stessa riga')
 $q$, 'la stessa riga con un''altra parte');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, contenuto_grezzo, codice_regola, motivo, stato)
-    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 8, 'x', 'Q-VIS-01', 'm', 'corretta')
+    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 8, 'x', 'Q-ZZA-01', 'm', 'corretta')
 $q$, 'ck_riga_quarantena_gestione');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, contenuto_grezzo, codice_regola, motivo, stato, gestita_il, gestita_da)
-    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 9, 'x', 'Q-VIS-01', 'm', 'corretta', now(), 999999)
+    VALUES ('visite_stand_2025', 'grezzo.visite_stand_2025', 9, 'x', 'Q-ZZA-01', 'm', 'corretta', now(), 999999)
 $q$, 'fk_riga_quarantena_gestita_da');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, contenuto_grezzo, codice_regola, motivo)
@@ -554,33 +575,33 @@ $q$, 'fk_riga_quarantena_regola');
 -- di riga: la riga 5 del 2024 e la riga 5 del 2025, per la stessa regola, sono due anomalie.
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('biglietteria_2024', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+    VALUES ('biglietteria_2024', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-ZZA-03', 'Prova')
 $q$, 'una riga della biglietteria 2024 in quarantena');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-ZZA-03', 'Prova')
 $q$, 'la riga 5 del 2025 per la stessa regola è un''altra anomalia (fonte diversa)');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO quarantena.riga_quarantena (fonte, tabella_grezza, riga_grezza, parte, contenuto_grezzo, codice_regola, motivo)
-    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-BIG-07', 'Prova')
+    VALUES ('biglietteria_2025', 'grezzo.biglietteria', 5, NULL, 'x', 'Q-ZZA-03', 'Prova')
 $q$, 'uq_riga_quarantena_fonte_riga_parte_regola');
 
 -- v1 (V009): i contatori per fonte e per regola.
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
-    VALUES ('biglietteria_2024', 'Q-BIG-07', 13383, 13383, 0), ('biglietteria_2024', 'Q-VIS-01', 10, 4, 6)
+    VALUES ('biglietteria_2024', 'Q-ZZA-03', 13383, 13383, 0), ('biglietteria_2024', 'Q-ZZA-01', 10, 4, 6)
 $q$, 'un contatore per fonte e regola');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
-    VALUES ('biglietteria_2024', 'Q-BIG-07', 1, 0, 0)
+    VALUES ('biglietteria_2024', 'Q-ZZA-03', 1, 0, 0)
 $q$, 'pk_conteggio_regola');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
-    VALUES ('biglietteria_2025', 'Q-BIG-07', 10, 8, 3)
+    VALUES ('biglietteria_2025', 'Q-ZZA-03', 10, 8, 3)
 $q$, 'ck_conteggio_regola_valori');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
-    VALUES ('biglietteria_2025', 'Q-BIG-07', 10, -1, 0)
+    VALUES ('biglietteria_2025', 'Q-ZZA-03', 10, -1, 0)
 $q$, 'ck_conteggio_regola_valori');
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO qualita.conteggio_regola (fonte, codice_regola, righe_viste, righe_corrette, righe_in_quarantena)
@@ -589,11 +610,11 @@ $q$, 'fk_conteggio_regola_regola');
 
 SELECT pg_temp.deve_fallire($q$
     INSERT INTO commerciale.aggancio_contratto_2024 (id_contratto, id_espositore, metodo, codice_regola)
-    VALUES ('C2024-0001', 'ESP001', 'da_collegare', 'Q-VIS-01')
+    VALUES ('C2024-0001', 'ESP001', 'da_collegare', 'Q-ZZA-01')
 $q$, 'ck_aggancio_da_collegare');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO commerciale.aggancio_contratto_2024 (id_contratto, id_espositore, metodo, codice_regola)
-    VALUES ('C2024-0001', NULL, 'da_collegare', 'Q-VIS-01')
+    VALUES ('C2024-0001', NULL, 'da_collegare', 'Q-ZZA-01')
 $q$, 'un contratto «da collegare» senza espositore');
 
 -- v1 (V008): il metodo `conferma_cliente` per i tre contratti 2024 che ha indicato il cliente.
@@ -602,7 +623,7 @@ INSERT INTO commerciale.contratto (id_contratto, edizione, id_espositore, codice
 VALUES ('C2024-0002', 2024, NULL, 'P1-A02', '2024-07-02', 1000.00, 0, 1000.00, false, 'firmato');
 SELECT pg_temp.deve_riuscire($q$
     INSERT INTO commerciale.aggancio_contratto_2024 (id_contratto, id_espositore, metodo, codice_regola)
-    VALUES ('C2024-0002', 'ESP001', 'conferma_cliente', 'Q-VIS-01')
+    VALUES ('C2024-0002', 'ESP001', 'conferma_cliente', 'Q-ZZA-01')
 $q$, 'un aggancio con il metodo conferma_cliente e l''espositore indicato dal cliente');
 SELECT pg_temp.deve_fallire($q$
     UPDATE commerciale.aggancio_contratto_2024 SET id_espositore = NULL WHERE id_contratto = 'C2024-0002'
@@ -705,15 +726,18 @@ BEGIN
 EXCEPTION WHEN insufficient_privilege THEN
     RAISE NOTICE 'ok   fallisce: ruolo_api non cancella i contratti';
 END $q$;
+-- Da V021 l'API gestisce gli utenti (pagina Gestione): cambia i ruoli, ma non cancella nessuno.
+UPDATE accesso.utente SET attivo = false WHERE email = 'staff2@esempio.test';
 DO $q$
 BEGIN
-    UPDATE accesso.utente SET codice_ruolo = 'amministratore' WHERE email = 'staff2@esempio.test';
-    RAISE EXCEPTION 'ruolo_api non doveva cambiare il ruolo di un utente';
+    DELETE FROM accesso.utente WHERE email = 'staff2@esempio.test';
+    RAISE EXCEPTION 'ruolo_api non doveva cancellare gli utenti';
 EXCEPTION WHEN insufficient_privilege THEN
-    RAISE NOTICE 'ok   fallisce: ruolo_api non cambia i ruoli degli utenti';
+    RAISE NOTICE 'ok   fallisce: ruolo_api non cancella gli utenti';
 END $q$;
+DELETE FROM commerciale.voce_listino WHERE edizione = 2026 AND codice = 'SP-STAGE';
 RESET ROLE;
-\echo ok   riesce:   ruolo_api legge i contratti e cambia la password di un utente
+\echo ok   riesce:   ruolo_api legge i contratti, gestisce utenti e password e sostituisce il listino
 
 -- v1 (V009): l'API legge anche i contatori delle regole (la SELECT di V007 era solo per le tabelle di allora).
 DO $q$

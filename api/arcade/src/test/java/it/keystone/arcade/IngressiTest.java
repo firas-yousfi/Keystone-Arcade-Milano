@@ -69,7 +69,7 @@ class IngressiTest extends ProvaFiera {
 
 	@Test
 	void unaLetturaInQuarantenaRinviata_nonVaInQuarantenaDueVolte() throws Exception {
-		String lettura = lettura("V-1", "T-SCONOSCIUTO", "P1-Nord", SABATO + "10:00:00+01:00");
+		String lettura = lettura("V-1", "T-SCONOSCIUTO", "P1-Nord", SABATO + "10:00:00+01:00", "KO", null);
 		numeri(manda(lettura), 1, 0, 0, 1);
 		numeri(manda(lettura), 1, 0, 1, 0);
 		assertThat(righe("quarantena.riga_quarantena")).isEqualTo(1);
@@ -141,30 +141,51 @@ class IngressiTest extends ProvaFiera {
 				""", String.class)).as("il grezzo è come è arrivato").isEqualTo("V-1|T-ABB|P2-Ovest|2025-12-19T23:30:00Z|OK");
 	}
 
+	// Il biglietto venduto in giornata non è ancora in elenco: il varco l'ha già controllato, quindi conta subito
+	// (risposta del cliente del 26/11). Il file di fine giornata completa i dati.
 	@Test
-	void ilCodiceSconosciutoVaInQuarantena_conIlMotivo_siaOkSiaKo() throws Exception {
-		JsonNode risposta = manda(lettura("V-1", "T-SCONOSCIUTO", "P1-Nord", SABATO + "10:00:00+01:00"),
-				lettura("V-2", "T-IGNOTO", "P1-Nord", SABATO + "10:00:05+01:00", "KO", null),
-				lettura("V-3", "T-INT-1", "P1-Nord", SABATO + "10:00:06+01:00"));
-		numeri(risposta, 3, 1, 0, 2);
-		assertThat(risposta.path("scartate").get(0).path("id_evento").asString()).isEqualTo("V-1");
-		assertThat(risposta.path("scartate").get(0).path("motivo").asString())
-				.isEqualTo("Codice biglietto sconosciuto: in quarantena.");
-		assertThat(risposta.path("scartate").get(1).path("id_evento").asString()).isEqualTo("V-2");
+	void ilCodiceSconosciutoAccettato_contaSubito_conLeStesseRegoleDiDoppiaERientro() throws Exception {
+		JsonNode risposta = manda(lettura("V-1", "T-NUOVO", "P1-Nord", SABATO + "10:00:00+01:00"),
+				lettura("V-2", "T-NUOVO", "P1-Nord", SABATO + "10:00:04+01:00"),
+				lettura("V-3", "T-NUOVO", "P2-Ovest", SABATO + "11:00:00+01:00"));
+		numeri(risposta, 3, 3, 0, 0);
+		assertThat(List.of(tipo("V-1"), tipo("V-2"), tipo("V-3"))).containsExactly("ingresso", "doppia_lettura",
+				"rientro");
+		assertThat(persone("reale")).isEqualTo(1);
+		assertThat(righe("quarantena.riga_quarantena")).isZero();
 		assertThat(fixture.valore("""
-				SELECT string_agg(concat_ws('|', fonte, tabella_grezza, riga_grezza, codice_regola, stato, contenuto_grezzo),
-				                  E'\\n' ORDER BY id) FROM quarantena.riga_quarantena
-				""", String.class)).isEqualTo("""
-				api|grezzo.ingressi_api|1|Q-TOR-06|da_gestire|V-1,T-SCONOSCIUTO,P1-Nord,2025-12-20T10:00:00+01:00,OK,
-				api|grezzo.ingressi_api|2|Q-TOR-06|da_gestire|V-2,T-IGNOTO,P1-Nord,2025-12-20T10:00:05+01:00,KO,""");
-		assertThat(fixture.valore("SELECT motivo FROM quarantena.riga_quarantena WHERE riga_grezza = 1", String.class))
-				.contains("non è fra i biglietti venduti").contains("«T-SCONOSCIUTO»").contains("accettata");
+				SELECT concat_ws('|', codice_biglietto, accettato, persone_contate) FROM pulito.ingresso WHERE id_evento = 'V-1'
+				""", String.class)).isEqualTo("T-NUOVO|t|1");
 	}
 
 	@Test
-	void ilBigliettoDiUnAltraEdizione_eUnCodiceSconosciuto() throws Exception {
-		numeri(manda(lettura("V-1", "T-26", "P1-Nord", SABATO + "10:00:00+01:00")), 1, 0, 0, 1);
+	void ilCodiceSconosciutoRespinto_vaInQuarantena_conIlMotivo() throws Exception {
+		JsonNode risposta = manda(lettura("V-1", "T-IGNOTO", "P1-Nord", SABATO + "10:00:00+01:00", "KO", null),
+				lettura("V-2", "T-INT-1", "P1-Nord", SABATO + "10:00:06+01:00"));
+		numeri(risposta, 2, 1, 0, 1);
+		assertThat(risposta.path("scartate").get(0).path("id_evento").asString()).isEqualTo("V-1");
+		assertThat(risposta.path("scartate").get(0).path("motivo").asString())
+				.isEqualTo("Codice biglietto sconosciuto: in quarantena.");
+		assertThat(fixture.valore("""
+				SELECT concat_ws('|', fonte, tabella_grezza, riga_grezza, codice_regola, stato, contenuto_grezzo)
+				  FROM quarantena.riga_quarantena
+				""", String.class))
+				.isEqualTo("api|grezzo.ingressi_api|1|Q-TOR-06|da_gestire|V-1,T-IGNOTO,P1-Nord,2025-12-20T10:00:00+01:00,KO,");
+		assertThat(fixture.valore("SELECT motivo FROM quarantena.riga_quarantena WHERE riga_grezza = 1", String.class))
+				.contains("non è fra i biglietti venduti").contains("«T-IGNOTO»").contains("respinta");
+		assertThat(persone("reale")).as("i respinti restano non validi").isEqualTo(1);
+	}
+
+	@Test
+	void ilBigliettoDiUnAltraEdizione_eUnCodiceSconosciuto_cheSeAccettatoContaNellAnnoDellaLettura() throws Exception {
+		numeri(manda(lettura("V-1", "T-26", "P1-Nord", SABATO + "10:00:00+01:00")), 1, 1, 0, 0);
 		numeri(manda(lettura("V-2", "T-26", "P1-Nord", "2026-12-18T10:00:00+01:00")), 1, 1, 0, 0);
+		assertThat(fixture.valore("""
+				SELECT string_agg(edizione || ':' || presenze, ',' ORDER BY edizione) FROM kpi.presenze_giornaliere
+				""", String.class)).isEqualTo("2025:1,2026:1");
+		assertThat(fixture.valore("SELECT string_agg(edizione || ':' || biglietti_entrati, ',' ORDER BY edizione) "
+				+ "FROM kpi.visitatori_unici WHERE edizione IN (2025, 2026)", String.class))
+				.as("il biglietto del 2026 risulta entrato solo per la lettura del 2026").isEqualTo("2025:0,2026:1");
 	}
 
 	@Test
@@ -283,7 +304,7 @@ class IngressiTest extends ProvaFiera {
 	void unBloccoDi1000Letture_eAccettato_eLeScartateSonoIndicate() throws Exception {
 		String[] letture = IntStream.rangeClosed(1, 1000)
 				.mapToObj(n -> lettura("V-" + n, n <= 990 ? "T-M-" + n : "T-IGNOTO-" + n, "P1-Nord",
-						SABATO + "10:" + String.format("%02d:%02d", n / 60, n % 60) + "+01:00"))
+						SABATO + "10:" + String.format("%02d:%02d", n / 60, n % 60) + "+01:00", n <= 990 ? "OK" : "KO", null))
 				.toArray(String[]::new);
 		JsonNode risposta = manda(letture);
 		numeri(risposta, 1000, 990, 0, 10);

@@ -164,6 +164,8 @@ export async function caricaFile(client, percorso, { senzaSalvare = false } = {}
     await eseguiSql(client, '03-regole.sql');
     await eseguiSql(client, '04-scrivi.sql');
     const numeri = await controlla(client, anno, file, righe.length);
+    // Fine giornata: i passaggi dell'API che aspettavano il biglietto si completano o si segnalano.
+    await eseguiSql(client, '05-completa.sql');
     const { rows: regole } = await client.query(
       'SELECT codice_regola, righe_viste, righe_corrette, righe_in_quarantena FROM qualita.conteggio_regola WHERE fonte = $1 ORDER BY codice_regola',
       [fonte],

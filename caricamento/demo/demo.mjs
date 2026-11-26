@@ -5,8 +5,11 @@
 //   node demo/demo.mjs --stato    conta i dati di prova e i dati veri, senza cambiare niente
 //   --senza-salvare               fa tutto e annulla alla fine (per provare)
 //
-// Tutto in una sola transazione: se qualcosa non torna non resta niente a metà. Gli utenti con password (staff ed
-// espositori) hanno la password scelta in ARCADE_PASSWORD_UTENTE; se manca, se ne inventa una e si stampa una volta sola.
+// Tutto in una sola transazione: se qualcosa non torna non resta niente a metà. Tutti gli utenti di prova hanno la
+// password scelta in ARCADE_PASSWORD_UTENTE (se manca, se ne inventa una e si stampa una volta sola): amministratori e
+// commerciale la usano per la pagina Gestione, e nell'app entrano comunque con il connector.
+// Un utente per ruolo del cliente (risposta del 26/11): commerciale, direttore commerciale, amministrazione, staff in
+// fiera ed espositori. La direzione guarda il report Power BI e non ha un utente.
 // Nessuna password o impronta sta nel repository. L'impronta bcrypt la calcola il database con pgcrypto, la stessa
 // forma ({bcrypt}$2a$12$…) che l'API si aspetta e controlla con Spring Security; l'estensione si accende e si spegne dentro la
 // transazione se non c'era già.
@@ -22,8 +25,9 @@ const DOMINIO = 'esempio.test';
 // Le email dei referenti degli espositori di prova sono del team (mai quelle dell'anagrafica): si scelgono con
 // ARCADE_EMAIL_TEAM_1 e ARCADE_EMAIL_TEAM_2; senza, restano indirizzi finti che non arrivano a nessuno.
 export const UTENTI = [
-  { email: `demo.commerciale@${DOMINIO}`, nome: 'Demo Commerciale', ruolo: 'commerciale' },
-  { email: `demo.approvatore@${DOMINIO}`, nome: 'Demo Approvatore (direttore commerciale)', ruolo: 'amministratore' },
+  { email: `demo.commerciale@${DOMINIO}`, nome: 'Demo Commerciale', ruolo: 'commerciale', password: true },
+  { email: `demo.approvatore@${DOMINIO}`, nome: 'Demo Approvatore (direttore commerciale)', ruolo: 'amministratore', password: true },
+  { email: `demo.amministrazione@${DOMINIO}`, nome: 'Demo Amministrazione', ruolo: 'amministratore', password: true },
   { email: `demo.staff@${DOMINIO}`, nome: 'Demo Staff', ruolo: 'staff', password: true },
   { email: `demo.espositore1@${DOMINIO}`, nome: 'Demo Espositore 1', ruolo: 'espositore', espositore: 'ESP9001', password: true },
   { email: `demo.espositore2@${DOMINIO}`, nome: 'Demo Espositore 2', ruolo: 'espositore', espositore: 'ESP9002', password: true },
@@ -224,7 +228,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (r.modo !== 'stato') stampa('Dopo:', r.dopo);
   if (r.modo === 'crea') {
     console.log(r.nuovi.length ? `Utenti nuovi: ${r.nuovi.join(', ')}` : 'Nessun utente nuovo: c\'erano già (le password non si cambiano).');
-    if (r.passwordInventata) console.log(`Password di staff ed espositori di prova (si vede solo adesso): ${r.passwordInventata}`);
+    if (r.passwordInventata) console.log(`Password degli utenti di prova (si vede solo adesso): ${r.passwordInventata}`);
   }
   if (r.modo === 'togli') {
     console.log(`Contratti di prova tolti: ${r.contratti}.`);

@@ -27,7 +27,7 @@ import org.springframework.validation.annotation.Validated;
  *                      {@code ARCADE_CHIAVE_VARCHI}. Deve essere diversa da quella del connector
  * @param finestraDoppieSecondi la finestra delle doppie letture ai varchi (Q-TOR-09), variabile
  *                      {@code ARCADE_FINESTRA_DOPPIE_SECONDI}: 10 secondi, come nell'adattatore dei tornelli
- * @param capienzeProvvisorie vero (predefinito) finché il cliente non comunica le capienze ufficiali dei padiglioni,
+ * @param capienzeProvvisorie falso (predefinito): le capienze sono ufficiali dal 26/11/2026; vero le segna provvisorie,
  *                      variabile {@code ARCADE_CAPIENZE_PROVVISORIE}. Le capienze stanno nel database
  */
 @Validated

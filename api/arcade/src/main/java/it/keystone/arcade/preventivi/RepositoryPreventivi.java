@@ -2,6 +2,7 @@ package it.keystone.arcade.preventivi;
 
 import java.math.BigDecimal;
 import java.sql.Types;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -110,6 +111,27 @@ public class RepositoryPreventivi {
 				.optional();
 	}
 
+	/**
+	 * La scadenza della prelazione di un altro espositore su questo stand, se oggi non l'ha ancora superata: nell'edizione
+	 * precedente lo stand aveva il contratto firmato di un espositore diverso. Niente se non c'è prelazione o è scaduta.
+	 */
+	public Optional<LocalDate> prelazioneDiAltri(int edizione, String codiceStand, String idEspositore) {
+		return jdbc.sql("""
+				SELECT e.scadenza_prelazione
+				  FROM pulito.edizione e
+				 WHERE e.anno = :edizione
+				   AND (now() AT TIME ZONE 'Europe/Rome')::date <= e.scadenza_prelazione
+				   AND EXISTS (SELECT 1 FROM commerciale.contratto c
+				                WHERE c.edizione = e.anno - 1 AND c.codice_stand = :stand AND c.stato = 'firmato'
+				                  AND c.id_espositore <> :espositore)
+				""")
+				.param("edizione", edizione)
+				.param("stand", codiceStand)
+				.param("espositore", idEspositore)
+				.query((riga, numero) -> riga.getObject("scadenza_prelazione", LocalDate.class))
+				.optional();
+	}
+
 	/** Vero se l'espositore ha un contratto firmato nell'edizione indicata: è il «rinnovo» (ha già esposto prima). */
 	public boolean haEspostoNell(int edizione, String idEspositore) {
 		return jdbc.sql("""
@@ -132,7 +154,7 @@ public class RepositoryPreventivi {
 				SELECT c.id_contratto, (%s) AS occupa
 				  FROM commerciale.contratto c
 				  JOIN pulito.edizione e ON e.anno = c.edizione
-				 WHERE c.edizione = :edizione AND c.codice_stand = :stand AND c.stato <> 'annullato'
+				 WHERE c.edizione = :edizione AND c.codice_stand = :stand AND c.stato NOT IN ('annullato', 'disdetto')
 				   FOR UPDATE OF c
 				""".formatted(RegoleContratto.OCCUPA))
 				.param("edizione", edizione)

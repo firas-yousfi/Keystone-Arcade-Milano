@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 
@@ -40,6 +41,7 @@ public class ServizioPreventivi {
 
 	/** Per le date: il giorno di Milano, come per la firma. */
 	private static final ZoneId MILANO = ZoneId.of("Europe/Rome");
+	private static final DateTimeFormatter DATA_ITALIANA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 	private static final String SCONTO_OLTRE_IL_MASSIMO = "Sconto oltre il 20%: non ammesso.";
 	private static final BigDecimal SCONTO_MASSIMO = new BigDecimal("0.20");
@@ -90,6 +92,11 @@ public class ServizioPreventivi {
 		if (sulloStand.stream().anyMatch(ContrattoSulloStand::occupa)) {
 			throw ErroreApi.conflitto("Stand già venduto nell'edizione " + anno + ".");
 		}
+		// La prelazione (risposta del cliente del 26/11): fino alla scadenza lo stand è di chi lo aveva.
+		preventivi.prelazioneDiAltri(anno, stand.codice(), espositore.idEspositore()).ifPresent(scadenza -> {
+			throw ErroreApi.conflitto("Stand in prelazione fino al " + scadenza.format(DATA_ITALIANA)
+					+ ": può riconfermarlo solo l'espositore dell'edizione precedente.");
+		});
 		sulloStand.forEach(c -> preventivi.annulla(c.idContratto()));
 
 		// 5. Testata e righe

@@ -1,5 +1,5 @@
 -- 02-regole.sql
--- Le regole Q-CON-02 … Q-CON-04 come nella nota del 16/11 in docs/lavoro-svolto/M1/regole-di-qualita.md (testo in
+-- Le regole Q-CON-02 … Q-CON-04 (e Q-CON-05, risposta del cliente del 26/11) come nella nota del 16/11 in docs/lavoro-svolto/M1/regole-di-qualita.md (testo in
 -- qualita.regola dalla V012). Q-CON-01 («file storico») non vale più: non scrive niente. Ogni blocco scrive in
 -- `t_esito` una riga per ogni riga del file a cui la regola si applica («vista»):
 --   corretta       = la regola ha scritto una decisione nel pulito (Q-CON-04: `primo_contatto_in_fiera` = no);
@@ -20,6 +20,14 @@ SELECT x.numero_riga, 'Q-CON-03', false, true,
        r.motivo || ' — contatto «' || x.id_contatto || '», stand «' || x.codice_stand || '»'
   FROM t_riga x CROSS JOIN qualita.regola r
  WHERE r.codice = 'Q-CON-03' AND x.fascia_eta = '14-17';
+
+-- Q-CON-05 · lo stesso indirizzo già contato per questo espositore (quarantena): ogni indirizzo vale una volta per
+-- espositore (risposta del cliente del 26/11). Prima di Q-CON-04, che deve sapere chi è in quarantena.
+INSERT INTO t_esito
+SELECT x.numero_riga, 'Q-CON-05', false, true,
+       r.motivo || ' — contatto «' || x.id_contatto || '», stand «' || x.codice_stand || '»'
+  FROM t_riga x CROSS JOIN qualita.regola r
+ WHERE r.codice = 'Q-CON-05' AND x.doppione;
 
 -- Q-CON-04 · la stessa e-mail in più righe del file (regola): ogni riga resta un contatto. Corretta quando la riga
 -- resta nel pulito con `primo_contatto_in_fiera` = no.

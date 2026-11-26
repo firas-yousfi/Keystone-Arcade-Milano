@@ -47,8 +47,23 @@ WHERE (pulito.biglietto.id_ordine, pulito.biglietto.codice_tipo, pulito.bigliett
        EXCLUDED.provincia, EXCLUDED.trattato_come_minore);
 
 -- 3. Quello che nel file non c'è più, o che ora è in quarantena, esce dal pulito di questa edizione. Se un
---    ingresso punta ancora al biglietto la chiave esterna ferma il caricamento: nessun ingresso perde il suo
---    biglietto di nascosto.
+--    ingresso dei file dei varchi punta ancora al biglietto il caricamento si ferma: nessun ingresso perde il suo
+--    biglietto di nascosto. (Fino a V019 lo faceva la chiave esterna. Le letture dell'API invece possono restare senza
+--    biglietto, e allora 05-completa.sql le segnala.)
+DO $$
+DECLARE
+    quanti integer;
+BEGIN
+    SELECT count(DISTINCT b.id_biglietto) INTO quanti
+      FROM pulito.biglietto b
+      JOIN pulito.ordine o ON o.id_ordine = b.id_ordine
+      JOIN pulito.ingresso i ON i.codice_biglietto = b.id_biglietto AND extract(year FROM i.giorno) = o.edizione
+     WHERE o.edizione = current_setting('arcade.anno')::smallint AND i.fonte <> 'api'
+       AND NOT EXISTS (SELECT 1 FROM t_pulita p WHERE p.id_biglietto = b.id_biglietto);
+    IF quanti > 0 THEN
+        RAISE EXCEPTION '% biglietti con ingressi registrati non ci sono più nel file: il caricamento si ferma', quanti;
+    END IF;
+END $$;
 DELETE FROM pulito.biglietto b USING pulito.ordine o
 WHERE o.id_ordine = b.id_ordine AND o.edizione = current_setting('arcade.anno')::smallint
   AND NOT EXISTS (SELECT 1 FROM t_pulita p WHERE p.id_biglietto = b.id_biglietto);

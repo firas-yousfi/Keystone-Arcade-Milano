@@ -12,8 +12,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 /**
  * L'utente che sta chiamando l'API, preso da {@code accesso.utente}. Il ruolo lo decide il database, mai l'app.
  *
- * Ci si arriva in due modi: dal connector (chiave più email: solo {@code amministratore} e {@code commerciale},
- * senza password) oppure dal login web ({@code staff} ed {@code espositore}, con email e password). Nel secondo
+ * Ci si arriva in due modi: dal connector (chiave più email: solo {@code amministratore} e {@code commerciale})
+ * oppure dal login web con email e password (staff ed espositore, e dal 26/11 anche amministratore e commerciale che
+ * hanno una password, per la pagina Gestione). Nel secondo
  * caso l'utente resta in sessione, e per questo è serializzabile; l'impronta della password serve solo al
  * controllo del login e si cancella subito dopo ({@link #eraseCredentials()}).
  *
@@ -34,6 +35,8 @@ public final class UtenteAutenticato implements UserDetails, CredentialsContaine
 	private final String idEspositore;
 	private final boolean deveCambiarePassword;
 	private String impronta;
+	/** Vero se è entrato con la chiave del connector: allora non apre la pagina Gestione. */
+	private boolean connector;
 
 	/**
 	 * @param idEspositore l'espositore dell'utente: c'è solo per il ruolo {@code espositore}
@@ -51,7 +54,13 @@ public final class UtenteAutenticato implements UserDetails, CredentialsContaine
 
 	/** Un utente del connector: nessuna password, nessun cambio da fare. */
 	public static UtenteAutenticato delConnector(String nome, String email, String ruolo) {
-		return new UtenteAutenticato(nome, email, ruolo, null, false, null);
+		var utente = new UtenteAutenticato(nome, email, ruolo, null, false, null);
+		utente.connector = true;
+		return utente;
+	}
+
+	public boolean arrivaDalConnector() {
+		return connector;
 	}
 
 	public String nome() {

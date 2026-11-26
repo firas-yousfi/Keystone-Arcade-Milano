@@ -66,13 +66,23 @@ function valuta(percorso) {
     x.primo = !x.quarantena && primo.get(x.persona) === x;
     if (conta.get(x.persona) > 1) x.regole.push(['Q-CON-04', !x.quarantena && !x.primo, false]);
   }
+  // Q-CON-05: dello stesso indirizzo presso lo stesso espositore vale solo il primo contatto utilizzabile.
+  const contati = new Set();
+  for (const x of righe.filter((y) => !y.quarantena).sort((a, b) => minuti(a.istante) - minuti(b.istante) || a.riga - b.riga)) {
+    const chiave = x.persona + '|' + x.espositore;
+    if (contati.has(chiave)) {
+      x.regole = [['Q-CON-05', false, true], ...x.regole.map((r) => (r[0] === 'Q-CON-04' ? [r[0], false, false] : r))];
+      x.quarantena = true;
+    }
+    contati.add(chiave);
+  }
   return righe;
 }
 
 function riepilogo(righe) {
   const pulite = righe.filter((x) => !x.quarantena);
   const ripetute = righe.filter((x) => x.regole.some((r) => r[0] === 'Q-CON-04'));
-  const regole = { 'Q-CON-01': { viste: 0, corrette: 0, quarantena: 0 } };
+  const regole = { 'Q-CON-01': { viste: 0, corrette: 0, quarantena: 0 }, 'Q-CON-05': { viste: 0, corrette: 0, quarantena: 0 } };
   for (const x of righe) for (const [c, corr, q] of x.regole) {
     regole[c] ??= { viste: 0, corrette: 0, quarantena: 0 };
     regole[c].viste++; regole[c].corrette += corr ? 1 : 0; regole[c].quarantena += q ? 1 : 0;
@@ -171,15 +181,16 @@ async function controlli(client, ctx) {
 
   // contatori e regole
   const { rows: cont } = await client.query("SELECT codice_regola, righe_viste, righe_corrette, righe_in_quarantena FROM qualita.conteggio_regola WHERE fonte = 'contatti_2025' ORDER BY codice_regola");
-  const contDiversi = ['Q-CON-01', 'Q-CON-02', 'Q-CON-03', 'Q-CON-04'].filter((c) => {
+  const contDiversi = ['Q-CON-01', 'Q-CON-02', 'Q-CON-03', 'Q-CON-04', 'Q-CON-05'].filter((c) => {
     const d = cont.find((x) => x.codice_regola === c);
     const e = r.regole[c] ?? { viste: 0, corrette: 0, quarantena: 0 };
     return !d || d.righe_viste !== e.viste || d.righe_corrette !== e.corrette || d.righe_in_quarantena !== e.quarantena;
   });
-  prova('contatori: 4 regole Q-CON, viste · corrette · in quarantena come ricalcolate', cont.length === 4 && contDiversi.length === 0, `righe ${cont.length}; diverse: ${contDiversi.join(', ')}`);
+  prova('contatori: 5 regole Q-CON, viste · corrette · in quarantena come ricalcolate', cont.length === 5 && contDiversi.length === 0, `righe ${cont.length}; diverse: ${contDiversi.join(', ')}`);
   const regoleOk = ctx.regole.get('Q-CON-01')?.attiva === false
     && ['Q-CON-02', 'Q-CON-03'].every((c) => ctx.regole.get(c)?.trattamento === 'quarantena' && ctx.regole.get(c)?.attiva)
-    && ctx.regole.get('Q-CON-04')?.trattamento === 'regola';
+    && ctx.regole.get('Q-CON-04')?.trattamento === 'regola'
+    && ctx.regole.get('Q-CON-05')?.trattamento === 'quarantena';
   const regoleDb = (await client.query("SELECT codice, trattamento, motivo, attiva FROM qualita.regola WHERE codice LIKE 'Q-CON-%' ORDER BY codice")).rows;
   prova('qualita.regola come nella nota del 16/11: Q-CON-01 non più attiva, Q-CON-02 e Q-CON-03 in quarantena, Q-CON-04 regola',
     regoleOk && JSON.stringify(regoleDb) === JSON.stringify([...ctx.regole.entries()].map(([codice, x]) => ({ codice, ...x }))), JSON.stringify(regoleDb));
@@ -215,8 +226,9 @@ const DIFETTI = [
 ];
 
 // ------------------------------------------------------------------ righe inventate su una copia del file
-// La stessa persona inventata in due stand: alle 09:00 senza consenso (quarantena), alle 10:00 con il consenso.
-// Il primo contatto in fiera della persona è il secondo, perché il primo non è utilizzabile.
+// La stessa persona inventata allo stesso stand tre volte: alle 09:00 senza consenso (quarantena), alle 10:00 con il
+// consenso, alle 11:00 ancora con il consenso. Il primo contatto in fiera è quello delle 10:00, perché il primo non è
+// utilizzabile; quello delle 11:00 è un doppione per lo stesso espositore (Q-CON-05).
 const EMAIL_COPIA = 'persona.inventata@esempio.invalid';
 
 async function provaConCopia(client, ctx, stampa) {
@@ -226,10 +238,11 @@ async function provaConCopia(client, ctx, stampa) {
     const linee = lineeDi(PERCORSO);
     const [, stand, espositore] = linee[1].split(','); // uno stand e il suo espositore, presi dal file
     const id = (k) => `L99999${String(k).padStart(2, '0')}`;
-    if (ctx.righe.some((x) => x.id === id(1) || x.id === id(2))) throw new Error('i codici inventati esistono già nel file');
+    if (ctx.righe.some((x) => x.id === id(1) || x.id === id(2) || x.id === id(3))) throw new Error('i codici inventati esistono già nel file');
     const aggiunte = [
       [id(1), stand, espositore, '2025-12-20 09:00', EMAIL_COPIA, '25-34', 'MI', '', 'evento'].join(','),
       [id(2), stand, espositore, '2025-12-20 10:00', EMAIL_COPIA, '25-34', 'MI', 'SI', 'evento'].join(','),
+      [id(3), stand, espositore, '2025-12-20 11:00', EMAIL_COPIA, '25-34', 'MI', 'SI', 'evento'].join(','),
     ];
     writeFileSync(copia, [...linee, ...aggiunte].join('\n') + '\n', 'utf8');
     let esito;
@@ -240,18 +253,20 @@ async function provaConCopia(client, ctx, stampa) {
       return;
     }
     const a = DALLA_TASK;
-    const nuove = (await client.query('SELECT id_contatto, primo_contatto_in_fiera FROM pulito.contatto WHERE id_contatto IN ($1, $2)', [id(1), id(2)])).rows;
+    const nuove = (await client.query('SELECT id_contatto, primo_contatto_in_fiera FROM pulito.contatto WHERE id_contatto IN ($1, $2, $3)', [id(1), id(2), id(3)])).rows;
+    const doppione = (await client.query("SELECT codice_regola FROM quarantena.riga_quarantena WHERE fonte = 'contatti_2025' AND riga_grezza = $1", [a.righe + 3])).rows;
     const q = (await client.query("SELECT codice_regola FROM quarantena.riga_quarantena WHERE fonte = 'contatti_2025' AND riga_grezza = $1", [a.righe + 1])).rows;
     const cerca = await emailNelDatabase(client, new Set([EMAIL_COPIA]));
     const q04 = esito.regole.find((x) => x.codice_regola === 'Q-CON-04');
     stampa([
-      { nome: `bilancio: ${n(a.righe + 2)} righe = ${n(a.pulito + 1)} pulite + ${a.quarantena + 1} in quarantena; persone ${n(a.persone + 1)}`,
-        ok: esito.numeri.nel_grezzo === a.righe + 2 && esito.numeri.pulite === a.pulito + 1 && esito.numeri.in_quarantena === a.quarantena + 1 && esito.numeri.persone === a.persone + 1,
+      { nome: `bilancio: ${n(a.righe + 3)} righe = ${n(a.pulito + 1)} pulite + ${a.quarantena + 2} in quarantena; persone ${n(a.persone + 1)}`,
+        ok: esito.numeri.nel_grezzo === a.righe + 3 && esito.numeri.pulite === a.pulito + 1 && esito.numeri.in_quarantena === a.quarantena + 2 && esito.numeri.persone === a.persone + 1,
         dettaglio: JSON.stringify(esito.numeri) },
       { nome: 'la riga senza consenso è in quarantena (Q-CON-02); quella con il consenso è nel pulito ed è il primo contatto della persona',
         ok: q.length === 1 && q[0].codice_regola === 'Q-CON-02' && nuove.length === 1 && nuove[0].id_contatto === id(2) && nuove[0].primo_contatto_in_fiera,
         dettaglio: JSON.stringify({ q, nuove }) },
-      { nome: `Q-CON-04: le righe con l'e-mail ripetuta diventano ${a.righeRipetute + 2}`, ok: q04?.righe_viste === a.righeRipetute + 2, dettaglio: JSON.stringify(q04) },
+      { nome: `Q-CON-04: le righe con l'e-mail ripetuta diventano ${a.righeRipetute + 3}`, ok: q04?.righe_viste === a.righeRipetute + 3, dettaglio: JSON.stringify(q04) },
+      { nome: 'il secondo contatto con consenso presso lo stesso espositore è in quarantena (Q-CON-05)', ok: doppione.length === 1 && doppione[0].codice_regola === 'Q-CON-05', dettaglio: JSON.stringify(doppione) },
       { nome: 'l\'e-mail della copia non è entrata nel database', ok: cerca.trovate.length === 0, dettaglio: cerca.trovate.join(', ') },
     ]);
   } finally {
@@ -279,6 +294,7 @@ async function main() {
       ['Q-CON-02', { trattamento: 'quarantena', motivo: 'Nessun consenso: il contatto non si usa', attiva: true }],
       ['Q-CON-03', { trattamento: 'quarantena', motivo: 'Fascia 14–17: il contatto di un minore non si usa', attiva: true }],
       ['Q-CON-04', { trattamento: 'regola', motivo: null, attiva: true }],
+      ['Q-CON-05', { trattamento: 'quarantena', motivo: 'Stesso indirizzo già contato per questo espositore', attiva: true }],
     ]);
     const ctx = { righe, r: riepilogo(righe), regole, emailDaCercare: new Set(righe.map((x) => x.persona)) };
 

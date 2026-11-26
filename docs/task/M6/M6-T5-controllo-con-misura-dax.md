@@ -22,6 +22,7 @@ Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e
 - Se le viste espongono solo totali, il ricalcolo non è indipendente (si ricalcola un totale con sé stesso). Per un controllo vero servono righe di dettaglio: se non ci sono, scrivilo e chiedi ad Alessio una vista di dettaglio (migrazione nuova con il sì di Firas); altrimenti salta la task.
 - La task è facoltativa: se il tempo non c'è, non si fa e si scrive nel riepilogo.
 - Il file `.pbix` è un file binario che non si unisce: lo modifica solo Albert e lo consegna a ogni pull request, una alla volta.
+- **Novità del 26/11 per Albert (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** Il costo per contatto della fiera conta **un indirizzo per espositore**, non una persona una volta sola: sul 2025 sono **1.684 contatti e 396,28 €** (erano 1.666 e 400,56 €; i valori per stand non cambiano). La misura DAX divide l'importo degli stand con dati per il numero dei contatti (le righe), non per le persone diverse. Anche se salti il controllo DAX, che resta facoltativo: dopo `V020` su Azure aggiorna i dati del report e controlla che mostri 396,28 € e che accanto alle presenze stimate ci sia scritto «stima» (domanda 12).
 
 ## Input
 

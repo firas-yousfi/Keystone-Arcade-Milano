@@ -187,7 +187,7 @@ Viste = righe a cui la regola si applica; corrette = righe in cui la regola ha c
 | Q-TOR-03 | `esito` in (`1`, `0`) | si corregge | 46.824 | 46.824 | 0 | 0 | 0 |
 | Q-TOR-04 | ogni riga del 2025: l'istante è in UTC (finisce con `Z`) | si corregge | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-05 | `esito` = `0` oppure `result` = `KO` | regola | 230 | 195 | 0 | 0 | 0 |
-| Q-TOR-06 | il codice non esiste in `ID biglietto` della biglietteria dello stesso anno | quarantena | 35 | 0 | 35 | 35 | 0 |
+| Q-TOR-06 | il codice non esiste in `ID biglietto` della biglietteria dello stesso anno. Per le letture dell'API solo se il varco le ha respinte: quelle accettate contano subito (risposta del cliente del 26/11, Q-ING-01) | quarantena | 35 | 0 | 35 | 35 | 0 |
 | Q-TOR-07 | lettura accettata, `Giorno valido` diverso da `3 giorni` e giorno della lettura diverso da `Giorno valido` | quarantena | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-08 | lettura accettata di un `Business Day (venerdì mattina)`, nel giorno diverso dal venerdì oppure dopo le 12:00 (dalle 12:01 in poi: il minuto 12:00 è compreso; regola del cliente del 5/11) | quarantena | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-09 | lettura accettata con lo stesso codice e lo stesso varco di una lettura accettata al massimo 10 secondi prima (la finestra è un parametro dell'adattatore) | regola | 924 | 924 | 0 | 0 | 0 |
@@ -206,7 +206,7 @@ Viste = righe a cui la regola si applica; corrette = righe in cui la regola ha c
 | Q-TOR-03 | `esito` in (`1`, `0`) | si corregge | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-04 | ogni riga del 2025: l'istante è in UTC (finisce con `Z`) | si corregge | 55.992 | 55.992 | 0 | 0 | 0 |
 | Q-TOR-05 | `esito` = `0` oppure `result` = `KO` | regola | 256 | 221 | 0 | 0 | 0 |
-| Q-TOR-06 | il codice non esiste in `ID biglietto` della biglietteria dello stesso anno | quarantena | 35 | 0 | 35 | 35 | 0 |
+| Q-TOR-06 | il codice non esiste in `ID biglietto` della biglietteria dello stesso anno. Per le letture dell'API solo se il varco le ha respinte: quelle accettate contano subito (risposta del cliente del 26/11, Q-ING-01) | quarantena | 35 | 0 | 35 | 35 | 0 |
 | Q-TOR-07 | lettura accettata, `Giorno valido` diverso da `3 giorni` e giorno della lettura diverso da `Giorno valido` | quarantena | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-08 | lettura accettata di un `Business Day (venerdì mattina)`, nel giorno diverso dal venerdì oppure dopo le 12:00 (dalle 12:01 in poi: il minuto 12:00 è compreso; regola del cliente del 5/11) | quarantena | 0 | 0 | 0 | 0 | 0 |
 | Q-TOR-09 | lettura accettata con lo stesso codice e lo stesso varco di una lettura accettata al massimo 10 secondi prima (la finestra è un parametro dell'adattatore) | regola | 1.117 | 1.117 | 0 | 0 | 0 |
@@ -236,6 +236,7 @@ Viste = righe a cui la regola si applica; corrette = righe in cui la regola ha c
 | Q-CON-02 | `consenso_marketing` = `''` (i valori sono solo `SI` e vuoto) | quarantena | 9 | 0 | 9 | 9 | 0 |
 | Q-CON-03 | `fascia_eta` = `14-17` | quarantena | 14 | 0 | 14 | 14 | 0 |
 | Q-CON-04 | stessa `email` (senza differenze di maiuscole) in più righe | regola | 38 | 18 | 0 | 0 | 0 |
+| Q-CON-05 | stessa `email` (senza differenze di maiuscole) in più righe utilizzabili dello stesso `id_espositore` | quarantena | 0 | 0 | 0 | 0 | 0 |
 
 #### commerciale · contratti: prima 198, dopo 198
 

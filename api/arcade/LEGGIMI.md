@@ -1,6 +1,6 @@
 # API di ARCADE Milano
 
-L'API Spring Boot è l'unico ingresso ai dati per le app (Power Apps, flussi, pagine web). Ha il controllo dell'accesso, con le due strade per entrare (il connector con la chiave e il login web con email e password: M7 - T3), le prime quattro operazioni di lettura (M3 - T8) e le cinque operazioni di vendita (M3 - T9). Il contratto è la specifica OpenAPI 2.0 congelata, `api/specifica/arcade-openapi-2.0.json` (versione 1.1.0).
+L'API Spring Boot è l'unico ingresso ai dati per le app (Power Apps, flussi, pagine web). Ha il controllo dell'accesso, con le due strade per entrare (il connector con la chiave e il login web con email e password: M7 - T3), le prime quattro operazioni di lettura (M3 - T8) e le cinque operazioni di vendita (M3 - T9). Il contratto è la specifica OpenAPI 2.0 congelata, `api/specifica/arcade-openapi-2.0.json` (versione 1.3.0).
 
 ## Versioni
 
@@ -27,7 +27,7 @@ Accende il database di `db/` se è spento, scrive una chiave del connector e una
 curl -s -H 'X-Api-Key: <la chiave scritta da avvia.sh>' -H 'X-Utente-Email: <email di un utente di accesso.utente>' http://localhost:8080/api/listino | head -c 300
 ```
 
-Gli utenti stanno in `accesso.utente` (i quattro ruoli sono già in `accesso.ruolo`). Per le prove: amministratore e commerciale (connector, senza password) si inseriscono con un `INSERT`; staff ed espositori (login web) si creano con `bash crea-utente.sh` (vedi «Il login web»). Gli utenti per la demo li prepara M8 - T11.
+Gli utenti stanno in `accesso.utente` (i quattro ruoli sono già in `accesso.ruolo`). Il primo amministratore si crea con `bash crea-utente.sh` (vedi «Il login web»); gli altri utenti si aggiungono dalla pagina Gestione. Amministratore e commerciale entrano dal connector con la chiave e la loro email, la password serve solo per il web. Gli utenti per la demo li prepara M8 - T11.
 
 ### Variabili d'ambiente
 
@@ -42,7 +42,7 @@ Gli utenti stanno in `accesso.utente` (i quattro ruoli sono già in `accesso.ruo
 | `ARCADE_COOKIE_SICURO` | `true`: i cookie viaggiano solo su HTTPS. Si mette `false` solo per provare in locale su `http` | `true` |
 | `ARCADE_SESSIONE_DURATA` | Durata di una sessione del login web dall'ultima richiesta (per esempio `12h`) | `12h` |
 | `ARCADE_FINESTRA_DOPPIE_SECONDI` | La finestra delle doppie letture ai varchi (Q-TOR-09), la stessa dell'adattatore dei tornelli | 10 |
-| `ARCADE_CAPIENZE_PROVVISORIE` | `true` finché il cliente non comunica le capienze ufficiali dei padiglioni (`capienze_provvisorie` di `GET /api/presenze`) | `true` |
+| `ARCADE_CAPIENZE_PROVVISORIE` | `true` solo se le capienze tornano provvisorie: dal 26/11 sono ufficiali (`capienze_provvisorie` di `GET /api/presenze`) | `false` |
 
 Chiavi e password non hanno un valore predefinito e non stanno mai nel repository. Le legge `ProprietaArcade`, che rifiuta il valore vuoto. `avvia.sh` passa all'API le ultime cinque della tabella se le hai esportate; con `ARCADE_DB_BASE=nome` usa un altro database. Il pacchetto si costruisce dal repository intero: le regole dei tornelli arrivano da `caricamento/tornelli/sql/03-regole.sql` (vedi `pom.xml`) e senza quel file l'API non parte. Per provare il login web con `curl` su `http://localhost` serve `ARCADE_COOKIE_SICURO=false bash avvia.sh`: un cookie «solo HTTPS» su `http` non viene rimandato.
 
@@ -117,13 +117,21 @@ Tutte rispondono `application/json`. Un errore ha sempre il corpo `{"errore": "t
 
 - I campi vuoti si **omettono** (per esempio `id_espositore` per chi non è espositore, `disponibilita` per le voci che non sono sponsorizzazioni): la specifica non dichiara campi nulli.
 - Le **maggiorazioni** (`MAGG-…`) non hanno `prezzo_unitario_eur`: sono una percentuale sull'area e non un prezzo in euro. Per questo la specifica è passata dalla 1.0.0 alla **1.1.0**, che aggiunge il campo facoltativo `percentuale` (frazione, 0,10 = 10%) a `VoceListino` (`docs/decisioni/2026-11-06-contratto-api-1-1-0-percentuale-delle-maggiorazioni.md`).
-- La risposta di `registraPagamento` ha la forma della specifica, `{pagamento, contratto}`, e non quella piatta con `stato_contratto` di `operazioni-api.md`. Il contratto, in tutte le risposte, porta anche `id_espositore` ed `espositore` (con l'email del referente: serve ai flussi di M5); `iva_eur`, `totale_con_iva_eur` e `valido_fino_al` solo `creaPreventivo`.
+- La risposta di `registraPagamento` ha la forma della specifica, `{pagamento, contratto}`, e non quella piatta con `stato_contratto` di `operazioni-api.md`. Il contratto, in tutte le risposte, porta anche `id_espositore` ed `espositore` (con l'email del referente: serve ai flussi di M5); dalla 1.3.0 `aliquota_iva`, `iva_eur` e `totale_con_iva_eur` (con l'aliquota del contratto, o quella dell'edizione) e, per un contratto disdetto, `disdetto_il` e `dovuto_disdetta_eur`; `valido_fino_al` solo nei preventivi non firmati.
 - `bozza` non c'è nel contratto: l'API non la mostra e un preventivo rifiutato diventa `annullato` (`docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md`). Il commento dell'approvatore si legge dalla 1.2.0 (`commento_approvazione`, con `approvato_da`). Sempre dalla 1.2.0 `valido_fino_al` c'è in ogni preventivo non firmato (`in approvazione` o `da firmare`), anche quando la data è già passata: l'app riconosce un preventivo scaduto senza provare ad approvarlo.
 - Un corpo non valido risponde `422` e non `400` (la specifica prevede il 422 per i dati non validi). Un `stato` sconosciuto in `GET /api/contratti` dà un elenco vuoto.
 
-## Il login web (staff ed espositori)
+## Prelazione, ingressi senza biglietto, disdetta
 
-Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-espositori.md`): `amministratore` e `commerciale` entrano dal **connector** con la chiave e l'email e non hanno password; `staff` ed `espositore` entrano dal **web** con email e password. Le due strade non si mescolano: con la chiave e l'email di uno staff o di un espositore si riceve `403` (come per un'email sconosciuta), e amministratore e commerciale non possono fare il login web. I percorsi che seguono non fanno parte delle dodici operazioni del connector.
+Risposte del cliente del 26/11 (`docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`):
+
+- **Prelazione.** `POST /api/preventivi` dà `409` «Stand in prelazione fino al …» su uno stand che nell'edizione precedente era firmato a un altro espositore, finché oggi non supera `scadenza_prelazione`.
+- **Ingressi.** Una lettura accettata con un codice che non è ancora in biglietteria conta subito; una respinta resta in quarantena. A fine giornata il caricatore della biglietteria completa i dati e segnala quelle senza biglietto (`caricamento/biglietteria/sql/05-completa.sql`).
+- **Disdetta.** Dalla pagina Gestione: il contratto passa a `disdetto`, lo stand torna libero e il contratto esce da KPI e solleciti. Si registra ancora l'acconto, e il saldo solo se è dovuto tutto.
+
+## Il login web
+
+Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-espositori.md`), cambiata il 26/11: `amministratore` e `commerciale` entrano dal **connector** con la chiave e l'email, e se hanno una password anche dal **web**, per la pagina Gestione; `staff` ed `espositore` entrano solo dal web. Con la chiave e l'email di uno staff o di un espositore si riceve `403` (come per un'email sconosciuta), e la chiave del connector non apre mai la pagina Gestione. I percorsi che seguono non fanno parte delle dodici operazioni del connector.
 
 | Percorso | Cosa fa |
 |---|---|
@@ -137,7 +145,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 - **Sessione.** Un cookie `ARCADE_SESSIONE`: `HttpOnly` (JavaScript non lo legge), `Secure` (solo HTTPS), `SameSite=Strict`, mai nell'indirizzo. Al login l'identificatore cambia (protezione dal furto di sessione). Dura 12 ore dall'ultima richiesta. Le chiamate del connector e le risposte `401` non creano sessioni.
 - **CSRF.** Chi si identifica con il cookie deve mandare, in ogni richiesta che cambia qualcosa, il token del cookie `XSRF-TOKEN` nell'intestazione `X-XSRF-TOKEN`. Non serve a chi manda la chiave del connector né a chi non ha il cookie di sessione. Il login lo richiede sempre: la pagina chiama prima `GET /web/sessione`.
 - **Password temporanea.** Un utente creato da `crea-utente.sh` ha `deve_cambiare_password` vero: dopo il login può solo chiedere chi è (`/web/sessione`, `/api/io`), cambiare la password e uscire; ogni altra chiamata riceve `403` «Devi cambiare la password prima di continuare.».
-- **Limiti noti** (decisione del 3/11): il recupero della password è manuale (l'amministratore ne scrive una temporanea nuova); nella prima versione non c'è un blocco dopo i tentativi sbagliati; i cookie viaggiano solo su HTTPS (in locale su `http` servono `ARCADE_COOKIE_SICURO=false`).
+- **Limiti noti** (decisione del 3/11): il recupero della password è manuale (l'amministratore ne scrive una temporanea nuova); dopo 5 password sbagliate in 15 minuti la stessa email aspetta 15 minuti (`429`; il conto sta in memoria, un riavvio lo azzera); i cookie viaggiano solo su HTTPS (in locale su `http` servono `ARCADE_COOKIE_SICURO=false`).
 
 **Chi può chiamare cosa** (matrice ruolo × dato, M1 - T3, e `docs/lavoro-svolto/M1/operazioni-api.md`). Le regole sono scritte per tutte le operazioni:
 
@@ -148,17 +156,34 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 | `POST /api/contratti/{id}/approvazione` | sì | no | no | no |
 | `GET /api/presenze`, `GET /api/presenze/andamento` | sì | no | sì | no |
 | `GET /api/espositori/me/visite` | no | no | no | sì |
-| `POST /web/password`, `GET /web/sessione` | solo chi è entrato dal web | | sì | sì |
+| `POST /web/password`, `GET /web/sessione` | se è entrato dal web | se è entrato dal web | sì | sì |
+| `/web/gestione/listino/{edizione}` (scarica e carica) | solo dal web | solo dal web | no | no |
+| `/web/gestione/utenti`, `contratti`, `destinatari`, `edizioni` | solo dal web | no | no | no |
 
 Un ruolo non ammesso riceve `403` «Il tuo ruolo non può fare questa operazione.». Un **espositore** vede soltanto le visite del proprio stand, e lo stand è sempre quello del login (`id_espositore` della sua riga di `accesso.utente`): `GET /api/espositori/me/visite` non ha un parametro che scelga lo stand (criterio CA-42). Qualsiasi altra chiamata che lasci chiedere uno stand (per esempio `GET /api/stand`) è dei ruoli commerciali e per lui è `403`. `POST /api/ingressi` vuole la chiave dei varchi (M7 - T4, `FiltroChiaveVarchi`), che non è di un utente e apre solo quella chiamata: senza, `401`; con la chiave del connector e un'email, o con il login web, `403`. `POST /api/visite` è senza login (M7 - T7, `permitAll` in `ConfigurazioneSicurezza`): il controllo è nell'operazione, e senza cookie di sessione la CSRF non si applica.
 
 **Pagine statiche.** `/`, `/*.html`, `/css/**`, `/js/**` e `/immagini/**` sono pubblici (solo `GET`): non contengono dati. Come si costruiscono le pagine: `docs/decisioni/2026-11-06-tecnologia-delle-pagine-web.md`.
 
-**Le pagine che ci sono** (in `src/main/resources/static/`): `/accedi.html`, l'accesso di staff ed espositori con il cambio della password temporanea; `/portale.html`, le visite del proprio stand (M7 - T10, `docs/lavoro-svolto/M7/portale-espositori.md`); `/cruscotto.html`, le presenze dello staff (M7 - T6, `docs/lavoro-svolto/M7/cruscotto-staff.md`), con la curva da `GET /api/presenze/andamento`, che non è nel connector né nella specifica; `/scansione.html?stand=P1-A12`, senza login, con cui il personale dello stand registra le visite dal QR del biglietto (M7 - T9, `docs/lavoro-svolto/M7/pagina-di-scansione.md`): la libreria che legge il QR è `js/librerie/jsQR.js`, copiata nel progetto con la sua licenza. La pagina di ogni ruolo è scritta in `static/js/api.js`. Si entra da `/accedi.html`: `/` da sola risponde «Risorsa non trovata.».
+**La pagina Gestione** (`/gestione.html`). Quello che il cliente cambia da solo, senza toccare il sistema: listino in CSV, utenti e ruoli, aliquota IVA di un contratto, disdetta, indirizzi dei messaggi automatici e date delle edizioni.
+
+| Percorso | Cosa fa |
+|---|---|
+| `GET /web/gestione/listino/{edizione}` | Il listino in CSV (`;`, virgola decimale, BOM), colonne come il foglio `Listino_2026`; per le percentuali la frazione nella colonna del prezzo |
+| `POST /web/gestione/listino/{edizione}` | Corpo `text/csv`: sostituisce il listino dell'edizione (dal 2026). `422` con la riga sbagliata, `409` se toglie una voce usata da un contratto |
+| `GET`, `POST /web/gestione/utenti`; `PATCH /web/gestione/utenti/{id}`; `POST …/{id}/password` | Elenco, aggiunta (la password temporanea torna una volta sola), ruolo e disattivazione, password nuova |
+| `PATCH /web/gestione/contratti/{id}/iva` | `{"aliquota_iva": 0.10}`, o `null` per quella dell'edizione |
+| `POST /web/gestione/contratti/{id}/disdetta` | `{"data": "aaaa-mm-gg"}` (oggi se manca): quanto è dovuto, pagato, da incassare e da rimborsare |
+| `GET`, `PUT /web/gestione/destinatari` | `amministrazione`, `ufficio_commerciale`, `direttore_commerciale` (anche in `GET /api/listino`) |
+| `GET /web/gestione/edizioni`; `PUT /web/gestione/edizioni/{anno}` | Date dell'edizione; ricalcola la fine delle vendite e i saldi non pagati |
+
+Le chiamate di Gestione vogliono la sessione del login web e il token CSRF; il database si rilegge a ogni richiesta, così chi viene disattivato perde subito la pagina.
+
+**Le pagine che ci sono** (in `src/main/resources/static/`): `/accedi.html`, l'accesso con il cambio della password temporanea; `/gestione.html`, la pagina Gestione descritta sopra; `/portale.html`, le visite del proprio stand (M7 - T10, `docs/lavoro-svolto/M7/portale-espositori.md`); `/cruscotto.html`, le presenze dello staff (M7 - T6, `docs/lavoro-svolto/M7/cruscotto-staff.md`), con la curva da `GET /api/presenze/andamento`, che non è nel connector né nella specifica; `/scansione.html?stand=P1-A12`, senza login, con cui il personale dello stand registra le visite dal QR del biglietto (M7 - T9, `docs/lavoro-svolto/M7/pagina-di-scansione.md`): la libreria che legge il QR è `js/librerie/jsQR.js`, copiata nel progetto con la sua licenza. La pagina di ogni ruolo è scritta in `static/js/api.js`. Si entra da `/accedi.html`: `/` da sola risponde «Risorsa non trovata.».
 
 **Come si crea un utente di prova**
 
 ```
+bash crea-utente.sh admin@esempio.test "Amministratore di prova" amministratore
 bash crea-utente.sh staff@esempio.test "Staff di prova" staff
 bash crea-utente.sh espositore@esempio.test "Espositore di prova" espositore ESP001
 ```
@@ -173,7 +198,7 @@ src/main/java/it/keystone/arcade/
   accesso/    FiltroChiaveApi (chiave + email, solo amministratore e commerciale), FiltroChiaveVarchi (solo POST /api/ingressi),
               ChiaveSegreta (il confronto a tempo costante),
               ConfigurazioneSicurezza (matrice dei ruoli, CSRF, login, logout, password bcrypt),
-              ControllerAccessoWeb (/web/sessione, /web/password), FiltroCookieCsrf,
+              ControllerAccessoWeb (/web/sessione, /web/password), FiltroCookieCsrf, TentativiDiAccesso + FiltroTentativi,
               ServizioUtentiWeb + RepositoryUtenti (utenti), UtenteAutenticato
   commerciale/ Edizioni (edizione predefinita), RegoleContratto (quando un contratto occupa uno stand o è scaduto),
               CalcoloPreventivo (i conti del preventivo, senza database), RegolePagamenti (importi e scadenze di acconto e saldo)
@@ -182,6 +207,8 @@ src/main/java/it/keystone/arcade/
   ingressi/   POST /api/ingressi: controller, servizio (un blocco, una transazione), repository, RegoleTornelli (lancia il file SQL
               dell'adattatore), LettureInRitardo
   presenze/   GET /api/presenze e /andamento: controller, servizio, repository (legge kpi.presenze_stimate), Presenze e Andamento (le risposte)
+  gestione/   le chiamate della pagina Gestione: listino in CSV (ListinoCsv), utenti, contratti (IVA e disdetta,
+              RegoleDisdetta), destinatari e date
   errori/     GestoreErrori: ogni errore diventa {"errore": "..."}
   io/ listino/ stand/ espositori/        un controller e un repository per operazione
 strumenti/Impronta.java                   calcola un'impronta bcrypt (la usa crea-utente.sh)

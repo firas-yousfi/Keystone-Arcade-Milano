@@ -1,6 +1,7 @@
 package it.keystone.arcade.contratti;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
@@ -32,7 +33,7 @@ public class RepositoryContratti {
 
 	/** I dati di un contratto che servono a decidere se si può approvare, firmare o pagare. */
 	public record DatiContratto(String idContratto, int edizione, String stato, BigDecimal imponibileEur,
-			boolean scaduto, LocalDate primoGiorno, LocalDate dataLimiteVendite) {
+			boolean scaduto, LocalDate primoGiorno, LocalDate dataLimiteVendite, BigDecimal dovutoDisdettaEur) {
 	}
 
 	private final JdbcClient jdbc;
@@ -84,6 +85,7 @@ public class RepositoryContratti {
 				  SELECT c.id_contratto, c.edizione, c.codice_stand, c.id_espositore, e.ragione_sociale, e.email_referente,
 				         c.sconto_pct, c.imponibile_listino_eur, c.imponibile_eur, c.data_firma, u.email AS chiusore,
 				         c.approvato_da, c.commento_approvazione, c.rinnovo,
+				         coalesce(c.aliquota_iva, ed.aliquota_iva) AS aliquota_iva, c.disdetto_il, c.dovuto_disdetta_eur,
 				         CASE WHEN c.stato IN ('in approvazione', 'da firmare') AND c.creato_il IS NOT NULL
 				              THEN (c.creato_il AT TIME ZONE 'Europe/Rome')::date + ed.validita_preventivo_giorni END AS valido_fino_al,
 				         CASE WHEN c.stato <> 'firmato' THEN c.stato
@@ -144,9 +146,10 @@ public class RepositoryContratti {
 		List<Contratto> completi = new ArrayList<>();
 		for (Contratto c : intestazioni) {
 			completi.add(new Contratto(c.idContratto(), c.edizione(), c.stato(), c.codiceStand(), c.idEspositore(),
-					c.espositore(), c.scontoPct(), c.imponibileListinoEur(), c.imponibileEur(), null, null,
-					c.validoFinoAl(), c.dataFirma(), c.chiusore(), c.approvatoDa(), c.commentoApprovazione(), c.rinnovo(), righe.getOrDefault(c.idContratto(), List.of()),
-					pagamenti.getOrDefault(c.idContratto(), List.of())));
+					c.espositore(), c.scontoPct(), c.imponibileListinoEur(), c.imponibileEur(), c.aliquotaIva(), c.ivaEur(),
+					c.totaleConIvaEur(), c.validoFinoAl(), c.dataFirma(), c.chiusore(), c.approvatoDa(),
+					c.commentoApprovazione(), c.rinnovo(), c.disdettoIl(), c.dovutoDisdettaEur(),
+					righe.getOrDefault(c.idContratto(), List.of()), pagamenti.getOrDefault(c.idContratto(), List.of())));
 		}
 		return completi;
 	}
@@ -164,7 +167,7 @@ public class RepositoryContratti {
 		return jdbc.sql("""
 				SELECT c.id_contratto, c.edizione, c.stato, c.imponibile_eur,
 				       %s AS scaduto,
-				       e.primo_giorno, e.data_limite_vendite
+				       e.primo_giorno, e.data_limite_vendite, c.dovuto_disdetta_eur
 				  FROM commerciale.contratto c
 				  JOIN pulito.edizione e ON e.anno = c.edizione
 				 WHERE c.id_contratto = :id
@@ -174,7 +177,7 @@ public class RepositoryContratti {
 				.query((riga, numero) -> new DatiContratto(riga.getString("id_contratto"), riga.getInt("edizione"),
 						riga.getString("stato"), riga.getBigDecimal("imponibile_eur"), riga.getBoolean("scaduto"),
 						riga.getObject("primo_giorno", LocalDate.class),
-						riga.getObject("data_limite_vendite", LocalDate.class)))
+						riga.getObject("data_limite_vendite", LocalDate.class), riga.getBigDecimal("dovuto_disdetta_eur")))
 				.optional();
 	}
 
@@ -269,12 +272,16 @@ public class RepositoryContratti {
 		EspositoreDelContratto espositore = idEspositore == null ? null
 				: new EspositoreDelContratto(idEspositore, riga.getString("ragione_sociale"),
 						riga.getString("email_referente"));
+		BigDecimal imponibile = riga.getBigDecimal("imponibile_eur");
+		// La stessa aliquota e lo stesso arrotondamento del preventivo (CalcoloPreventivo).
+		BigDecimal aliquota = riga.getBigDecimal("aliquota_iva");
+		BigDecimal iva = imponibile.multiply(aliquota).setScale(2, RoundingMode.HALF_UP);
 		return new Contratto(riga.getString("id_contratto"), riga.getInt("edizione"), riga.getString("stato"),
 				riga.getString("codice_stand"), idEspositore, espositore, riga.getBigDecimal("sconto_pct"),
-				riga.getBigDecimal("imponibile_listino_eur"), riga.getBigDecimal("imponibile_eur"), null, null,
+				riga.getBigDecimal("imponibile_listino_eur"), imponibile, aliquota, iva, imponibile.add(iva),
 				riga.getObject("valido_fino_al", LocalDate.class), riga.getObject("data_firma", LocalDate.class),
 				riga.getString("chiusore"), riga.getString("approvato_da"), riga.getString("commento_approvazione"),
-				riga.getBoolean("rinnovo"),
-				List.of(), List.of());
+				riga.getBoolean("rinnovo"), riga.getObject("disdetto_il", LocalDate.class),
+				riga.getBigDecimal("dovuto_disdetta_eur"), List.of(), List.of());
 	}
 }

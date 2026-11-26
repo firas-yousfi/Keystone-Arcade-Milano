@@ -73,12 +73,12 @@ WHERE (SELECT sum(presenze) FROM kpi.presenze_stimate WHERE edizione = 2025 AND 
 SELECT 'chiusura 13:00: dopo le 13:00 ci sono righe' AS errore
 WHERE EXISTS (SELECT 1 FROM kpi.presenze_stimate WHERE edizione = 2025 AND ora > time '13:00');
 
-\echo '6. Costo per contatto 2025 (attesi: 400,56 € per contatto e 18,90 € per visita sui 84 stand con dati; 35.301 visite, 1.666 persone diverse; 26 stand «nessun dato» con valori vuoti, nessuno a zero; 110 stand)'
+\echo '6. Costo per contatto 2025 (attesi: 396,28 € per contatto e 18,90 € per visita sui 84 stand con dati; 35.301 visite, 1.684 contatti, uno per indirizzo e per espositore (V020); 26 stand «nessun dato» con valori vuoti, nessuno a zero; 110 stand)'
 SELECT t.costo_per_contatto, t.costo_per_visita, t.visite, t.contatti, t.dati
 FROM (SELECT 1) AS x
 LEFT JOIN kpi.costo_per_contatto AS t ON t.edizione = 2025 AND t.codice_stand = 'TUTTI'
-WHERE t.costo_per_contatto IS DISTINCT FROM 400.56 OR t.costo_per_visita IS DISTINCT FROM 18.90
-   OR t.visite IS DISTINCT FROM 35301 OR t.contatti IS DISTINCT FROM 1666;
+WHERE t.costo_per_contatto IS DISTINCT FROM 396.28 OR t.costo_per_visita IS DISTINCT FROM 18.90
+   OR t.visite IS DISTINCT FROM 35301 OR t.contatti IS DISTINCT FROM 1684;
 SELECT dati, count(*) AS stand, count(*) FILTER (WHERE visite IS NOT NULL OR contatti IS NOT NULL OR costo_per_visita IS NOT NULL OR costo_per_contatto IS NOT NULL) AS con_valori
 FROM kpi.costo_per_contatto
 WHERE edizione = 2025 AND codice_stand <> 'TUTTI' AND dati = 'nessun dato'

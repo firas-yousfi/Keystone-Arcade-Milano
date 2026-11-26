@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Gestione</title>
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/gestione.css">
+  <script type="module" src="js/gestione.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-in">
+      <div class="marchio">ARCADE Milano <span>Gestione</span></div>
+      <div class="chi" id="chi" hidden><span id="nome"></span><button class="btn sec" type="button" id="esci">Esci</button></div>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="errore">Per usare questa pagina serve JavaScript.</p></noscript>
+    <p id="attesa" class="note">Carico…</p>
+
+    <nav class="schede" id="schede" aria-label="Sezioni" hidden>
+      <button type="button" class="scheda" data-sezione="listino">Listino</button>
+      <button type="button" class="scheda" data-sezione="utenti" data-solo-amministratore>Utenti</button>
+      <button type="button" class="scheda" data-sezione="contratti" data-solo-amministratore>Contratti</button>
+      <button type="button" class="scheda" data-sezione="indirizzi" data-solo-amministratore>Indirizzi</button>
+      <button type="button" class="scheda" data-sezione="date" data-solo-amministratore>Date</button>
+    </nav>
+
+    <p id="avviso" class="errore" role="alert" hidden></p>
+    <p id="esito" class="fatto" role="status" hidden></p>
+
+    <section id="listino" class="panel" aria-labelledby="titolo-listino" hidden>
+      <h1 id="titolo-listino">Listino</h1>
+      <p class="note">Scarica il listino, correggilo in Excel e ricaricalo: sostituisce tutto quello dell'edizione. Le percentuali si scrivono come frazione (0,10 vuol dire 10%). I contratti già fatti tengono i loro prezzi.</p>
+      <div class="riga-campi">
+        <label>Scarica il listino del<input type="number" id="listino-da" min="2026" max="2099" step="1"></label>
+        <button class="btn sec" type="button" id="listino-scarica">Scarica</button>
+      </div>
+      <form id="modulo-listino" class="riga-campi">
+        <label>Carica per il<input type="number" name="edizione" min="2026" max="2099" step="1" required></label>
+        <label>File CSV<input type="file" name="file" accept=".csv,text/csv" required></label>
+        <button class="btn" type="submit">Carica</button>
+      </form>
+    </section>
+
+    <section id="utenti" class="panel" aria-labelledby="titolo-utenti" hidden>
+      <h1 id="titolo-utenti">Utenti</h1>
+      <form id="modulo-utente" class="riga-campi">
+        <label>Nome<input type="text" name="nome" maxlength="200" required></label>
+        <label>Email<input type="email" name="email" maxlength="200" autocomplete="off" required></label>
+        <label>Ruolo<select name="ruolo"></select></label>
+        <label id="campo-espositore" hidden>Espositore<select name="espositore"></select></label>
+        <button class="btn" type="submit">Aggiungi</button>
+      </form>
+      <p class="note">Chi approva gli sconti oltre il 10% è un amministratore. La direzione guarda il report Power BI e non ha un utente qui.</p>
+      <div class="tabella"><table>
+        <thead><tr><th>Nome e email</th><th>Ruolo</th><th>Stato</th><th><span class="solo-lettore">Azioni</span></th></tr></thead>
+        <tbody id="elenco-utenti"></tbody>
+      </table></div>
+    </section>
+
+    <section id="contratti" class="panel" aria-labelledby="titolo-contratti" hidden>
+      <h1 id="titolo-contratti">Preventivi e contratti</h1>
+      <div class="riga-campi">
+        <label>Edizione<input type="number" id="contratti-edizione" min="2024" max="2099" step="1"></label>
+        <label>Cerca<input type="search" id="contratti-cerca" placeholder="contratto, stand o azienda"></label>
+      </div>
+      <p class="note">L'aliquota vale per quel contratto soltanto: vuota vuol dire quella dell'edizione. La disdetta non si annulla: fino a 90 giorni prima dell'apertura si trattiene l'acconto, dopo è dovuto tutto l'imponibile.</p>
+      <div class="tabella"><table>
+        <thead><tr><th>Contratto</th><th>Stato</th><th class="destra">Imponibile</th><th>IVA %</th><th class="destra">Con IVA</th><th>Disdetta</th></tr></thead>
+        <tbody id="elenco-contratti"></tbody>
+      </table></div>
+    </section>
+
+    <section id="indirizzi" class="panel" aria-labelledby="titolo-indirizzi" hidden>
+      <h1 id="titolo-indirizzi">Indirizzi dei messaggi automatici</h1>
+      <p class="note">Li leggono i flussi che mandano i messaggi. L'avviso del 90% non ha un indirizzo: è sullo schermo dello staff.</p>
+      <form id="modulo-indirizzi" class="colonna-campi">
+        <label>Amministrazione<input type="email" name="amministrazione" autocomplete="off"></label>
+        <label>Ufficio commerciale<input type="email" name="ufficio_commerciale" autocomplete="off"></label>
+        <label>Direttore commerciale<input type="email" name="direttore_commerciale" autocomplete="off"></label>
+        <button class="btn" type="submit">Salva</button>
+      </form>
+    </section>
+
+    <section id="date" class="panel" aria-labelledby="titolo-date" hidden>
+      <h1 id="titolo-date">Date dell'edizione</h1>
+      <p class="note">Cambiando il primo giorno si ricalcolano la fine delle vendite e le scadenze dei saldi non ancora pagati. La scadenza della prelazione non si muove.</p>
+      <div id="elenco-edizioni" class="colonna-campi"></div>
+    </section>
+  </main>
+</body>
+</html>

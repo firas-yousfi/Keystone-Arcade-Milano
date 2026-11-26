@@ -1,4 +1,4 @@
-// L'accesso di staff ed espositori: email e password, il cambio della password temporanea, poi la pagina del ruolo.
+// L'accesso dal web: email e password, il cambio della password temporanea, poi la pagina del ruolo.
 import { chiama, esci, messaggioDi, PAGINE_DEL_RUOLO } from './api.js';
 
 const avviso = document.getElementById('avviso');
