@@ -4,12 +4,15 @@ import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import it.keystone.arcade.commerciale.RegoleContratto;
 import it.keystone.arcade.commerciale.RegolePagamenti;
 import it.keystone.arcade.listino.Listino.CondizioneListino;
+import it.keystone.arcade.listino.Listino.Destinatari;
 import it.keystone.arcade.listino.Listino.ParametriEdizione;
 import it.keystone.arcade.listino.Listino.VoceListino;
 
@@ -81,7 +84,18 @@ public class RepositoryListino {
 		if (voci.isEmpty() && condizioni.isEmpty()) {
 			return Optional.empty();
 		}
-		return Optional.of(new Listino(anno, parametri.get(), voci, condizioni));
+		return Optional.of(new Listino(anno, parametri.get(), voci, condizioni, destinatari()));
+	}
+
+	/** I destinatari dei messaggi automatici ({@code commerciale.destinatario}). */
+	public Destinatari destinatari() {
+		Map<String, String> scritti = new HashMap<>();
+		jdbc.sql("SELECT codice, email FROM commerciale.destinatario")
+				.query(riga -> {
+					scritti.put(riga.getString("codice"), riga.getString("email"));
+				});
+		return new Destinatari(scritti.get("amministrazione"), scritti.get("ufficio_commerciale"),
+				scritti.get("direttore_commerciale"));
 	}
 
 	private static ParametriEdizione parametri(ResultSet riga, int numero) throws SQLException {

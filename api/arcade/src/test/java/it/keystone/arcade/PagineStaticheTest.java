@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 
 /**
- * Le pagine statiche (cruscotto, portale, scansione) sono pubbliche: non contengono dati, che arrivano solo dalle
+ * Le pagine statiche (cruscotto, portale, scansione, gestione) sono pubbliche: non contengono dati, che arrivano solo dalle
  * chiamate dell'API con i loro controlli (decisione sulla tecnologia delle pagine web, M7 - T3). Il file
  * {@code static/prova.html} è solo dei test.
  */
@@ -26,7 +26,8 @@ class PagineStaticheTest extends ProvaBase {
 	void lePagine_siApronoSenzaEntrare_eNonContengonoDati() throws Exception {
 		for (String indirizzo : new String[] { "/accedi.html", "/portale.html", "/cruscotto.html", "/css/arcade.css",
 				"/css/cruscotto.css", "/js/api.js", "/js/accedi.js", "/js/portale.js", "/js/cruscotto.js", "/js/curve.js",
-				"/scansione.html", "/css/scansione.css", "/js/scansione.js" }) {
+				"/scansione.html", "/css/scansione.css", "/js/scansione.js", "/gestione.html", "/css/gestione.css",
+				"/js/gestione.js" }) {
 			MvcResult esito = mvc.perform(get(indirizzo)).andReturn();
 			assertThat(esito.getResponse().getStatus()).as(indirizzo).isEqualTo(200);
 			// Nessun codice di stand e nessun indirizzo email scritto nei file: arriva tutto dalle chiamate.

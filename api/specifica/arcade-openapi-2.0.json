@@ -2,8 +2,8 @@
   "swagger": "2.0",
   "info": {
     "title": "ARCADE Milano API",
-    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.2.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino; la 1.2.0, del 21/11/2026, dichiara l'utente che chiama come parametro di ogni operazione e mostra nel contratto chi ha deciso lo sconto, il suo commento e fino a quando vale il preventivo): si cambia solo con il sì di Firas Yousfi e aumentando la versione. Restano provvisori l'aliquota IVA (0.22, da confermare) e le capienze dei padiglioni.",
-    "version": "1.2.0"
+    "description": "Specifica delle dodici operazioni API per il connector ARCADE Milano, versione 1.3.0 (contratto congelato il 6/11/2026 alla 1.0.0; la 1.1.0, dello stesso giorno, aggiunge la percentuale delle maggiorazioni al listino; la 1.2.0, del 21/11/2026, dichiara l'utente che chiama come parametro di ogni operazione e mostra nel contratto chi ha deciso lo sconto, il suo commento e fino a quando vale il preventivo; la 1.3.0, del 26/11/2026, aggiunge lo stato «disdetto», in ogni contratto l'aliquota IVA, l'IVA e i dati della disdetta, e nel listino i destinatari dei messaggi automatici): si cambia solo con il sì di Firas Yousfi e aumentando la versione.",
+    "version": "1.3.0"
   },
   "host": "api.example.invalid",
   "basePath": "/",
@@ -217,7 +217,7 @@
             "in": "query",
             "required": false,
             "type": "string",
-            "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato"],
+            "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato", "disdetto"],
             "description": "Filtra per stato del contratto."
           },
           {
@@ -367,7 +367,7 @@
       "post": {
         "operationId": "registraPagamento",
         "summary": "Registra un pagamento",
-        "description": "Registra il pagamento di un acconto o di un saldo relativo al contratto.",
+        "description": "Registra il pagamento di un acconto o di un saldo relativo al contratto. Su un contratto disdetto si registra l'acconto, e il saldo solo se è dovuto l'intero importo.",
         "parameters": [
           {"$ref": "#/parameters/UtenteEmail"},
           {
@@ -644,6 +644,15 @@
       "type": "object",
       "properties": {
         "edizione": {"type": "integer"},
+        "destinatari": {
+          "type": "object",
+          "description": "Chi riceve i messaggi automatici, scritto dall'amministrazione nella pagina Gestione; gli indirizzi non scritti mancano (1.3.0).",
+          "properties": {
+            "amministrazione": {"type": "string", "format": "email"},
+            "ufficio_commerciale": {"type": "string", "format": "email"},
+            "direttore_commerciale": {"type": "string", "format": "email"}
+          }
+        },
         "parametri_edizione": {
           "type": "object",
           "properties": {
@@ -653,7 +662,7 @@
             "scadenza_prelazione": {"type": "string", "format": "date"},
             "validita_preventivo_giorni": {"type": "integer", "description": "Giorni di validità di un preventivo non firmato (30)."},
             "soglia_sconto_senza_approvazione": {"type": "number", "format": "double", "description": "Sconto massimo che decide chi vende, come frazione: 0.10 equivale al 10%. Oltre questa soglia serve l'approvazione del direttore commerciale."},
-            "aliquota_iva": {"type": "number", "format": "double", "description": "Aliquota IVA come frazione: 0.22 equivale al 22%. Da confermare con il cliente."}
+            "aliquota_iva": {"type": "number", "format": "double", "description": "Aliquota IVA dell'edizione come frazione: 0.22 equivale al 22% (confermata dal cliente il 26/11). Un singolo contratto può averne una sua: vedi aliquota_iva del contratto."}
           }
         },
         "voci": {
@@ -746,7 +755,7 @@
       "properties": {
         "id_contratto": {"type": "string"},
         "edizione": {"type": "integer"},
-        "stato": {"type": "string", "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato"], "description": "«acconto pagato» e «saldato» si ricavano dai pagamenti; «bozza» esiste solo nell'app. Un preventivo con sconto fino al 10% nasce «da firmare»; oltre il 10% e fino al 20% nasce «in approvazione»."},
+        "stato": {"type": "string", "enum": ["in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato", "disdetto"], "description": "«acconto pagato» e «saldato» si ricavano dai pagamenti; «bozza» esiste solo nell'app; «disdetto» è un contratto firmato poi disdetto, lo stand torna libero. Un preventivo con sconto fino al 10% nasce «da firmare»; oltre il 10% e fino al 20% nasce «in approvazione»."},
         "codice_stand": {"type": "string"},
         "id_espositore": {"type": "string"},
         "espositore": {
@@ -760,14 +769,17 @@
         "sconto_pct": {"type": "number", "format": "double"},
         "imponibile_listino_eur": {"type": "number", "format": "double"},
         "imponibile_eur": {"type": "number", "format": "double"},
-        "iva_eur": {"type": "number", "format": "double", "description": "IVA sull'imponibile, mostrata a parte. Solo nella risposta di creaPreventivo: contratti e pagamenti restano sull'imponibile."},
-        "totale_con_iva_eur": {"type": "number", "format": "double", "description": "Imponibile più IVA. Solo nella risposta di creaPreventivo."},
+        "aliquota_iva": {"type": "number", "format": "double", "description": "Aliquota del contratto come frazione: quella dell'edizione, o quella decisa dall'amministrazione per questo contratto (1.3.0)."},
+        "iva_eur": {"type": "number", "format": "double", "description": "IVA sull'imponibile con aliquota_iva, mostrata a parte: contratti e pagamenti restano sull'imponibile."},
+        "totale_con_iva_eur": {"type": "number", "format": "double", "description": "Imponibile più IVA."},
         "valido_fino_al": {"type": "string", "format": "date", "description": "Ultimo giorno di validità del preventivo (30 giorni dalla creazione). Nella risposta di creaPreventivo e, dalla 1.2.0, in ogni preventivo non ancora firmato (in approvazione o da firmare), anche quando la data è già passata; vuoto negli altri contratti."},
         "data_firma": {"type": "string", "format": "date"},
         "chiusore": {"type": "string", "description": "Email dell'utente che ha chiuso la vendita; vuoto nei contratti storici."},
         "approvato_da": {"type": "string", "format": "email", "description": "Email di chi ha deciso lo sconto oltre la soglia (il direttore commerciale), anche quando lo ha rifiutato. Dalla 1.2.0; vuoto nei contratti che non sono passati dall'approvazione."},
         "commento_approvazione": {"type": "string", "description": "Il commento di chi ha approvato o rifiutato lo sconto, sempre scritto. Dalla 1.2.0; vuoto nei contratti che non sono passati dall'approvazione."},
         "rinnovo": {"type": "boolean"},
+        "disdetto_il": {"type": "string", "format": "date", "description": "Data della disdetta, solo nello stato «disdetto» (1.3.0)."},
+        "dovuto_disdetta_eur": {"type": "number", "format": "double", "description": "Quanto è dovuto dopo la disdetta: l'acconto fino a 90 giorni prima dell'apertura compresi, dopo l'intero imponibile (1.3.0)."},
         "righe": {
           "type": "array",
           "items": {"$ref": "#/definitions/RigaContratto"}
@@ -862,7 +874,7 @@
             }
           }
         },
-        "capienze_provvisorie": {"type": "boolean", "description": "Vero finché il cliente non comunica le capienze ufficiali."},
+        "capienze_provvisorie": {"type": "boolean", "description": "Falso dal 26/11: le capienze sono quelle ufficiali. Vero solo se tornassero provvisorie."},
         "soglia_pct": {"type": "number", "format": "double", "description": "Soglia di avviso come frazione della capienza (0.90 equivale al 90%), dal database."},
         "picco": {
           "type": "object",

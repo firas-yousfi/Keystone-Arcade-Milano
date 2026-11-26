@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Crea un utente del login web (staff o espositore) nel database di sviluppo, con una password temporanea.
+# Crea un utente con la password per il login web nel database di sviluppo, con una password temporanea. Il primo
+# amministratore si crea così: poi gli altri utenti si aggiungono dalla pagina Gestione.
 #
-# Uso: bash crea-utente.sh <email> "<nome>" staff
+# Uso: bash crea-utente.sh <email> "<nome>" amministratore|commerciale|staff
 #      bash crea-utente.sh <email> "<nome>" espositore <id_espositore>
 #
 # La password temporanea si inventa qui, si scrive una volta sola sul terminale e nel database va solo come impronta
-# bcrypt. L'utente la deve cambiare al primo accesso (deve_cambiare_password). Amministratore e commerciale non
-# hanno password: entrano dal connector con la chiave e si creano con un INSERT senza password_hash.
+# bcrypt. L'utente la deve cambiare al primo accesso (deve_cambiare_password). Amministratore e commerciale entrano
+# anche dal connector con la chiave, senza usare la password.
 #
 # Con ARCADE_PASSWORD_UTENTE=... la password iniziale è quella scelta invece di una casuale (per la demo).
 # Serve Docker acceso, db/.env e che sia già girato almeno una volta `bash prova.sh` o `bash avvia.sh` (che scaricano
@@ -16,13 +17,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export MSYS_NO_PATHCONV=1   # Git Bash su Windows non deve riscrivere i percorsi dentro i comandi docker
 
-uso() { echo "Uso: bash crea-utente.sh <email> \"<nome>\" staff   oppure   ... espositore <id_espositore>" >&2; exit 1; }
+uso() { echo "Uso: bash crea-utente.sh <email> \"<nome>\" amministratore|commerciale|staff   oppure   ... espositore <id_espositore>" >&2; exit 1; }
 [ $# -ge 3 ] || uso
 email="$1"; nome="$2"; ruolo="$3"; id_espositore="${4:-}"
 case "$ruolo" in
-  staff) [ -z "$id_espositore" ] || { echo "Lo staff non ha un id_espositore." >&2; exit 1; } ;;
+  amministratore|commerciale|staff) [ -z "$id_espositore" ] || { echo "Solo un espositore ha un id_espositore." >&2; exit 1; } ;;
   espositore) [ -n "$id_espositore" ] || { echo "Un espositore ha bisogno del suo id_espositore (per esempio ESP001)." >&2; exit 1; } ;;
-  *) echo "Il ruolo deve essere staff o espositore (amministratore e commerciale non hanno password)." >&2; exit 1 ;;
+  *) echo "Il ruolo deve essere amministratore, commerciale, staff o espositore." >&2; exit 1 ;;
 esac
 
 [ -f ../../db/.env ] || { echo "Manca db/.env: copia db/.env.example e cambia le password (vedi db/LEGGIMI.md)." >&2; exit 1; }

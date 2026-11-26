@@ -31,7 +31,7 @@ export const ATTESI = {
 // Valori che il cliente non ha ancora dato o ha dato come provvisori. Si scrivono solo se la tabella è vuota
 // su quel punto: un valore già messo da altri non si tocca.
 const EDIZIONE_2026 = { primo: '2026-12-18', ultimo: '2026-12-20', limiteVendite: '2026-12-03' }; // risposte del 5/11
-const CAPIENZE_PROVVISORIE = { P1: 14000, P2: 4200, P3: 2300 }; // M2 - T5: valori del mockup, non del cliente
+const CAPIENZE_UFFICIALI = { P1: 14000, P2: 4200, P3: 2300 }; // confermate dal cliente il 26/11/2026
 
 // ------------------------------------------------------------------ lettura dei file preparati
 
@@ -113,11 +113,11 @@ async function scriviPulito(db) {
   // Padiglioni: già scritti dall'adattatore dei tornelli (in tempi diversi); la capienza si mette solo se vuota.
   // Se mancano, gli stand non si possono scrivere (fk_stand_padiglione): meglio dirlo con il rimedio, prima di fermarsi.
   const mancanti = (await db.query('SELECT p FROM unnest($1::text[]) AS p WHERE NOT EXISTS (SELECT 1 FROM pulito.padiglione WHERE codice = p) ORDER BY p',
-    [Object.keys(CAPIENZE_PROVVISORIE)])).rows.map((r) => r.p);
+    [Object.keys(CAPIENZE_UFFICIALI)])).rows.map((r) => r.p);
   if (mancanti.length > 0) {
     throw new Error(`Mancano i padiglioni ${mancanti.join(', ')} in pulito.padiglione: li scrive l'adattatore dei tornelli (npm run tornelli). L'ordine è biglietteria, tornelli, commerciale.`);
   }
-  for (const [codice, capienza] of Object.entries(CAPIENZE_PROVVISORIE)) {
+  for (const [codice, capienza] of Object.entries(CAPIENZE_UFFICIALI)) {
     await db.query('UPDATE pulito.padiglione SET capienza = $2 WHERE codice = $1 AND capienza IS NULL', [codice, capienza]);
   }
 

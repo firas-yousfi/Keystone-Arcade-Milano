@@ -26,7 +26,7 @@ try {
 
   // 1. crea
   const uno = await lancia([], c);
-  controlla('crea: 5 utenti, 2 espositori, 2 stand, 2 contratti', uguali(uno.dopo.demo, { utenti: 5, espositori: 2, stand: 2, contratti: 2, visite_orarie: 54 }), JSON.stringify(uno.dopo.demo));
+  controlla('crea: 6 utenti, 2 espositori, 2 stand, 2 contratti', uguali(uno.dopo.demo, { utenti: 6, espositori: 2, stand: 2, contratti: 2, visite_orarie: 54 }), JSON.stringify(uno.dopo.demo));
   controlla('crea: i dati veri non cambiano', uguali(uno.dopo.veri, prima.veri));
 
   // 2. rilanciato non duplica
@@ -36,12 +36,12 @@ try {
   // 3. ruoli, password e impronte
   const ruoli = Object.fromEntries((await c.query('SELECT email, codice_ruolo, id_espositore, password_hash, deve_cambiare_password FROM accesso.utente WHERE email = ANY($1)', [UTENTI.map((u) => u.email)])).rows.map((r) => [r.email, r]));
   controlla('ruoli giusti', UTENTI.every((u) => ruoli[u.email]?.codice_ruolo === u.ruolo && (ruoli[u.email].id_espositore ?? null) === (u.espositore ?? null)));
-  controlla('commerciale e approvatore senza password', !ruoli['demo.commerciale@esempio.test'].password_hash && !ruoli['demo.approvatore@esempio.test'].password_hash);
-  controlla('staff ed espositori con impronta {bcrypt}$2a$12$ (68 caratteri, come crea-utente.sh)', UTENTI.filter((u) => u.password).every((u) => /^\{bcrypt\}\$2a\$12\$/.test(ruoli[u.email].password_hash) && ruoli[u.email].password_hash.length === 68));
+  controlla('un utente per ruolo del cliente: commerciale, direttore commerciale, amministrazione, staff ed espositore', ['commerciale', 'approvatore', 'amministrazione', 'staff', 'espositore1'].every((n) => ruoli[`demo.${n}@esempio.test`]));
+  controlla('tutti con impronta {bcrypt}$2a$12$ (68 caratteri, come crea-utente.sh)', UTENTI.filter((u) => u.password).every((u) => /^\{bcrypt\}\$2a\$12\$/.test(ruoli[u.email].password_hash) && ruoli[u.email].password_hash.length === 68));
   await c.query('BEGIN'); await c.query('CREATE EXTENSION IF NOT EXISTS pgcrypto');
   const verifica = (await c.query("SELECT count(*)::int n FROM accesso.utente WHERE email = ANY($1) AND substr(password_hash, 9) = crypt('Finta-Password-1', substr(password_hash, 9))", [UTENTI.filter((u) => u.password).map((u) => u.email)])).rows[0].n;
   await c.query('ROLLBACK');
-  controlla('la password scelta apre le tre impronte', verifica === 3, `${verifica}/3`);
+  controlla('la password scelta apre le sei impronte', verifica === 6, `${verifica}/6`);
   controlla('pgcrypto lasciato com\'era', (await c.query("SELECT count(*)::int n FROM pg_extension WHERE extname = 'pgcrypto'")).rows[0].n === estensioneDiPrima);
   controlla('nessuna password in chiaro nel database', (await c.query("SELECT count(*)::int n FROM accesso.utente WHERE password_hash LIKE '%Finta%'")).rows[0].n === 0);
 

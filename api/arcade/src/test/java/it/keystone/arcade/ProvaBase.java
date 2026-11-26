@@ -59,8 +59,13 @@ abstract class ProvaBase {
 	@Value("${arcade.chiave-api}")
 	String chiaveGiusta;
 
+	/** Il conto delle password sbagliate sta in memoria: ogni prova parte da zero. */
+	@Autowired
+	it.keystone.arcade.accesso.TentativiDiAccesso tentativi;
+
 	@BeforeEach
 	void scenarioDiProva() {
+		tentativi.azzera();
 		if (fixture == null) {
 			fixture = new FixtureDatabase();
 		}

@@ -1,6 +1,7 @@
 package it.keystone.arcade.accesso;
 
 import java.util.Map;
+import java.util.Set;
 
 import it.keystone.arcade.ProprietaArcade;
 
@@ -14,6 +15,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authorization.AuthorityAuthorizationManager;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -25,6 +29,8 @@ import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
 import org.springframework.security.web.context.DelegatingSecurityContextRepository;
@@ -45,8 +51,9 @@ import tools.jackson.databind.json.JsonMapper;
  * <ul>
  * <li><b>Connector</b> (Power Apps e Power Automate): chiave condivisa e email, a ogni richiesta, senza sessione né
  * cookie. Solo {@code amministratore} e {@code commerciale} (vedi {@link FiltroChiaveApi}).</li>
- * <li><b>Login web</b> (cruscotto e portale): email e password su {@code POST /web/login}, poi una sessione con un
- * cookie. Solo {@code staff} ed {@code espositore}. Le richieste che cambiano qualcosa portano anche il token
+ * <li><b>Login web</b> (cruscotto, portale e Gestione): email e password su {@code POST /web/login}, poi una sessione
+ * con un cookie, per chi ha una password. Amministratore e commerciale possono averne una dal 26/11, per la pagina
+ * Gestione ({@code /web/gestione/**}), che la chiave del connector non apre. Le richieste che cambiano qualcosa portano anche il token
  * CSRF, che la pagina legge dal cookie {@code XSRF-TOKEN} e rimanda nell'intestazione {@code X-XSRF-TOKEN}.</li>
  * </ul>
  *
@@ -71,7 +78,7 @@ class ConfigurazioneSicurezza {
 	@Bean
 	SecurityFilterChain catenaDellApi(HttpSecurity http, ProprietaArcade proprieta, RepositoryUtenti utenti,
 			SecurityContextRepository archivioContesto, AuthenticationManager gestoreAutenticazione,
-			JsonMapper json) throws Exception {
+			TentativiDiAccesso tentativi, JsonMapper json) throws Exception {
 
 		var archivioCsrf = CookieCsrfTokenRepository.withHttpOnlyFalse();
 		archivioCsrf.setCookieCustomizer(cookie -> cookie.secure(proprieta.cookieSicuro()).sameSite("Strict"));
@@ -112,11 +119,17 @@ class ConfigurazioneSicurezza {
 						// Le regole ci sono anche per le operazioni che arrivano con le task successive: così quando
 						// compaiono sono già protette.
 						.requestMatchers(HttpMethod.GET, "/api/io").authenticated()
-						.requestMatchers(HttpMethod.POST, "/api/contratti/*/approvazione").hasRole("amministratore")
+						.requestMatchers(HttpMethod.POST, "/api/contratti/*/approvazione")
+						.access(ancoraInServizio(utenti, "amministratore"))
 						.requestMatchers("/api/listino", "/api/stand", "/api/espositori", "/api/preventivi",
 								"/api/contratti", "/api/contratti/**", "/api/anomalie", "/api/anomalie/**")
-						.hasAnyRole("amministratore", "commerciale")
+						.access(ancoraInServizio(utenti, "amministratore", "commerciale"))
 						.requestMatchers("/api/presenze", "/api/presenze/**").hasAnyRole("amministratore", "staff")
+						// La pagina Gestione (26/11): solo con la sessione del login web, mai con la chiave del connector. Il
+						// commerciale carica il listino, il resto è dell'amministratore.
+						.requestMatchers("/web/gestione/listino/**")
+						.access(dallaPaginaGestione(utenti, "amministratore", "commerciale"))
+						.requestMatchers("/web/gestione/**").access(dallaPaginaGestione(utenti, "amministratore"))
 						.requestMatchers("/api/espositori/me/**").hasRole("espositore")
 						.anyRequest().authenticated())
 				.formLogin(login -> login
@@ -125,6 +138,7 @@ class ConfigurazioneSicurezza {
 						.usernameParameter("email")
 						.passwordParameter("password")
 						.successHandler((richiesta, risposta, autenticazione) -> {
+							tentativi.riuscito(richiesta.getParameter("email"));
 							// Il login cancella il token CSRF: ne nasce subito uno nuovo, così la pagina può
 							// continuare senza una richiesta in più.
 							CsrfToken token = (CsrfToken) richiesta.getAttribute(CsrfToken.class.getName());
@@ -135,8 +149,10 @@ class ConfigurazioneSicurezza {
 									ControllerAccessoWeb.RispostaSessione.di((UtenteAutenticato) autenticazione.getPrincipal())));
 						})
 						// Password sbagliata, utente sconosciuto, disattivato o di un altro tipo: la stessa risposta.
-						.failureHandler((richiesta, risposta, eccezione) -> RisposteErrore.scrivi(risposta, 401,
-								CREDENZIALI_SBAGLIATE)))
+						.failureHandler((richiesta, risposta, eccezione) -> {
+							tentativi.sbagliato(richiesta.getParameter("email"));
+							RisposteErrore.scrivi(risposta, 401, CREDENZIALI_SBAGLIATE);
+						}))
 				.logout(logout -> logout
 						.logoutUrl("/web/logout")
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
@@ -150,9 +166,46 @@ class ConfigurazioneSicurezza {
 												: richiesta.getRequestURI().startsWith("/api/espositori/me/") ? SOLO_ESPOSITORI
 														: RUOLO_NON_AMMESSO)))
 				.addFilterBefore(new FiltroChiaveApi(proprieta.chiaveApi(), utenti), AuthorizationFilter.class)
+				.addFilterBefore(new FiltroTentativi(tentativi), UsernamePasswordAuthenticationFilter.class)
 				.addFilterBefore(new FiltroChiaveVarchi(proprieta.chiaveVarchi()), AuthorizationFilter.class)
 				.addFilterAfter(new FiltroCookieCsrf(), BasicAuthenticationFilter.class);
 		return http.build();
+	}
+
+	/**
+	 * Chi può usare la pagina Gestione: un utente entrato dal web (mai con la chiave del connector), con la password
+	 * già cambiata, che nel database è ancora attivo e con uno di questi ruoli. Si rilegge il database a ogni
+	 * richiesta: chi viene disattivato o cambia ruolo perde subito la pagina, anche con la sessione aperta.
+	 */
+	private static AuthorizationManager<RequestAuthorizationContext> dallaPaginaGestione(RepositoryUtenti utenti,
+			String... ruoli) {
+		Set<String> ammessi = Set.of(ruoli);
+		return (autenticazione, contesto) -> {
+			Authentication chi = autenticazione.get();
+			boolean ammesso = chi != null && chi.getPrincipal() instanceof UtenteAutenticato utente
+					&& !utente.arrivaDalConnector() && !utente.deveCambiarePassword()
+					&& utenti.trovaAttivoPerLoginWeb(utente.email()).filter(ora -> ammessi.contains(ora.ruolo())).isPresent();
+			return new AuthorizationDecision(ammesso);
+		};
+	}
+
+	/**
+	 * Le operazioni di vendita, che dal 26/11 si possono chiamare anche con la sessione del login web di
+	 * amministratore o commerciale: chi è entrato dal web si rilegge nel database a ogni richiesta, così chi viene
+	 * disattivato o cambia ruolo le perde subito. Il connector si rilegge già a ogni richiesta ({@link FiltroChiaveApi}).
+	 */
+	private static AuthorizationManager<RequestAuthorizationContext> ancoraInServizio(RepositoryUtenti utenti,
+			String... ruoli) {
+		var perRuolo = AuthorityAuthorizationManager.<RequestAuthorizationContext>hasAnyRole(ruoli);
+		return (autenticazione, contesto) -> {
+			Authentication chi = autenticazione.get();
+			if (chi != null && chi.getPrincipal() instanceof UtenteAutenticato utente && !utente.arrivaDalConnector()
+					&& utenti.trovaAttivoPerLoginWeb(utente.email()).filter(ora -> ora.ruolo().equals(utente.ruolo()))
+							.isEmpty()) {
+				return new AuthorizationDecision(false);
+			}
+			return perRuolo.authorize(autenticazione, contesto);
+		};
 	}
 
 	/**

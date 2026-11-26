@@ -24,6 +24,7 @@ SELECT current_setting('arcade.fonte'), 'grezzo.contatti_2025', e.numero_riga, N
        CASE e.codice_regola
             WHEN 'Q-CON-02' THEN 'Nessuna azione: senza consenso il contatto non si usa. Resta qui come traccia, senza e-mail.'
             WHEN 'Q-CON-03' THEN 'Nessuna azione: il contatto di un minore non si usa. L''e-mail resta solo nel file del cliente.'
+            WHEN 'Q-CON-05' THEN 'Nessuna azione: l''indirizzo è già contato una volta per questo espositore.'
        END
   FROM t_esito e JOIN t_riga x USING (numero_riga)
  WHERE e.in_quarantena

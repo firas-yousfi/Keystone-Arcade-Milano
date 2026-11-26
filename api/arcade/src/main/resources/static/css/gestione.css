@@ -1,0 +1,34 @@
+/* La pagina Gestione: gli stessi colori e componenti di arcade.css, con schede, moduli in riga e tabelle. */
+main { max-width: 1080px; }
+.barra-in { max-width: 1080px; }
+
+.schede { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.scheda { font: 600 14px var(--f-body); background: transparent; color: var(--muted); border: 0;
+  border-bottom: 3px solid transparent; padding: 8px 12px; cursor: pointer; }
+.scheda[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.fatto { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
+  font-size: 14px; max-width: none; white-space: pre-line; overflow-wrap: anywhere; }
+
+.riga-campi { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.colonna-campi { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+.riga-campi label, .colonna-campi label { display: flex; flex-direction: column; gap: 4px; font-size: 13px;
+  font-weight: 600; min-width: 0; }
+.riga-campi input[type="number"] { width: 110px; }
+.colonna-campi button { align-self: flex-start; }
+
+.tabella { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+td .note { display: block; }
+td input, td select { font-size: 13.5px; padding: 4px 6px; }
+td input[type="number"] { width: 78px; }
+.destra { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.azioni { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.spento { color: var(--muted); }
+.solo-lettore { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.edizione { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column;
+  gap: 10px; }
+.spunta { flex-direction: row !important; align-items: center; gap: 8px !important; }

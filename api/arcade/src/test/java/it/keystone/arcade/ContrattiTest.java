@@ -85,14 +85,15 @@ class ContrattiTest extends ProvaVendita {
 	}
 
 	@Test
-	void unPreventivo_haLeRigheEIPagamentiVuoti_conLaValidita_ma_senzaIva() throws Exception {
+	void unPreventivo_haLeRigheEIPagamentiVuoti_conLaValidita_eLIvaAParte() throws Exception {
 		JsonNode c = contratto("C2026-0002");
 		assertThat(c.path("stato").asString()).isEqualTo("da firmare");
 		assertThat(c.path("righe")).hasSize(1);
 		assertThat(c.path("pagamenti")).isEmpty();
 		assertThat(c.has("valido_fino_al")).as("dalla 1.2.0 anche nell'elenco, per ogni preventivo non firmato").isTrue();
-		assertThat(c.has("iva_eur")).as("l'IVA resta solo nella risposta di creaPreventivo").isFalse();
-		assertThat(c.has("totale_con_iva_eur")).isFalse();
+		assertThat(c.path("aliquota_iva").decimalValue()).as("dalla 1.3.0 in ogni contratto").isEqualByComparingTo("0.22");
+		assertThat(c.path("iva_eur").decimalValue()).isEqualByComparingTo("8800.00");
+		assertThat(c.path("totale_con_iva_eur").decimalValue()).isEqualByComparingTo("48800.00");
 	}
 
 	@Test

@@ -74,10 +74,17 @@ export function leggiFile(percorso) {
   });
 
   for (const stesse of persone.values()) {
-    for (const r of stesse) { r.email_ripetuta = stesse.length > 1; r.primo = false; }
+    for (const r of stesse) { r.email_ripetuta = stesse.length > 1; r.primo = false; r.doppione = false; }
     // `istante` è `aaaa-mm-gg hh:mm`: l'ordine dei testi è l'ordine del tempo (il formato lo controlla 01-prepara.sql).
     const prima = stesse.filter(utilizzabile).sort((a, b) => a.istante.localeCompare(b.istante) || a.numero_riga - b.numero_riga)[0];
     if (prima) prima.primo = true;
+    // Una volta per espositore (risposta del cliente del 26/11): dopo il primo, lo stesso indirizzo presso lo stesso
+    // espositore è un doppione (Q-CON-05). Presso espositori diversi valgono tutti.
+    const visti = new Set();
+    for (const r of stesse.filter(utilizzabile).sort((a, b) => a.istante.localeCompare(b.istante) || a.numero_riga - b.numero_riga)) {
+      r.doppione = visti.has(r.id_espositore);
+      visti.add(r.id_espositore);
+    }
   }
   persone.clear();
   return { file, anno, righe };
@@ -104,9 +111,9 @@ async function scriviGrezzo(client, file, righe) {
     [file, righe.map((r) => r.numero_riga), ...COLONNE_GREZZO.map((c) => righe.map((r) => r[c]))],
   );
   // I due sì/no che vengono dall'e-mail, in una tabella di lavoro che sparisce alla fine della transazione.
-  await client.query('CREATE TEMP TABLE t_persona (numero_riga integer PRIMARY KEY, email_ripetuta boolean NOT NULL, primo boolean NOT NULL) ON COMMIT DROP');
-  await client.query('INSERT INTO t_persona SELECT * FROM unnest($1::int[], $2::boolean[], $3::boolean[])',
-    [righe.map((r) => r.numero_riga), righe.map((r) => r.email_ripetuta), righe.map((r) => r.primo)]);
+  await client.query('CREATE TEMP TABLE t_persona (numero_riga integer PRIMARY KEY, email_ripetuta boolean NOT NULL, primo boolean NOT NULL, doppione boolean NOT NULL) ON COMMIT DROP');
+  await client.query('INSERT INTO t_persona SELECT * FROM unnest($1::int[], $2::boolean[], $3::boolean[], $4::boolean[])',
+    [righe.map((r) => r.numero_riga), righe.map((r) => r.email_ripetuta), righe.map((r) => r.primo), righe.map((r) => r.doppione)]);
 }
 
 async function controllaPrerequisiti(client, anno) {

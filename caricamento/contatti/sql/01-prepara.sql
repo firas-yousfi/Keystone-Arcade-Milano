@@ -1,6 +1,6 @@
 -- 01-prepara.sql
 -- Legge le righe del grezzo (già senza e-mail) e le mette in una tabella di lavoro, che sparisce alla fine della
--- transazione, con l'istante convertito e accanto i due sì/no che carica.mjs ha ricavato dall'e-mail in memoria
+-- transazione, con l'istante convertito e accanto i tre sì/no che carica.mjs ha ricavato dall'e-mail in memoria
 -- (`t_persona`). Qui non si decide niente: sono le regole (02-regole.sql) a dire cosa fare della riga.
 -- Il file, l'anno e la fonte arrivano da `set_config` (arcade.file, arcade.anno, arcade.fonte).
 
@@ -16,7 +16,7 @@ END $f$;
 CREATE TEMP TABLE t_riga ON COMMIT DROP AS
 WITH lette AS (
     SELECT g.numero_riga, g.id_contatto, g.codice_stand, g.id_espositore, pg_temp.leggi_ora_italiana(g.istante) AS istante,
-           g.fascia_eta, g.provincia, g.consenso_marketing, g.interesse, p.email_ripetuta, p.primo,
+           g.fascia_eta, g.provincia, g.consenso_marketing, g.interesse, p.email_ripetuta, p.primo, p.doppione,
            -- La riga com'era nel file, senza l'e-mail: è quello che resta in quarantena.
            concat_ws(',', g.id_contatto, g.codice_stand, g.id_espositore, g.istante, g.fascia_eta, g.provincia,
                      g.consenso_marketing, g.interesse) AS contenuto

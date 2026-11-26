@@ -35,7 +35,7 @@ class RepositoryVisiteEspositore {
 		return jdbc.sql("""
 				SELECT c.edizione
 				  FROM commerciale.contratto AS c
-				 WHERE c.id_espositore = :espositore AND c.stato <> 'annullato'
+				 WHERE c.id_espositore = :espositore AND c.stato NOT IN ('annullato', 'disdetto')
 				 ORDER BY EXISTS (SELECT 1 FROM pulito.visite_per_ora AS v
 				                   WHERE v.codice_stand = c.codice_stand AND v.edizione = c.edizione) DESC,
 				          c.edizione DESC
@@ -49,7 +49,7 @@ class RepositoryVisiteEspositore {
 				SELECT s.codice_stand, s.codice_padiglione, s.mq, s.posizione
 				  FROM commerciale.contratto AS c
 				  JOIN commerciale.stand AS s ON s.codice_stand = c.codice_stand
-				 WHERE c.id_espositore = :espositore AND c.edizione = :edizione AND c.stato <> 'annullato'
+				 WHERE c.id_espositore = :espositore AND c.edizione = :edizione AND c.stato NOT IN ('annullato', 'disdetto')
 				 ORDER BY s.codice_stand
 				 LIMIT 1
 				""").param("espositore", idEspositore).param("edizione", edizione)

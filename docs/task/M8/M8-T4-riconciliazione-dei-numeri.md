@@ -23,6 +23,7 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 - Valori di controllo (M1 - T2, M2 - T11 e T13): saturazione 66,1% e 70,8%; ricavo per m² (area e maggiorazioni dopo lo sconto) 159 € e 171 €; picco a 4 ore circa 19.200 sabato 20/12 verso le 13:30; stand `P1-A12` 1.005 visite nel 2025.
 - Un numero che non torna non si «sistema» nel report: si trova la causa (vista, regola, dato) e la si corregge nel posto giusto.
 - **Novità del 21/11 per Andrea Comin (decisione di Firas del 21/11: `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).** Per il 2026 `kpi.saturazione` e `kpi.ricavo_per_mq` contano come venduto ogni contratto non annullato (anche un preventivo non firmato o scaduto), mentre l'API e l'app contano solo i firmati: sul 2024 e sul 2025 nessuna differenza, con i contratti 2026 sì. Firas ha deciso il 21/11 di contare solo i firmati: la migrazione è `db/migrazioni/V018__kpi_solo_contratti_firmati.sql` e va applicata anche sul database di Azure (Andrea Asselle o Vincenzo, da Cloud Shell). **Aggiornamento del 23/11:** V018 è applicata sul database di Azure dal 21/11 sera (`docs/lavoro-svolto/M4/acconti-e-saldi.md`; Alessio la ricontrolla il 24/11, nota in M8 - T8), quindi una differenza sul 2026 non ha più questa causa. Sul 2026 ci sono due contratti dimostrativi firmati (`C2026-9001`, `C2026-9002`) e visite `simulatore` (M8 - T11): dichiarali nella tabella. Per le presenze serve V019 (nota del 23/11 in M8 - T8, entro il 25/11): senza, le letture del simulatore (M7 - T5) fanno passare il 2025 da 54.619 a 75.932 presenze e il confronto non torna. Il comando di prova qui sotto usava `psql`, che sul computer non c'è (c'è Docker): corretto con il comando dell'`db/LEGGIMI.md`.
+- **Novità del 26/11 per Andrea Comin (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** Aggiungi alla tabella il costo per contatto della fiera 2025: **396,28 €** su 1.684 contatti (un indirizzo per espositore, `V020`), uguale in vista e Power BI; il costo per visita resta 18,90 €. Presenze, visitatori e picco non cambiano. Su Azure il confronto si fa dopo `V020`.
 
 ## Input
 
@@ -55,6 +56,7 @@ Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Pow
 - Saturazione 66,1% e 70,8%; ricavo per m² 159 € e 171 €: uguali in vista e Power BI.
 - Presenze del cruscotto alle 13:30 del 20/12/2025 uguali a quelle della vista alla stessa ora.
 - `P1-A12`: 1.005 visite nel portale e nella vista.
+- Costo per contatto 2025: 396,28 € in vista e Power BI.
 - Ogni differenza diversa da zero ha una causa scritta.
 - Il file `docs/lavoro-svolto/M8/riconciliazione-numeri.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m8-t4-riconciliazione-dei-numeri` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).

@@ -19,9 +19,10 @@ Provare che app, flussi, connector, report e pagine web funzionano nel nuovo amb
 ## Contesto
 
 - Il trasloco (M9 - T2) cambia ambiente, indirizzi e connessioni: una funzione che funzionava può non funzionare più. Si ripetono le prove principali.
-- Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; presenze a 13:30 del 20/12/2025 circa 19.200 (simulatore); `P1-A12` 1.005 visite.
+- Valori di controllo: preventivo di `P1-A07` con arredo base, allaccio 6 kW e sconto 10%: imponibile 30.704,40 €; visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; presenze a 13:30 del 20/12/2025 circa 19.200 (simulatore); `P1-A12` 1.005 visite; costo per contatto 2025 396,28 €.
 - Si prova prima della consegna dell'11/12, quindi prima del 15/12: dopo la sospensione l'ambiente vecchio non c'è più. **Novità del 23/11:** la task passa dal 14/12 a mercoledì 9/12, perché la consegna del progetto è venerdì 11/12 (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).
 - **Novità del 23/11 sera (Firas).** Dopo il 15/12 sarà Factory Studios a valutare come usare il sistema. Le prove di questa task si fanno sull'installazione di M9 - T2 (l'ambiente pulito, installato seguendo solo le istruzioni), con gli stessi numeri di prima: è la prova che Factory Studios può rifare da sé. Titolo, ore e data non cambiano.
+- **Novità del 26/11 per Andrea Comin (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** Fra le prove c'è la pagina Gestione: accesso dell'amministratore, scarico del listino, un utente di prova aggiunto e disattivato. In Power BI il costo per contatto 2025 è **396,28 €**.
 
 ## Input
 

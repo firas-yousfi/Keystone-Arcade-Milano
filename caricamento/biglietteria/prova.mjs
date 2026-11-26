@@ -370,8 +370,8 @@ async function impronta(client) {
 // ------------------------------------------------------------------ difetti da rimettere
 // Ogni difetto si applica dentro una transazione che si annulla; i controlli devono accorgersene.
 const DIFETTI = [
-  // Il biglietto tolto non deve essere richiamato da un ingresso o da una visita (M2 - T7, M2 - T12): con i tornelli caricati
-  // la cancellazione del primo biglietto sbatteva contro fk_ingresso_biglietto e la prova si interrompeva.
+  // Il biglietto tolto non deve essere richiamato da un ingresso o da una visita (M2 - T7, M2 - T12): così il difetto è
+  // solo «manca un biglietto».
   ['manca un biglietto nel pulito', `DELETE FROM pulito.biglietto WHERE id_biglietto = (SELECT min(b.id_biglietto) FROM pulito.biglietto b
     WHERE NOT EXISTS (SELECT 1 FROM pulito.ingresso i WHERE i.codice_biglietto = b.id_biglietto)
       AND NOT EXISTS (SELECT 1 FROM pulito.visita v WHERE v.codice_biglietto = b.id_biglietto))`, 'nessuna riga si perde'],
@@ -404,9 +404,9 @@ const RIGHE_PROVA = {
 
 // Il biglietto che una riga inventata ripete: il primo del file 2025 che nessun ingresso e nessuna visita richiama.
 // Ripetere un identificativo manda in quarantena anche la riga vera (Q-BIG-22) e la toglie dal pulito: se un ingresso
-// punta a quel biglietto la chiave esterna ferma il caricamento, com'è giusto (nessun ingresso perde il suo biglietto
-// di nascosto). Con la sola biglietteria caricata è la riga 2 (T25000002), come prima; con i tornelli caricati è il
-// primo biglietto che non è mai entrato (M2 - T7).
+// dei file dei varchi punta a quel biglietto, 04-scrivi.sql ferma il caricamento, com'è giusto (nessun ingresso perde
+// il suo biglietto di nascosto). Con la sola biglietteria caricata è la riga 2 (T25000002), come prima; con i tornelli
+// caricati è il primo biglietto che non è mai entrato (M2 - T7).
 async function bigliettoDaRipetere(client) {
   const riga = (await client.query(`
     SELECT g.id_biglietto AS id, g.numero_riga AS riga FROM grezzo.biglietteria g

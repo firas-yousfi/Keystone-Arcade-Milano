@@ -12,21 +12,23 @@ import java.util.List;
  * <p>{@code stato} è quello della specifica: {@code acconto pagato} e {@code saldato} non si salvano, si ricavano
  * dalle date dei pagamenti; {@code bozza} esiste solo nell'app e l'API non la mostra.
  *
- * <p>{@code ivaEur} e {@code totaleConIvaEur} ci sono solo nella risposta di {@code creaPreventivo}: contratti e
- * pagamenti restano sull'imponibile. {@code validoFinoAl} c'è in ogni preventivo non firmato (anche scaduto) e
+ * <p>{@code aliquotaIva}, {@code ivaEur} e {@code totaleConIvaEur} (1.3.0) usano l'aliquota del contratto o, se non
+ * ne ha una sua, quella dell'edizione: contratti e pagamenti restano sull'imponibile. {@code disdettoIl} e
+ * {@code dovutoDisdettaEur} ci sono solo nello stato {@code disdetto}. {@code validoFinoAl} c'è in ogni preventivo non firmato (anche scaduto) e
  * {@code approvatoDa} e {@code commentoApprovazione} in ogni contratto passato dall'approvazione (1.2.0).
  */
 public record Contratto(String idContratto, int edizione, String stato, String codiceStand, String idEspositore,
 		EspositoreDelContratto espositore, BigDecimal scontoPct, BigDecimal imponibileListinoEur,
-		BigDecimal imponibileEur, BigDecimal ivaEur, BigDecimal totaleConIvaEur, LocalDate validoFinoAl,
-		LocalDate dataFirma, String chiusore, String approvatoDa, String commentoApprovazione, boolean rinnovo,
-		List<RigaDelContratto> righe, List<Pagamento> pagamenti) {
+		BigDecimal imponibileEur, BigDecimal aliquotaIva, BigDecimal ivaEur, BigDecimal totaleConIvaEur,
+		LocalDate validoFinoAl, LocalDate dataFirma, String chiusore, String approvatoDa, String commentoApprovazione,
+		boolean rinnovo, LocalDate disdettoIl, BigDecimal dovutoDisdettaEur, List<RigaDelContratto> righe,
+		List<Pagamento> pagamenti) {
 
 	/** Lo stesso contratto con i campi che mostra solo un preventivo appena creato. */
 	public Contratto conIvaEValidita(BigDecimal iva, BigDecimal totaleConIva, LocalDate validoFino) {
 		return new Contratto(idContratto, edizione, stato, codiceStand, idEspositore, espositore, scontoPct,
-				imponibileListinoEur, imponibileEur, iva, totaleConIva, validoFino, dataFirma, chiusore, approvatoDa,
-				commentoApprovazione, rinnovo, righe, pagamenti);
+				imponibileListinoEur, imponibileEur, aliquotaIva, iva, totaleConIva, validoFino, dataFirma, chiusore,
+				approvatoDa, commentoApprovazione, rinnovo, disdettoIl, dovutoDisdettaEur, righe, pagamenti);
 	}
 
 	/** L'espositore con l'indirizzo del referente, che serve ai flussi di M5 e non si mostra nell'app. */

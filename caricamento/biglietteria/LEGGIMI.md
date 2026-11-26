@@ -45,6 +45,7 @@ edizione (il 2026) la riga di `pulito.edizione` deve esserci già (la scrive M2 
 ```
 npm run biglietteria:prova                  # i controlli sui dati già caricati (sola lettura)
 npm run biglietteria:prova -- --tutto       # più: difetti rimessi, rilancio, righe sbagliate su una copia
+npm run completa:prova                      # il giro di fine giornata (05-completa.sql), tutto in una transazione annullata
 ```
 
 `--tutto` cambia il database durante la prova e alla fine ricarica i file veri: il database torna com'era (la prova lo
@@ -129,6 +130,7 @@ grezzo distingue le edizioni da `file_origine`, la tabella è `quarantena.riga_q
 | `sql/02-prepara.sql` | Mette le righe del file in una tabella di lavoro con i valori già convertiti (data, prezzo, provincia…); le conversioni illeggibili danno `NULL` |
 | `sql/03-regole.sql` | Applica le regole una per una e segna, per ogni riga, quali la riguardano e se la mandano in quarantena |
 | `sql/04-scrivi.sql` | Scrive pulito, quarantena e contatori (`qualita.conteggio_regola`) |
+| `sql/05-completa.sql` | Fine giornata (risposta del cliente del 26/11): completa i Family fra i passaggi dell'API e segnala in quarantena (`Q-ING-01`) quelli accettati il cui biglietto non è nel file; le anomalie risolte si tolgono |
 | `province.csv` | Le 21 province: nome in maiuscolo → sigla (Q-BIG-07). È un dato, non codice |
 | `prova.mjs` | La prova (sopra) |
 | `../comune/database.mjs` | Il collegamento al database, uguale per tutti gli adattatori |

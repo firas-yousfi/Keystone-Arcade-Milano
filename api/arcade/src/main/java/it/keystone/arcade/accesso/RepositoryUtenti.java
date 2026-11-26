@@ -7,9 +7,9 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /**
- * Gli utenti di {@code accesso.utente}. Ci sono due modi di entrare e due gruppi di ruoli, come nella decisione
- * del 3/11 (M7 - T1): il connector (chiave più email) per {@code amministratore} e {@code commerciale}, che non
- * hanno password; il login web (email e password) per {@code staff} ed {@code espositore}.
+ * Gli utenti di {@code accesso.utente}. Ci sono due modi di entrare, come nella decisione del 3/11 (M7 - T1): il
+ * connector (chiave più email) per {@code amministratore} e {@code commerciale}; il login web (email e password) per
+ * chi ha una password: staff, espositori e, dal 26/11, anche amministratore e commerciale.
  */
 @Repository
 public class RepositoryUtenti {
@@ -34,15 +34,14 @@ public class RepositoryUtenti {
 	}
 
 	/**
-	 * L'utente attivo del login web con questa email, con l'impronta della sua password: solo staff ed
-	 * espositore. Chi non ha un'impronta non può entrare dal web.
+	 * L'utente attivo del login web con questa email, con l'impronta della sua password. Chi non ha un'impronta non
+	 * può entrare dal web.
 	 */
 	public Optional<UtenteAutenticato> trovaAttivoPerLoginWeb(String email) {
 		return jdbc.sql("""
 				SELECT nome, email, codice_ruolo, id_espositore, deve_cambiare_password, password_hash
 				  FROM accesso.utente
-				 WHERE email = :email AND attivo AND codice_ruolo IN ('staff', 'espositore')
-				   AND password_hash IS NOT NULL
+				 WHERE email = :email AND attivo AND password_hash IS NOT NULL
 				""")
 				.param("email", normalizza(email))
 				.query((riga, numero) -> new UtenteAutenticato(riga.getString("nome"), riga.getString("email"),
@@ -56,7 +55,7 @@ public class RepositoryUtenti {
 		return jdbc.sql("""
 				UPDATE accesso.utente
 				   SET password_hash = :impronta, deve_cambiare_password = false
-				 WHERE email = :email AND attivo AND codice_ruolo IN ('staff', 'espositore')
+				 WHERE email = :email AND attivo AND password_hash IS NOT NULL
 				""")
 				.param("impronta", nuovaImpronta)
 				.param("email", normalizza(email))

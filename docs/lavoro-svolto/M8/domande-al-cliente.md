@@ -1,6 +1,6 @@
 # Domande al cliente: raccolta
 
-**Aperta il 23/11/2026. Decisione di Firas del 23/11: si mandano tutte per iscritto, con lo stato, e si chiede la risposta entro venerdì 27/11. Stato: inviate il 25/11 da Firas, con lo stato di quella settimana; si aspettano le risposte.**
+**Aperta il 23/11/2026. Decisione di Firas del 23/11: si mandano tutte per iscritto, con lo stato, e si chiede la risposta entro venerdì 27/11. Stato: inviate il 25/11 da Firas, con lo stato di quella settimana; il cliente ha risposto a tutte e dodici il 26/11 (`risposte-del-cliente-2026-11-26.md`).**
 
 Qui si raccolgono **tutte** le domande che dipendono dal cliente, quelle che servono per fare bene le task. Chi ne trova una nuova la aggiunge in fondo alla tabella e scrive il suo testo nella sezione «Parole per il cliente». Le righe della tabella non vanno al cliente così come sono: al cliente va il testo della sezione «Parole per il cliente», per le domande che partono (con la numerazione rifatta da 1; la 9 non c'è più).
 
@@ -15,21 +15,21 @@ Qui si raccolgono **tutte** le domande che dipendono dal cliente, quelle che ser
 
 | # | Domanda | Cosa usiamo intanto | Serve a | Serve prima di | Quando si chiede |
 |---|---|---|---|---|---|
-| 1 | Capienze ufficiali dei tre padiglioni | 14.000, 4.200 e 2.300 persone (provvisorie) | M5 - T4, M7 - T6, M8 - T7 | 18/12, avviso al 90% durante l'edizione | per iscritto, entro il 27/11 |
-| 2 | Aliquota IVA | 22% | M4 - T2, M8 - T9 | 11/12, consegna | per iscritto, entro il 27/11 |
-| 3 | Definizione di «contatto utilizzabile» | consenso sì, non minorenne, una persona per e-mail | M6 - T3, M6 - T4, M8 - T4 | 27/11, congelamento | per iscritto, entro il 27/11 |
-| 4 | Date dell'edizione 2027 | 17–19 dicembre 2027 (provvisorie) | M5 - T3, M8 - T8 | inviti di rinnovo veri | per iscritto, entro il 27/11 |
-| 5 | Scadenza della prelazione 2027 | 31 marzo 2027 (provvisoria) | M4 - T5, M5 - T3 | inviti di rinnovo veri | per iscritto, entro il 27/11 |
-| 6 | Listino 2027 | gli stessi prezzi del 2026 (provvisori) | M4 - T5, M5 - T3, M8 - T8 | preventivi di rinnovo veri | per iscritto, entro il 27/11 |
-| 7 | Vendite del giorno dalla biglietteria | il file arriva a fine giornata | M7 - T5, M7 - T6, M8 - T7 | 1/12 (opzioni di Vincenzo) e 18/12 | per iscritto, entro il 27/11 |
-| 8 | Indirizzi dei messaggi automatici | indirizzi del team | M5 - T1, M5 - T2, M5 - T4 | 18/12, e prima dei solleciti veri | per iscritto, entro il 27/11 |
+| 1 | Capienze ufficiali dei tre padiglioni | 14.000, 4.200 e 2.300 persone (provvisorie) | M5 - T4, M7 - T6, M8 - T7 | 18/12, avviso al 90% durante l'edizione | **risposta del 26/11** |
+| 2 | Aliquota IVA | 22% | M4 - T2, M8 - T9 | 11/12, consegna | **risposta del 26/11** |
+| 3 | Definizione di «contatto utilizzabile» | consenso sì, non minorenne, una persona per e-mail | M6 - T3, M6 - T4, M8 - T4 | 27/11, congelamento | **risposta del 26/11** |
+| 4 | Date dell'edizione 2027 | 17–19 dicembre 2027 (provvisorie) | M5 - T3, M8 - T8 | inviti di rinnovo veri | **risposta del 26/11** |
+| 5 | Scadenza della prelazione 2027 | 31 marzo 2027 (provvisoria) | M4 - T5, M5 - T3 | inviti di rinnovo veri | **risposta del 26/11** |
+| 6 | Listino 2027 | gli stessi prezzi del 2026 (provvisori) | M4 - T5, M5 - T3, M8 - T8 | preventivi di rinnovo veri | **risposta del 26/11** |
+| 7 | Vendite del giorno dalla biglietteria | il file arriva a fine giornata | M7 - T5, M7 - T6, M8 - T7 | 1/12 (opzioni di Vincenzo) e 18/12 | **risposta del 26/11** |
+| 8 | Indirizzi dei messaggi automatici | indirizzi del team | M5 - T1, M5 - T2, M5 - T4 | 18/12, e prima dei solleciti veri | **risposta del 26/11** |
 | 9 | ~~Ambiente dopo il 15/12~~ | — | — | — | **tolta il 23/11**: dopo il 15/12 valuta Factory Studios |
-| 10 | Chi userà il sistema dopo la consegna | nessun utente vero, solo quelli di prova | M8 - T9 | 11/12, consegna | per iscritto, entro il 27/11 |
-| 11 | Solleciti per i crediti aperti delle edizioni passate | no: i solleciti partono solo per l'edizione in corso | M5 - T2 | informare | per iscritto, entro il 27/11 |
-| 12 | Disdetta dei contratti firmati | non c'è nella prima versione | M8 - T9 | informare | per iscritto, entro il 27/11 |
-| 13 | Permanenza media dei visitatori nei padiglioni | 4 ore, regolabile | M5 - T4, M7 - T6, M8 - T7 | 18/12 | per iscritto, entro il 27/11 |
+| 10 | Chi userà il sistema dopo la consegna | nessun utente vero, solo quelli di prova | M8 - T9 | 11/12, consegna | **risposta del 26/11** |
+| 11 | Solleciti per i crediti aperti delle edizioni passate | no: i solleciti partono solo per l'edizione in corso | M5 - T2 | informare | **risposta del 26/11** |
+| 12 | Disdetta dei contratti firmati | non c'è nella prima versione | M8 - T9 | informare | **risposta del 26/11** |
+| 13 | Permanenza media dei visitatori nei padiglioni | 4 ore, regolabile | M5 - T4, M7 - T6, M8 - T7 | 18/12 | **risposta del 26/11** |
 
-Le righe 11 e 12 sono scelte nostre da dire al cliente, non conferme da avere; la domanda è se le vuole diverse.
+Le righe 11 e 12 erano scelte nostre da dire al cliente. Rispetto a «cosa usiamo intanto» sono cambiate la 3 (un indirizzo per espositore), la 7 (il passaggio valido conta subito) e la 12 (la disdetta serve); la 2, la 6, la 8 e la 10 chiedono in più di cambiare l'aliquota sul preventivo, caricare il listino, tenere gli indirizzi in un posto solo e aggiungere gli utenti. Cosa si fa è in `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`.
 
 ## Parole per il cliente
 
@@ -62,8 +62,9 @@ Le righe 11 e 12 sono scelte nostre da dire al cliente, non conferme da avere; l
 Il cliente ha detto che valuta volentieri queste proposte come lavoro futuro, e come prototipo se avanza tempo (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`):
 
 - il passaporto del visitatore (QR per stand, un timbro al giorno, sconto sul biglietto 2027, classifica per classe);
-- gli sconti per rinnovo e per più stand;
-- la disdetta dei contratti (domanda 12).
+- gli sconti per rinnovo e per più stand.
+
+La disdetta non è più una proposta: il 26/11 il cliente l'ha chiesta ed è fatta (pagina Gestione). Non restano domande senza risposta.
 
 ## Come si manda, e dopo
 

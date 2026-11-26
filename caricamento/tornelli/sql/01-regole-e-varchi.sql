@@ -27,7 +27,7 @@ INSERT INTO qualita.regola (codice, fonte, condizione, trattamento, motivo, stat
  '`esito` = `0` oppure `result` = `KO`',
  'regola', NULL, 'IN ATTESA', 'C12'),
 ('Q-TOR-06', '`codice`, `ticket_code`',
- 'il codice non esiste in `ID biglietto` della biglietteria dello stesso anno',
+ 'il codice non esiste in `ID biglietto` della biglietteria dello stesso anno. Per le letture dell''API solo se il varco le ha respinte: quelle accettate contano subito (risposta del cliente del 26/11, Q-ING-01)',
  'quarantena', 'Il codice letto al varco non è fra i biglietti venduti per questa edizione: tentativo respinto, non è un ingresso', 'ASSUNZIONE', 'C12'),
 ('Q-TOR-07', '`codice`, `esito`, biglietteria `Giorno valido`',
  'lettura accettata, `Giorno valido` diverso da `3 giorni` e giorno della lettura diverso da `Giorno valido`',

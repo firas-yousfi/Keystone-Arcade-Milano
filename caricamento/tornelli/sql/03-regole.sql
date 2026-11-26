@@ -26,12 +26,15 @@ INSERT INTO t_esito SELECT numero_riga, 'Q-TOR-04', true, false, NULL FROM t_let
  WHERE current_setting('arcade.fonte') = 'tornelli_2025';
 
 -- Q-TOR-06 · codice assente nella biglietteria dello stesso anno (quarantena). Prima di Q-TOR-05 perché Q-TOR-05
--- deve sapere quali rifiutate restano nel pulito.
+-- deve sapere quali rifiutate restano nel pulito. Per l'API vale solo per le letture respinte: un passaggio accettato
+-- dal varco conta subito, anche se il biglietto venduto in giornata arriva col file di stasera (risposta del cliente
+-- del 26/11). Nei due file storici il file della biglietteria c'è già.
 INSERT INTO t_esito
 SELECT x.numero_riga, 'Q-TOR-06', false, true,
        r.motivo || ' — codice «' || left(x.codice, 40) || '», lettura ' || CASE WHEN x.accettato THEN 'accettata' ELSE 'respinta' END || ' dal varco'
   FROM t_lettura x CROSS JOIN qualita.regola r
- WHERE r.codice = 'Q-TOR-06' AND NOT x.biglietto_trovato;
+ WHERE r.codice = 'Q-TOR-06' AND NOT x.biglietto_trovato
+   AND NOT (x.accettato AND current_setting('arcade.fonte') = 'api');
 
 -- Q-TOR-05 · lettura rifiutata: si salva nel pulito come `rifiutato`, non è un ingresso. Corretta quando arriva nel
 -- pulito; quelle con il codice assente stanno solo in quarantena (Q-TOR-06).
@@ -53,10 +56,11 @@ SELECT x.numero_riga, 'Q-TOR-08', false, true,
  WHERE r.codice = 'Q-TOR-08' AND x.accettato AND x.biglietto_trovato AND x.codice_tipo = 'business'
    AND (extract(isodow FROM x.giorno) <> 5 OR x.ora >= time '12:01');
 
--- Le letture accettate che restano (biglietto trovato, nessuna quarantena): su queste si decide il passaggio.
+-- Le letture accettate che restano (nessuna quarantena; il biglietto c'è, oppure la lettura è dell'API): su queste
+-- si decide il passaggio. Finché il biglietto non c'è il tipo non si sa: non è un Family.
 CREATE TEMP TABLE t_valida ON COMMIT DROP AS
 SELECT x.* FROM t_lettura x
- WHERE x.accettato AND x.biglietto_trovato
+ WHERE x.accettato AND (x.biglietto_trovato OR current_setting('arcade.fonte') = 'api')
    AND NOT EXISTS (SELECT 1 FROM t_esito e WHERE e.numero_riga = x.numero_riga AND e.in_quarantena);
 
 -- Q-TOR-09 · doppia lettura: stesso codice e stesso varco di una lettura accettata al massimo N secondi prima (N =

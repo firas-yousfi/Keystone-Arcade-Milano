@@ -9,7 +9,14 @@ import java.util.List;
  * I campi vuoti non compaiono nel JSON (la specifica non li dichiara nulli).
  */
 public record Listino(int edizione, ParametriEdizione parametriEdizione, List<VoceListino> voci,
-		List<CondizioneListino> condizioni) {
+		List<CondizioneListino> condizioni, Destinatari destinatari) {
+
+	/**
+	 * Chi riceve i messaggi automatici (1.3.0), in un posto solo: si scrivono dalla pagina Gestione e i flussi li leggono
+	 * da qui. Non dipendono dall'edizione; quelli non scritti non compaiono.
+	 */
+	public record Destinatari(String amministrazione, String ufficioCommerciale, String direttoreCommerciale) {
+	}
 
 	/**
 	 * I parametri dell'edizione: stanno in {@code pulito.edizione} e non nel codice.

@@ -61,7 +61,7 @@ class PresenzeTest extends ProvaFiera {
 		assertThat(r.path("origine").asString()).isEqualTo("reale");
 		assertThat(r.path("permanenza_ore").asDouble()).isEqualTo(4);
 		assertThat(r.path("soglia_pct").asDouble()).isEqualTo(0.9);
-		assertThat(r.path("capienze_provvisorie").asBoolean()).isTrue();
+		assertThat(r.path("capienze_provvisorie").asBoolean()).as("ufficiali dal 26/11").isFalse();
 		assertThat(r.path("picco").path("istante").asString()).isEqualTo("2025-12-20T11:00:00+01:00");
 		assertThat(r.path("picco").path("presenti").asInt()).isEqualTo(4);
 		assertThat(r.path("picco_persone_ora").path("ora").asString()).isEqualTo("2025-12-20T10:00:00+01:00");
