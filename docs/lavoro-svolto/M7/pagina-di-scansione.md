@@ -1,6 +1,6 @@
 # M7 - T9 · Pagina di scansione
 
-Autore: Vincenzo Angellotti (BID). Data: 25/11/2026.
+Autore: Vincenzo Angellotti (BID). Data: 25/11/2026. Prova sui telefoni: 26/11/2026.
 
 Il personale dello stand apre la pagina sul telefono, inquadra il QR del biglietto del visitatore (o ne digita il codice) e la visita è registrata con l'ora del server. È la variante del personale (`docs/decisioni/2026-11-16-variante-pagina-di-scansione.md`), con le correzioni della Novità del 21/11 nella task. La pagina è `scansione.html`, nell'applicazione dell'API.
 
@@ -91,11 +91,34 @@ Le prove principali:
 
 Fotocamera assente e fotocamera occupata sono simulate: ho fatto rispondere al browser quegli errori. La prova in Firefox ha trovato un errore nel pulsante «Prossimo biglietto», corretto; dopo la correzione ho rilanciato tutti e tre i browser.
 
-**Non provato:** una fotocamera vera, un telefono vero, Safari, la pagina in HTTPS.
+Sul PC non si potevano provare una fotocamera vera, un telefono vero, Safari e la pagina in HTTPS: li prova la parte che segue.
+
+**Sui telefoni**, il 26/11, sull'API vera in HTTPS: `arcade-keystone-vera-…azurewebsites.net/scansione.html?stand=P1-A12`, con la fotocamera vera.
+
+| Controllo | Esito |
+|---|---|
+| iPhone, Safari: QR di `T26000001` | «Visita registrata» alle 19:50 (ora del server) |
+| iPhone, Safari: QR di `T25000001` | «Visita non registrata: il biglietto non è entrato oggi» (`422`) |
+| iPhone, Safari: fotocamera negata | La pagina spiega come ridare il permesso |
+| iPhone, Safari: `T26000001` digitato a mano | «Visita registrata» alle 19:53 |
+| Galaxy S25, Samsung Internet: QR di `T25000001` | `422`, come su iPhone |
+| Galaxy S25, Samsung Internet: QR di `T26000001` | «Visita registrata» alle 19:58 |
+
+`T26000001` è un codice inventato, non nel database: dà `201` e va in quarantena `Q-API-02`, come deciso il 21/11. Le tre righe di prova (19:50, 19:53, 19:58) sono nella coda anomalie e le esclude l'ufficio: nessuna cancellazione a mano.
+
+| iPhone, registrata (19:50) | iPhone, rifiutata | iPhone, permesso negato |
+|---|---|---|
+| ![iPhone con Safari, visita registrata](immagini/iphone-safari-registrata.png) | ![iPhone con Safari, visita rifiutata](immagini/iphone-safari-rifiutata.png) | ![iPhone con Safari, permesso della fotocamera negato](immagini/iphone-safari-permesso-negato.png) |
+
+| iPhone, codice a mano (19:53) | S25, registrata (19:58) | S25, rifiutata |
+|---|---|---|
+| ![iPhone con Safari, codice digitato a mano e visita registrata](immagini/iphone-safari-codice-a-mano.png) | ![Galaxy S25 con Samsung Internet, visita registrata](immagini/s25-samsung-registrata.png) | ![Galaxy S25 con Samsung Internet, visita rifiutata](immagini/s25-samsung-rifiutata.png) |
+
+**Ancora non provato:** Android con Chrome, e una visita che conta davvero (serve un ingresso del giorno, arriva con M7 - T5).
 
 ## Cosa ho deciso
 
-- **La casella di M7 - T9 in `README-STATO.md` non si spunta in questa pull request.** «Fatto quando» chiede due telefoni e due browser. La spunta arriva con un'altra pull request dopo la prova su due telefoni, quando l'API è in HTTPS, dopo il 27/11.
+- **La casella di M7 - T9 in `README-STATO.md` non si spunta nella prima pull request.** «Fatto quando» chiede due telefoni e due browser. La spunta è arrivata il 26/11, con un'altra pull request, dopo la prova su due telefoni sull'API in HTTPS.
 - **Lo stand si digita.** `GET /api/stand` è solo per amministratore e commerciale, e nelle pagine non si scrivono codici di stand: non c'è un elenco da mostrare. Che lo stand esista lo dice la prima scansione.
 - **Forma del codice: `T` e da 6 a 12 cifre**, con le minuscole e gli spazi sistemati. È un'ASSUNZIONE (vedi sotto).
 - **jsQR 1.4.0**: un file solo, senza dipendenze e senza compilazione. Legge un'immagine e basta; la fotocamera la gestisce `scansione.js`. È ferma al 2021. Scartate: `BarcodeDetector` del browser (manca in Firefox e in Chrome su Windows, e in Safari è dietro un'opzione: MDN), `@zxing/browser` (441 kB minificata, legge molti altri codici), `qr-scanner` (deriva da jsQR, ferma al 2022).
@@ -104,10 +127,9 @@ Fotocamera assente e fotocamera occupata sono simulate: ho fatto rispondere al b
 
 ## Cosa resta aperto
 
-1. **Due telefoni.** La prova su due telefoni e due browser, con la fotocamera vera, si fa dopo il 27/11 sull'API ripubblicata in HTTPS (Andrea Comin). Fino ad allora la casella resta vuota.
-2. **Il formato dei codici 2026 è un'ASSUNZIONE.** Nel 2024 e nel 2025 tutti i codici (78.275) sono `T` e 8 cifre; per il 2026 nel repository non c'è niente. Va chiesto al cliente prima della consegna dell'11/12. Se cambia si corregge una riga (`FORMA_BIGLIETTO` in `js/scansione.js`) e si ripubblica; altrimenti la pagina rifiuterebbe i biglietti.
-3. **Il limite alle chiamate.** `POST /api/visite` è aperta a chi conosce uno stand e un biglietto, e non ha un limite. M7 - T7 lo lasciava «da decidere con M7 - T9»: serve cambiare l'API, quindi decide il team.
-4. **La demo: senza un ingresso di quel giorno la scansione dà `422`** («il biglietto non è entrato oggi»). M7 - T5 così com'è scritta non lo copre: rimanda gli ingressi del 19–21/12/2025, e le visite simulate sono anonime. Servono ingressi con la data della demo e `origine = simulatore`. **Provato il 25/11:** non basta la data. `POST /api/ingressi` con la data di oggi rifiuta `T25000001` («Codice biglietto sconosciuto», `Q-TOR-06`), perché i biglietti 2025 non sono dell'edizione più vicina, la 2026. Con un biglietto 2026 inventato nel database di prova, un abbonamento, l'ingresso è accettato e la visita è `201`; un giornaliero 2026 valido un altro giorno è rifiutato (`Q-TOR-07`). Quindi serve anche un biglietto 2026 di prova che valga quel giorno. M7 - T5 e M8 - T7 sono di Vincenzo, che decide la soluzione quando fa M7 - T5.
-5. **Le visite di prova e della demo.** La pagina non manda `origine`, quindi una scansione fatta alla demo si salva come `reale`, nell'edizione 2026, e si vede nel portale. Dopo la demo va tolta, dal pulito e dal grezzo.
-6. **Biglietto non nel database.** La risposta è uguale a quella di una visita valida, quindi la pagina non può dire allo staff che è «da verificare». Servirebbe un campo in più nella risposta.
-7. **Azure.** La pagina c'è all'indirizzo `https` solo dopo la ripubblicazione dell'API.
+1. **Il formato dei codici 2026 è un'ASSUNZIONE.** Nel 2024 e nel 2025 tutti i codici (78.275) sono `T` e 8 cifre; per il 2026 nel repository non c'è niente. Va chiesto al cliente prima della consegna dell'11/12. Se cambia si corregge una riga (`FORMA_BIGLIETTO` in `js/scansione.js`) e si ripubblica; altrimenti la pagina rifiuterebbe i biglietti.
+2. **Il limite alle chiamate.** `POST /api/visite` è aperta a chi conosce uno stand e un biglietto, e non ha un limite. M7 - T7 lo lasciava «da decidere con M7 - T9»: serve cambiare l'API, quindi decide il team.
+3. **La demo: senza un ingresso di quel giorno la scansione dà `422`** («il biglietto non è entrato oggi»). M7 - T5 così com'è scritta non lo copre: rimanda gli ingressi del 19–21/12/2025, e le visite simulate sono anonime. Servono ingressi con la data della demo e `origine = simulatore`. **Provato il 25/11:** non basta la data. `POST /api/ingressi` con la data di oggi rifiuta `T25000001` («Codice biglietto sconosciuto», `Q-TOR-06`), perché i biglietti 2025 non sono dell'edizione più vicina, la 2026. Con un biglietto 2026 inventato nel database di prova, un abbonamento, l'ingresso è accettato e la visita è `201`; un giornaliero 2026 valido un altro giorno è rifiutato (`Q-TOR-07`). Quindi serve anche un biglietto 2026 di prova che valga quel giorno. M7 - T5 e M8 - T7 sono di Vincenzo, che decide la soluzione quando fa M7 - T5.
+4. **Le visite di prova e della demo.** La pagina non manda `origine`, quindi una scansione fatta alla demo si salva come `reale`, nell'edizione 2026, e si vede nel portale. Dopo la demo va tolta, dal pulito e dal grezzo.
+5. **Biglietto non nel database.** La risposta è uguale a quella di una visita valida, quindi la pagina non può dire allo staff che è «da verificare». Servirebbe un campo in più nella risposta.
+6. **Biglietto non nel database scansionato due volte (per M7 - T7, Alessio).** Lo stesso giorno dà due volte `201` e due righe in quarantena, invece di «già registrata oggi». Non conta nelle visite, ma raddoppia le righe nella coda anomalie.
