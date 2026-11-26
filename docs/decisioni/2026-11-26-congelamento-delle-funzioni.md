@@ -145,6 +145,6 @@ Il documento dei criteri è del 2/11 e non si riscrive: valgono queste correzion
 - M4 - T8, M5 - T5, M6 - T6, M7 - T14, M8 - T12, M9 - T4: **non fatte**, sono le raccolte per il cliente.
 - M6 - T5, M7 - T5, M8 - T4, M8 - T5, M8 - T6, M8 - T7, M8 - T8, M8 - T9, M8 - T10, M9 - T2, M9 - T3: **non fatte**,
   sezione 3.
-- M9 - T1: **fatta in parte**: opzioni scritte, manca la scelta del team (entro il 3/12).
+- M9 - T1: **fatta**: la scelta (opzione B, sandbox ITS) è arrivata la sera del 26/11, dopo la prima stesura di questo elenco. Resta da verificare che la sandbox ci sia (M9 - T2).
 - M5 - T1, T2, T3, T4 risultano spuntate ma sono **fatte in parte** o non verificabili (sezione 2 e
   `2026-11-26-controllo-delle-task.md`).

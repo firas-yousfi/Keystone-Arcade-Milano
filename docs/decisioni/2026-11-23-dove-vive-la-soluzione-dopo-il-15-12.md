@@ -3,7 +3,7 @@
 **Preparato il:** 23/11/2026  
 **Progetto:** ARCADE Milano  
 **Task:** M9 - T1  
-**Stato:** opzioni preparate; decisione finale in attesa del team (entro il 3/12).
+**Stato:** `[DECISO]` il 26/11/2026: opzione B (riga «Scelta:» nella sezione 6).
 
 ## Aggiornamento del 26/11: cosa si decide adesso
 
@@ -148,7 +148,14 @@ Non raccomando la conversione di ARCADE-dev senza una verifica preventiva dei co
 
 La decisione finale spetta al team.
 
-**Scelta: IN ATTESA DELLA DECISIONE DEL TEAM** (cosa si consegna e in quale ambiente pulito si prova il pacchetto, entro il 3/12).
+**Scelta: opzione B, la soluzione si esporta e si importa in una sandbox ITS già esistente, per l'edizione del 18–20 dicembre, a condizione che ce ne sia una con capacità e licenze adeguate.** Scelta del team BAD, comunicata da Andrea Comin e riportata da Firas Yousfi il 26/11/2026.
+
+Cosa ne segue:
+
+- la sandbox è anche l'ambiente pulito in cui si installa e si prova il pacchetto di consegna (M9 - T2 e T3);
+- il pacchetto di consegna dell'11/12 resta quello della sezione «Aggiornamento del 26/11»: soluzione esportata, API, database con migrazioni e adattatori, istruzioni;
+- che la sandbox ci sia, con capacità e licenze, **non è ancora verificato**: va fatto prima del 7/12, quando comincia M9 - T2. Se manca, si torna dal team;
+- se Factory Studios vorrà continuare a usare il sistema, si valuterà il trasferimento nel suo tenant (opzione C): dopo la consegna decide Factory Studios.
 
 ## 7. Fonti ufficiali
 

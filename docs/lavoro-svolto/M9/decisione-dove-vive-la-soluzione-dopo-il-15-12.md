@@ -68,3 +68,11 @@ Fatte da Firas Yousfi con l'assistente AI, dopo il controllo delle task (`docs/d
 **Come è stato controllato.** Il 26/11 sono state rilette la pagina Microsoft sulle modifiche in arrivo (date di blocco, sospensione e cancellazione confermate; i Developer gestiti, le sandbox, le produzioni e i trial non sono toccati), le due pagine dei prezzi (17,30 € e 13,00 €, IVA esclusa), l'annuncio del nuovo prezzo e la pagina degli ambienti di prova. Nessun ambiente è stato creato o provato.
 
 **Cosa resta aperto.** La riga «Scelta:», che compila il team entro il 3/12; chi amministra la sandbox ITS; la prova che nell'ambiente scelto la soluzione si importi con i connettori premium. La casella di M9 - T1 resta vuota finché la scelta non c'è.
+
+## 8. La scelta del 26/11
+
+**Cosa è stato deciso.** Il team BAD ha scelto l'opzione B: esportare la soluzione e importarla in una sandbox ITS già esistente, per l'edizione del 18–20 dicembre, a condizione che ce ne sia una con capacità e licenze adeguate. La riga «Scelta:» è compilata nel documento di decisione. Chiude la prima delle cose aperte nella sezione 7.
+
+**Come è stato controllato.** La scelta è stata comunicata da Andrea Comin e riportata da Firas Yousfi; nessun ambiente è stato verificato o provato.
+
+**Cosa resta aperto.** Verificare prima del 7/12 che la sandbox ci sia, chi la amministra, che abbia capacità e licenze, e che la soluzione si importi con i connettori premium (M9 - T2). Se Factory Studios vorrà continuare a usare il sistema, si valuterà il trasferimento nel suo tenant.

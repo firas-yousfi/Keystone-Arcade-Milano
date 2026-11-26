@@ -250,7 +250,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 
 ## M9 — Dopo la consegna
 
-- [ ] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11
+- [x] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11 · fatto il 26/11
   - Cosa fare: Preparare per il team la scelta di cosa si consegna l'11/12 e in quale ambiente pulito si prova il pacchetto: dopo il 15/12 sarà Factory Studios a valutare come usare il sistema (nota del 23/11 nella task).
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 8/12
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni) e installarlo nell'ambiente pulito scelto in M9 - T1, seguendo solo le istruzioni (nota del 23/11 nella task).
