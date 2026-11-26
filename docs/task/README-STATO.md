@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 23 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 26 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -227,7 +227,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 20/11.
 - [x] **M8 - T2** Stato scritto del 27/11 · Firas (BID) · 1 h · entro 27/11 · fatto il 25/11
   - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 27/11.
-- [ ] **M8 - T3** Congelamento delle funzioni · Firas (BID) · 1 h · entro 27/11
+- [x] **M8 - T3** Congelamento delle funzioni · Firas (BID) · 1 h · entro 27/11 · fatto il 26/11
   - Cosa fare: Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa si può ancora fare.
 - [ ] **M8 - T4** Riconciliazione dei numeri · Andrea Comin (BAD) · 5 h · entro 30/11
   - Cosa fare: Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale, e scrivere la tabella del confronto.
