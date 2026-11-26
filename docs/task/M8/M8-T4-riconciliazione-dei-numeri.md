@@ -12,6 +12,25 @@
 | **Dipende da** | M2 - T11, M2 - T13, M6 - T4, M7 - T6, M7 - T10 |
 | **Sblocca** | M8 - T9 |
 
+## Da fare subito (nota del 26/11)
+
+**Per Andrea Comin.** Firas il 26/11: le migrazioni da portare su Azure stanno in una task ancora da fare, perché si facciano subito. Sono lavori in più rispetto a questa task (circa 2 h in tutto, ASSUNZIONE dell'assistente AI): le ore di `README-STATO.md` non cambiano. L'API pubblicata il 26/11 ha cruscotto, portale e scansione ma **non** le modifiche delle risposte del cliente (`/gestione.html` risponde 404): va pubblicata di nuovo, e in quest'ordine.
+
+- [ ] **Prima applica `V020` e `V021` sul database di Azure.** L'API nuova legge colonne che nascono con `V021`: pubblicata senza, le chiamate sui contratti danno errore. Da Cloud Shell (Bash), dopo aver caricato i due file di `db/migrazioni/` (aggiorna prima il tuo `main`); la password di `arcade_admin` la chiede `psql`, non va scritta nel comando né in chat:
+
+  ```bash
+  export PGSSLMODE=require
+  psql --host=arcade-keystone-pg.postgres.database.azure.com --port=5432 --username=arcade_admin --dbname=arcade -v ON_ERROR_STOP=1 --single-transaction -f V020__ingressi_senza_biglietto_e_contatti.sql
+  psql --host=arcade-keystone-pg.postgres.database.azure.com --port=5432 --username=arcade_admin --dbname=arcade -v ON_ERROR_STOP=1 --single-transaction -f V021__gestione.sql
+  ```
+
+  Ogni file è una transazione: se qualcosa non va non resta niente. Si lanciano una volta sola (la seconda dà errore e non cambia niente).
+- [ ] **Controlla** con `psql`: `SELECT contatti, costo_per_contatto FROM kpi.costo_per_contatto WHERE edizione = 2025 AND codice_stand = 'TUTTI';` dà 1684 e 396.28; `SELECT edizione, sum(presenze) FROM kpi.presenze_giornaliere GROUP BY 1 ORDER BY 1;` dà 45670 e 54619; `SELECT count(*) FROM commerciale.destinatario;` dà 0.
+- [ ] **Poi pubblica di nuovo l'API** e controlla che `/gestione.html` risponda; `ARCADE_CAPIENZE_PROVVISORIE` non deve essere `true` (le capienze sono ufficiali).
+- [ ] **Porta il connector alla 1.3.0** (sempre 12 operazioni) con `api/specifica/arcade-openapi-2.0.json`.
+- [ ] **Spunta `M3 - T11`** in `docs/task/README-STATO.md`, con la data in cui l'hai chiusa: è chiusa ma risulta ancora aperta.
+- [ ] **Se non entri nel database di Azure**, passa subito il primo punto ad Alessio, che ha applicato `V019`, e dillo al team.
+
 ## Obiettivo
 
 Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale, e scrivere la tabella del confronto.
