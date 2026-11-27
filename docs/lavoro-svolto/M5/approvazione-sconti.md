@@ -1,32 +1,103 @@
-# M5-T1 · Flusso Power Automate: Approvazione sconti
+# M5 - T1 · Approvazione sconti
 
-## Obiettivo
-Automazione del processo di approvazione commerciale per i preventivi che applicano uno sconto superiore alla soglia standard del 10%, garantendo il rispetto dei limiti aziendali (nessuna approvazione fino al 10%, richiesta di approvazione con commento obbligatorio tra il 10% e il 20%, blocco automatico oltre il 20%) e l'aggiornamento diretto dell'esito sul preventivo.
+Flusso Power Automate «Approvazione sconti», nella soluzione ARCADE dell'ambiente `ARCADE-dev`. Corretto e provato il 27/11/2026 (controllo del 24/11 in `controllo-m5-t1-t2.md`, decisione del 26/11 in `docs/decisioni/2026-11-26-controllo-delle-task.md`, sezione 4).
 
-## Collocazione nell'ambiente
-* **Ambiente:** `ARCADE-dev`
-* **Soluzione:** `ARCADE`
-* **Nome flusso:** `Approvazione sconti`
-* **Tipo:** Flusso cloud istantaneo / automatizzato su richiesta preventivo (connesso a *ARCADE Milano* e *Standard approvals*)
+## Cosa fa
 
-## Logica implementata
-1. **Verifica soglia di sconto (Condizione su percentuale sconto):**
-   * **Sconto ≤ 10%:** approvato automaticamente senza intervento manuale del direttore commerciale.
-   * **Sconto > 20%:** non ammesso; il flusso interrompe la richiesta e restituisce immediatamente esito negativo al preventivo secondo le regole commerciali.
-   * **10% < Sconto ≤ 20%:** attiva l'iter di autorizzazione gerarchica.
-2. **Richiesta di approvazione (*Start and wait for an approval* — connettore Standard approvals):**
-   * Invia la richiesta di approvazione al direttore commerciale (indirizzata all'account di test `babacar.sy@edu-its.it` durante il collaudo in `ARCADE-dev`) riportando i dettagli del preventivo (cliente, importo, percentuale di sconto richiesta).
-   * Richiede l'inserimento di un **commento** da parte dell'approvatore.
-3. **Aggiornamento esito sul preventivo (Condizione su *Outcome* + connettore *ARCADE Milano*):**
-   * Se approvato (`Approve`), aggiorna lo stato del preventivo come approvato registrando il commento del direttore commerciale.
-   * Se rifiutato (`Reject`), aggiorna lo stato del preventivo come rifiutato riportando la motivazione nel campo note/commento.
+Quando un preventivo ha uno sconto oltre il 10% e fino al 20%, il direttore commerciale lo approva o lo rifiuta con un commento, e l'esito torna all'API. Fino al 10% il flusso non serve (il preventivo nasce già «da firmare»); oltre il 20% l'API rifiuta già la creazione (`422`). Regole decise dal cliente il 5/11 (C7).
 
-## Casi provati e stima esecuzioni
-* **Caso 1 — Sconto entro il 10% (es. 8%):** il flusso bypassa la richiesta di approvazione e conferma direttamente la validità del preventivo senza blocchi.
-* **Caso 2 — Sconto tra il 10% e il 20% (es. 15%):** il flusso genera la richiesta di approvazione su Approvals/Outlook; a seguito dell'approvazione con commento, l'esito e la nota vengono salvati correttamente sul preventivo.
-* **Caso 3 — Sconto oltre il 20% (es. 25%):** il flusso blocca la richiesta segnalando il superamento della soglia massima consentita senza inviare richieste di approvazione superflue.
-* **Stima esecuzioni mensili:** circa **20–40 esecuzioni/mese** nei picchi della campagna commerciale (ben al di sotto della soglia di attenzione del piano).
-* **Dipendenze da C7:** l'attivazione definitiva verso l'utente reale del direttore commerciale dipende dalla conferma dell'indirizzo e-mail definitivo del referente commerciale in produzione (in `ARCADE-dev` è configurato il destinatario di verifica).
+### Come parte
 
-## Esito dei test
-Esecuzioni di verifica completate con esito positivo sui tre scenari previsti (`L'esecuzione del flusso è riuscita`, `0 errori` e `0 avvisi`).
+Dall'app, con il pulsante **«Chiedi approvazione»** su un contratto «in approvazione» (`docs/lavoro-svolto/M4/chiedi-approvazione.md`):
+`Approvazionesconti.Run(id del contratto, indirizzo dell'approvatore)`.
+
+| Ingresso | Cosa è |
+|---|---|
+| `contrattoId` | L'identificativo del contratto (testo) |
+| `approvatoreEmail` | Chi deve approvare. È un **parametro**: non è scritto nel flusso |
+
+L'app non aspetta la risposta: la richiesta compare in **Approvazioni** di chi è indicato come approvatore, e l'esito si vede sul contratto.
+
+### Schema
+
+```mermaid
+flowchart TD
+    A[Pulsante «Chiedi approvazione»] --> B[Legge il contratto: elencoContratti]
+    B --> C{Sconto oltre 10% e fino a 20%,<br/>stato «in approvazione»,<br/>preventivo non scaduto?}
+    C -- No --> X[Si ferma: «Non riuscito» con il motivo scritto]
+    C -- Sì --> D[Richiesta all'approvatore:<br/>espositore, stand, sconto %, imponibile]
+    D --> E{La risposta ha un commento?}
+    E -- No, meno di 3 volte --> D2[Rimanda la richiesta con<br/>«Serve un commento… tentativo N di 3»] --> E
+    E -- No, dopo 3 volte --> Y[Si ferma: «Non riuscito»,<br/>nessun esito scritto]
+    E -- Sì --> F[Scrive l'esito all'API: registraEsitoApprovazione]
+    F -- Approva --> G[Contratto «da firmare»]
+    F -- Rifiuta --> H[Contratto «annullato», stand libero]
+    F -- Errore dell'API --> Z[Si ferma: «Non riuscito» con il messaggio dell'API]
+```
+
+### Messaggio all'approvatore
+
+Titolo: «Approvazione sconto contratto» e l'id. Dettagli, su righe separate: espositore, stand, sconto richiesto in percentuale, totale (imponibile, IVA esclusa), e l'invito «Scrivi un commento: è obbligatorio, sia per approvare sia per rifiutare». Dal secondo tentativo, in cima: «Serve un commento per registrare la risposta».
+
+### Esiti
+
+| Situazione | Cosa succede |
+|---|---|
+| Approva con commento | `approvato`: il contratto passa a «da firmare»; l'API salva commento e chi ha approvato |
+| Rifiuta con commento | `rifiutato`: il contratto passa ad «annullato» e lo stand si libera |
+| Risposta senza commento | Nessun esito scritto: la richiesta si ripresenta (al massimo 3 volte). Dopo la terza l'esecuzione finisce «Non riuscita» e il contratto resta «in approvazione» |
+| Contratto non idoneo (non «in approvazione», preventivo scaduto, sconto fuori fascia) | Nessuna richiesta. L'esecuzione finisce «Non riuscita» con il codice `APPROVAZIONE_NON_COMPLETATA` e il motivo scritto (stato, sconto, scadenza) |
+| L'API risponde con un errore (`409`, `422`…) | L'esecuzione finisce «Non riuscita» con il messaggio dell'API; il contratto non cambia |
+
+### Azioni usate e livello di licenza
+
+| Azione | Livello |
+|---|---|
+| Avvio da Power Apps (V2), variabili, condizioni, cicli, «Termina» | Standard (incorporate) |
+| «Avvia e attendi un'approvazione» (Standard approvals) | Standard |
+| Connector «ARCADE Milano» (`elencoContratti`, `registraEsitoApprovazione`) | **Premium**, perché è un connector personalizzato (lo dice la task; il plugin di Power Automate non ne indica il livello) |
+
+## Come l'ho provato
+
+Tutte le prove del 27/11, sui contratti di prova (stand liberi, sconto 15%). Le esecuzioni si leggono nella cronologia del flusso.
+
+| Ora (italiana) | Prova | Esito |
+|---|---|---|
+| 12:47 | Richiesta; prima risposta **senza commento** | Nessun esito scritto; subito dopo la risposta arriva una **seconda richiesta** con «tentativo 2 di 3» |
+| 12:56 | Stessa esecuzione: seconda richiesta, **Approva con commento** | `registraEsitoApprovazione` risponde `200`; contratto «da firmare», con approvatore e commento salvati. Esecuzione riuscita (9 min 33 s) |
+| 13:07 | Altro contratto, **Rifiuta con commento** | `200`; contratto «annullato». Esecuzione riuscita |
+| 17:09 | Esecuzione rilanciata sul contratto ormai «annullato» | Nessuna richiesta; «Non riuscita» con il motivo «…stato «annullato»… La richiesta parte solo per un contratto «in approvazione»…» |
+| 17:37 | Dal pulsante dell'app, **Approva con commento**, con il connector 1.3.0 | `200`; contratto «da firmare». Esecuzione riuscita |
+
+Prima delle correzioni il 22/11 una risposta senza commento faceva fallire il flusso con `422` «Il commento è obbligatorio»: è il caso che ora è gestito.
+
+**Non provati**:
+- uno sconto fino al 10% e uno oltre il 20% lanciati sul flusso: percorrono lo stesso ramo del contratto non idoneo (provato alle 17:09), ma non sono stati eseguiti uno per uno;
+- la risposta senza commento **per tre volte di seguito** (si è provata solo la prima, seguita da una risposta con commento);
+- un errore dell'API (`409`, `422`) alla registrazione dell'esito: la gestione è nel flusso, ma l'errore non è stato provocato.
+
+### Esecuzioni al mese
+
+Circa 12 preventivi all'anno superano il 10% (174 contratti su 198 sono fino al 10%): in esercizio **1–2 esecuzioni al mese**. Nel mese delle prove, tra tentativi e prove di errore, meno di 40. Ogni richiesta è **una sola esecuzione**, anche se l'approvatore risponde più volte (i tentativi stanno nello stesso ciclo). Il limite è 750 al mese per tutti i flussi insieme; la somma si calcola quando T2, T3 e T4 sono corretti (M5 - T5).
+
+## Cosa ho deciso
+
+- **Il commento è sempre obbligatorio** (anche per approvare), come chiede il contratto API. Con una risposta senza commento il flusso **ridomanda**, al massimo 3 volte; poi si ferma e dice il motivo. Scelta di Andrea Asselle del 27/11 tra «ridomandare» e «fermarsi subito».
+- **Il totale mostrato è l'imponibile (IVA esclusa)**: è il valore su cui si calcolano contratti e pagamenti.
+- **Prima di chiedere l'approvazione il flusso controlla** sconto, stato «in approvazione» e validità del preventivo (`valido_fino_al`, ora italiana).
+- **Gli errori dell'API non restano silenziosi**: l'esecuzione finisce «Non riuscita» con il messaggio.
+- **Gli ingressi del flusso non cambiano**, per non rompere il pulsante dell'app.
+- **`X-Utente-Email`** (connector 1.3.0, obbligatoria in ogni operazione): per la lettura il flusso passa un utente demo con ruolo commerciale, per la registrazione un utente demo con ruolo amministratore (`registraEsitoApprovazione` risponde `403` a un commerciale). Sono valori di prova (M8 - T11).
+
+## Limite noto: l'attesa
+
+Nessun documento definisce tempi di risposta, promemoria o sostituto dell'approvatore, e C7 non li chiede (decisione del 1/11). Se l'approvatore non risponde, la richiesta resta in attesa (al massimo 30 giorni, il limite di Power Automate), il preventivo resta «in approvazione» e il commerciale può ripiegare su uno sconto fino al 10%, che non richiede approvazione.
+
+## Cosa resta aperto
+
+1. **Sconto fino al 10% e oltre il 20%** non eseguiti uno per uno (vedi sopra).
+2. **Il flusso non è aggiornato in Git.** L'esportazione del 23/11 è precedente alle correzioni: va rifatta (Andrea Comin, M9 - T2). Finché non è rifatta la casella e «fatto il» di M5 - T1 in `README-STATO.md` non si toccano.
+3. **L'approvatore.** Oggi l'app passa l'indirizzo di chi prova (`EmailApprovatore`). Per la demo il direttore commerciale va letto da `leggiListino` (`destinatari`): è un lavoro dell'app, M8 - T6.
+4. **L'utente di `X-Utente-Email`** nel flusso è un valore di prova fisso: con l'app che passa il ruolo (M8 - T6) va preso dall'utente reale che avvia il flusso.
+5. **Connessioni personali.** «Standard approvals» è di Andrea Asselle e «ARCADE Milano» di Babacar Sy: chiunque lanci il flusso da un altro account deve avere le proprie. La task chiede un account di servizio: lo decide il team. Il vecchio riferimento «Standard approvals» di Babacar non è più usato dal flusso.
+6. **Contratti di prova** C2026-9004, C2026-9005 e C2026-9006 (e quelli di prove precedenti): da togliere entro l'1/12.
