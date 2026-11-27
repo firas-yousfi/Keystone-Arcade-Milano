@@ -6,9 +6,9 @@ Autore: Alessio Bonina (BID) · scritta il 27/11/2026 (entro 2/12) · ramo `m8-t
 
 ## Cosa ho fatto
 
-- Rilanciato `npm run demo` sul database di Azure (27/11), dopo che Andrea Comin ha applicato V020 e V021 e ripubblicato l'API (PR #236). Il comando è lo stesso della prova del 23/11, con la versione di `main` del 26/11.
+- Rilanciato `npm run demo` sul database di Azure (27/11), dopo la PR #236 di Andrea Comin (secondo la PR: V020 e V021 applicate e API ripubblicata). Il comando è lo stesso della prova del 23/11, con la versione di `main` del 26/11.
 - Creato l'utente del portale per l'espositore di `P1-A12` (ESP025), con un indirizzo del team e non con quello dell'anagrafica.
-- Controllato su Azure V018, V019 e i totali dei KPI dopo V020 e V021.
+- Controllato su Azure V018, V019, V021 (colonne e tabella presenti) e i totali dei KPI dopo V020 e V021.
 - Provato i passi 2 e 3 della task come sotto.
 
 ## I passi, con atteso e ottenuto
@@ -26,7 +26,7 @@ Autore: Alessio Bonina (BID) · scritta il 27/11/2026 (entro 2/12) · ramo `m8-t
 
 - **V018** (27/11): `kpi.saturazione` contiene `firmato` (vero). Per il 2026 `stand_venduti` dà 3 nel totale (P1 3, P2 0, P3 0). La task scriveva 2; il terzo è il contratto firmato `C2026-9004`, che non è uno dei miei due demo (`C2026-9001` e `C2026-9002`). I contratti «da firmare» (`C2026-0002`, `C2026-0003`, `C2026-9006`) e quelli annullati non entrano nel conteggio: la versione vecchia li avrebbe contati. Quindi V018 è applicata.
 - **V019** (25/11): applicata, `docs/lavoro-svolto/M8/v019-kpi-solo-letture-reali.md`.
-- **Dopo V020 e V021** (27/11): presenze 45.670 (2024) e 54.619 (2025), visitatori unici 41.434 e 49.441, e il filtro `reale` è ancora nelle due viste. Non ho controllato V020 e V021 oltre a questi numeri.
+- **Dopo V020 e V021** (27/11): presenze 45.670 (2024) e 54.619 (2025), visitatori unici 41.434 e 49.441, e il filtro `reale` è ancora nelle due viste. V021 controllata il 27/11: su `commerciale.contratto` ci sono `aliquota_iva`, `disdetto_il` e `dovuto_disdetta_eur`, e esiste la tabella `commerciale.destinatario`. V020 non l'ho controllata oltre a questi numeri.
 
 ## Cosa ho deciso
 
