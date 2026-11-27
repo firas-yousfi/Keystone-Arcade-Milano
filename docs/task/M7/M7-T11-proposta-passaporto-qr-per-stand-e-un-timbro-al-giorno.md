@@ -12,7 +12,7 @@
 | **Dipende da** | M1 - T10, M7 - T9 |
 | **Sblocca** | M7 - T12 |
 
-> **Proposta al cliente.** Questa task si fa solo se il cliente approva (esito del SAL 1, M1 - T10). Finché non c'è l'approvazione non si inizia e le ore non contano nel carico.
+> **Scartata il 27/11/2026 (Firas Yousfi): non si fa.** Il cliente non ha approvato il passaporto il 5/11. Vincenzo Angellotti: nessun ramo e nessun lavoro; la casella resta vuota, il codice non si riusa e le ore non contano nel carico. Quello che segue resta solo come storia della proposta.
 
 ## Obiettivo
 
