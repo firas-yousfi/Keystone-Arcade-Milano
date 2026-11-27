@@ -56,6 +56,20 @@ function leggiMacrotask(macrotask) {
   return { cartella, nomi };
 }
 
+// Le parti che servono al team e non al cliente (indirizzi dei server, password, controlli interni) stanno fra
+// <!-- solo team --> e <!-- fine solo team -->: nel repository si leggono, nel Word non entrano. I marcatori su una
+// riga loro tolgono le righe intere; dentro una riga (una cella di tabella, una frase) tolgono solo quel pezzo.
+// Un marcatore senza il suo compagno, o scritto in un altro modo, ferma tutto: meglio nessun Word che uno sbagliato.
+function senzaParteDelTeam(testo, nome) {
+  const pulito = testo
+    .replace(/^[ \t]*<!-- solo team -->[ \t]*\r?\n[\s\S]*?^[ \t]*<!-- fine solo team -->[ \t]*(?:\r?\n|$)/gm, '')
+    .replace(/<!-- solo team -->[\s\S]*?<!-- fine solo team -->/g, '');
+  if (/<!--\s*(?:fine\s+)?solo\s+team\s*-->/i.test(pulito)) {
+    esci(`Errore: in ${nome} un marcatore «solo team» non è chiuso, non è aperto o è scritto male.\nNon creo il Word.`);
+  }
+  return pulito;
+}
+
 // Il nome della macrotask è il titolo del paragrafo «## M1 — ...» di docs/task/README-STATO.md,
 // senza la parte tra parentesi (che è per il team: date dei SAL e simili).
 function nomeMacrotask(macrotask) {
@@ -319,7 +333,7 @@ async function main() {
   const capitoli = nomi.flatMap((nome) => {
     contesto.file = nome;
     contesto.primoTitolo = true;
-    const sorgente = readFileSync(path.join(cartella, nome), 'utf8');
+    const sorgente = senzaParteDelTeam(readFileSync(path.join(cartella, nome), 'utf8'), nome);
     const blocchiMarkdown = marked.lexer(sorgente);
     // Se prima del titolo di primo livello c'è solo qualche riga (per esempio «Autore: …»), il titolo passa avanti:
     // la pagina nuova comincia dal titolo e quelle righe non restano in fondo al capitolo precedente.

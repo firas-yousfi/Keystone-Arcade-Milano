@@ -2,7 +2,7 @@
 
 Autore: Albert Buche Spinu (BAD). Data: 20/11/2026.
 
-Il file `power-bi/arcade-direzione.pbix` ha quattro pagine nuove per la direzione: «Visitatori e presenze», «Saturazione», «Ricavo per m²» e «Confronto». Il report legge solo le quattro viste dello schema `kpi` (M2 - T11) con il modello di M6 - T1 e nessuna tabella. Le definizioni sono quelle concordate con il cliente il 5/11 (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`). I numeri vengono dal database di sviluppo su Azure e **sono da validare**. Il report è stato consegnato in due pull request: la prima (#184) senza imponibile e contratti, che la vista non aveva; la seconda li aggiunge dopo la migrazione V014 (colonne in euro di `kpi.ricavo_per_mq`, Alessio Bonina), applicata su Azure il 20/11. Il report lo consultano solo la direzione e l'ufficio commerciale di Factory Studios.
+Il file `power-bi/arcade-direzione.pbix` ha quattro pagine nuove per la direzione: «Visitatori e presenze», «Saturazione», «Ricavo per m²» e «Confronto». Il report legge solo le quattro viste dello schema `kpi` (M2 - T11) con il modello di M6 - T1 e nessuna tabella. Le definizioni sono quelle concordate con il cliente il 5/11 (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`). I numeri vengono dal database di sviluppo su Azure e **sono da validare**. <!-- solo team -->Il report è stato consegnato in due pull request: la prima (#184) senza imponibile e contratti, che la vista non aveva; la seconda li aggiunge dopo la migrazione V014 (colonne in euro di `kpi.ricavo_per_mq`, Alessio Bonina), applicata su Azure il 20/11. <!-- fine solo team -->Il report lo consultano solo la direzione e l'ufficio commerciale di Factory Studios.
 
 Le pagine «Picco di presenza» e «Costo per contatto» sono di M6 - T3 e le pagine «Contratti 2026», «Tre edizioni» e «Rinnovi» di M6 - T4: sono descritte nelle due sezioni in fondo a questo documento.
 
@@ -205,8 +205,9 @@ ORDER BY edizione, codice_padiglione
 - **Variazioni calcolate in Power BI** come rapporto fra due valori della stessa vista; la saturazione come differenza in punti.
 - **Imponibile e contratti dalla vista, non calcolati in Power BI.** Moltiplicare il ricavo per m² arrotondato per i m² dava 821.723 € invece di 821.730,60 €: per questo le colonne in euro sono state aggiunte alla vista (V014) invece di costruirle nel report.
 - **Extra e sponsorizzazioni** mostrati a parte, per m² e in euro, in una tabella separata dal KPI.
-- **Etichetta «numeri da validare»** su tutte le pagine: definizioni concordate il 5/11, ma V011 non è ancora approvata.
+- **Etichetta «numeri da validare»** su tutte le pagine: definizioni concordate il 5/11<!-- solo team -->, ma V011 non è ancora approvata<!-- fine solo team -->.
 
+<!-- solo team -->
 ## Buchi segnalati
 
 1. **Imponibile: risolto con V014.** All'inizio nessuna vista aveva l'imponibile (+16,3% nella task) e calcolarlo in Power BI avrebbe definito un numero fuori dalla vista. Segnalato a Firas il 20/11; Alessio ha aggiunto a `kpi.ricavo_per_mq` le colonne `imponibile_eur`, `ricavo_extra_eur` e `ricavo_sponsorizzazioni_eur` (V014), applicata su Azure il 20/11.
@@ -225,6 +226,7 @@ ORDER BY edizione, codice_padiglione
 5. **Consegna in ritardo:** la scadenza era il 18/11.
 6. **Password di `arcade_admin`:** usata per applicare V014; va cambiata insieme a quella di `ruolo_analisi` (M6 - T1, punto aperto 5).
 
+<!-- fine solo team -->
 ---
 
 ## M6 - T3 · Picco di presenza e costo per contatto
@@ -391,7 +393,7 @@ Risultati del 23/11: (6) una riga, 240 e 19:00; (7a) `origine` solo `reale`, `am
 
 ### Come l'ho provato
 
-1. **Viste su Azure:** query 6–11 con `ruolo_analisi` il 23/11, prima di toccare il report. Tutti i valori sono uguali a quelli di M2 - T13. Alessio aveva scritto che `db/prove/kpi_parte2.sql` non è stato eseguito su Azure: queste query confermano almeno i valori che usa il report.
+1. **Viste su Azure:** query 6–11 con `ruolo_analisi` il 23/11, prima di toccare il report. Tutti i valori sono uguali a quelli di M2 - T13.<!-- solo team --> Alessio aveva scritto che `db/prove/kpi_parte2.sql` non è stato eseguito su Azure: queste query confermano almeno i valori che usa il report.<!-- fine solo team -->
 2. **Misure:** ogni misura nuova messa per un momento in una tabella della pagina «Prova valori», con una riga per edizione, e confrontata con la vista, poi tolta. Il 2025 dà i valori della tabella di confronto. Il 2024 dà 15.859 (sabato 21/12 alle 13:30) e 6.281 (sabato 21/12 alle 10:00), uguali alla vista. Il 2026 non ha righe e le misure restano vuote.
 3. **Pagine:** ogni numero della tabella di confronto letto sulla sua pagina, colonna «Report». Il grafico del 20/12 arriva a 19.243 alle 13:30 e scende a zero alle 19:00.
 4. **«nessun dato»:** 26 nella scheda; nella tabella, ordinata per costo per contatto, le righe «nessun dato» sono 26, in grigio, e nessuna cella è a zero.
@@ -402,7 +404,7 @@ Risultati del 23/11: (6) una riga, 240 e 19:00; (7a) `origine` solo `reale`, `am
 
 ### Cosa ho deciso
 
-- **«Contatto» secondo la decisione del 16/11**, non secondo il passo 4 della task («una visita, non un'email»): nella pagina il contatto è un lead lasciato allo stand da un visitatore con consenso e non minorenne, e nessuna e-mail arriva al report. Anche la riga «Non usare i contatti con email del 2025» di «Cosa NON fare» è superata dalla stessa decisione.
+- **«Contatto» secondo la decisione del 16/11**<!-- solo team -->, non secondo il passo 4 della task («una visita, non un'email»)<!-- fine solo team -->: nella pagina il contatto è un lead lasciato allo stand da un visitatore con consenso e non minorenne, e nessuna e-mail arriva al report.<!-- solo team --> Anche la riga «Non usare i contatti con email del 2025» di «Cosa NON fare» è superata dalla stessa decisione.<!-- fine solo team -->
 - **Valori della fiera dalla riga `TUTTI`**, mai sommati in Power BI. Per gli stand i contatti sono le righe (1.684 in tutto); per la fiera sono le persone diverse (1.666). La somma degli stand darebbe un altro costo per contatto.
 - **«nessun dato» come testo**, con misure che scrivono la parola quando la vista ha il valore vuoto, e **in grigio** con la misura `Colore riga`. Le colonne di visite, contatti e costi sono quindi testo: ordinarle mette i valori in ordine alfabetico, non numerico. Si ordina per stand o per importo.
 - **La permanenza letta da `kpi.parametro`.** È una tabella e non una vista, ma è nello schema `kpi`, `ruolo_analisi` la legge e la task la indica come fonte della permanenza. Così la pagina scrive la permanenza vera senza scriverla a mano. **Nessun selettore**: la tabella ha un solo valore (240) e il report non la cambia.
@@ -411,20 +413,24 @@ Risultati del 23/11: (6) una riga, 240 e 19:00; (7a) `origine` solo `reale`, `am
 - **Relazioni solo con `Edizioni`**, non con `Padiglioni`, per le righe `TUTTI`. Per i padiglioni si usa la colonna `codice_padiglione` della vista.
 - **Una matrice per il picco per giorno e padiglione** invece di una tabella separata per il picco dell'edizione: nella query 8 i picchi di P1, P2 e P3 sono tutti alle 13:30 del 20/12, lo stesso istante del picco della fiera, quindi la riga del 20/12 della matrice dà già i valori del «Fatto quando».
 
+<!-- solo team -->
 ### Testi della task da allineare
 
 1. Il passo 4 («una visita, non un'email») e la riga «Non usare i contatti con email del 2025» sono superati dalla decisione del 16/11, come dice la task stessa nelle Novità.
 2. Il «Contesto» dà il picco arrotondato («circa 19.200»): il valore della vista è 19.243.
 
+<!-- fine solo team -->
 ### Cosa resta aperto
 
 1. **Fuso orario di `istante`.** La vista dà `timestamp with time zone`. Power Query l'ha caricata come data/ora nell'ora del PC (13:30 sul PC della scuola, in Italia). Se il report venisse aggiornato da un PC o da un servizio con un altro fuso orario, le ore si sposterebbero. Se servirà, si converte la colonna in Power Query a un fuso fisso.
 2. **Il 2024 del picco** (15.859 e 6.281) c'è nella vista ma non nel report, perché non è stato confrontato con nessun valore atteso.
 3. **Cambiare la permanenza dal cruscotto** richiede un permesso in più (M2 - T13, punto aperto 2; M7 - T4). Il report la mostra soltanto.
 4. **«Utilizzabile»** è una nostra definizione che il cliente deve ancora confermare (M2 - T12, punto aperto 7).
+<!-- solo team -->
 5. **`db/prove/kpi_parte2.sql` su Azure** non è stato eseguito (M2 - T13). Le query 6–11 confermano i valori usati dal report, non tutta la prova.
 6. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
 
+<!-- fine solo team -->
 ### Aggiornamento del 27/11/2026: contatti dopo V020
 
 Il 26/11 il cliente ha risposto che il costo per contatto della fiera conta un indirizzo per espositore, non una persona una volta sola (`docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`). Dopo V020 la riga `TUTTI` di `kpi.costo_per_contatto` ha **1.684 contatti e 396,28 €** (prima 1.666 persone diverse e 400,56 €); costo per visita (18,90 €), visite (35.301), stand «nessun dato» (26) e valori per stand non cambiano. Dopo «Aggiorna» la pagina «Costo per contatto» mostra 396,28 € e 1.684. Le tabelle qui sopra restano quelle del 23/11. La distinzione fra i contatti degli stand (1.684) e le persone diverse della fiera (1.666), in «Costo per contatto» e in «Cosa ho deciso», non vale più: anche per la fiera i contatti sono le righe.
@@ -444,7 +450,7 @@ Autore: Albert Buche Spinu (BAD). Data: 25/11/2026.
 
 Tre pagine nuove nello stesso file `power-bi/arcade-direzione.pbix`: «Contratti 2026», «Tre edizioni» e «Rinnovi». Leggono `kpi.saturazione` e `kpi.ricavo_per_mq` (dalla V018 contano solo i contratti firmati, decisione di Firas del 21/11) e la vista nuova `kpi.rinnovi` (M2 - T16, V013, applicata su Azure il 18/11). Il report non ricalcola nessun KPI: chi è tornato, perso o nuovo lo decide la vista; il report conta le righe e somma i valori. I numeri vengono dal database di sviluppo su Azure e sono da validare.
 
-I contratti 2026 di oggi sono dimostrativi. Sul database di Azure ci sono solo `C2026-9001` e `C2026-9002` di M8 - T11 (1.000 € ciascuno, senza sconto, sugli stand di prova `P1-Z91` da 12 m² e `P1-Z92` da 16 m²). Non sono vendite vere e le pagine lo scrivono. Il «contratto 2026 del SAL 2» citato dalla task è stato cancellato il 18/11; i contratti di prova di M4 - T3 il 21/11 e non sono ancora stati ricreati (nella vista non ci sono i 144 m² di `P1-A07`).
+I contratti 2026 di oggi sono dimostrativi. Sul database di Azure ci sono solo `C2026-9001` e `C2026-9002` di M8 - T11 (1.000 € ciascuno, senza sconto, sugli stand di prova `P1-Z91` da 12 m² e `P1-Z92` da 16 m²). Non sono vendite vere e le pagine lo scrivono.<!-- solo team --> Il «contratto 2026 del SAL 2» citato dalla task è stato cancellato il 18/11; i contratti di prova di M4 - T3 il 21/11 e non sono ancora stati ricreati (nella vista non ci sono i 144 m² di `P1-A07`).<!-- fine solo team -->
 
 ### Le pagine
 
@@ -624,10 +630,11 @@ Risultati del 25/11: (12) `kpi.rinnovi` ha `edizione`, `edizione_precedente`, `i
 
 ### Buchi segnalati
 
-1. **`kpi.ricavo_per_mq` non ha righe 2026.** La vista unisce metri e ricavi con un join interno, e ricavi parte da `commerciale.riga_contratto`: i contratti dimostrativi non hanno righe di contratto, quindi il padiglione P1 del 2026 sparisce, compresi contratti e imponibile, che pure sono in metri. Un contratto venduto dall'app ha le sue righe e comparirebbe. Però `kpi.saturazione` conta un contratto firmato senza righe e `kpi.ricavo_per_mq` no. Segnalato ad Alessio il 25/11.
-2. **Planimetria 2026 con 132 stand invece di 130.** Lo script di M8 - T11 crea gli stand `P1-Z91` e `P1-Z92` (28 m²), che `kpi.saturazione` conta fra i disponibili del P1 (47 stand, 2.406 m²). Finché ci sono i dati demo, la saturazione 2026 è calcolata su una planimetria con due stand di prova. Segnalato ad Alessio il 25/11.
+1. **`kpi.ricavo_per_mq` non ha righe 2026.** La vista unisce metri e ricavi con un join interno, e ricavi parte da `commerciale.riga_contratto`: i contratti dimostrativi non hanno righe di contratto, quindi il padiglione P1 del 2026 sparisce, compresi contratti e imponibile, che pure sono in metri. Un contratto venduto dall'app ha le sue righe e comparirebbe. Però `kpi.saturazione` conta un contratto firmato senza righe e `kpi.ricavo_per_mq` no.<!-- solo team --> Segnalato ad Alessio il 25/11.<!-- fine solo team -->
+2. **Planimetria 2026 con 132 stand invece di 130.** Lo script di M8 - T11 crea gli stand `P1-Z91` e `P1-Z92` (28 m²), che `kpi.saturazione` conta fra i disponibili del P1 (47 stand, 2.406 m²). Finché ci sono i dati demo, la saturazione 2026 è calcolata su una planimetria con due stand di prova.<!-- solo team --> Segnalato ad Alessio il 25/11.<!-- fine solo team -->
 3. **Edizione 2027 nel database.** `kpi.saturazione` ha righe 2027 (0 stand venduti): esclusa dal report con i filtri di pagina.
 
+<!-- solo team -->
 ### Testi della task da allineare
 
 1. «Prova a mano: controlla che il contratto 2026 del SAL 2 compaia»: quel contratto è stato cancellato il 18/11; al suo posto ci sono i due contratti dimostrativi di M8 - T11 (Novità del 21/11 e del 23/11 nella task).
@@ -635,10 +642,13 @@ Risultati del 25/11: (12) `kpi.rinnovi` ha `edizione`, `edizione_precedente`, `i
 3. Passi 5 e 6 (vista dei rinnovi mancante): non servono, `kpi.rinnovi` c'è dal 18/11.
 4. Nella sezione M6 - T2 di questo documento, «Domande del brief», la riga «Quali espositori tornano e quali si perdono» ora ha la risposta: pagina «Rinnovi» (M6 - T4).
 
+<!-- fine solo team -->
 ### Cosa resta aperto
 
-1. **Contratti 2026 veri:** il report li mostrerà man mano che entrano nel database firmati. I contratti di prova di M4 - T4 e M5 (da ricreare e togliere entro il 1/12) e i dati demo di M8 - T11 (`npm run demo -- --togli`) cambiano i numeri 2026 quando ci sono.
-2. **Righe 2026 di `kpi.ricavo_per_mq`** con i contratti dimostrativi (buco 1): decide Alessio se cambiare la vista o se va bene così.
+1. **Contratti 2026 veri:** il report li mostrerà man mano che entrano nel database firmati.<!-- solo team --> I contratti di prova di M4 - T4 e M5 (da ricreare e togliere entro il 1/12) e i dati demo di M8 - T11 (`npm run demo -- --togli`) cambiano i numeri 2026 quando ci sono.<!-- fine solo team -->
+2. **Righe 2026 di `kpi.ricavo_per_mq`** con i contratti dimostrativi (buco 1)<!-- solo team -->: decide Alessio se cambiare la vista o se va bene così<!-- fine solo team -->.
 3. **Rinnovi 2026 → 2027 e prelazione** con la scadenza come parametro (risposta C6): nessuna vista ancora; quando ci sarà, la pagina «Rinnovi» si estende.
+<!-- solo team -->
 4. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
 5. **Rami di M6 - T2 e M6 - T3:** al 25/11 `git log` mostrava ancora `origin/m6-t2-report-2024-25` e `origin/m6-t3-report-picco-e-costo-per-contatto`; da controllare con `git fetch origin --prune` e, se ci sono ancora, da cancellare (regola 6 di `AGENTS.md`).
+<!-- fine solo team -->

@@ -8,19 +8,21 @@ Power BI Desktop si collega al database di sviluppo su Azure con l'utente di sol
 
 | | |
 |---|---|
-| Server | `arcade-keystone-pg.postgres.database.azure.com`, porta 5432 (Azure Database for PostgreSQL flexible server, Norway East, PostgreSQL 18.6, Burstable B1ms, 32 GiB; creato da Andrea Asselle il 18/11/2026) |
+| Server | Azure Database for PostgreSQL, versione 18.6<!-- solo team -->: `arcade-keystone-pg.postgres.database.azure.com`, porta 5432 (flexible server, Norway East, Burstable B1ms, 32 GiB; creato da Andrea Asselle il 18/11/2026)<!-- fine solo team --> |
 | Database | `arcade` |
 | Utente | `ruolo_analisi` (sola lettura). La password non è nel file né nel repository: Power BI Desktop la salva solo sul computer di chi si collega |
 | Modalità | Importazione |
 | Crittografia | Attiva (TLS obbligatorio su Azure) |
 | Power BI Desktop | 2.159.1231.0 64-bit (ottobre 2026) |
-| Driver | Nessuna installazione: Npgsql è incluso in Power BI Desktop da dicembre 2019 (pagina ufficiale del connettore PostgreSQL di Power Query, consultata il 18/11/2026). Non è servito il sì di Firas |
+| Driver | Nessuna installazione: Npgsql è incluso in Power BI Desktop da dicembre 2019 (pagina ufficiale del connettore PostgreSQL di Power Query, consultata il 18/11/2026).<!-- solo team --> Non è servito il sì di Firas<!-- fine solo team --> |
 | Parametri | `Server` e `Database` nel file: per cambiare database basta cambiare il loro valore |
 
+<!-- solo team -->
 ## Firewall
 
 Regole sul server al 18/11/2026: `ip-andrea` (194.116.118.44) e `ip-albert` (185.28.81.220). La rete della scuola esce su internet con più indirizzi: se Power BI non si collega, il primo controllo è l'IP mostrato nella pagina Networking del server. Da scuola `Test-NetConnection arcade-keystone-pg.postgres.database.azure.com -Port 5432` ha dato `TcpTestSucceeded : True`.
 
+<!-- fine solo team -->
 ## Impostazioni del file
 
 In «File corrente → Caricamento dati» sono spente: importazione delle relazioni dall'origine, rilevamento automatico delle relazioni, data/ora automatica. Le relazioni sono fatte a mano.
@@ -70,9 +72,11 @@ Power BI Desktop → Home → Aggiorna. Serve l'IP del computer nelle regole del
 
 ## Cosa resta aperto
 
+<!-- solo team -->
 1. **V007 su Azure.** La correzione (tolto `NOSUPERUSER NOCREATEDB NOCREATEROLE`) è nel ramo di Andrea `correzione-v007-ruoli-su-azure`, non in questa pull request.
 2. **Accesso dai servizi Azure.** Sul server è attiva «Allow public access from any Azure service within Azure» (scelta di Andrea, probabilmente per l'API): apre il database a tutti i servizi Azure, anche di altri abbonamenti. Da decidere con Firas.
 3. **Regione.** La decisione di M3 - T1 parla di regione UE; Norway East è nello Spazio economico europeo ma non nell'UE. Da confermare con Firas.
 4. **IP che cambiano.** Ogni rete nuova (casa, scuola con più uscite) richiede una regola nel firewall.
 5. **Password di `ruolo_analisi` da cambiare.** È passata in una foto: va cambiata insieme a quella di `arcade_admin`, poi aggiornata in Power BI (Impostazioni origine dati → Modifica autorizzazioni).
-6. **D9:** licenza per chi guarda i report; la demo si
+<!-- fine solo team -->
+6. **D9:** licenza per chi guarda i report; la demo si fa da Power BI Desktop.

@@ -4,8 +4,10 @@ Autore: Albert Buche Spinu (BAD). Data: 27/11/2026.
 
 Nel file `power-bi/arcade-direzione.pbix` c'è una pagina nuova, «Controllo», che ricalcola con misure DAX il ricavo per m² e il costo per contatto e li confronta con le viste SQL. Le misure leggono **solo le righe di dettaglio** delle viste (padiglioni e stand) e mai la riga `TUTTI`; il valore della vista è proprio la riga `TUTTI`. Così il ricalcolo non usa il numero che deve controllare. I **visitatori unici non sono ricalcolati**: la vista non ha righe di dettaglio (sotto, «Visitatori unici»). I numeri vengono dal database di sviluppo su Azure, dopo V020, e sono da validare.
 
+<!-- solo team -->
 Nella stessa pull request ci sono le correzioni del 26/11 al report (`docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md` e `docs/decisioni/2026-11-26-controllo-delle-task.md`), descritte in «Correzioni del 26/11».
 
+<!-- fine solo team -->
 ## Da quali dati
 
 Il modello ha già le viste con tutte le righe (M6 - T1, T3): nessuna query nuova.
@@ -129,8 +131,9 @@ Risultati del 27/11: (17) `nessun dato` 26 stand, 154.394,65 €, visite e conta
 
 `kpi.visitatori_unici` ha una riga per edizione (M2 - T11): biglietti venduti, persone con biglietto, biglietti entrati, visitatori unici. Una misura DAX che rilegge quella riga ricalcolerebbe il totale con sé stesso, e la task dice di non farlo. Da Power BI non si arriva ai biglietti: `ruolo_analisi` non legge `pulito.biglietto`. Neanche `kpi.presenze_giornaliere` aiuta, perché le presenze contano i passaggi ai varchi (54.619) e non le persone (49.441).
 
-Per un controllo vero serve una vista di dettaglio, per esempio una riga per biglietto con almeno un ingresso accettato e le sue `persone` (senza codici né dati personali): da chiedere ad Alessio, con una migrazione nuova e il sì di Firas. Senza quella vista il punto resta aperto.
+Per un controllo vero serve una vista di dettaglio, per esempio una riga per biglietto con almeno un ingresso accettato e le sue `persone` (senza codici né dati personali)<!-- solo team -->: da chiedere ad Alessio, con una migrazione nuova e il sì di Firas<!-- fine solo team -->. Senza quella vista il punto resta aperto.
 
+<!-- solo team -->
 ## Correzioni del 26/11
 
 1. **Costo per contatto dopo V020.** «Aggiorna» dopo V020 su Azure: la pagina «Costo per contatto» mostra **396,28 €** e **1.684** contatti (prima 400,56 € e 1.666); costo per visita 18,90 € e 26 stand «nessun dato» non cambiano.
@@ -141,9 +144,12 @@ Per un controllo vero serve una vista di dettaglio, per esempio una riga per big
 
 La sezione «M6 - T3» di `report-power-bi.md` riporta ancora i valori del 24/11 (400,56 €, 1.666 persone diverse, misura `Persone diverse`): ho aggiunto in fondo a quella sezione «Aggiornamento del 27/11/2026: contatti dopo V020», senza riscrivere la prova del 23-24/11.
 
+<!-- fine solo team -->
 ## Cosa resta aperto
 
-1. **Visitatori unici** non ricalcolati: serve una vista di dettaglio (sopra). Il primo punto del «Fatto quando» è fatto per due indicatori su tre.
+1. **Visitatori unici** non ricalcolati: serve una vista di dettaglio (sopra).<!-- solo team --> Il primo punto del «Fatto quando» è fatto per due indicatori su tre.<!-- fine solo team -->
 2. **Il controllo del ricavo per m²** verifica che `TUTTI` sia la somma dei padiglioni, non il calcolo dei padiglioni dal pulito: per quello servirebbero le righe dei contratti, che `ruolo_analisi` non legge.
-3. **Costo per visita** non ricalcolato: la task chiede tre indicatori. Si fa con lo stesso schema (`visite` al posto di `contatti`, atteso 18,90 €).
+3. **Costo per visita** non ricalcolato<!-- solo team -->: la task chiede tre indicatori<!-- fine solo team -->. Si fa con lo stesso schema (`visite` al posto di `contatti`, atteso 18,90 €).
+<!-- solo team -->
 4. **Password di `ruolo_analisi`** da cambiare (M6 - T1, punto aperto 5).
+<!-- fine solo team -->
