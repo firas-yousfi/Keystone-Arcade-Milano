@@ -31,6 +31,13 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
   2. **Connector 1.3.0.** Concorda l'ora con Andrea Comin; subito dopo, tutte le chiamate dell'app e dei flussi passano `X-Utente-Email` con l'email dell'utente demo del ruolo di prova (`demo.commerciale@esempio.test` o `demo.approvatore@esempio.test`; **non** `User().Email`). Spostato qui da M4 - T4.
   3. **Approvatore.** In `App.Formulas`, `EmailApprovatore` oggi è la tua email personale: leggila da `destinatari.direttore_commerciale` di `leggiListino`, prima dell'esportazione di Comin, così l'email di una persona non finisce nel repository.
   4. **Entro l'1/12 i contratti 2026 sono solo `C2026-9001` e `C2026-9002`:** togli `C2026-0002`, `C2026-0003`, `C2026-9003` e quelli creati per le prove dei flussi (sequenza in `docs/lavoro-svolto/M4/contratto.md`, «Aggiornamento del 21/11 (sera)», dopo una `SELECT` che dice cosa c'è). Spostato qui da M4 - T4 e M4 - T6.
+- **Novità del 27/11 per Andrea Asselle (raccolta di M6, `docs/decisioni/2026-11-27-raccolta-m6.md`): i contratti di prova si vedono nel report di Power BI.** Il 27/11, dopo «Aggiorna», la pagina «Contratti 2026» mostra 3 stand, 76 m², 1,6%, 3 contratti e 11.690 €, mentre i testi di «Contratti 2026» e «Tre edizioni» descrivono i due dimostrativi (2 stand, 28 m², 0,6%). Il terzo firmato è `C2026-9004`: fra i contratti del punto 4 ci sono anche `C2026-9004`, `C2026-9005` e `C2026-9006`, nati dalle prove di M5 - T1. A fine prova togli anche i contratti 2026 creati in questa prova, poi **avvisa Albert**, che nel report:
+  1. preme «Aggiorna»;
+  2. controlla che «Contratti 2026» e «Tre edizioni» mostrino quello che dicono i testi (2 stand, 28 m², 0,6%);
+  3. salva il file stando sulla pagina «Visitatori e presenze» (il 27/11 si apriva su «Controllo», una pagina di verifica);
+  4. fa commit, push e pull request.
+
+  Il `.pbix` lo modifica solo Albert: se lo apri tu, non salvarlo.
 
 ## Input
 
@@ -63,6 +70,7 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
 - Il contratto disdetto dalla Gestione risulta `disdetto` nell'app e lo stand è libero.
 - Nei flussi non ci sono indirizzi scritti dentro.
 - Ogni problema trovato ha una nota con chi lo risolve.
+- A prova finita i contratti 2026 sono di nuovo solo `C2026-9001` e `C2026-9002`, e Albert è stato avvisato per aggiornare il report.
 - Il file `docs/lavoro-svolto/M8/prova-prima.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m8-t6-prova-prima` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
