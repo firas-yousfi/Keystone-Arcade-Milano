@@ -27,6 +27,11 @@ Scrivere il README finale del repository: architettura, scelte, strada A, nota o
 - **Novità del 5/11 (risposte del cliente, `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`).** Nel README finale dichiara i limiti noti: la disdetta dei contratti firmati non è nella prima versione (fino a 90 giorni dall'apertura l'acconto si trattiene, dopo si deve l'intero importo); il passaporto non è realizzato (proposta per il futuro); l'aliquota IVA è un parametro da confermare; i crediti aperti di edizioni passate non generano solleciti; la biglietteria 2026 arriva a fine giornata. Licenze: i report Power BI li consultano poche persone interne a Factory Studios (direzione e ufficio commerciale), mai gli espositori. Titolare del trattamento dei dati dei visitatori: Factory Studios.
 - **Novità del 26/11 per Andrea Comin (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** **Supera la nota del 5/11 sui limiti.** La disdetta c'è (pagina Gestione); l'IVA è confermata al 22% e si cambia sul singolo contratto; le capienze sono ufficiali; le vendite del giorno non fermano le presenze (il passaggio accettato conta subito e la sera si completa); il listino lo carica l'ufficio commerciale e gli utenti l'amministratore, dalla pagina `gestione.html`: raccontala fra le parti del sistema. Limiti noti nuovi: il blocco dopo 5 password sbagliate sta in memoria (chi conosce l'email di un amministratore può tenerlo fuori 15 minuti); un biglietto che si scopre del giorno sbagliato solo la sera non viene scartato; la permanenza di 4 ore è una stima dichiarata. I crediti delle edizioni passate senza solleciti sono una scelta confermata dal cliente, non un limite.
 - **Correzione del 26/11 sera per Andrea Comin.** Fra i limiti noti c'è anche il formato dei codici dei biglietti 2026, che la pagina di scansione presume (`T` e cifre, `docs/lavoro-svolto/M7/pagina-di-scansione.md`, «Cosa resta aperto» 1).
+- **Novità del 27/11 per Andrea Comin (Firas): l'aggiornamento del report Power BI passa a te**, perché Albert non ha più task. Quando Andrea Asselle ti avvisa che i contratti di prova sono stati tolti (M8 - T6), e comunque prima della demo del 4/12:
+  1. apri `power-bi/arcade-direzione.pbix` con Power BI Desktop e premi «Aggiorna» (la password di `ruolo_analisi` non va nel file né nel repository);
+  2. controlla che «Contratti 2026» e «Tre edizioni» mostrino quello che dicono i testi (2 stand, 28 m², 0,6%);
+  3. salva il file stando sulla pagina «Visitatori e presenze» (il 27/11 si apriva su «Controllo», una pagina di verifica);
+  4. committa il `.pbix`, spingi e apri la pull request.
 
 ## Input
 
@@ -59,6 +64,7 @@ Scrivere il README finale del repository: architettura, scelte, strada A, nota o
 - Ogni scelta rimanda al file di `docs/decisioni/`.
 - Una persona che non conosce il progetto ha capito cosa fa e come si avvia in dieci minuti (nome e data nella pull request).
 - Nel README non ci sono password, chiavi o nomi di strumenti di assistenza.
+- Il report Power BI è aggiornato dopo la pulizia dei contratti di prova e si apre su «Visitatori e presenze».
 - Il file `docs/lavoro-svolto/M8/readme-finale.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m8-t9-readme-finale` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
