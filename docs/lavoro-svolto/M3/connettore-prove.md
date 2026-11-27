@@ -96,3 +96,24 @@ Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dov
 1. **L'email è un valore fisso nel connettore.** In Power Apps tutti gli utenti risultano lo stesso utente (ruolo e `chiusore` non si distinguono). Per l'uso reale serve la versione 1.2.0 del contratto, con `X-Utente-Email` come parametro delle operazioni: la decisione è di Firas Yousfi, prima del congelamento delle funzioni del 27/11.
 2. **Le tre operazioni di M7** vanno riprovate quando le API di M7 saranno pronte.
 3. **Dati personali:** le risposte dell'API contengono l'email del referente di un espositore (inventata, ma trattata come dato personale): non è riportata in questo documento.
+
+---
+
+# Aggiornamento 27/11/2026 - Ripubblicazione dell'API vera
+
+## Pacchetto e pubblicazione
+
+- Il pacchetto dell'API è stato ricostruito in locale con Maven: `clean package` si è concluso con `BUILD SUCCESS`.
+- Nel JAR sono stati verificati entrambi i contenuti necessari: `regole-tornelli/03-regole.sql` e `static/gestione.html`.
+- Il pacchetto `arcade-0.0.1-SNAPSHOT.jar` è stato pubblicato sull'App Service Azure `arcade-keystone-vera`, nel gruppo di risorse `arcade-keystone`.
+- Runtime dell'App Service: Java 25 (`JAVA|25-java25`).
+- Azure ha riportato `RuntimeSuccessful`, con una istanza avviata correttamente e nessuna istanza non riuscita.
+- Verifica HTTPS della pagina di gestione: `GET /gestione.html` ha restituito **HTTP 200**.
+
+## Cosa resta da verificare
+
+- L'aggiornamento del connettore alla versione 1.3.0 e le prove delle dodici operazioni devono essere eseguiti dopo il coordinamento con Andrea Asselle e Babacar.
+- La nuova pubblicazione dell'API non costituisce, da sola, una prova del connettore aggiornato.
+- La chiusura di M3-T11 resta subordinata al completamento delle prove e degli aggiornamenti previsti.
+
+*Nota: in questo documento non vengono riportate chiavi API, password o altri valori segreti.*
