@@ -12,6 +12,20 @@
 | **Dipende da** | M2 - T11, M2 - T13, M6 - T4, M7 - T6, M7 - T10 |
 | **Sblocca** | M8 - T9 |
 
+## Quando Andrea Asselle ha finito M4 - T6 (nota del 27/11)
+
+**Per Andrea Comin.** Firas il 27/11: questa task la fai quando Andrea Asselle ha finito M4 - T6. Non è finita: in `main` la casella è vuota e mancano `db/prove/riconciliazione.sql` e `docs/lavoro-svolto/M8/riconciliazione-numeri.md`. In quest'ordine:
+
+1. Aggiorna `main` e crea di nuovo il ramo `m8-t4-riconciliazione-dei-numeri` da `origin/main` (quello della PR 236 è già unito e cancellato).
+2. **Esporta di nuovo la soluzione** (completa M3 - T11, già spuntata). In Studio salva e pubblica l'app, poi esporta e scompatta in `power-platform/ARCADE/` come in `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`. Prima del commit guarda il `git diff`:
+   - `AnomalieScreen.pa.yaml` dice «Anomalie», non «Anomalie - TEST M3-T11» (oggi riga 43);
+   - `RinnoviScreen.pa.yaml` ha la schermata di M4 - T5 (oggi ha 4 controlli);
+   - c'è il lavoro di M4 - T6 finito da Andrea Asselle;
+   - il connector dentro la soluzione è 1.3.0 (oggi è 1.1.0).
+3. **Prova della modifica minima** (anche questa da M3 - T11): due esportazioni di fila senza toccare niente, il `git diff` deve essere vuoto; poi cambia una riga e il `git diff` mostra solo quella. Scrivi l'esito nella procedura e riscrivi la sua sezione 16 («Cosa resta aperto»).
+4. Fai la riconciliazione (sotto, «Passi» da 2 a 8). Per il 2026 leggi la nota del 27/11 in «Contesto».
+5. In «Da fare subito» le migrazioni su Azure, la ripubblicazione dell'API e il connector 1.3.0 risultano fatti (PR 236 e M8 - T8): controllali e spunta le voci. La query di controllo sui valori, se non l'hai già lanciata, falla.
+
 ## Da fare subito (nota del 26/11)
 
 **Per Andrea Comin.** Firas il 26/11: le migrazioni da portare su Azure stanno in una task ancora da fare, perché si facciano subito. Sono lavori in più rispetto a questa task (circa 2 h in tutto, ASSUNZIONE dell'assistente AI): le ore di `README-STATO.md` non cambiano. L'API pubblicata il 26/11 ha cruscotto, portale e scansione ma **non** le modifiche delle risposte del cliente (`/gestione.html` risponde 404): va pubblicata di nuovo, e in quest'ordine.
@@ -28,7 +42,7 @@
 - [ ] **Controlla** con `psql`: `SELECT contatti, costo_per_contatto FROM kpi.costo_per_contatto WHERE edizione = 2025 AND codice_stand = 'TUTTI';` dà 1684 e 396.28; `SELECT edizione, sum(presenze) FROM kpi.presenze_giornaliere GROUP BY 1 ORDER BY 1;` dà 45670 e 54619; `SELECT count(*) FROM commerciale.destinatario;` dà 0.
 - [ ] **Poi pubblica di nuovo l'API** e controlla che `/gestione.html` risponda; `ARCADE_CAPIENZE_PROVVISORIE` non deve essere `true` (le capienze sono ufficiali). **Prima di caricare il pacchetto** (spostato qui da M9 - T1): costruiscilo dal repository intero, con gli stessi montaggi di `api/arcade/prova.sh`, e controlla con `unzip -l` che `regole-tornelli/03-regole.sql` sia nel jar, altrimenti Maven non dà errore e l'API non parte; `ARCADE_CHIAVE_VARCHI` su Azure c'è dal 24/11 e non va cambiata. Dopo, scrivi data ed esito in `docs/lavoro-svolto/M3/connettore-prove.md`.
 - [ ] **Porta il connector alla 1.3.0** (sempre 12 operazioni) con `api/specifica/arcade-openapi-2.0.json`. **Correzione del 26/11 sera: prima concorda l'ora con Andrea Asselle.** In tutte le 12 operazioni `X-Utente-Email` è obbligatoria: finché app e flussi non la passano, si fermano. Importa la specifica con l'host dell'API vera e la chiave, togli il criterio «Set HTTP header», avvisa Asselle che aggiorni subito app e flussi (M8 - T6), riprova `chiSonoIo` con `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test` (devono dare i ruoli `commerciale` e `amministratore`), riesporta `power-platform/connettore/ARCADE-Milano.swagger.json` e scrivi data ed esito in `docs/lavoro-svolto/M3/connettore-prove.md`.
-- [ ] **Spunta `M3 - T11`** in `docs/task/README-STATO.md`, con la data in cui l'hai chiusa: è chiusa ma risulta ancora aperta.
+- [x] **Spunta `M3 - T11`** in `docs/task/README-STATO.md`: fatto il 27/11 (Firas). Quello che mancava è nei punti 2 e 3 della nota del 27/11 qui sopra.
 - [ ] **Se non entri nel database di Azure**, passa subito il primo punto ad Alessio, che ha applicato `V019`, e dillo al team.
 
 ## Obiettivo

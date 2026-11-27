@@ -12,7 +12,7 @@
 | **Dipende da** | M1 - T10, M4 - T2 |
 | **Sblocca** | nessuna |
 
-> **Proposta al cliente.** Questa task si fa solo se il cliente approva (esito del SAL 1, M1 - T10). Finché non c'è l'approvazione non si inizia e le ore non contano nel carico.
+> **Scartata il 27/11/2026 (Firas Yousfi): non si fa.** Il cliente non ha approvato la proposta il 5/11. Andrea Asselle: nessun ramo e nessun lavoro; la casella resta vuota, il codice non si riusa e le ore non contano nel carico. Quello che segue resta solo come storia della proposta.
 
 ## Obiettivo
 
