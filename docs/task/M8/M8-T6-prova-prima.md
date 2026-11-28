@@ -40,6 +40,12 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
   2. **A fine prova togli anche i preventivi 2027 di prova** (il passo 3 ne crea uno), non solo i contratti 2026: finché un espositore demo ha un contratto 2027, la campagna di M8 - T8 non lo invita. Poi **avvisa Alessio**, che aspetta per fare M8 - T8.
   3. **Rinnovi nell'app:** se scrive ancora «data provvisoria, da confermare», togli la dicitura: il cliente ha confermato il 31/3/2027 il 26/11.
   4. **Rifiuto della prelazione:** dalla planimetria dell'app il 2027 non si sceglie. Provalo dalla scheda Test del connector (`creaPreventivo` 2027 di un altro espositore sullo stesso stand, atteso `409`), come ha fatto Alessio dall'API.
+- **Importante, 28/11 notte (ricontrollo delle task, `docs/decisioni/2026-11-28-ricontrollo-delle-task.md`).**
+  1. **Non lanciare `npm run demo -- --togli` su Azure e non ripristinare il database dagli script**, anche se il Contesto, la nota del 21/11 e `dati-di-prova.md` lo suggeriscono: toglierebbero tutti gli utenti di prova, gli espositori `ESP9001` e `ESP9002`, i loro stand e contratti, che servono a Vincenzo, Alessio, Babacar e alle chiamate di app e flussi. I contratti che crei si tolgono **solo** con la sequenza SQL di `docs/lavoro-svolto/M4/contratto.md`, «Cosa resta aperto» 2.
+  2. **Disdetta:** provala su un contratto nuovo, creato da te per la prova, **mai su `C2026-9001` o `C2026-9002`**; poi toglilo con la stessa sequenza.
+  3. **Gli errori non si provano dall'app,** che non lascia scegliere il 25%, né uno stand già venduto, né firmare un preventivo in approvazione: usa la scheda Test del connector (`422` e `409`).
+  4. **Passo 3:** l'approvazione si chiede sul secondo preventivo, quello al 15% (28.998,60 €); quello di controllo, al 10%, si firma senza (nota del 5/11).
+  5. **Anche dopo le due prove della demo la pulizia è tua** (Firas il 28/11): si fanno il 2/12 pomeriggio e il 3/12 mattina (M8 - T10), quindi dopo questa task. Dopo ognuna: togli i contratti e i preventivi 2026 e 2027 creati nella prova (mai `C2026-9001` e `-9002`); cancella gli eventi del simulatore e le visite fatte col telefono (passo 8 di M8 - T7); riapri le righe di anomalie gestite per prova (`docs/lavoro-svolto/M4/coda-anomalie.md`, «Ripristino»); spegni allerta e solleciti e rimetti le tre righe di stato dell'allerta a «non avvisato», altrimenti il 4/12 l'avviso può non partire. Alla fine `P1-A07` è libero e in «Rinnovi» c'è di nuovo «Rinnova».
 
 ## Input
 
