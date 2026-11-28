@@ -1,9 +1,9 @@
 # Coda anomalie (M4 - T6)
 
-**Stato: schermata costruita e provata il 24/11/2026 su righe vere del database di Azure, in lettura e in scrittura.**
+**Stato: schermata costruita e provata il 24/11/2026 su righe vere del database di Azure, in lettura e in scrittura.**<!-- solo team -->
 L'API vera su Azure non aveva ancora le anomalie (l'ultimo deploy era del 18/11, la rotta è in `main` dal 20/11): l'ho
 ripubblicata io il 24/11 alle 15:47 (UTC), perché Andrea Comin non era raggiungibile e la task scade il 25/11 (vedi
-«L'API ripubblicata»). Le righe che ho gestito per provare sono state rimesse `da_gestire`: la coda è come prima, 105
+«L'API ripubblicata»).<!-- fine solo team --> Le righe che ho gestito per provare sono state rimesse `da_gestire`: la coda è come prima, 105
 righe.
 
 Schermata «Anomalie» dell'app ARCADE Back-office (ambiente ARCADE-dev, soluzione ARCADE), al posto del segnaposto
@@ -34,7 +34,7 @@ sistema, e le **corregge** o le **esclude**. Le azioni cambiano lo stato della r
 - Il testo scritto con «Correggi» o «Escludi» finisce nel campo `nota` della riga, insieme a `gestita_da` e `gestita_il`.
   **Il valore corretto non viene applicato ai dati puliti**: `PATCH /api/anomalie/{id}` fa un solo `UPDATE` su
   `quarantena.riga_quarantena` ([`api-anomalie.md`](../M7/api-anomalie.md)). «Corretta» è quindi un'annotazione per chi
-  ricarica i dati, non una correzione automatica (vedi «Cosa resta aperto», punto 3).
+  ricarica i dati, non una correzione automatica (vedi «Cosa resta aperto»).
 - **Nessuna azione tocca i file del cliente né il grezzo.** L'app chiama solo `elencoAnomalie` e `aggiornaAnomalia`.
   `dati/originali/` e `docs/cliente/` non sono stati toccati.
 - Se un'altra persona ha già gestito la riga mentre il modulo è aperto, la schermata lo dice («Un'altra persona ha già
@@ -80,9 +80,10 @@ sistema, e le **corregge** o le **esclude**. Le azioni cambiano lo stato della r
 
 ## Come l'ho provato
 
-L'API è quella vera su Azure (`arcade-keystone-vera`), il database è quello condiviso, il connector è `ARCADEMilanoAPI`
+L'API è quella vera su Azure<!-- solo team --> (`arcade-keystone-vera`)<!-- fine solo team -->, il database è quello condiviso, il connector è `ARCADEMilanoAPI`
 1.1.0 e la prova è in F5 dall'app. I numeri del database li ho confrontati con `psql` da Cloud Shell.
 
+<!-- solo team -->
 ### L'API ripubblicata
 
 | Cosa | Esito |
@@ -93,6 +94,7 @@ L'API è quella vera su Azure (`arcade-keystone-vera`), il database è quello co
 | Impostazioni | aggiunta `ARCADE_CHIAVE_VARCHI` (48 caratteri casuali, diversa da `ARCADE_CHIAVE_API`; il valore non è in nessun file del repository). Le impostazioni passano da 7 a 8 |
 | `az webapp deploy --type jar` (24/11, 15:47 UTC) | «Site started successfully» in 32 s, `RuntimeSuccessful`, 1 istanza riuscita, 0 fallite |
 | Connector, scheda Test | `elencoStand` risponde; `elencoAnomalie` senza filtri risponde `200` con righe come `{id: 1, fonte: tornelli_2024, riga_grezza, regola: Q-TOR-06, motivo, proposta, stato: da_gestire}` |
+<!-- fine solo team -->
 
 ### Prova di lettura
 
@@ -160,13 +162,16 @@ testo che comincia con `PROVA`, per ritrovarle e rimetterle a posto.
 1. **La nota non si rilegge** (decide il team). L'API salva `nota`, ma `Anomalia` nel contratto 1.2.0 non ha il campo: la
    schermata può mostrare chi e quando ha gestito la riga, non cosa ha scritto l'ufficio. Mostrarla vuol dire aggiungere
    `nota` alla risposta di `elencoAnomalie`: cambia il contratto dopo il congelamento, quindi è una decisione del team.
+<!-- solo team -->
 2. **Il connector è ancora il 1.1.0**: `gestita_da` risulta sempre `amministratore@esempio.test` (l'email fissa del
    connector) e il commerciale non si distingue dall'amministratore. Con il connector 1.2.0 (`X-Utente-Email` diventa un
    parametro obbligatorio di ogni operazione, [decisione del 21/11](../../decisioni/2026-11-21-contratto-1-2-0.md)) vanno
    corrette **4 chiamate di questa schermata** (apertura, «Riprova» e le due di «Conferma»), insieme alle chiamate delle
    altre schermate.
+<!-- fine solo team -->
 3. **«Corretta» non cambia i dati puliti.** Il valore scritto è una nota. Se l'ufficio si aspetta che una riga corretta
    rientri nel pulito, serve un'operazione e una regola nuove: da decidere (task di M2 e M7, non di questa).
+<!-- solo team -->
 4. **L'app in Studio non è ancora quella nel repository.** La soluzione scompattata in `power-platform/` ha ancora il
    segnaposto «Anomalie - TEST M3-T11» fino al prossimo export (Andrea Comin, M3 - T11, che aspetta anche questa
    schermata).
@@ -177,6 +182,7 @@ testo che comincia con `PROVA`, per ritrovarle e rimetterle a posto.
 6. **Da guardare in `ContrattiScreen`, che non ho toccato.** `IfError(firmaContratto(…), …, Blank())` con tre argomenti
    restituisce il terzo quando **non** c'è errore (documentazione Microsoft di `IfError`): dopo una firma riuscita il
    `Patch` sulla raccolta potrebbe non scattare. Non l'ho verificato.
+<!-- fine solo team -->
 7. **Non provato**: i ruoli `commerciale` e `staff` (con il connector 1.1.0 si entra sempre come amministratore; dal
    codice della Home, lo staff non vede il pulsante «Anomalie»).
 

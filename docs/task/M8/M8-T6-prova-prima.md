@@ -35,6 +35,11 @@ Provare la fase «prima» da capo a fondo con più persone: preventivo, approvaz
 - **Novità del 28/11 per Andrea Asselle (raccolta di M5, `docs/decisioni/2026-11-28-raccolta-m5.md`): due cose sul flusso «Allerta soglia padiglione»** (le ore e la data della task non cambiano).
   1. **Subito, prima che Andrea Comin esporti la soluzione (M8 - T4, entro il 30/11):** togli dalla soluzione le variabili d'ambiente che il flusso non usa più (capienze, destinatario, giorno; quella della soglia resta). Quella del destinatario ha come valore predefinito un indirizzo personale, che con l'esportazione finirebbe nel repository. Anche `EmailApprovatore` (punto 3 della correzione del 26/11) va cambiata prima dell'esportazione.
   2. **Prima che Vincenzo faccia M8 - T7:** controlla se il flusso passa `origine` a `leggiPresenze`; il documento non la nomina. Senza, il flusso legge solo le letture vere (`reale`) e non vede quelle del simulatore (`simulatore`): con `giornoDiProva` al 20/12/2025 gli avvisi partirebbero dai dati del 2025 e la prova sembrerebbe riuscita. Se non la passa, aggiungi una variabile di prova per l'origine, vuota = `reale`, come `giornoDiProva`, oppure di' a Vincenzo che l'avviso si prova sul cruscotto. In tutti e due i casi scrivi l'esito in `docs/lavoro-svolto/M5/allerta-soglia.md`. Non è verificato: è dedotto dal documento, perché il flusso non è in Git.
+- **Aggiornamento del 28/11 sera per Andrea Asselle (ricontrollo delle task, `docs/decisioni/2026-11-28-raccolta-m4.md`)** (le ore e la data della task non cambiano).
+  1. **Le variabili d'ambiente e `EmailApprovatore` per prime**, poi avvisa Andrea Comin: così può esportare la soluzione in M8 - T4.
+  2. **A fine prova togli anche i preventivi 2027 di prova** (il passo 3 ne crea uno), non solo i contratti 2026: finché un espositore demo ha un contratto 2027, la campagna di M8 - T8 non lo invita. Poi **avvisa Alessio**, che aspetta per fare M8 - T8.
+  3. **Rinnovi nell'app:** se scrive ancora «data provvisoria, da confermare», togli la dicitura: il cliente ha confermato il 31/3/2027 il 26/11.
+  4. **Rifiuto della prelazione:** dalla planimetria dell'app il 2027 non si sceglie. Provalo dalla scheda Test del connector (`creaPreventivo` 2027 di un altro espositore sullo stesso stand, atteso `409`), come ha fatto Alessio dall'API.
 
 ## Input
 

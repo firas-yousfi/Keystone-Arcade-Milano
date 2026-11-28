@@ -6,9 +6,11 @@ M4 - T1. Elenca i contratti firmati con lo stato di acconto e saldo, mostra scad
 permette di **registrare un pagamento** con una sola chiamata, `registraPagamento`. Un pagamento senza data non si
 registra mai e non si inventa nessuna data.
 
+<!-- solo team -->
 In fondo, nella sezione «Da fare per prima», ci sono le tre cose che Firas ha scritto nella task prima della schermata
 ([decisione del 21/11](../../decisioni/2026-11-21-controllo-delle-task-aperte.md)): il controllo del flusso, V018 e i
 contratti di prova.
+<!-- fine solo team -->
 
 ## Cosa ho fatto
 
@@ -118,6 +120,7 @@ nell'app, accessibilità senza segnalazioni nuove, App Checker con le 5 avverten
 accetta date future: si vede solo sui dati del 2025), gli errori `403`/`409` dell'API e il ruolo `staff`.
 Gli screenshot delle prove non sono nel repository: mostrano ragioni sociali degli espositori.
 
+<!-- solo team -->
 ## Da fare per prima (nota del 21/11)
 
 ### 1. Il flusso «Approvazione sconti» di M5 - T1 nell'ambiente ARCADE-dev
@@ -214,6 +217,7 @@ prima di incollare, e controllare l'esito con una query.
   successivo e l'errore di sintassi ha annullato la transazione (prompt `arcade=!>`): `ROLLBACK;` e di nuovo 1, 2 e 4.
   **Regola per Cloud Shell:** ogni comando finisce con `;` (anche `BEGIN;` e `COMMIT;`), una `DELETE` per volta con il
   numero letto prima della successiva, mai Ctrl+Z (per cancellare una riga scritta male: Ctrl+C).
+<!-- fine solo team -->
 
 ## Cosa ho deciso
 
@@ -229,6 +233,7 @@ prima di incollare, e controllare l'esito con una query.
   è tra le funzioni del corso; serve perché i simboli del formato cambiano con la lingua dell'ambiente. Provato: il
   database ha registrato la data scelta.
 - **L'app non calcola il ritardo**: lo prende dall'API, per avere un solo calcolo per app, flussi e Power BI.
+<!-- solo team -->
 - **Non correggo il flusso e non lo collego all'app.** È di Babacar (M5 - T1) e nessuna task di M4 assegna il pulsante
   «Chiedi approvazione» (lo prevedono il passo 3 di M5 - T1 e M8 - T6); io segnalo, e la decisione su chi lo costruisce è
   di Firas.
@@ -237,9 +242,11 @@ prima di incollare, e controllare l'esito con una query.
   da controllare, e gli md5 provano che il risultato è quello del file.
 - **Il flusso è descritto a parole e non con screenshot**, nel documento a parte, perché le schermate mostrano il nome
   di una persona e il lavoro è di Babacar.
+<!-- fine solo team -->
 
 ## Cosa resta aperto
 
+<!-- solo team -->
 1. **Il flusso di M5 - T1:** la prova su un preventivo nuovo al 15% (su uno stand che non sia P1-A07), chi lo collega
    all'app, l'approvatore reale per la demo e le correzioni di Babacar sono nel
    [documento a parte](controllo-flusso-approvazione-sconti.md), «Cosa resta aperto». Babacar l'ha corretto e il 22/11
@@ -258,4 +265,5 @@ prima di incollare, e controllare l'esito con una query.
 4. **Contratto 1.2.0:** quando Andrea Comin aggiorna il connector, anche `registraPagamento` deve passare
    `X-Utente-Email`, insieme a tutte le altre chiamate dell'app, con l'email dell'utente demo scelto dal «Ruolo di
    prova». Va fatto in un colpo solo e non è in nessuna task.
+<!-- fine solo team -->
 5. **Non provato** il ruolo `staff` e gli errori `403`/`409` dell'API.

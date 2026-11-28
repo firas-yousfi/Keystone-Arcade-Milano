@@ -159,7 +159,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude.
 - [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progressivo e per più stand, con un tetto del 20%.
-- [ ] **M4 - T8** Raccolta M4 · Firas (BID) · 1 h · entro 27/11
+- [x] **M4 - T8** Raccolta M4 · Firas (BID) · 1 h · entro 27/11 · fatto il 28/11
   - Cosa fare: Scrivere il riepilogo di M4 e produrre `docs/lavoro-svolto/M4/README-M4.docx`, il documento Word per il cliente.
 
 ## M5 — Flussi Power Automate
