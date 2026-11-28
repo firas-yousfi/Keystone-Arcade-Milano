@@ -138,7 +138,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere le operazioni di vendita: creare un preventivo con le righe in una sola transazione, firmare il contratto, registrare acconto e saldo, leggere i contratti con le scadenze e registrare l'esito dell'approvazione di uno sconto.
 - [x] **M3 - T10** Connector sull'API vera · Andrea Comin (BAD) · 3 h · entro 12/11 · fatto il 18/11
   - Cosa fare: Spostare il connector dall'API finta all'API vera e provare che crea un preventivo da capo a fondo.
-- [ ] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · consegnata il 19/11 e riesportata il 23/11 (PR 202 e 204): restano il titolo di prova in «Anomalie», la schermata dei rinnovi e la prova della modifica minima; Andrea Comin aspetta la risposta di Andrea Asselle (note del 21/11 e del 23/11 nella task)
+- [x] **M3 - T11** Soluzione ARCADE in Git · Andrea Comin (BAD) · 3 h · entro 18/11 · fatto il 27/11 (esportata il 19/11 e il 23/11, PR 202 e 204; l'ultima esportazione, il titolo di «Anomalie», la schermata dei rinnovi e la prova della modifica minima si completano in M8 - T4)
   - Cosa fare: Portare la soluzione ARCADE dell'ambiente Developer nel repository, in formato scompattato, e scrivere la procedura da fare dopo ogni lavoro finito.
 - [x] **M3 - T12** Raccolta M3 · Firas (BID) · 1 h · entro 18/11 · fatto il 21/11 (con M3 - T11 ancora aperta, motivata nel riepilogo)
   - Cosa fare: Scrivere il riepilogo di M3 e produrre `docs/lavoro-svolto/M3/README-M3.docx`, il documento Word per il cliente.
@@ -157,7 +157,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la schermata del rinnovo: quali espositori possono rinnovare e lo stato della prelazione.
 - [x] **M4 - T6** Coda anomalie · Andrea Asselle (BAD) · 5 h · entro 25/11 · fatto il 24/11
   - Cosa fare: Costruire la schermata con le righe in quarantena: l'ufficio le corregge o le esclude.
-- [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · solo se il cliente approva (non approvata il 5/11)
+- [ ] **M4 - T7** Proposta P4: sconti per rinnovo e più stand · Andrea Asselle (BAD) · 4 h · entro 25/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva (P4): aggiungere all'app lo sconto per rinnovo progressivo e per più stand, con un tetto del 20%.
 - [ ] **M4 - T8** Raccolta M4 · Firas (BID) · 1 h · entro 27/11
   - Cosa fare: Scrivere il riepilogo di M4 e produrre `docs/lavoro-svolto/M4/README-M4.docx`, il documento Word per il cliente.
@@ -183,11 +183,11 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire il report per la direzione sulle edizioni 2024 e 2025: visitatori, presenze, saturazione, ricavo per m² e confronto fra le due edizioni.
 - [x] **M6 - T3** Report picco e costo per contatto · Albert (BAD) · 6 h · entro 24/11 · fatto il 24/11
   - Cosa fare: Aggiungere al report il picco di presenza per padiglione e il costo per contatto e il costo per visita per stand, con «nessun dato» dove manca.
-- [x] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11 · fatto il 24/11
+- [x] **M6 - T4** Report completo con il 2026 · Albert (BAD) · 6 h · entro 27/11 · fatto il 25/11
   - Cosa fare: Completare il report con il 2026: contratti 2026 venduti, le tre edizioni a confronto e i rinnovi.
-- [ ] **M6 - T5** Controllo con misura DAX · Albert (BAD) · 4 h · entro 2/12
+- [x] **M6 - T5** Controllo con misura DAX · Albert (BAD) · 4 h · entro 2/12 · fatto il 27/11
   - Cosa fare: Facoltativo. Ricalcolare in Power BI con misure DAX visitatori, ricavo per m² e costo per contatto e controllare che coincidano con le viste SQL.
-- [ ] **M6 - T6** Raccolta M6 · Firas (BID) · 1 h · entro 3/12
+- [x] **M6 - T6** Raccolta M6 · Firas (BID) · 1 h · entro 3/12 · fatto il 27/11
   - Cosa fare: Scrivere il riepilogo di M6 e produrre `docs/lavoro-svolto/M6/README-M6.docx`, il documento Word per il cliente.
 
 ## M7 — Web
@@ -212,11 +212,11 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Costruire la pagina web da telefono che registra una visita allo stand, nella variante scelta in M7 - T2, con l'ora del server.
 - [x] **M7 - T10** Portale espositori · Firas (BID) · 8 h · entro 25/11 · fatto il 25/11
   - Cosa fare: Costruire il portale degli espositori: login, visite per ora del proprio stand, riepilogo.
-- [ ] **M7 - T11** Proposta passaporto: QR per stand e un timbro al giorno · Vincenzo (BID) · 4 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
+- [ ] **M7 - T11** Proposta passaporto: QR per stand e un timbro al giorno · Vincenzo (BID) · 4 h · entro 26/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: ogni stand ha un QR con un codice che cambia ogni giorno, calcolato con l'ora del server, e il visitatore timbra lo stand con il codice del suo biglietto, un timbro per stand e per giorno.
-- [ ] **M7 - T12** Proposta passaporto: sconto 2027 a scalini e classifica per classe · Alessio (BID) · 4 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
+- [ ] **M7 - T12** Proposta passaporto: sconto 2027 a scalini e classifica per classe · Alessio (BID) · 4 h · entro 26/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: le soglie dello sconto sul biglietto 2027 e la classifica per classe di dimensione.
-- [ ] **M7 - T13** Proposta passaporto: codici sconto 2027 · Alessio (BID) · 2 h · entro 26/11 · solo se il cliente approva (non approvata il 5/11)
+- [ ] **M7 - T13** Proposta passaporto: codici sconto 2027 · Alessio (BID) · 2 h · entro 26/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: a fine giornata assegnare a ogni biglietto che ha raggiunto una soglia il suo codice sconto per il biglietto 2027, in un formato che la biglietteria del cliente accetta.
 - [ ] **M7 - T14** Raccolta M7 · Firas (BID) · 1 h · entro 30/11
   - Cosa fare: Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, il documento Word per il cliente.

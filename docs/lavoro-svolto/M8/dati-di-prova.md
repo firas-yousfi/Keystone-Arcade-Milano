@@ -15,13 +15,14 @@ Uno script, `caricamento/demo/demo.mjs`, crea e toglie con un comando gli utenti
 
 | Email | Ruolo | Per cosa | Password |
 |---|---|---|---|
-| `demo.commerciale@esempio.test` | `commerciale` | chi vende: preventivo, firma, pagamenti | nessuna (entra dal connector con la chiave) |
-| `demo.approvatore@esempio.test` | `amministratore` | chi approva gli sconti oltre il 10% (rappresenta il direttore commerciale) | nessuna (connector) |
+| `demo.commerciale@esempio.test` | `commerciale` | chi vende: preventivo, firma, pagamenti; pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
+| `demo.approvatore@esempio.test` | `amministratore` | chi approva gli sconti oltre il 10% (rappresenta il direttore commerciale); pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
+| `demo.amministrazione@esempio.test` | `amministratore` | amministrazione; pagina Gestione | quella scelta |
 | `demo.staff@esempio.test` | `staff` | presenze e scansioni | quella scelta |
 | `demo.espositore1@esempio.test` | `espositore` (`ESP9001`) | vede solo il suo stand | quella scelta |
 | `demo.espositore2@esempio.test` | `espositore` (`ESP9002`) | vede solo il suo stand | quella scelta |
 
-L'osservatore non ha un utente: guarda l'app, i flussi e il report Power BI (decisione del 4/11). Amministratore e commerciale non hanno password per il vincolo `ck_utente_password_assente`. Per staff ed espositori la password è quella di `ARCADE_PASSWORD_UTENTE` (come `crea-utente.sh`); l'obbligo di cambiarla al primo accesso è spento (`deve_cambiare_password = false`: solo per i dati di demo). L'impronta è `{bcrypt}$2a$12$…`, come quella di `crea-utente.sh`; la calcola il database con `pgcrypto`, acceso e spento dentro la transazione se non c'era già. Nel repository non c'è nessuna password né impronta.
+L'osservatore non ha un utente: guarda l'app, i flussi e il report Power BI (decisione del 4/11). Dal 26/11 anche amministratori e commerciale hanno una password, per la pagina Gestione (`caricamento/demo/demo.mjs`); il 27/11 su Azure il login web con quella password dà `200` per tutti e sei gli utenti. Per staff ed espositori la password è quella di `ARCADE_PASSWORD_UTENTE` (come `crea-utente.sh`); l'obbligo di cambiarla al primo accesso è spento (`deve_cambiare_password = false`: solo per i dati di demo). L'impronta è `{bcrypt}$2a$12$…`, come quella di `crea-utente.sh`; la calcola il database con `pgcrypto`, acceso e spento dentro la transazione se non c'era già. Nel repository non c'è nessuna password né impronta.
 
 ## Dati di prova
 
@@ -78,6 +79,15 @@ Cosa non è stato provato: l'ultimo punto della prova a mano (amministratore, co
 - I contratti di prova hanno numeri alti (`C2026-9001`, `C2026-9002`): l'API assegna il numero dopo il più alto, quindi **finché i dati di prova ci sono, il primo preventivo 2026 è `C2026-9003`**. Dopo `--togli` la numerazione riparte da `C2026-0001`. Per i contratti delle prove M8 conviene quindi toglierli prima: lancia `--togli`, rilancia e fai i preventivi.
 - Non ho creato un contratto per la prova «prima»: il contratto 2026 dimostrativo resta quello di M4 - T3.
 - Non ho creato i ruoli del database per espositore (M2 - T14): il portale legge dall'API, che applica il filtro per espositore.
+
+## Su Azure il 27/11/2026 (M8 - T8)
+
+- **Demo rilanciata** dopo V020, V021 e la ripubblicazione dell'API (PR #236): da 5 a 6 utenti di prova (nuovo `demo.amministrazione`); gli altri dati di prova e i dati veri invariati.
+- **Password a mano** per `demo.commerciale` e `demo.approvatore`: esistevano senza password dal 23/11 e lo script, per un utente già presente, non cambia niente (`ON CONFLICT DO NOTHING`). Ho messo la stessa password degli altri con un `UPDATE` sul solo campo vuoto.
+- **Login web** sull'API vera di Azure: `200` per tutti e sei. Il corpo di `POST /web/login` è un modulo (`email` e `password`), non un JSON.
+- **Utente del portale di `P1-A12`** (espositore ESP025): creato con un indirizzo del team (non quello dell'anagrafica, non scritto qui) e la stessa password. `GET /api/espositori/me/visite` dà 1.005 visite: 268, 412 e 325.
+- **V018 su Azure** (controllo previsto il 24/11, fatto il 27/11): `kpi.saturazione` contiene `firmato`; per il 2026 `stand_venduti` dà 3 nel totale. Sono i contratti firmati `C2026-9001`, `C2026-9002` e `C2026-9004`; i «da firmare» e gli annullati non contano. La task scriveva 2: il terzo non è dei demo.
+- Dettagli, atteso e ottenuto: `docs/lavoro-svolto/M8/prova-dopo.md`.
 
 ## Cosa resta aperto
 
