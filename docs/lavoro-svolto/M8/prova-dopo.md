@@ -1,4 +1,4 @@
-﻿# M8-T8 · Prova «dopo»
+# M8-T8 · Prova «dopo»
 
 Data aggiornamento: 28 novembre 2026
 Operatori: Alessio Bonina (BID), Andrea Comin (BAD)
@@ -33,7 +33,7 @@ Risultati restituiti dall'API:
 - 21/12/2025: 325
 - Ora di punta: 20/12 alle 12:00, con 90 visite
 
-L'accesso dalla pagina `accedi.html` è riuscito. I numeri visualizzati a video non sono stati annotati, quindi il confronto puntuale con la pagina resta da completare.
+Il 28/11 Alessio ha aperto `portale.html` con lo stesso utente. La pagina mostra lo stand P1-A12 (48 m², penisola, padiglione P1, edizione 2025), 1.005 visite in 3 giorni, 268 il 19/12, 412 il 20/12 e 325 il 21/12, e come ora di punta sabato 20 dicembre alle 12:00 con 90 visite. I numeri a video coincidono con quelli dell'API.
 
 ### KPI rinnovi
 
@@ -46,7 +46,7 @@ Sulla vista Azure `kpi.rinnovi`, per il 2025, sono stati rilevati:
 
 Il calcolo 70 + 18 = 88 è coerente.
 
-La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il report Power BI a video non è stato aperto: era necessario Power BI Desktop e la password dell'utente `ruolo_analisi`.
+La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il 28/11 Alessio ha aperto `power-bi/arcade-direzione.pbix` in Power BI Desktop. La pagina dei rinnovi (edizione 2025) mostra tasso di rinnovo 79,5%, espositori 2024 88, tornati 70, persi 18 per 131.210,00 €, nuovi 40 per 195.684,45 €; la tabella dà nuovo 40, perso 18, tornato 70, totale 128. Poi Alessio ha premuto «Aggiorna» con l'utente `ruolo_analisi` sul database `arcade` di Azure: la connessione è stata accettata, Power BI non ha dato errori e i valori sono rimasti gli stessi. Power BI non mostra un messaggio di fine aggiornamento, quindi la riuscita si desume dall'assenza di errori.
 
 ### Migrazioni e controlli Azure
 
@@ -140,20 +140,20 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 | Passo | Atteso | Ottenuto | Esito |
 |---|---|---|---|
 | Ramo | `m8-t8-prova-dopo` creato da `origin/main` | Branch creato e pubblicato | Fatto |
-| Portale P1-A12 | 1.005 visite, con valori giornalieri 268, 412 e 325 | API Azure verificata da Alessio; accesso alla pagina riuscito, ma numeri a video non annotati. Andrea non ha trovato l'app tra quelle accessibili | Parziale |
-| KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati da Alessio sulla vista SQL `kpi.rinnovi`; report Power BI a video non verificato | Parziale |
+| Portale P1-A12 | 1.005 visite, con valori giornalieri 268, 412 e 325 | API Azure e pagina `portale.html` verificate da Alessio (1.005; 268, 412, 325; punta sabato 20 alle 12:00 con 90 visite). Andrea non ha trovato l'app Portale Espositore tra quelle accessibili | Superato |
+| KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati sulla vista SQL `kpi.rinnovi` e nel report a video dopo «Aggiorna» da Azure con `ruolo_analisi` (nessun errore, valori invariati) | Superato |
 | Preventivo rinnovo | Creazione di un preventivo 2027 | Creato `C2027-0001` per Demo Due S.r.l., stand P1-Z92 | Superato |
 | Coerenza importi | Anteprima coerente con i valori API | Imponibile 3.344,00 €, IVA 735,68 €, totale 4.079,68 €, coincidenti con l'API | Superato |
 | Listino 2027 | Esportare CSV, modificare temporaneamente un prezzo, caricare il file e verificare il rinnovo; ripristinare il prezzo originale | Listino in sola lettura per il ruolo Commerciale; nessuna funzione CSV visibile. Nessun prezzo modificato | Bloccato |
-| Rifiuto prelazione | Rifiutare un altro espositore sullo stesso stand fino al 31/03/2027 | Dalla planimetria era possibile aprire un preventivo soltanto per l'edizione 2026; non è stato possibile impostare il 2027 e completare il test | Non verificato |
+| Rifiuto prelazione | Rifiutare un altro espositore sullo stesso stand fino al 31/03/2027 | Provata da Alessio il 28/11 sull'API: `POST /api/preventivi` per il 2027 con l'espositore `ESP9002` sullo stand `P1-Z91` (firmato nel 2026 da `ESP9001`) risponde 409 «Stand in prelazione fino al 31/03/2027: può riconfermarlo solo l'espositore dell'edizione precedente.». Nessun preventivo creato. Dall'app, dalla planimetria, il 2027 non era selezionabile | Superato |
 | Campagna rinnovo | Invio esclusivamente ai due indirizzi del team | Flusso attivo, ma nessuna azione email o destinatario visibile nel designer ispezionato. Flusso non eseguito | Non verificato |
 
 ## 4. Problemi e attività ancora aperte
 
-1. **Portale:** completare il confronto dei numeri restituiti dall'API con quelli visualizzati nella pagina del portale, utilizzando un accesso disponibile.
-2. **Power BI:** aprire `power-bi/arcade-direzione.pbix`, eseguire Aggiorna e verificare a video i valori 70/88, 18 persi e 40 nuovi. Serve l'accesso necessario al report e alla sorgente dati.
+1. **Portale:** fatto il 28/11, i numeri a video sono uguali a quelli dell'API.
+2. **Power BI:** fatto il 28/11, il report a video dopo «Aggiorna» mostra 70/88, 18 persi e 40 nuovi.
 3. **Listino:** concordare con un amministratore o con il responsabile commerciale una sessione con permessi adeguati per esportare, modificare temporaneamente e ripristinare il listino 2027.
-4. **Prelazione:** individuare un percorso di test che consenta di selezionare l'edizione 2027 e verificare il rifiuto per un altro espositore sullo stesso stand.
+4. **Prelazione:** provata il 28/11 sull'API (vedi la tabella). Resta da provare lo stesso rifiuto dall'app, se la planimetria permetterà di scegliere il 2027.
 5. **Campagna:** verificare con il proprietario del flusso la presenza dell'azione di invio e dei soli due destinatari interni autorizzati. Eseguire il test esclusivamente verso gli indirizzi del team.
 6. **Script demo:** lo script non imposta la password agli utenti già esistenti a causa di `ON CONFLICT DO NOTHING`. Per `demo.commerciale` e `demo.approvatore` è stato necessario intervenire manualmente sui campi vuoti. Una possibile correzione è aggiornare la password soltanto quando è vuota; non è stata eseguita e richiede una decisione separata.
 7. **Contratti di prova 2026:** non è nota l'origine dei contratti `C2026-0002`, `C2026-0003`, `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006`. Questi incidono sui conteggi 2026. Secondo il report M6-T4, i contratti di prova di M4-T4 e M5 devono essere rimossi entro l'1/12. Non sono stati modificati.
