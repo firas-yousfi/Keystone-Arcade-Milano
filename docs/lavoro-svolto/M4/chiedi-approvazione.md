@@ -22,8 +22,8 @@ Nella schermata Contratti, su un contratto **«in approvazione»** (sconto dal 1
 
 ## Le formule, in parole
 
-- `EmailApprovatore` (in `App.Formulas`): l'indirizzo dell'approvatore, in un solo posto. Oggi è l'account di Andrea
-  Asselle, **solo per le prove** (vedi «Cosa resta aperto», punto 1).
+- `EmailApprovatore` (in `App.Formulas`): l'indirizzo dell'approvatore, in un solo posto. Oggi è un indirizzo del team,
+  **solo per le prove**<!-- solo team --> (l'account di Andrea Asselle)<!-- fine solo team --> (vedi «Cosa resta aperto», punto 1).
 - `ctxRichiesta` (variabile di contesto di Contratti): l'id del contratto per cui, in questa apertura della schermata, è
   stata inviata la richiesta. Si legge in tre punti che si ricalcolano di continuo (il testo e lo stato del pulsante, la
   nota), per questo una variabile di contesto e non una formula scritta tre volte. Si scrive alla pressione e si azzera
@@ -34,6 +34,7 @@ Nella schermata Contratti, su un contratto **«in approvazione»** (sconto dal 1
 - La **nota** sotto il pulsante cambia solo per i contratti «in approvazione»: «Richiesta inviata a …» se
   `ctxRichiesta` è quel contratto, altrimenti la frase di prima.
 
+<!-- solo team -->
 ## Come l'ho collegato al flusso
 
 Il flusso sta nella soluzione ARCADE ed è di Babacar, con le sue due connessioni. Aggiungerlo all'app ha richiesto più
@@ -51,6 +52,7 @@ I riferimenti creati nei tentativi sono tre, tutti chiamati «Standard approvals
 dinamici dell'azione diventavano illeggibili, con la seconda no. Ho usato la seconda. Gli altri due li ho eliminati il
 26/11 da Soluzioni → ARCADE, dopo aver controllato nell'azione quale riferimento usa il flusso (`ARCADE-296d6`); il
 flusso non segnala errori e resta acceso.
+<!-- fine solo team -->
 
 ## Come l'ho provato (26/11)
 
@@ -76,9 +78,9 @@ le altre otto schermate identiche a prima; App Checker con le 6 avvertenze di pr
 (entrambe su `penContrFirma`): il pulsante nuovo non ne aggiunge.
 
 **Salvataggio e pubblicazione:** l'app, con il pulsante e con la scadenza di Rinnovi letta dal database (vedi
-[prelazione-e-rinnovo.md](prelazione-e-rinnovo.md)), è stata salvata e pubblicata il 26/11 da Andrea Asselle. Lo scrivo
+[prelazione-e-rinnovo.md](prelazione-e-rinnovo.md)), è stata salvata e pubblicata il 26/11 da Andrea Asselle.<!-- solo team --> Lo scrivo
 perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al salvataggio, e l'ho trovata assente solo il
-26/11: salvare in Studio subito dopo ogni modifica fa parte del lavoro.
+26/11: salvare in Studio subito dopo ogni modifica fa parte del lavoro.<!-- fine solo team -->
 
 ## Cosa ho deciso
 
@@ -92,27 +94,37 @@ perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al s
 
 ## Cosa resta aperto
 
-1. **L'indirizzo dell'approvatore.** Oggi `EmailApprovatore` è l'account di Andrea Asselle, per provare. Per la demo serve
+1. **L'indirizzo dell'approvatore.** Oggi è un indirizzo del team, per le prove: per la demo va letto dagli indirizzi della pagina Gestione.
+<!-- solo team -->
+   Oggi `EmailApprovatore` è l'account di Andrea Asselle, per provare. Per la demo serve
    una **casella vera** scelta dal team: `demo.approvatore@esempio.test` è un utente del database e non è detto che
    abbia una casella. Va cambiato in `App.Formulas` **prima dell'esportazione di Andrea Comin**, così l'email di una
    persona non finisce nel repository.
-2. **Le connessioni del flusso dipendono da due persone:** «ARCADE Milano» da Babacar, le approvazioni da Andrea Asselle.
+<!-- fine solo team -->
+2. **Le connessioni del flusso sono personali:** se un account scade o perde la licenza, le richieste non partono; dopo il 15/12 vanno rifatte nell'ambiente di chi riceve il sistema.
+<!-- solo team -->
+   Dipendono da due persone: «ARCADE Milano» da Babacar, le approvazioni da Andrea Asselle.
    Se un account scade o perde la licenza, le richieste non partono. Dopo il 15/12 vanno rifatte nell'ambiente di chi
    riceve il sistema. Se Babacar cambia le connessioni del flusso, il flusso va **tolto e riaggiunto all'app** (pagina
    Microsoft citata sopra). Babacar è stato avvisato del cambio il 26/11.
+<!-- fine solo team -->
+<!-- solo team -->
 3. **Il riferimento «Standard approvals ARCADE-87680»** è di Babacar e il flusso «Approvazione sconti» non lo usa più
    (usa `ARCADE-296d6`, di Andrea Asselle). Non so se lo usa un altro flusso: decide Babacar se toglierlo. Gli altri due
    riferimenti creati nei tentativi sono già stati tolti il 26/11.
 4. **Due difetti del flusso, di Babacar:** il titolo della richiesta è «Approvazione sconto contrattoC2026-0002» (manca lo
    spazio), e nei dettagli il valore dello sconto sta dopo la frase «Sconto richiesto: % (inserire commento
    obbligatorio)» invece che dentro. Il secondo era il punto 5 del controllo del 21/11. Gliel'ho scritto il 26/11.
+<!-- fine solo team -->
 5. **Non provato:** lo **sconto fino al 10%** e **oltre il 20%** (il flusso non dovrebbe partire), l'**avvio che
    fallisce** (il riquadro rosso) e i due ruoli separatamente: ho provato con quello che l'app usa di base.
 6. **Più approvatori.** Non servono (C7). Se un giorno servissero, il flusso scrive nell'API l'indirizzo che riceve e
    non quello di chi risponde, e l'API accetta una sola email: andrebbe cambiato il flusso.
+<!-- solo team -->
 7. **Sorgenti in Git:** l'app nel repository è ancora quella esportata il 23/11; va riesportata con M3 - T11 (Andrea
    Comin) dopo la pubblicazione.
 8. **Dati di prova rimasti nel database di Azure:** `C2026-9003` («annullato», stand `P1-C07`, numero dato dall'API come
    massimo più uno), con `C2026-0002` (approvato il 26/11) e `C2026-0003`. Il 1/12 i contratti 2026 devono essere solo
    `C2026-9001` e `C2026-9002`: si tolgono dopo le prove di Babacar per M5, con la sequenza di
    [contratto.md](contratto.md), dopo una `SELECT` che dice cosa c'è.
+<!-- fine solo team -->

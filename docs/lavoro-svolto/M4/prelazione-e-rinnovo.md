@@ -33,11 +33,11 @@ La scadenza è la formula con nome `ScadenzaPrelazione` in `App.Formulas`. Dal 2
 `pulito.edizione.scadenza_prelazione`); per il 2027 vale **31/03/2027**, scritto da Alessio il 24/11 (PR #215). Fino al
 23/11 era una data scritta dentro la formula (vedi «Aggiornamento del 25 e 26/11»). Il cliente ha risposto «per il 2027 varrà
 la stessa regola, sugli espositori 2026» e che va bene tenere la scadenza come parametro
-(`SAL 1/risposte-del-cliente-sal1.md`, domanda 13), ma **non ha detto la data del 2027**: il 31/03/2027 è dedotta dal
-2026 (31 marzo per l'edizione di dicembre) ed è **provvisoria, da confermare**. M5 - T3 deve usare lo stesso valore: per
-la decisione del 21/11 (scelta 2, corretta il 23/11) app e flusso lo leggono dallo stesso posto, `leggiListino`, e il
-valore è uno solo, nel database.
+(`SAL 1/risposte-del-cliente-sal1.md`, domanda 13). La data per il 2027, **31/03/2027, il cliente l'ha confermata il
+26/11**: fino ad allora lo stand lo riconferma solo chi lo aveva, e lo impone anche l'API. App e flusso di M5 - T3
+leggono il valore dallo stesso posto, `leggiListino`: è uno solo, nel database.
 
+<!-- solo team -->
 **Cosa abbiamo notato confrontando con il 2026 (23/11).** Nel 2026 la prelazione finiva il **31/03/2026**
 (`ARCADE_Commerciale.xlsx`, foglio `Listino_2026`, riga `COND-PRELAZ`: «fino al 31 marzo 2026 sullo stesso stand») e la
 fiera apriva il **18/12/2026** (Brief del cliente, risposta C3): **262 giorni prima**, circa otto mesi e mezzo. Per il 2027
@@ -45,6 +45,7 @@ la stessa data di calendario è il 31/03/2027, che cade 261 giorni prima del 17/
 le ha caricate Alessio); mantenendo invece la stessa distanza dalla fiera sarebbe il 30/03/2027. Le due letture di «stessa
 regola» differiscono di un giorno, quindi il valore pratico non cambia. Il confronto dice solo che il 31/03/2027 è coerente
 con il 2026: non dice se il cliente vuole una prelazione 2027 che finisce davvero a fine marzo.
+<!-- fine solo team -->
 
 ## Cosa ho fatto
 
@@ -144,11 +145,11 @@ ricapita, serve uno screenshot con il menu aperto.
 anche per il 2027. La decisione del 21/11 (scelta 2) fu corretta il 23/11: la colonna c'è dalla V003 e l'API la restituisce
 in `parametri_edizione`. Alessio ha scritto `2027-03-31` su Azure il 24/11 (PR #215), quindi la formula la può leggere.
 
-**Cosa ho cambiato in Studio.** L'ho applicato il 24/11 sera, ma **non era arrivato al salvataggio**: il 26/11, rileggendo
+**Cosa ho cambiato in Studio.**<!-- solo team --> L'ho applicato il 24/11 sera, ma **non era arrivato al salvataggio**: il 26/11, rileggendo
 Studio, la formula aveva ancora la data scritta dentro e Rinnovi non aveva le modifiche (le correzioni di Anomalie
 invece c'erano). Non so dire perché sia andato perso. L'ho rifatto il 26/11, controllato (compilazione pulita due
 volte, riletto identico, controlli nello stesso ordine) e **salvato e pubblicato il 26/11**. La versione di questo
-documento del 25/11 diceva «pubblicato il 25/11»: non era vero.
+documento del 25/11 diceva «pubblicato il 25/11»: non era vero.<!-- fine solo team -->
 
 - `ScadenzaPrelazione` in `App.Formulas` è ora
   `IfError(DateValue(ARCADEMilanoAPI.leggiListino({edizione: EdizioneRinnovo}).parametri_edizione.scadenza_prelazione), Blank())`.
@@ -164,7 +165,7 @@ documento del 25/11 diceva «pubblicato il 25/11»: non era vero.
 | 1 | 24/11 sera, scadenza ancora vuota nel database (`leggiListino` per il 2027 senza `scadenza_prelazione`), Rinnovi in F5 | si comporta come descritto sopra per la scadenza vuota. Confermato da Andrea, senza screenshot |
 | 2 | 25/11, da Cloud Shell: `SELECT anno, scadenza_prelazione FROM pulito.edizione WHERE anno = 2027;` | `2027 \| 2027-03-31`, una riga |
 | 3 | `leggiListino` per il 2027 dalla scheda Test del connector | `parametri_edizione` contiene `"scadenza_prelazione": "2027-03-31"`, insieme a `primo_giorno` 2027-12-17, `scadenza_saldo` 2027-11-17 e `data_limite_vendite` 2027-12-02 |
-| 4 | 25/11, Rinnovi in F5 | due righe «valida» (`ESP9001` e `ESP9002`, i contratti 2026 dimostrativi), conteggi 2 / 0 / 0, «Rinnova» visibile, la regola scrive «fino al 31/03/2027 (data provvisoria, da confermare)», nessun avviso giallo (screenshot sotto). **Non provava che l'app leggesse il database**: la formula aveva ancora la data scritta dentro, perché la modifica non era stata salvata (l'ho scoperto il 26/11) |
+| 4 | 25/11, Rinnovi in F5 | due righe «valida» (`ESP9001` e `ESP9002`, i contratti 2026 dimostrativi), conteggi 2 / 0 / 0, «Rinnova» visibile, la regola scrive «fino al 31/03/2027 (data provvisoria, da confermare)», nessun avviso giallo (screenshot sotto).<!-- solo team --> **Non provava che l'app leggesse il database**: la formula aveva ancora la data scritta dentro, perché la modifica non era stata salvata (l'ho scoperto il 26/11)<!-- fine solo team --> |
 | 5 | 26/11, dopo aver rifatto la modifica e averla salvata, Rinnovi in F5 | senza la data nella formula, lo stesso risultato: «valida», «Rinnova» visibile, «fino al 31/03/2027», nessun avviso giallo. Confermato da Andrea, senza un nuovo screenshot |
 
 ![Rinnovi con la scadenza 31/03/2027: screenshot del 25/11, quando la data era ancora nella formula; la schermata è la stessa dopo la modifica del 26/11](immagini/rinnovi-scadenza-dal-database.png)
@@ -182,16 +183,18 @@ aperta.
   vocabolario del corso. Le alternative erano il parametro di `Navigate`, che non è nel corso e che `App.Formulas` non
   può leggere, e rendere `Edizione` una variabile di tutta l'app, che avrebbe toccato sei schermate a pochi giorni dal
   congelamento. Scartato anche un mini-preventivo dentro «Rinnovi», che duplicava più di mille righe.
-- **Scadenza 31/03/2027 provvisoria**, nel database (`pulito.edizione`) e letta in un solo punto dell'app (la formula con
+- **Scadenza 31/03/2027** (confermata dal cliente il 26/11), nel database (`pulito.edizione`) e letta in un solo punto dell'app (la formula con
   nome) senza essere sparsa nelle schermate: la data è un parametro e non va scritta nel codice (regola di M1 - T1,
   `processo-di-vendita.md` §6). Il 23/11 era scritta nella formula perché nel database mancava; dal 26/11 non più.
+<!-- solo team -->
 - **La conferma della scadenza spetta a Firas, non a Babacar** (scelta di Andrea, 23/11). Nessun documento assegna questa
   conferma: l'ha stabilito Andrea. M5 - T3 usa il valore, non lo decide.
+<!-- fine solo team -->
 - **«Rinnova» solo con prelazione valida** (scelta di Andrea): dopo la scadenza non c'è più la precedenza sullo stesso stand
   e lo stand si vende dalla planimetria.
 - **«Esercitata» = un contratto 2027 non annullato dello stesso espositore.** La decisione del 21/11 dice «esiste un
   contratto 2027»; ho escluso gli annullati perché un contratto annullato non occupa niente. Un preventivo 2027 ancora da
-  firmare conta già come esercitata: è una lettura mia, da confermare.
+  firmare conta già come esercitata<!-- solo team -->: è una lettura mia, da confermare<!-- fine solo team -->.
 - **L'anteprima del preventivo 2027 usa i prezzi di `colListino`, cioè quelli del 2026.** Il listino 2027 provvisorio è una
   copia del 2026, quindi coincide; quando i prezzi cambieranno l'app avvisa già da sola se l'imponibile calcolato
   dall'API è diverso dalla stima.
@@ -199,6 +202,7 @@ aperta.
   `describe_control`).
 - **I nomi delle colonne di `AddColumns` sono identificatori**, non stringhe: con le virgolette questa versione dà errore.
 
+<!-- solo team -->
 ## Cosa resta aperto
 
 1. **Scadenza della prelazione 2027: da confermare, e la conferma spetta a Firas.** Il cliente non ha dato la data; il
@@ -232,3 +236,4 @@ aperta.
    ha solo lo scheletro di M4 - T1, e non ha `varRinnovo` né le modifiche a `App.Formulas`, `PreventiviScreen` e
    `PlanimetriaScreen`: va riesportata con la procedura di M3 - T11 (non è in questa pull request). In quella esportazione
    `AnomalieScreen` ha ancora il titolo di prova «Anomalie - TEST M3-T11», che in Studio è «Anomalie».
+<!-- fine solo team -->

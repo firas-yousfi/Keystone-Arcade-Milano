@@ -15,10 +15,12 @@ planimetria, su dati d'esempio che il connector (M3 - T7) sostituirà cambiando 
   `dati/originali/ARCADE_Commerciale.xlsx` (fogli `Listino_2026` e `Planimetria`), letti senza
   modificarli; i tre utenti sono finti (`@example.org`), uno per `amministratore`, `commerciale` e
   `staff`.
+<!-- solo team -->
 - Il 5/11 ho scritto a Firas e Vincenzo per l'abbonamento Azure: Albert Buche Spinu ha già Azure
   for Students (probabilmente anche Baba e Andrea Comin), che comprende anche Azure Database for
   PostgreSQL. Ho proposto che lo usi Albert, con un gruppo di risorse per ARCADE e Vincenzo
   Collaboratore su quel gruppo; piano B Render più Neon (decisione del 2/11).
+<!-- fine solo team -->
 
 ## Le schermate
 
@@ -101,7 +103,7 @@ il connector arriva un solo utente e sparisce da solo.
 
 Differenze tra la prima versione della task e i documenti di `docs/`. I punti 1-4 li ha decisi
 Firas il 4/11 (`docs/decisioni/2026-11-04-nomi-della-specifica-in-m4-t1.md`) e la task è stata
-aggiornata; i punti 5-6 sono miei, da confermare:
+aggiornata<!-- solo team -->; i punti 5-6 sono miei, da confermare<!-- fine solo team -->:
 
 1. **Stati dello stand**: la task dice «libero o venduto»; specifica e M1 - T1 ne hanno tre
    (`libero`, `in preventivo`, `venduto`). Tre colori.
@@ -118,7 +120,7 @@ Altre scelte:
   `venduto`, gli altri `libero`. Servono solo a provare i colori: con l'API vera nel 2026 i 130 stand
   arrivano tutti `libero` (CA-13).
 - **Sola lettura**: listino e planimetria non si modificano dall'app (matrice righe 1-2, «non
-  modificare il listino»). Aggiungere righe servirebbe un'operazione API nuova da decidere con Firas.
+  modificare il listino»). Aggiungere righe servirebbe un'operazione API nuova<!-- solo team --> da decidere con Firas<!-- fine solo team -->.
 - **Prezzi**: l'app formatta e basta (percentuali per le maggiorazioni, euro per il resto); nessun
   calcolo.
 - **Impaginazione senza contenitori**: ogni controllo è posizionato con `X`/`Y`, calcolati dal
@@ -137,6 +139,7 @@ Altre scelte:
 
 ## Cosa resta aperto
 
+<!-- solo team -->
 - Conferma di Firas sui punti 5-6 di «Cosa ho deciso».
 - Le due condizioni compaiono nella schermata del listino, nel riquadro «Condizioni»: la decisione
   del 4/11 lasciava la scelta a chi costruisce l'app.
@@ -144,6 +147,9 @@ Altre scelte:
 - Conferme di accesso dei sette in `docs/lavoro-svolto/M3/ambiente-developer.md`, entro il 13/11,
   in una pull request a parte.
 - Passaggio al connector (dal 9/11, M3 - T7).
+<!-- fine solo team -->
 - La posizione dello stand si vede nel dettaglio, non sulla tessera.
+<!-- solo team -->
 - I sorgenti `.pa.yaml` dell'app non sono nel repository: la task non li chiede; la cartella
   `power-platform/` nasce con la task che la crea.
+<!-- fine solo team -->

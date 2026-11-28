@@ -53,7 +53,7 @@ nell'app**: arrivano dal listino.
 | Totale a listino | area + maggiorazione + extra + sponsorizzazioni | |
 | Sconto | totale a listino × sconto scelto | |
 | Imponibile | totale a listino × (1 − sconto) | |
-| IVA, a parte | imponibile × aliquota (`aliquota_iva`, 0,22, **da confermare** con il cliente) | `colParametri` |
+| IVA, a parte | imponibile × aliquota (`aliquota_iva`, 0,22, confermata dal cliente il 26/11) | `colParametri` |
 | Totale con IVA | imponibile × (1 + aliquota) | |
 | Stato alla creazione | «Da firmare» fino alla soglia, «In approvazione» oltre (`soglia_sconto_senza_approvazione`, 0,10) | `colParametri` |
 | Validità | `validita_preventivo_giorni` (30); dopo il salvataggio, `valido_fino_al` dell'API | `colParametri`, risposta |
@@ -87,8 +87,8 @@ sponsorizzazioni: era un campo spostato per sbaglio in Studio, corretto dopo.
 
 ## Come l'ho provato
 
-Dal vivo, in Studio, sull'API vera (connessione «ARCADE Milano»). I contratti creati sono nel database
-condiviso (vedi «Cosa resta aperto»).
+Dal vivo, in Studio, sull'API vera (connessione «ARCADE Milano»).<!-- solo team --> I contratti creati sono nel database
+condiviso (vedi «Cosa resta aperto»).<!-- fine solo team -->
 
 | Prova | Come | Esito |
 |---|---|---|
@@ -118,22 +118,24 @@ Controlli sull'app:
 
 ## Cosa ho deciso
 
-Scelte di Andrea Asselle (20/11), da confermare dove segnato:
+Scelte di Andrea Asselle (20/11)<!-- solo team -->, da confermare dove segnato<!-- fine solo team -->:
 
 1. **Dopo «Salva» la lista degli stand si ricarica** con `elencoStand`. Per questo il 409 non si può provocare
    ripetendo lo stesso stand dall'app: l'ho provato creando il contratto dal Test del connector.
 2. **Funzioni fuori dal corso**, perché servono davvero: `Sum` (totali delle righe scelte) e `ParseJSON` (per
    leggere il messaggio dell'API dall'errore). `ShowColumns` non serve più: il menu degli espositori usa
    `ItemDisplayText`. Già nel vocabolario di Andrea: `IfError`, `With`, `Collect`.
+<!-- solo team -->
 3. **Nessuna esportazione della soluzione in Git** in questa pull request: la task non la chiede, e Firas
    decide quando farla per tutta M4.
 4. **Connessione.** L'app usa la connessione «ARCADE Milano» del connector. Delle tre connessioni dell'account
    di Andrea, «Arcade flusso» e «ARCADE Milano» danno 200 e «ARCADE Vera» dà 401 (chiave non valida).
+<!-- fine solo team -->
 5. **Variabili.** `varStandPreventivo` (globale: la scrivono Planimetria e Preventivi, la leggono due
    schermate), `ctxSconto`, `ctxEsito` e `ctxErrore` (di contesto), e la raccolta `colRighe` (le scelte fatte).
    Le altre sono formule con nome.
 6. **Salva disattivato** se non c'è l'espositore o se lo stand non è più `libero`.
-7. **Ruolo e utenti.** `colUtente` e `varRuolo` restano d'esempio: lo scelgo io, da confermare, perché il
+7. **Ruolo e utenti.** `colUtente` e `varRuolo` restano d'esempio: lo scelgo io<!-- solo team -->, da confermare,<!-- fine solo team --> perché il
    selettore «Ruolo di prova» serve a provare i pulsanti. Il connector manda sempre la stessa email
    (`amministratore@esempio.test`), quindi in Power Apps tutti risultano lo stesso utente.
 8. **L'ordine dei controlli** si rimescola quando si applicano molti controlli nuovi insieme. Ho applicato la
@@ -152,22 +154,26 @@ Scelte di Andrea Asselle (20/11), da confermare dove segnato:
 
 1. **Blocco dello stand durante la bozza.** La bozza esiste solo nell'app: lo stand diventa «in preventivo» solo
    con «Salva». Due commerciali possono aprire la stessa bozza e vedere lo stand libero; il secondo a
-   salvare riceve il 409, quindi **non si vende mai due volte** lo stesso stand. Per mostrarlo occupato
+   salvare riceve il 409, quindi **non si vende mai due volte** lo stesso stand.<!-- solo team --> Per mostrarlo occupato
    mentre qualcuno lo compila serve una riserva sul server (nuova operazione dell'API con scadenza, contratto
    1.2.0 e schema): **decide Firas.** Opzioni: lasciare così; riserva con scadenza; ricarica automatica della
    Planimetria ogni 30 secondi (senza toccare l'API, mostra lo stand occupato dopo «Salva» e non durante la
-   bozza; non fatta).
+   bozza; non fatta).<!-- fine solo team -->
+<!-- solo team -->
 2. **Email fissa nel connector.** Serve il contratto 1.2.0 con `X-Utente-Email` come parametro (già in
    `connettore-prove.md`); decide Firas prima del 27/11.
-3. **Aliquota IVA 0,22**: da confermare con il cliente.
+3. **Aliquota IVA 0,22**: chiuso, confermata dal cliente il 26/11.
 4. **Connessioni nell'account di Andrea:** «ARCADE Vera» ha una chiave non valida (401) e «Arcade flusso» ha un
    nome che fa pensare a un flusso che non c'è più. Da sistemare quando le task sono chiuse.
 5. **Contratti di prova nel database condiviso:** `C2026-0001` (`P1-A07`), `C2026-0002` (`P1-A09`),
    `C2026-0003` (`P1-A10`) e uno su `P1-A08`, creati dal Test del connector. Vanno cancellati o riusati
    (`C2026-0001` può servire a M4 - T3 per la firma): non l'ho cancellato io, non ho accesso al database.
+<!-- fine solo team -->
 6. **Non provato dal vivo:** l'aggiornamento della carta dello stand e la disattivazione di «Salva» dopo un 409
    (si prova creando un altro contratto di prova), e il messaggio 401 dentro l'app (visto solo da una sonda).
    Il 422 è provato ma senza foto.
 7. **«Riaprire» un preventivo rifiutato** (ricomporlo e rimandarlo) non è in questa task.
+<!-- solo team -->
 8. **Esportazione della soluzione** in `power-platform/ARCADE/`: non fatta, decide Firas.
 9. **I sorgenti `.pa.yaml` dell'app** non sono nel repository: la task non li chiede.
+<!-- fine solo team -->
