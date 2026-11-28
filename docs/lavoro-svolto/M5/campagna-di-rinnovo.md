@@ -64,7 +64,7 @@ Il flusso ha un interruttore **`inProva`**, acceso nella soluzione di prova. Con
 | Office 365 Outlook (invio messaggio) | **Standard** | pagina Microsoft del connector Office 365 Outlook |
 | Pulsante, Componi, Seleziona, Filtra matrice, Variabili, Condizione, Per ogni | azioni integrate | **non verificate una per una** sulla documentazione; non cambiano la licenza, perché il flusso è già premium per il connector |
 
-**Esecuzioni al mese.** Il flusso è manuale: 1 o 2 lanci al mese per una campagna (per esempio il lancio e un secondo giro), più le prove (nel mese delle prove circa 5). Con T1 e T2 (circa 30 + 2) la somma resta sotto 40 al mese, ben sotto il limite di progetto di 750 (analisi §5.1). Il 750 è un numero del progetto: nella pagina Microsoft consultata il piano Developer ha un limite di 10.000 richieste ogni 24 ore, che è un'altra cosa. «Allerta soglia padiglione» (M5-T4) si somma quando è costruita.
+**Esecuzioni al mese.** Il flusso è manuale: 1 o 2 lanci al mese per una campagna (per esempio il lancio e un secondo giro), più le prove (nel mese delle prove circa 5). Con le altre task la somma è sotto 40 in un mese normale e circa 395 nel mese della fiera (360 sono di «Allerta soglia padiglione», `allerta-soglia.md`), prove escluse. Il limite è di **750 esecuzioni di flusso al mese**: è quello che Microsoft dà per l'ambiente Developer (pagina «About the Power Apps Developer Plan», consultata il 28/11) ed è il numero dell'analisi §5.1. Le 10.000 richieste ogni 24 ore della pagina «Limits of automated, scheduled, and instant flows» sono un altro limite, che vale in più.
 
 ## Come l'ho provato
 
@@ -73,7 +73,7 @@ Prove in `ARCADE-dev`, lanciando il flusso dal pulsante con `2027`:
 | Quando | Caso | Esito |
 |---|---|---|
 | 27/11, ore 18:10 | **senza conferma** (`ConfermaInvio` = No) | esecuzione riuscita in meno di un secondo: tutte le azioni di lettura e di invio saltate, nessun messaggio |
-| 27/11, ore 18:12 | **con conferma**, listino senza indirizzi (versione precedente) | letti il listino 2027 («prelazione valida fino al 31/03/2027») e i contratti; trovati 3 espositori rinnovabili; il flusso si ferma con «indirizzo mancante» e non manda nessun invito |
+| 27/11, ore 18:12 | **con conferma**, listino senza indirizzi<!-- solo team --> (versione precedente)<!-- fine solo team --> | letti il listino 2027 («prelazione valida fino al 31/03/2027») e i contratti; trovati 3 espositori rinnovabili; il flusso si ferma con «indirizzo mancante» e non manda nessun invito |
 | 28/11, ore 19:41 | **con conferma**, listino con gli indirizzi | un invito a `ESP9001` (Demo Uno, stand `P1-Z91`), con la copia all'ufficio commerciale e la prelazione «valida fino al 31/03/2027» |
 
 Nell'esecuzione delle 19:41 i rinnovabili erano `ESP9001` e `ESP004`. In prova si invitano solo i demo, quindi `ESP004` non è stato invitato (e non ha ricevuto niente). `ESP9002` (Demo Due) è stato **escluso perché ha già un contratto 2027**, creato nelle prove di un'altra task: è la prova che la regola «chi ha già rinnovato non viene invitato» funziona.
@@ -83,7 +83,7 @@ Nell'esecuzione delle 19:41 i rinnovabili erano `ESP9001` e `ESP004`. In prova s
 ## Cosa ho deciso
 
 - **Un invito per espositore**, con l'elenco dei suoi stand, e non uno per contratto.
-- **Rinnovabili** = contratti firmati dell'edizione precedente, compresi quelli con acconto pagato o saldati (l'API ricava questi stati dai pagamenti): erano esclusi dalla versione precedente, che filtrava solo `firmato`.
+- **Rinnovabili** = contratti firmati dell'edizione precedente, compresi quelli con acconto pagato o saldati (l'API ricava questi stati dai pagamenti)<!-- solo team -->: erano esclusi dalla versione precedente, che filtrava solo `firmato`<!-- fine solo team -->.
 - **Non si invita** chi ha già un contratto, non annullato né disdetto, nell'edizione nuova.
 - **Edizione precedente calcolata** (edizione − 1), non scritta nel flusso.
 - **La scadenza della prelazione si legge dal listino** dell'edizione nuova e il testo dice se è valida o scaduta. Non cambio la regola della prelazione: è quella del cliente (5/11).
@@ -91,10 +91,9 @@ Nell'esecuzione delle 19:41 i rinnovabili erano `ESP9001` e `ESP004`. In prova s
 
 ## Cosa resta aperto
 
-1. **Esportazione in Git.** Il flusso non è ancora in `power-platform/`: lo esporta Andrea Comin in M9 - T2. La casella di M5 - T3 in `README-STATO.md` si spunta dopo.
+1. **Esportazione in Git.** Il flusso non è ancora in `power-platform/`: lo esporta Andrea Comin in M9 - T2.
 2. **Due inviti di prova.** Ne è partito uno perché `ESP9002` ha già un contratto 2027. Si può rifare con due inviti se quel contratto di prova viene annullato.
 3. **Account che manda gli inviti.** Oggi l'invio usa la connessione Outlook di chi ha creato il flusso, e le risposte all'invito («rispondete a questa email») arrivano alla casella di quell'account. Serve un account di servizio o un indirizzo di risposta dell'ufficio commerciale, deciso dal team.
 4. **Produzione.** Con `inProva` spento gli inviti vanno ai referenti veri: l'interruttore e gli ID demo scritti nel flusso vanno tolti dopo la prova finale.
-5. **Scadenza della prelazione 2027.** Il valore (31/03/2027) è provvisorio: va confermato con il cliente.
-6. **Utente delle chiamate.** `X-Utente-Email` è un valore fisso di prova (utente commerciale demo): va scelto l'utente definitivo.
-7. **Cosa dipende da C6.** L'edizione da rinnovare (2027), gli espositori 2026 come destinatari e la scadenza della prelazione come parametro vengono dalla risposta del cliente del 5/11. Se il cliente cambiasse una di queste regole, il flusso va riletto.
+5. **Utente delle chiamate.** `X-Utente-Email` è un valore fisso di prova (utente commerciale demo): va scelto l'utente definitivo.
+6. **Cosa dipende da C6.** L'edizione da rinnovare (2027), gli espositori 2026 come destinatari e la scadenza della prelazione come parametro vengono dalla risposta del cliente del 5/11. La data, **31/03/2027, l'ha confermata il cliente il 26/11**: fino ad allora lo stand lo riconferma solo chi lo aveva. Se il cliente cambiasse una di queste regole, il flusso va riletto.

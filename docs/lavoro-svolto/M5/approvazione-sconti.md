@@ -1,6 +1,6 @@
 # M5 - T1 · Approvazione sconti
 
-Flusso Power Automate «Approvazione sconti», nella soluzione ARCADE dell'ambiente `ARCADE-dev`. Corretto e provato il 27/11/2026 (controllo del 24/11 in `controllo-m5-t1-t2.md`, decisione del 26/11 in `docs/decisioni/2026-11-26-controllo-delle-task.md`, sezione 4).
+Flusso Power Automate «Approvazione sconti», nella soluzione ARCADE dell'ambiente `ARCADE-dev`. Corretto e provato il 27/11/2026<!-- solo team --> (controllo del 24/11 in `controllo-m5-t1-t2.md`, decisione del 26/11 in `docs/decisioni/2026-11-26-controllo-delle-task.md`, sezione 4)<!-- fine solo team -->.
 
 ## Cosa fa
 
@@ -55,7 +55,7 @@ Titolo: «Approvazione sconto contratto» e l'id. Dettagli, su righe separate: e
 |---|---|
 | Avvio da Power Apps (V2), variabili, condizioni, cicli, «Termina» | Standard (incorporate) |
 | «Avvia e attendi un'approvazione» (Standard approvals) | Standard |
-| Connector «ARCADE Milano» (`elencoContratti`, `registraEsitoApprovazione`) | **Premium**, perché è un connector personalizzato (lo dice la task; il plugin di Power Automate non ne indica il livello) |
+| Connector «ARCADE Milano» (`elencoContratti`, `registraEsitoApprovazione`) | **Premium**: è un connector personalizzato (pagina Microsoft «Limits of automated, scheduled, and instant flows»: serve una licenza premium o di prova) |
 
 ## Come l'ho provato
 
@@ -69,7 +69,9 @@ Tutte le prove del 27/11, sui contratti di prova (stand liberi, sconto 15%). Le 
 | 17:09 | Esecuzione rilanciata sul contratto ormai «annullato» | Nessuna richiesta; «Non riuscita» con il motivo «…stato «annullato»… La richiesta parte solo per un contratto «in approvazione»…» |
 | 17:37 | Dal pulsante dell'app, **Approva con commento**, con il connector 1.3.0 | `200`; contratto «da firmare». Esecuzione riuscita |
 
+<!-- solo team -->
 Prima delle correzioni il 22/11 una risposta senza commento faceva fallire il flusso con `422` «Il commento è obbligatorio»: è il caso che ora è gestito.
+<!-- fine solo team -->
 
 **Non provati**:
 - uno sconto fino al 10% e uno oltre il 20% lanciati sul flusso: percorrono lo stesso ramo del contratto non idoneo (provato alle 17:09), ma non sono stati eseguiti uno per uno;
@@ -78,7 +80,7 @@ Prima delle correzioni il 22/11 una risposta senza commento faceva fallire il fl
 
 ### Esecuzioni al mese
 
-Circa 12 preventivi all'anno superano il 10% (174 contratti su 198 sono fino al 10%): in esercizio **1–2 esecuzioni al mese**. Nel mese delle prove, tra tentativi e prove di errore, meno di 40. Ogni richiesta è **una sola esecuzione**, anche se l'approvatore risponde più volte (i tentativi stanno nello stesso ciclo). Il limite è 750 al mese per tutti i flussi insieme; la somma si calcola quando T2, T3 e T4 sono corretti (M5 - T5).
+Circa 12 preventivi all'anno superano il 10% (174 contratti su 198 sono fino al 10%): in esercizio **1–2 esecuzioni al mese**. Nel mese delle prove, tra tentativi e prove di errore, meno di 40. Ogni richiesta è **una sola esecuzione**, anche se l'approvatore risponde più volte (i tentativi stanno nello stesso ciclo). Il limite è di 750 esecuzioni di flusso al mese per tutti i flussi insieme (ambiente Developer). Nel mese della fiera la somma dei quattro flussi è circa 395 (360 dell'allerta, 31 dei solleciti, 2 di questo flusso e 2 della campagna), prove escluse.
 
 ## Cosa ho deciso
 
@@ -96,8 +98,12 @@ Nessun documento definisce tempi di risposta, promemoria o sostituto dell'approv
 ## Cosa resta aperto
 
 1. **Sconto fino al 10% e oltre il 20%** non eseguiti uno per uno (vedi sopra).
-2. **Il flusso non è aggiornato in Git.** L'esportazione del 23/11 è precedente alle correzioni: va rifatta (Andrea Comin, M9 - T2). Finché non è rifatta la casella e «fatto il» di M5 - T1 in `README-STATO.md` non si toccano.
+<!-- solo team -->
+2. **Il flusso corretto non è ancora in Git.** L'esportazione del 23/11 è precedente alle correzioni: va rifatta (Andrea Comin, M9 - T2).
+<!-- fine solo team -->
 3. **L'approvatore.** Oggi l'app passa l'indirizzo di chi prova (`EmailApprovatore`). Per la demo il direttore commerciale va letto da `leggiListino` (`destinatari`): è un lavoro dell'app, M8 - T6.
 4. **L'utente di `X-Utente-Email`** nel flusso è un valore di prova fisso: con l'app che passa il ruolo (M8 - T6) va preso dall'utente reale che avvia il flusso.
-5. **Connessioni personali.** «Standard approvals» è di Andrea Asselle e «ARCADE Milano» di Babacar Sy: chiunque lanci il flusso da un altro account deve avere le proprie. La task chiede un account di servizio: lo decide il team. Il vecchio riferimento «Standard approvals» di Babacar non è più usato dal flusso.
+5. **Connessioni personali.** Chiunque lanci il flusso da un altro account deve avere le proprie connessioni. La task chiede un account di servizio: lo decide il team.<!-- solo team --> «Standard approvals» è di Andrea Asselle e «ARCADE Milano» di Babacar Sy. Il vecchio riferimento «Standard approvals» di Babacar non è più usato dal flusso.<!-- fine solo team -->
+<!-- solo team -->
 6. **Contratti di prova** C2026-9004, C2026-9005 e C2026-9006 (e quelli di prove precedenti): da togliere entro l'1/12.
+<!-- fine solo team -->

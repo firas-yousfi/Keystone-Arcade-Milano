@@ -22,6 +22,8 @@
    - `RinnoviScreen.pa.yaml` ha la schermata di M4 - T5 (oggi ha 4 controlli);
    - c'è il lavoro di M4 - T6 finito da Andrea Asselle;
    - il connector dentro la soluzione è 1.3.0 (oggi è 1.1.0).
+
+   **Nota del 28/11 (raccolta di M5, `docs/decisioni/2026-11-28-raccolta-m5.md`): prima di esportare, nessun indirizzo di persone nella soluzione.** Chiedi ad Andrea Asselle che siano già fatte due cose: (a) tolte dalla soluzione le variabili d'ambiente che l'allerta dei padiglioni non usa più (capienze, destinatario, giorno; quella della soglia resta): la variabile del destinatario ha come valore predefinito un indirizzo personale (`docs/lavoro-svolto/M5/allerta-soglia.md`, «Cosa resta aperto» 2); (b) `EmailApprovatore` in `App.Formulas` letta dai destinatari (M8 - T6, punto 3 della correzione del 26/11). Nel `git diff` non deve comparire l'indirizzo email di nessuna persona: se compare, non fare il commit.
 3. **Prova della modifica minima** (anche questa da M3 - T11): due esportazioni di fila senza toccare niente, il `git diff` deve essere vuoto; poi cambia una riga e il `git diff` mostra solo quella. Scrivi l'esito nella procedura e riscrivi la sua sezione 16 («Cosa resta aperto»).
 4. Fai la riconciliazione (sotto, «Passi» da 2 a 8). Per il 2026 leggi la nota del 27/11 in «Contesto».
 5. In «Da fare subito» le migrazioni su Azure, la ripubblicazione dell'API e il connector 1.3.0 risultano fatti (PR 236 e M8 - T8): controllali e spunta le voci. La query di controllo sui valori, se non l'hai già lanciata, falla.

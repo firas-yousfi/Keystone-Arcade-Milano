@@ -46,7 +46,7 @@ Passi in parole:
 | Parametro | Valore | Dove si cambia |
 |---|---|---|
 | Soglia | 0,90 (frazione della capienza) | variabile d'ambiente `Soglia allerta padiglione` |
-| Giorno da leggere | oggi in ora italiana; per le prove si imposta `giornoDiProva` | variabile del flusso `giornoDiProva` (nessuna variabile d'ambiente: quella di prima valeva sempre 20/12/2025) |
+| Giorno da leggere | oggi in ora italiana; per le prove si imposta `giornoDiProva` | variabile del flusso `giornoDiProva` (nessuna variabile d'ambiente<!-- solo team -->: quella di prima valeva sempre 20/12/2025<!-- fine solo team -->) |
 | Capienze | dall'API (14.000, 4.200, 2.300: ufficiali dal 26/11) | non sono nel flusso: le dà `leggiPresenze` |
 | Destinatario | l'ufficio commerciale del listino | pagina Gestione («Indirizzi dei messaggi») |
 
@@ -70,8 +70,8 @@ Oggetto: «[ARCADE] Allerta soglia: padiglione *P1*»
 **Esecuzioni.** Un controllo ogni 5 minuti sono 12 all'ora:
 
 - **10 ore di apertura:** **120 esecuzioni al giorno**, 360 nei tre giorni dell'edizione.
-- **Acceso tutto il giorno:** 288 al giorno, 864 nei tre giorni: sopra il limite di progetto di 750 al mese (analisi §5.1). Per questo il flusso si accende la mattina e si spegne la sera, e resta spento negli altri giorni.
-- **Con le altre task:** T1 + T2 + T3 sono sotto 40 al mese, quindi 360 + 40 resta sotto 750. Il 750 è un numero del progetto: nella pagina Microsoft consultata il piano Developer ha un limite di 10.000 richieste ogni 24 ore, che è un'altra cosa.
+- **Acceso tutto il giorno:** 288 al giorno, 864 nei tre giorni: sopra il limite di 750 al mese (analisi §5.1). Per questo il flusso si accende la mattina e si spegne la sera, e resta spento negli altri giorni.
+- **Con le altre task:** T1 + T2 + T3 sono sotto 40 al mese; nel mese della fiera in tutto circa 395 (360 + 31 + 2 + 2), prove escluse. Il limite di **750 esecuzioni di flusso al mese** è quello che Microsoft dà per l'ambiente Developer (pagina «About the Power Apps Developer Plan», consultata il 28/11); le 10.000 richieste ogni 24 ore della pagina «Limits of automated, scheduled, and instant flows» sono un altro limite, che vale in più.
 
 Il flusso non ha una finestra oraria: se resta acceso di notte continua a girare.
 
@@ -87,7 +87,7 @@ Prove del 28/11 in `ARCADE-dev`, lanciando il flusso a mano. Il giorno e la sogl
 | 19/12/2025 | 0,80 | di nuovo sotto soglia | nessun avviso, aggiornamenti dello stato riusciti (riarmo) |
 | oggi (28/11/2026, senza variabili di prova) | 0,90 | giorno senza letture | l'API risponde 404 «Nessun dato per il giorno richiesto»: il flusso finisce riuscito, senza avvisi |
 
-L'ultima riga è il caso normale, con il giorno non impostato: **la prima versione dava errore** e il flusso risultava «non riuscito». Ora il 404 è gestito. Dopo questa modifica ho ripetuto le prove del 20/12 (3 avvisi, poi nessuna ripetizione) e del 19/12 (riarmo) con il flusso finale, e ho rimesso le variabili di prova a vuoto e a 0.
+L'ultima riga è il caso normale, con il giorno non impostato<!-- solo team -->: **la prima versione dava errore** e il flusso risultava «non riuscito»<!-- fine solo team -->. Ora il 404 è gestito. Dopo questa modifica ho ripetuto le prove del 20/12 (3 avvisi, poi nessuna ripetizione) e del 19/12 (riarmo) con il flusso finale, e ho rimesso le variabili di prova a vuoto e a 0.
 
 Con la soglia normale (0,90) il 20/12/2025 sono sopra soglia P1 e P2, ma non P3 (84,5%): è il risultato dell'esecuzione del 28/11 alle 19:53.
 
@@ -97,20 +97,23 @@ Nelle prove il flusso, acceso, ha eseguito anche alcuni controlli da solo ogni 5
 
 ## Cosa ho deciso
 
+<!-- solo team -->
 - **Corretto il flusso esistente** invece di rifarlo: la parte difficile, la memoria dell'avviso in Dataverse, era già giusta.
+<!-- fine solo team -->
 - **Capienze dall'API**, non scritte come parametri: sono ufficiali dal 26/11 (`capienze_provvisorie` è falso) e restano modificabili nel database senza toccare il flusso.
-- **Destinatario dal listino**: ho scelto l'ufficio commerciale. Non c'è un indirizzo scritto nel flusso.
-- **Il giorno è oggi in ora italiana.** Ho tolto la variabile d'ambiente del giorno, che valeva sempre 20/12/2025 e in fiera avrebbe fatto leggere le presenze di un anno prima. Per le prove c'è `giornoDiProva`. La soglia resta un parametro, come chiede la task.
+- **Destinatario dal listino**: ho scelto l'ufficio commerciale. Non c'è un indirizzo scritto nel flusso. Il 26/11 il cliente ha detto che per l'avviso del 90% non serve un indirizzo, perché deve comparire sullo schermo dello staff: l'email è un avviso in più, nostro.
+- **Il giorno è oggi in ora italiana.**<!-- solo team --> Ho tolto la variabile d'ambiente del giorno, che valeva sempre 20/12/2025 e in fiera avrebbe fatto leggere le presenze di un anno prima.<!-- fine solo team --> Per le prove c'è `giornoDiProva`. La soglia resta un parametro, come chiede la task.
 - **Il 404 non è un errore.** Un giorno senza letture (per esempio la mattina, prima del primo ingresso) fa finire il flusso «riuscito» e senza avvisi. Gli altri errori restano «non riuscito».
 - **Testo in italiano** con padiglione, presenze, capienza, percentuale, soglia e giorno.
 
 ## Cosa resta aperto
 
-1. **Esportazione in Git.** Il flusso e la tabella Dataverse dello stato non sono ancora in `power-platform/`: li esporta Andrea Comin in M9 - T2. La casella di M5 - T4 in `README-STATO.md` si spunta dopo.
+1. **Esportazione in Git.** Il flusso e la tabella Dataverse dello stato non sono ancora in `power-platform/`: li esporta Andrea Comin in M9 - T2.
+<!-- solo team -->
 2. **Variabili d'ambiente nella soluzione.** Ho tolto dal flusso le tre capienze, il destinatario e il giorno, ma le variabili d'ambiente corrispondenti sono ancora nella soluzione: quella del destinatario ha come valore predefinito un indirizzo personale. Vanno tolte dalla soluzione prima dell'esportazione.
+<!-- fine solo team -->
 3. **Account di invio.** Oggi l'invio usa la connessione Outlook di chi ha creato il flusso. Serve un account di servizio, deciso dal team.
 4. **Quando accenderlo.** Spento fuori dalle prove e dai giorni dell'evento (18–20/12/2026): va deciso chi lo accende e lo spegne ogni giorno.
 5. **Prova in tempo reale** con il simulatore: M8 - T7.
-6. **Destinatario dell'avviso.** Il cliente non ha indicato a chi mandare l'email (C2): usiamo l'ufficio commerciale del listino finché non lo dice. L'avviso al 90% sullo schermo dello staff non ha bisogno di un indirizzo.
-7. **Utente delle chiamate.** `X-Utente-Email` è un valore fisso di prova: `leggiPresenze` vuole un amministratore o lo staff, e va scelto l'utente definitivo.
-8. **Cosa dipende da C2.** Capienze (ufficiali dal 26/11), soglia (il cliente ha accettato il 90% il 5/11) e stima con permanenza media di 4 ore (regolabile). Se il cliente cambia una di queste regole, il flusso non va toccato: si cambiano nel database e nei parametri.
+6. **Utente delle chiamate.** `X-Utente-Email` è un valore fisso di prova: `leggiPresenze` vuole un amministratore o lo staff, e va scelto l'utente definitivo.
+7. **Cosa dipende da C2.** Capienze (ufficiali dal 26/11), soglia (il cliente ha accettato il 90% il 5/11 e il 26/11) e stima con permanenza media di 4 ore (regolabile). Se il cliente cambia una di queste regole, il flusso non va toccato: si cambiano nel database e nei parametri.
