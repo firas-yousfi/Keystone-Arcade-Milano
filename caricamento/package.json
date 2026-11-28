@@ -21,6 +21,8 @@
     "contatti:prova": "node contatti/prova.mjs",
     "rapporto": "node qualita/rapporto.mjs",
     "rapporto:prova": "node qualita/prova.mjs",
+    "simulatore": "node simulatore/simula.mjs",
+    "simulatore:prova": "node simulatore/prova.mjs",
     "commerciale": "node commerciale/aggancio-contratti-2024.mjs && node commerciale/trasforma-commerciale.mjs && node commerciale/carica.mjs"
   },
   "engines": {
