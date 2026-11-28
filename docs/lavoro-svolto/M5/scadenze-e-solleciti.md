@@ -88,7 +88,7 @@ In prova non si scrive mai agli indirizzi dell'anagrafica.
 | Office 365 Outlook (invio messaggio) | **Standard** | pagina Microsoft del connector Office 365 Outlook |
 | Ricorrenza, Componi, Seleziona, Filtra matrice, Variabili, Condizione, Per ogni | azioni integrate | **non verificate una per una** sulla documentazione; non cambiano la licenza, perché il flusso è già premium per il connector |
 
-**Esecuzioni al mese.** Questo flusso: 1 al giorno, circa **30**. Con le altre task: «Approvazione sconti» 1–2 al mese in esercizio (circa 12 preventivi oltre il 10% l'anno), «Campagna di rinnovo» manuale (1–2 al mese), «Allerta soglia padiglione» (M5-T4) da sommare quando è costruita. La somma di T1, T2 e T3 è sotto 40 al mese, ben sotto il limite di progetto di 750 (analisi §5.1). Il 750 è un numero del progetto: nella pagina Microsoft consultata il piano Developer ha un limite di 10.000 richieste ogni 24 ore, che è un'altra cosa.
+**Esecuzioni al mese.** Questo flusso: 1 al giorno, circa **30** (31 a dicembre). Con le altre task: «Approvazione sconti» 1–2 al mese in esercizio (circa 12 preventivi oltre il 10% l'anno), «Campagna di rinnovo» manuale (1–2 al mese), «Allerta soglia padiglione» (M5-T4) 360 nei tre giorni della fiera (`allerta-soglia.md`). La somma è sotto 40 in un mese normale e circa 395 nel mese della fiera, prove escluse. Il limite è di **750 esecuzioni di flusso al mese**: è quello che Microsoft dà per l'ambiente Developer (pagina «About the Power Apps Developer Plan», consultata il 28/11) ed è il numero dell'analisi §5.1. Le 10.000 richieste ogni 24 ore della pagina «Limits of automated, scheduled, and instant flows» sono un altro limite, che vale in più.
 
 ## Come l'ho provato
 
@@ -101,7 +101,7 @@ Prove del 28/11 in `ARCADE-dev`, lanciando il flusso a mano. Il flusso ha una va
 | 28/12 | scadute da 16 giorni | solo il messaggio all'amministrazione, con copia all'ufficio commerciale |
 | 5/12, acconto pagato | già pagato | un promemoria con la sola rata del saldo |
 | 5/12, acconto e saldo pagati | già pagato | nessun messaggio |
-| oggi | listino senza indirizzi (prima versione) | il flusso si ferma con il motivo e non manda niente |
+| oggi | listino senza indirizzi<!-- solo team --> (prima versione)<!-- fine solo team --> | il flusso si ferma con il motivo e non manda niente |
 
 I contratti `C2026-9001` e `C2026-9002` non hanno rate di pagamento e non generano messaggi. Il flusso chiede all'API solo l'edizione 2026: nell'esecuzione del 28/11 tutti i contratti restituiti erano del 2026, nessuno del 2024 o del 2025.
 
@@ -118,11 +118,13 @@ I contratti `C2026-9001` e `C2026-9002` non hanno rate di pagamento e non genera
 
 ## Cosa resta aperto
 
-1. **Esportazione in Git.** Il flusso è nell'ambiente e non ancora in `power-platform/`: lo esporta Andrea Comin in M9 - T2. La casella di M5 - T2 in `README-STATO.md` si spunta dopo.
+1. **Esportazione in Git.** Il flusso è nell'ambiente e non ancora in `power-platform/`: lo esporta Andrea Comin in M9 - T2.
 2. **Account che manda i messaggi.** Oggi l'invio usa la connessione Outlook di chi ha creato il flusso. Serve un account di servizio, deciso dal team.
 3. **Stato finale del flusso.** È spento fuori dalle prove: va deciso quando accenderlo (per la demo del 4/12) e quando spegnere `inProva`.
 4. **Produzione.** Con `inProva` spento i messaggi vanno ai referenti veri: va provato con i referenti dei due espositori demo, senza scrivere all'anagrafica.
 5. **Utente delle chiamate.** `X-Utente-Email` è un valore fisso di prova (utente commerciale demo): va scelto l'utente definitivo.
+<!-- solo team -->
 6. **Contratto di prova** `C2026-9004` (con acconto e saldo pagati): da togliere con gli altri entro l'1/12.
+<!-- fine solo team -->
 7. **Edizione 2025:** provato solo per costruzione (vedi sopra).
 8. **Cosa dipende da C8.** I tempi dei solleciti (promemoria a 7 giorni, sollecito il giorno dopo, passaggio dopo altri 15) e il messaggio unico per acconto e saldo insieme sono la risposta del cliente del 5/11.
