@@ -47,6 +47,8 @@ Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rin
   2. **Campagna:** il flusso è stato corretto il 28/11 e ora manda l'invito (`docs/lavoro-svolto/M5/campagna-di-rinnovo.md`). Attesi due inviti, ai due indirizzi del team. Se non puoi lanciarlo, chiedi ad Andrea Asselle di lanciarlo con te.
   3. **Listino 2027:** si scarica e si ricarica dalla **pagina web `gestione.html`**, non dalla schermata Listino dell'app, che è in sola lettura. Entra con `demo.amministrazione` o `demo.commerciale` e la password degli utenti di prova. Dopo la prova rimetti il prezzo e togli il preventivo 2027 che hai creato.
   4. **Prelazione:** basta la prova dall'API che hai già fatto (`409`): dalla planimetria dell'app il 2027 non si sceglie.
+  5. **Prezzo cambiato:** l'anteprima del preventivo 2027 nell'app usa ancora i prezzi del 2026: che il listino ricaricato vale si vede **dopo «Salva»**, dal valore dell'API (l'app avvisa che non coincide con l'anteprima).
+  6. **Non lanciare `npm run demo -- --togli`:** toglie gli utenti e gli espositori di prova che servono agli altri. Si toglie solo il preventivo, con la sequenza del punto 1.
 
 ## Input
 

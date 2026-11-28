@@ -48,6 +48,8 @@ Rilanciato non duplica niente: le righe che ci sono restano come sono (le passwo
 
 ## Come si tolgono
 
+**Dal 28/11 e fino alla demo del 4/12 questo comando non si lancia sul database di Azure:** le prove di più persone usano gli stessi utenti ed espositori di prova, e il comando li toglie tutti, con `C2026-9001` e `C2026-9002`. I contratti di una prova si tolgono uno per uno con la sequenza di `docs/lavoro-svolto/M4/contratto.md`, «Cosa resta aperto» 2, dopo una `SELECT` che dice cosa c'è (`docs/decisioni/2026-11-28-ricontrollo-delle-task.md`).
+
 ```
 npm run demo -- --togli
 ```

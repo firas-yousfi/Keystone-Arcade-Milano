@@ -14,7 +14,7 @@
 
 ## Quando Andrea Asselle ha finito M4 - T6 (nota del 27/11)
 
-**Aggiornamento del 28/11 sera (ricontrollo delle task, `docs/decisioni/2026-11-28-raccolta-m4.md`).** Andrea Asselle conferma che M4 - T6 è completata: la task si può fare. L'esportazione (punto 2) si fa **solo dopo** che Andrea Asselle ti ha scritto di aver fatto le due cose della nota del 28/11 qui sotto, e mentre esporti Andrea Asselle non modifica app e flussi. Se quando cominci non sono ancora fatte, fai la riconciliazione (punti 4 e 5) e chiudi la task: il «Fatto quando» non chiede l'esportazione, che va in una seconda pull request (punti 2 e 3).
+**Aggiornamento del 28/11 sera (ricontrollo delle task, `docs/decisioni/2026-11-28-raccolta-m4.md`).** Andrea Asselle conferma che M4 - T6 è completata: la task si può fare. L'esportazione (punto 2) si fa **solo dopo** che Andrea Asselle ti ha scritto di aver fatto le due cose della nota del 28/11 qui sotto, e mentre esporti Andrea Asselle non modifica app e flussi. Se quando cominci non sono ancora fatte, fai la riconciliazione (punti 4 e 5) e chiudi la task: il «Fatto quando» non chiede l'esportazione, che va in una seconda pull request (punti 2 e 3). **Due numeri non sono più quelli scritti sotto:** `commerciale.destinatario` non dà più 0 (dal 28/11 ci sono gli indirizzi di prova, scritti dalla pagina Gestione), e i contratti 2026 cambiano mentre Andrea Asselle fa M8 - T6: nella tabella dichiara quelli che trovi.
 
 **Per Andrea Comin.** Firas il 27/11: questa task la fai quando Andrea Asselle ha finito M4 - T6. Non è finita: in `main` la casella è vuota e mancano `db/prove/riconciliazione.sql` e `docs/lavoro-svolto/M8/riconciliazione-numeri.md`. In quest'ordine:
 
