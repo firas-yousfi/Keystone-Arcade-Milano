@@ -46,7 +46,7 @@ Sulla vista Azure `kpi.rinnovi`, per il 2025, sono stati rilevati:
 
 Il calcolo 70 + 18 = 88 è coerente.
 
-La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il 28/11 Alessio ha aperto `power-bi/arcade-direzione.pbix` in Power BI Desktop. La pagina dei rinnovi (edizione 2025) mostra tasso di rinnovo 79,5%, espositori 2024 88, tornati 70, persi 18 per 131.210,00 €, nuovi 40 per 195.684,45 €; la tabella dà nuovo 40, perso 18, tornato 70, totale 128. Sono i valori salvati nel file: «Aggiorna» da Azure non è riuscito, perché la connessione chiede le credenziali di `ruolo_analisi` e la password non è disponibile.
+La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il 28/11 Alessio ha aperto `power-bi/arcade-direzione.pbix` in Power BI Desktop. La pagina dei rinnovi (edizione 2025) mostra tasso di rinnovo 79,5%, espositori 2024 88, tornati 70, persi 18 per 131.210,00 €, nuovi 40 per 195.684,45 €; la tabella dà nuovo 40, perso 18, tornato 70, totale 128. Poi Alessio ha premuto «Aggiorna» con l'utente `ruolo_analisi` sul database `arcade` di Azure: la connessione è stata accettata, Power BI non ha dato errori e i valori sono rimasti gli stessi. Power BI non mostra un messaggio di fine aggiornamento, quindi la riuscita si desume dall'assenza di errori.
 
 ### Migrazioni e controlli Azure
 
@@ -141,7 +141,7 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 |---|---|---|---|
 | Ramo | `m8-t8-prova-dopo` creato da `origin/main` | Branch creato e pubblicato | Fatto |
 | Portale P1-A12 | 1.005 visite, con valori giornalieri 268, 412 e 325 | API Azure e pagina `portale.html` verificate da Alessio (1.005; 268, 412, 325; punta sabato 20 alle 12:00 con 90 visite). Andrea non ha trovato l'app Portale Espositore tra quelle accessibili | Superato |
-| KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati sulla vista SQL `kpi.rinnovi` e nel report a video (numeri salvati nel file); «Aggiorna» da Azure non riuscito: manca la password di `ruolo_analisi` | Parziale |
+| KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati sulla vista SQL `kpi.rinnovi` e nel report a video dopo «Aggiorna» da Azure con `ruolo_analisi` (nessun errore, valori invariati) | Superato |
 | Preventivo rinnovo | Creazione di un preventivo 2027 | Creato `C2027-0001` per Demo Due S.r.l., stand P1-Z92 | Superato |
 | Coerenza importi | Anteprima coerente con i valori API | Imponibile 3.344,00 €, IVA 735,68 €, totale 4.079,68 €, coincidenti con l'API | Superato |
 | Listino 2027 | Esportare CSV, modificare temporaneamente un prezzo, caricare il file e verificare il rinnovo; ripristinare il prezzo originale | Listino in sola lettura per il ruolo Commerciale; nessuna funzione CSV visibile. Nessun prezzo modificato | Bloccato |
@@ -151,7 +151,7 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 ## 4. Problemi e attività ancora aperte
 
 1. **Portale:** fatto il 28/11, i numeri a video sono uguali a quelli dell'API.
-2. **Power BI:** il report a video mostra già 70/88, 18 persi e 40 nuovi con i dati salvati nel file. Resta «Aggiorna» da Azure, che richiede la password di `ruolo_analisi` (chiesta al gruppo il 28/11).
+2. **Power BI:** fatto il 28/11, il report a video dopo «Aggiorna» mostra 70/88, 18 persi e 40 nuovi.
 3. **Listino:** concordare con un amministratore o con il responsabile commerciale una sessione con permessi adeguati per esportare, modificare temporaneamente e ripristinare il listino 2027.
 4. **Prelazione:** provata il 28/11 sull'API (vedi la tabella). Resta da provare lo stesso rifiuto dall'app, se la planimetria permetterà di scegliere il 2027.
 5. **Campagna:** verificare con il proprietario del flusso la presenza dell'azione di invio e dei soli due destinatari interni autorizzati. Eseguire il test esclusivamente verso gli indirizzi del team.
