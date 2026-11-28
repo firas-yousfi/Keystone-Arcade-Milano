@@ -1,49 +1,180 @@
-# M8 - T8 · Prova «dopo» (prima parte, 27/11/2026)
+﻿# M8-T8 · Prova «dopo»
 
-Autore: Alessio Bonina (BID) · scritta il 27/11/2026 (entro 2/12) · ramo `m8-t8-prova-dopo`
+Data aggiornamento: 28 novembre 2026
+Operatori: Alessio Bonina (BID), Andrea Comin (BAD)
+Branch: `m8-t8-prova-dopo`
 
-**Stato: non finita.** I passi 4 e 5 non si possono fare finché le app e i flussi non sono riattivati. Questo documento dice cosa ho provato, cosa no e perché; si aggiorna quando i passi 4 e 5 sono fatti.
+## Stato
 
-## Cosa ho fatto
+**Prova parzialmente completata.**
 
-- Rilanciato `npm run demo` sul database di Azure (27/11), dopo la PR #236 di Andrea Comin (V020 e V021 applicate e API ripubblicata: le due migrazioni le ho trovate su Azure; dell'API ho provato solo login e visite). Il comando è lo stesso della prova del 23/11, con la versione di `main` del 26/11.
-- Creato l'utente del portale per l'espositore di `P1-A12` (ESP025), con un indirizzo del team e non con quello dell'anagrafica.
-- Controllato su Azure V018, V019, V020 e V021 (oggetti presenti) e i totali dei KPI dopo V020 e V021.
-- Provato i passi 2 e 3 della task come sotto.
+Sono state eseguite verifiche sui dati Azure, sulle API e sull'applicazione Back-office. Il rinnovo 2027 è stato creato e i relativi importi sono risultati coerenti tra anteprima e API.
 
-## I passi, con atteso e ottenuto
+Restano da completare alcune verifiche che richiedono permessi o strumenti non disponibili agli operatori durante questa sessione. Gli esiti non verificati non sono considerati superati.
 
-| Passo | Atteso | Ottenuto | Stato |
+## 1. Attività svolte da Alessio Bonina il 27/11
+
+### Ambiente e dati demo
+
+- Rilanciato `npm run demo` sul database Azure dopo la PR #236 di Andrea Comin, con V020 e V021 applicate e API ripubblicata.
+- Verificata su Azure la presenza delle migrazioni V018, V019, V020 e V021.
+- Creato l'utente del portale per l'espositore `P1-A12` (ESP025), utilizzando un indirizzo del team e non quello presente nell'anagrafica.
+- Controllati i totali dei KPI dopo V020 e V021.
+
+### Portale espositore e visite
+
+Sull'API reale di Azure, con l'utente del portale, è stata eseguita una richiesta autenticata a `GET /api/espositori/me/visite`.
+
+Risultati restituiti dall'API:
+
+- Totale visite: 1.005
+- 19/12/2025: 268
+- 20/12/2025: 412
+- 21/12/2025: 325
+- Ora di punta: 20/12 alle 12:00, con 90 visite
+
+L'accesso dalla pagina `accedi.html` è riuscito. I numeri visualizzati a video non sono stati annotati, quindi il confronto puntuale con la pagina resta da completare.
+
+### KPI rinnovi
+
+Sulla vista Azure `kpi.rinnovi`, per il 2025, sono stati rilevati:
+
+- Tornati: 70
+- Persi: 18, per 131.210,00 €
+- Nuovi: 40, per 195.684,45 €
+- Contratti 2024 di riferimento: 88
+
+Il calcolo 70 + 18 = 88 è coerente.
+
+La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il report Power BI a video non è stato aperto: era necessario Power BI Desktop e la password dell'utente `ruolo_analisi`.
+
+### Migrazioni e controlli Azure
+
+- **V018 (27/11):** `kpi.saturazione` contiene il campo `firmato`. Per il 2026 `stand_venduti` restituisce 3 nel totale: P1 3, P2 0, P3 0. Il terzo stand è il contratto firmato `C2026-9004`, diverso dai due demo `C2026-9001` e `C2026-9002`. I contratti da firmare (`C2026-0002`, `C2026-0003`, `C2026-9006`) e quelli annullati non entrano nel conteggio. V018 risulta applicata.
+- **V019 (25/11):** applicata. Riferimento: `docs/lavoro-svolto/M8/v019-kpi-solo-letture-reali.md`.
+- **Dopo V020 e V021 (27/11):** presenze 45.670 per il 2024 e 54.619 per il 2025; visitatori unici 41.434 e 49.441. Il filtro `reale` è presente nelle due viste.
+- **V021:** su `commerciale.contratto` sono presenti `aliquota_iva`, `disdetto_il` e `dovuto_disdetta_eur`; esiste la tabella `commerciale.destinatario`.
+- **V020:** presenti la regola `Q-CON-05` (quarantena), la vista `kpi.costo_per_contatto` e il nuovo commento di `pulito.contatto`. Non sono stati controllati i valori delle righe.
+
+### Login e modalità di verifica
+
+- Login web sull'API reale di Azure per tutti e sei gli utenti di prova: risposta HTTP 200.
+- Il corpo del login è un modulo con campi `email` e `password`, non un JSON.
+- Le visite sono state verificate con una richiesta autenticata a `GET /api/espositori/me/visite`.
+- Rinnovi, V018 e KPI sono stati verificati con interrogazioni SQL sulle viste `kpi`, utilizzando l'utente amministratore. Non è stata utilizzata la password di `ruolo_analisi`.
+
+### Decisioni tecniche e utenze demo
+
+- Per le utenze `demo.commerciale` e `demo.approvatore`, già presenti ma senza password, è stata impostata la stessa password degli altri utenti di prova, aggiornando soltanto il campo vuoto.
+- Per l'utente del portale è stato utilizzato lo stesso metodo dei demo, tramite Cloud Shell e connessione cifrata. L'impronta bcrypt è stata calcolata in Node perché `pgcrypto` non è consentita su Azure.
+- L'indirizzo dell'utente portale è del team e non è riportato in questo documento.
+- Le password non sono riportate nel repository e devono essere comunicate privatamente a chi deve usare gli account.
+
+## 2. Attività svolte da Andrea Comin il 28/11
+
+### Rinnovo dall'app Back-office
+
+Con il ruolo Commerciale di prova è stato aperto il percorso Rinnovi e creato il preventivo:
+
+- Codice: `C2027-0001`
+- Espositore: Demo Due S.r.l.
+- Stand: P1-Z92
+- Prodotto: P1 Console & PC
+- Superficie: 16 m²
+- Prezzo unitario: 190 €/m²
+- Imponibile base: 3.040,00 €
+- Maggiorazione angolo 10%: 304,00 €
+- Imponibile: 3.344,00 €
+- IVA 22%: 735,68 €
+- Totale: 4.079,68 €
+- Validità: 28/12/2026
+- Stato: da firmare
+
+I valori dell'anteprima coincidono con quelli restituiti dall'API:
+
+- Imponibile API: 3.344,00 €
+- IVA API: 735,68 €
+- Totale API: 4.079,68 €
+
+Il preventivo è rimasto non firmato.
+
+Nella schermata Rinnovi è stata osservata la regola di prelazione: gli espositori 2026 possono rinnovare lo stesso stand per il 2027 fino al 31/03/2027; successivamente lo stand può essere venduto dalla planimetria.
+
+### Altre schermate ispezionate
+
+**Listino**
+
+La schermata mostrava le voci e i relativi prezzi, ma riportava la dicitura Sola lettura per il ruolo utilizzato. Non erano visibili funzioni di esportazione o importazione CSV. Nessun prezzo è stato modificato.
+
+**Contratti**
+
+Sono stati consultati gli otto contratti dell'edizione 2026. Tra quelli visibili figuravano `C2026-9002` per Demo Due S.r.l. e stand P1-Z92 e `C2026-9001` per Demo Uno S.r.l. e stand P1-Z91. Non sono state apportate modifiche.
+
+**Pagamenti**
+
+La schermata mostrava tre contratti firmati. Per `C2026-9004` erano visibili un acconto di 2.907 € e un saldo di 6.783 €, entrambi con scadenza 12/12/2026 e non ancora registrati come pagati. Non sono stati registrati pagamenti.
+
+**Anomalie**
+
+La coda mostrava 111 righe relative alla fonte `tornelli_2024` e alla regola `Q-TOR-06`. Nessuna anomalia è stata modificata.
+
+**Portale Espositore**
+
+Nella soluzione ARCADE Milano e nell'elenco generale delle app non è stata trovata un'app Portale Espositore accessibile all'operatore. Questo non annulla la verifica API eseguita da Alessio: resta da verificare la visualizzazione dei numeri direttamente nella pagina con un accesso disponibile.
+
+**Power BI**
+
+In Power BI era disponibile soltanto l'area di lavoro personale. Non sono stati trovati report ARCADE accessibili all'operatore. I valori dei KPI sono già stati verificati da Alessio sulla vista SQL `kpi.rinnovi`, ma manca il controllo del report a video.
+
+**Campagna di rinnovo**
+
+Il flusso risulta attivo, con proprietario Babacar Sy. Nel designer sono stati osservati:
+- trigger manuale con i parametri `edizione rinnovo` e `conferma invio`;
+- una variabile;
+- una condizione sulla conferma.
+
+Nella struttura ispezionata non è stata individuata un'azione di invio email né sono risultati visibili destinatari. Il flusso non è stato avviato.
+
+## 3. Registro complessivo delle prove
+
+| Passo | Atteso | Ottenuto | Esito |
 |---|---|---|---|
-| 1. Ramo | `m8-t8-prova-dopo` da `origin/main` | creato | fatto |
-| 2. Portale di `P1-A12` | 1.005 visite, 268, 412 e 325 | Sull'API vera di Azure, `GET /api/espositori/me/visite` con l'utente del portale: `totale` 1.005; per giorno 268 (19/12/2025), 412 (20/12) e 325 (21/12); ora di punta il 20/12 alle 12:00 con 90 visite. L'accesso dalla pagina `accedi.html` è riuscito; i numeri visti a video non li ho annotati | fatto sull'API; la pagina l'ho aperta, ma non ho il confronto dei numeri a video |
-| 3. Report Power BI, rinnovi | 70 su 88; 18 persi per 131.210 €; 40 nuovi per 195.684 € | Sulla vista `kpi.rinnovi` di Azure, per il 2025: `tornato` 70, `perso` 18 per 131.210,00 €, `nuovo` 40 per 195.684,45 €; 70 + 18 = 88 contratti del 2024 | fatto sulla vista; il report a video non l'ho aperto (serve Power BI Desktop e la password di `ruolo_analisi`) |
-| 4. Preventivo di rinnovo dall'app | un preventivo di rinnovo creato | non fatto | **bloccato**: nella PR #236 Andrea Comin scrive che la riattivazione delle app e dei flussi resta subordinata all'aggiornamento delle chiamate per passare `X-Utente-Email` |
-| 5. Campagna di rinnovo | messaggi ai due indirizzi del team | non fatto | **bloccato**, stesso motivo |
-| 6 e 7. Documento e pull request | questo documento e la PR | fatti | fatto |
+| Ramo | `m8-t8-prova-dopo` creato da `origin/main` | Branch creato e pubblicato | Fatto |
+| Portale P1-A12 | 1.005 visite, con valori giornalieri 268, 412 e 325 | API Azure verificata da Alessio; accesso alla pagina riuscito, ma numeri a video non annotati. Andrea non ha trovato l'app tra quelle accessibili | Parziale |
+| KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati da Alessio sulla vista SQL `kpi.rinnovi`; report Power BI a video non verificato | Parziale |
+| Preventivo rinnovo | Creazione di un preventivo 2027 | Creato `C2027-0001` per Demo Due S.r.l., stand P1-Z92 | Superato |
+| Coerenza importi | Anteprima coerente con i valori API | Imponibile 3.344,00 €, IVA 735,68 €, totale 4.079,68 €, coincidenti con l'API | Superato |
+| Listino 2027 | Esportare CSV, modificare temporaneamente un prezzo, caricare il file e verificare il rinnovo; ripristinare il prezzo originale | Listino in sola lettura per il ruolo Commerciale; nessuna funzione CSV visibile. Nessun prezzo modificato | Bloccato |
+| Rifiuto prelazione | Rifiutare un altro espositore sullo stesso stand fino al 31/03/2027 | Dalla planimetria era possibile aprire un preventivo soltanto per l'edizione 2026; non è stato possibile impostare il 2027 e completare il test | Non verificato |
+| Campagna rinnovo | Invio esclusivamente ai due indirizzi del team | Flusso attivo, ma nessuna azione email o destinatario visibile nel designer ispezionato. Flusso non eseguito | Non verificato |
 
-## Altri controlli di Azure (voci «Da fare per prima»)
+## 4. Problemi e attività ancora aperte
 
-- **V018** (27/11): `kpi.saturazione` contiene `firmato` (vero). Per il 2026 `stand_venduti` dà 3 nel totale (P1 3, P2 0, P3 0). La task scriveva 2; il terzo è il contratto firmato `C2026-9004`, che non è uno dei miei due demo (`C2026-9001` e `C2026-9002`). I contratti «da firmare» (`C2026-0002`, `C2026-0003`, `C2026-9006`) e quelli annullati non entrano nel conteggio: la versione vecchia li avrebbe contati. Quindi V018 è applicata.
-- **V019** (25/11): applicata, `docs/lavoro-svolto/M8/v019-kpi-solo-letture-reali.md`.
-- **Dopo V020 e V021** (27/11): presenze 45.670 (2024) e 54.619 (2025), visitatori unici 41.434 e 49.441, e il filtro `reale` è ancora nelle due viste. V021 controllata il 27/11: su `commerciale.contratto` ci sono `aliquota_iva`, `disdetto_il` e `dovuto_disdetta_eur`, e esiste la tabella `commerciale.destinatario`. V020 controllata lo stesso giorno: c'è la regola `Q-CON-05` (quarantena), la vista `kpi.costo_per_contatto` e il commento nuovo di `pulito.contatto`. Non ho controllato i valori delle righe.
+1. **Portale:** completare il confronto dei numeri restituiti dall'API con quelli visualizzati nella pagina del portale, utilizzando un accesso disponibile.
+2. **Power BI:** aprire `power-bi/arcade-direzione.pbix`, eseguire Aggiorna e verificare a video i valori 70/88, 18 persi e 40 nuovi. Serve l'accesso necessario al report e alla sorgente dati.
+3. **Listino:** concordare con un amministratore o con il responsabile commerciale una sessione con permessi adeguati per esportare, modificare temporaneamente e ripristinare il listino 2027.
+4. **Prelazione:** individuare un percorso di test che consenta di selezionare l'edizione 2027 e verificare il rifiuto per un altro espositore sullo stesso stand.
+5. **Campagna:** verificare con il proprietario del flusso la presenza dell'azione di invio e dei soli due destinatari interni autorizzati. Eseguire il test esclusivamente verso gli indirizzi del team.
+6. **Script demo:** lo script non imposta la password agli utenti già esistenti a causa di `ON CONFLICT DO NOTHING`. Per `demo.commerciale` e `demo.approvatore` è stato necessario intervenire manualmente sui campi vuoti. Una possibile correzione è aggiornare la password soltanto quando è vuota; non è stata eseguita e richiede una decisione separata.
+7. **Contratti di prova 2026:** non è nota l'origine dei contratti `C2026-0002`, `C2026-0003`, `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006`. Questi incidono sui conteggi 2026. Secondo il report M6-T4, i contratti di prova di M4-T4 e M5 devono essere rimossi entro l'1/12. Non sono stati modificati.
+8. **Test API automatizzati:** `bash api/arcade/prova.sh` non è stato eseguito nell'ambiente di Alessio per assenza di Java e Maven; vale anche per la V019.
 
-## Cosa ho deciso
+## 5. Decisioni e cautele
 
-- Alle due utenze `demo.commerciale` e `demo.approvatore`, che esistevano senza password, ho messo la stessa password degli altri utenti di prova con un `UPDATE` sul solo campo vuoto. Lo script demo non lo fa per gli utenti già presenti (vedi «Cosa resta aperto»).
-- Per l'utente del portale ho usato lo stesso metodo dei demo (Cloud Shell, connessione cifrata, impronta `bcrypt` calcolata in Node perché `pgcrypto` non è consentita su Azure) e la stessa password. L'indirizzo è del team e non è scritto qui.
+- Nessuna correzione di codice è stata eseguita nell'ambito di questa prova.
+- Nessun preventivo è stato firmato.
+- Nessun pagamento è stato registrato.
+- Nessun prezzo del listino è stato modificato.
+- Nessuna campagna è stata avviata.
+- Nessuna comunicazione è stata inviata a contatti di espositori.
+- Le password non sono riportate nel repository.
+- I contratti di prova non sono stati modificati.
+- Gli esiti parziali, bloccati o non verificati non sono considerati superati.
 
-## Come l'ho provato
+## 6. Conclusione
 
-- Login web sull'API vera di Azure per tutti e sei gli utenti di prova: `200`. Il corpo del login è un modulo (`email` e `password` come campi), non un JSON.
-- Visite dell'espositore: una richiesta autenticata a `GET /api/espositori/me/visite` con la sessione dell'utente del portale.
-- Rinnovi, V018 e KPI: interrogazioni SQL da Cloud Shell sulle viste `kpi`, con l'utente amministratore. La task chiede `ruolo_analisi`: non ne conosco la password, ma le viste sono le stesse.
+Le verifiche Azure di Alessio hanno confermato i dati delle visite e dei KPI sulle API e sulle viste SQL. Andrea ha completato la prova del rinnovo nell'app Back-office, verificando la coerenza degli importi tra anteprima e API.
 
-## Cosa resta aperto
+Il collaudo complessivo resta parziale. Per concluderlo occorre completare le verifiche a video, il test del listino 2027, il caso di prelazione per un altro espositore e il controllo della campagna verso i soli indirizzi interni autorizzati.
 
-1. **Passi 4 e 5**: da fare quando app e flussi sono riattivati con `X-Utente-Email` (Andrea Comin).
-2. **Report a video**: aprire `power-bi/arcade-direzione.pbix`, premere «Aggiorna» (nel messaggio di Andrea Comin il refresh di Power BI risulta ancora da fare) e controllare 70 su 88, 18 persi e 40 nuovi.
-3. **Lo script demo non mette la password agli utenti che esistono già** (`ON CONFLICT DO NOTHING`): `demo.commerciale` e `demo.approvatore` erano senza password dal 23/11 e ho dovuto metterla a mano. Una correzione possibile è aggiornare la password solo quando è vuota. Non l'ho fatta: è una modifica allo script, da decidere.
-4. **Contratti 2026 che non sono dei demo** (`C2026-0002`, `C2026-0003`, `C2026-9003`, `C2026-9004`, `C2026-9005`, `C2026-9006`): non so chi li ha creati. Cambiano i numeri 2026 (per esempio 3 stand venduti invece di 2). Secondo il report di M6 - T4 i contratti di prova di M4 - T4 e M5 vanno tolti entro l'1/12. Non li ho toccati.
-5. **`bash api/arcade/prova.sh`**: non lanciato (non ho Java e Maven nel mio ambiente); vale anche per la V019.
-6. **Password dei demo**: va passata a chi deve usarla, a voce o in un messaggio privato, mai nel repository.
+Le attività aperte devono essere concordate con i responsabili degli ambienti e dei flussi prima di considerare conclusa l'intera prova.
