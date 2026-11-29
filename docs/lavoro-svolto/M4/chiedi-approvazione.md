@@ -8,10 +8,12 @@ riga 3) e da M5 - T1 (passo 3) e M8 - T6 (passo 3): l'app non chiamava il flusso
 Nella schermata Contratti, su un contratto **«in approvazione»** (sconto dal 10% al 20%) compare il pulsante
 **«Chiedi approvazione»**, al posto di «Firma». Lo vedono amministratore e commerciale, come «Firma».
 
-- **Alla pressione** l'app avvia il flusso con l'id del contratto e l'indirizzo dell'approvatore:
-  `Approvazionesconti.Run(id contratto, EmailApprovatore)`. Il flusso manda la richiesta all'approvatore, che approva o
+- **Alla pressione** l'app legge dal listino l'indirizzo del direttore commerciale (`destinatari.direttore_commerciale`,
+  scritto nella pagina Gestione) e avvia il flusso con l'id del contratto e quell'indirizzo:
+  `Approvazionesconti.Run(id contratto, direttore)`. Il flusso manda la richiesta al direttore, che approva o
   rifiuta con un commento; poi il flusso scrive l'esito nell'API e il contratto passa a «da firmare» (approvato) o
-  «annullato» (rifiutato).
+  «annullato» (rifiutato). Se in Gestione l'indirizzo manca, il flusso non parte e compare il riquadro rosso «Manca
+  l'indirizzo del direttore commerciale: va scritto nella pagina Gestione.»
 - **Subito dopo** il pulsante diventa «Richiesta inviata» e si spegne per quel contratto, così non parte due volte. La
   nota sotto dice a chi è andata la richiesta. L'esito **non compare da solo**: l'approvazione può durare minuti e per
   vederlo si riapre Contratti, che rilegge l'elenco a ogni apertura.
@@ -22,17 +24,18 @@ Nella schermata Contratti, su un contratto **«in approvazione»** (sconto dal 1
 
 ## Le formule, in parole
 
-- `EmailApprovatore` (in `App.Formulas`): l'indirizzo dell'approvatore, in un solo posto. Oggi è un indirizzo del team,
-  **solo per le prove**<!-- solo team --> (l'account di Andrea Asselle)<!-- fine solo team --> (vedi «Cosa resta aperto», punto 1).
+- **L'indirizzo dell'approvatore non è più scritto nell'app** (dal 29/11 non c'è più la formula `EmailApprovatore`): lo
+  legge il pulsante dal listino a ogni pressione, quindi si cambia in Gestione senza toccare l'app.
 - `ctxRichiesta` (variabile di contesto di Contratti): l'id del contratto per cui, in questa apertura della schermata, è
   stata inviata la richiesta. Si legge in tre punti che si ricalcolano di continuo (il testo e lo stato del pulsante, la
   nota), per questo una variabile di contesto e non una formula scritta tre volte. Si scrive alla pressione e si azzera
   in `OnVisible`.
-- `OnSelect` del pulsante: azzera errore e richiesta; poi `IfError(Run(...), riquadro d'errore, richiesta inviata)`. Se
-  l'avvio dà errore scrive in `ctxErrore` un record con `stato: 0` e il messaggio (il titolo diventa «Errore»); se non
-  dà errore scrive `ctxRichiesta`.
-- La **nota** sotto il pulsante cambia solo per i contratti «in approvazione»: «Richiesta inviata a …» se
-  `ctxRichiesta` è quel contratto, altrimenti la frase di prima.
+- `OnSelect` del pulsante: azzera errore e richiesta; legge il direttore dal listino (`With` e `IfError`); se è vuoto
+  scrive in `ctxErrore` il messaggio «Manca l'indirizzo…»; altrimenti `IfError(Run(...), riquadro d'errore, richiesta
+  inviata)`. Se l'avvio dà errore scrive in `ctxErrore` un record con `stato: 0` e il messaggio (il titolo diventa
+  «Errore»); se non dà errore scrive `ctxRichiesta`.
+- La **nota** sotto il pulsante cambia solo per i contratti «in approvazione»: «Richiesta inviata al direttore
+  commerciale…» se `ctxRichiesta` è quel contratto, altrimenti la frase di prima.
 
 <!-- solo team -->
 ## Come l'ho collegato al flusso
@@ -82,11 +85,46 @@ le altre otto schermate identiche a prima; App Checker con le 6 avvertenze di pr
 perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al salvataggio, e l'ho trovata assente solo il
 26/11: salvare in Studio subito dopo ogni modifica fa parte del lavoro.<!-- fine solo team -->
 
+## Aggiornamento del 29/11 (M8 - T6): l'approvatore dal listino
+
+`EmailApprovatore` è tolta dall'app e il pulsante legge `destinatari.direttore_commerciale` di `leggiListino`, come chiede
+la correzione del 26/11 di M8 - T6 (voce «Approvatore»). Cambiano solo il pulsante, la nota sotto di esso e `App.Formulas`.
+
+Prove del 28 e 29/11, dall'anteprima di Studio, sull'API vera di Azure:
+
+| Quando | Prova | Esito |
+|---|---|---|
+| 28/11, 20:44 | Direttore in Gestione = una casella Gmail | La richiesta **non viene creata**: `InvalidApprovalCreateRequestAssignedToNoValidUsers`. L'app dice «Richiesta inviata» perché sa solo che il flusso è partito |
+| 29/11, 13:35 | Direttore = un utente dell'organizzazione; `C2026-9007` | Richiesta creata e assegnata; la approvo con un commento: `C2026-9007` passa a «da firmare», con commento e approvatore salvati |
+| 29/11, 14:12 | Direttore = un altro utente dell'organizzazione; `C2026-9008` | L'indirizzo passato dall'app è **quello scritto in Gestione**; la richiesta arriva a quella persona |
+| 29/11, 14:15 | Il direttore **rifiuta** con un commento | `C2026-9008` diventa «annullato» e lo stand `P1-A10` è libero |
+
+Il flusso, dopo la prima prova, ora finisce «non riuscito» con il motivo quando la richiesta non può essere creata
+(vedi [approvazione-sconti.md](../M5/approvazione-sconti.md)). L'app invece non lo sa: il pulsante dice «Richiesta
+inviata» anche in quel caso, perché il flusso non risponde all'app. Chi vende lo scopre solo perché l'esito non arriva;
+chi controlla, dalla cronologia del flusso.
+
+**Compilazione e controlli:** compilato due volte senza errori; riletto da Studio dopo la chiusura e la riapertura,
+identico a quello scritto; i 60 controlli di Contratti nello stesso ordine; App Checker con le 6 avvertenze di prima e
+accessibilità con le 2 di prima (entrambe su `penContrFirma`): la modifica non ne aggiunge.
+<!-- solo team -->
+
+**Salvataggio.** La modifica del 28/11 sera non era stata salvata sul server: dopo il cambio di giorno Studio ha riaperto
+l'ultima versione salvata, con `EmailApprovatore`, e la prova delle 13:35 è partita con la versione vecchia (la richiesta
+è andata all'indirizzo di Andrea Asselle e non a quello scritto in Gestione). Il pulsante «Salva» era grigio: Studio non
+considera sue le modifiche fatte dall'esterno, quindi Ctrl+S non scrive niente. Si risolve con una modifica fatta in
+Studio (la dimensione del pulsante, da 14 a 15 e di nuovo 14), che accende «Salva»; poi si chiude e si riapre la scheda
+e si rilegge l'app per controllare. È la stessa causa della perdita del 24/11 descritta sopra.
+<!-- fine solo team -->
+
 ## Cosa ho deciso
 
-- **Un solo approvatore, con l'indirizzo fisso in una formula.** Il cliente ha risposto (C7) che dal 10% al 20% approva il
-  direttore commerciale, uno solo, e il progetto non ha un sostituto (decisione del 1/11). Avevo proposto un campo email
-  nel pannello e l'ho scartato: **chi vende sceglierebbe chi approva**, e il controllo del direttore non servirebbe più.
+- **Un solo approvatore, letto dal listino.** Il cliente ha risposto (C7) che dal 10% al 20% approva il direttore
+  commerciale, uno solo, e il progetto non ha un sostituto (decisione del 1/11). Avevo proposto un campo email nel
+  pannello e l'ho scartato: **chi vende sceglierebbe chi approva**, e il controllo del direttore non servirebbe più.
+  Il 26/11 il cliente ha chiesto di tenere gli indirizzi dei messaggi in un punto solo, modificabile senza toccare il
+  sistema: per questo dal 29/11 l'indirizzo non è più una formula dell'app ma il campo `direttore_commerciale`
+  della pagina Gestione.
 - **«Firma» sparisce sugli «in approvazione»** invece di restare spenta: il pulsante nuovo prende il suo posto, senza
   dividere la riga in due.
 - **Il pulsante dice solo che la richiesta è partita.** L'approvazione può durare minuti, quindi l'app non mostra
@@ -94,12 +132,14 @@ perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al s
 
 ## Cosa resta aperto
 
-1. **L'indirizzo dell'approvatore.** Oggi è un indirizzo del team, per le prove: per la demo va letto dagli indirizzi della pagina Gestione.
+1. **Chi è il direttore commerciale per la demo.** L'indirizzo si scrive in Gestione («Indirizzi dei messaggi») e **deve
+   essere un utente dell'organizzazione** (`edu-its`): le richieste di approvazione di Power Automate si assegnano solo a
+   utenti dell'organizzazione e con un indirizzo esterno (per esempio Gmail) il flusso dà
+   `InvalidApprovalCreateRequestAssignedToNoValidUsers` e la richiesta non viene creata. Va scelto con il team chi
+   risponde alle richieste durante la demo.
 <!-- solo team -->
-   Oggi `EmailApprovatore` è l'account di Andrea Asselle, per provare. Per la demo serve
-   una **casella vera** scelta dal team: `demo.approvatore@esempio.test` è un utente del database e non è detto che
-   abbia una casella. Va cambiato in `App.Formulas` **prima dell'esportazione di Andrea Comin**, così l'email di una
-   persona non finisce nel repository.
+   Nelle prove del 28 e 29/11 il direttore in Gestione è stato prima una casella Gmail del team (richiesta non creata),
+   poi l'indirizzo di Andrea Asselle e infine quello di Alessio Bonina. Alla demo vale quello che il team sceglie.
 <!-- fine solo team -->
 2. **Le connessioni del flusso sono personali:** se un account scade o perde la licenza, le richieste non partono; dopo il 15/12 vanno rifatte nell'ambiente di chi riceve il sistema.
 <!-- solo team -->
@@ -117,7 +157,8 @@ perché la modifica di Rinnovi del 24/11 era andata persa prima di arrivare al s
    obbligatorio)» invece che dentro. Il secondo era il punto 5 del controllo del 21/11. Gliel'ho scritto il 26/11.
 <!-- fine solo team -->
 5. **Non provato:** lo **sconto fino al 10%** e **oltre il 20%** (il flusso non dovrebbe partire), l'**avvio che
-   fallisce** (il riquadro rosso) e i due ruoli separatamente: ho provato con quello che l'app usa di base.
+   fallisce** (il riquadro rosso: l'indirizzo mancante in Gestione, che il pulsante controlla, non l'ho svuotato) e i due
+   ruoli separatamente: ho provato con quello che l'app usa di base.
 6. **Più approvatori.** Non servono (C7). Se un giorno servissero, il flusso scrive nell'API l'indirizzo che riceve e
    non quello di chi risponde, e l'API accetta una sola email: andrebbe cambiato il flusso.
 <!-- solo team -->

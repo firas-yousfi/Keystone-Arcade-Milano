@@ -68,6 +68,9 @@ Tutte le prove del 27/11, sui contratti di prova (stand liberi, sconto 15%). Le 
 | 13:07 | Altro contratto, **Rifiuta con commento** | `200`; contratto «annullato». Esecuzione riuscita |
 | 17:09 | Esecuzione rilanciata sul contratto ormai «annullato» | Nessuna richiesta; «Non riuscita» con il motivo «…stato «annullato»… La richiesta parte solo per un contratto «in approvazione»…» |
 | 17:37 | Dal pulsante dell'app, **Approva con commento**, con il connector 1.3.0 | `200`; contratto «da firmare». Esecuzione riuscita |
+| 28/11, 20:44 | Dal pulsante, con un indirizzo dell'approvatore che **non è un utente dell'organizzazione** | La richiesta non viene creata (`InvalidApprovalCreateRequestAssignedToNoValidUsers`). Il flusso finiva «Riuscita» senza dire niente<!-- solo team --> (difetto trovato in questa prova)<!-- fine solo team -->; corretto, e rilanciata la stessa esecuzione alle 20:52: «Non riuscita» con il motivo |
+| 29/11, 13:35 | Approvatore letto dal listino; **Approva con commento** su `C2026-9007` | `200`; contratto «da firmare», commento e approvatore salvati. Esecuzione riuscita |
+| 29/11, 14:12 | Approvatore diverso, letto dal listino, su `C2026-9008`; **Rifiuta con commento** | L'indirizzo passato dall'app è quello scritto in Gestione; `200`; contratto «annullato», stand libero |
 
 <!-- solo team -->
 Prima delle correzioni il 22/11 una risposta senza commento faceva fallire il flusso con `422` «Il commento è obbligatorio»: è il caso che ora è gestito.
@@ -88,6 +91,7 @@ Circa 12 preventivi all'anno superano il 10% (174 contratti su 198 sono fino al 
 - **Il totale mostrato è l'imponibile (IVA esclusa)**: è il valore su cui si calcolano contratti e pagamenti.
 - **Prima di chiedere l'approvazione il flusso controlla** sconto, stato «in approvazione» e validità del preventivo (`valido_fino_al`, ora italiana).
 - **Gli errori dell'API non restano silenziosi**: l'esecuzione finisce «Non riuscita» con il messaggio.
+- **Anche una richiesta che non può essere creata** (per esempio l'approvatore non è un utente dell'organizzazione) fa finire l'esecuzione «Non riuscita», con il motivo: prima il flusso risultava «Riuscito». L'app non lo sa: il flusso non risponde all'app, quindi il pulsante dice «Richiesta inviata» anche in quel caso.
 - **Gli ingressi del flusso non cambiano**, per non rompere il pulsante dell'app.
 - **`X-Utente-Email`** (connector 1.3.0, obbligatoria in ogni operazione): per la lettura il flusso passa un utente demo con ruolo commerciale, per la registrazione un utente demo con ruolo amministratore (`registraEsitoApprovazione` risponde `403` a un commerciale). Sono valori di prova (M8 - T11).
 
@@ -101,9 +105,9 @@ Nessun documento definisce tempi di risposta, promemoria o sostituto dell'approv
 <!-- solo team -->
 2. **Il flusso corretto non è ancora in Git.** L'esportazione del 23/11 è precedente alle correzioni: va rifatta (Andrea Comin, M9 - T2).
 <!-- fine solo team -->
-3. **L'approvatore.** Oggi l'app passa l'indirizzo di chi prova (`EmailApprovatore`). Per la demo il direttore commerciale va letto da `leggiListino` (`destinatari`): è un lavoro dell'app, M8 - T6.
+3. **L'approvatore.** Dal 29/11 l'app non scrive più l'indirizzo: lo legge da `leggiListino` (`destinatari.direttore_commerciale`, pagina Gestione) a ogni pressione di «Chiedi approvazione» (vedi [chiedi-approvazione.md](../M4/chiedi-approvazione.md)). **Deve essere un utente dell'organizzazione**, altrimenti la richiesta non viene creata. Va scelto con il team chi risponde alle richieste durante la demo.
 4. **L'utente di `X-Utente-Email`** nel flusso è un valore di prova fisso: con l'app che passa il ruolo (M8 - T6) va preso dall'utente reale che avvia il flusso.
 5. **Connessioni personali.** Chiunque lanci il flusso da un altro account deve avere le proprie connessioni. La task chiede un account di servizio: lo decide il team.<!-- solo team --> «Standard approvals» è di Andrea Asselle e «ARCADE Milano» di Babacar Sy. Il vecchio riferimento «Standard approvals» di Babacar non è più usato dal flusso.<!-- fine solo team -->
 <!-- solo team -->
-6. **Contratti di prova** C2026-9004, C2026-9005 e C2026-9006 (e quelli di prove precedenti): da togliere entro l'1/12.
+6. **Contratti di prova** C2026-9004, C2026-9005, C2026-9006, C2026-9007 e C2026-9008 (e quelli di prove precedenti): da togliere entro l'1/12.
 <!-- fine solo team -->
