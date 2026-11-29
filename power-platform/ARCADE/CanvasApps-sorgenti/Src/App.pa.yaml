@@ -21,19 +21,23 @@ App:
       ExtraPreventivo = Sum(Filter(colRighe, StartsWith(codice_voce, "EX-")), quantita * LookUp(colListino, codice = codice_voce, prezzo_unitario_eur)) + 0;
       SponsorPreventivo = Sum(Filter(colRighe, StartsWith(codice_voce, "SP-")), quantita * LookUp(colListino, codice = codice_voce, prezzo_unitario_eur)) + 0;
       TotaleListino = AreaPreventivo + MaggiorazionePreventivo + ExtraPreventivo + SponsorPreventivo;
+      EdizioneRinnovo = Edizione + 1;
+      ScadenzaPrelazione = IfError(DateValue(ARCADEMilanoAPI.leggiListino(EmailUtente, {edizione: EdizioneRinnovo}).parametri_edizione.scadenza_prelazione), Blank());
+      EmailUtente = "amministratore@esempio.test";
+      EdizionePreventivo = If(IsBlank(varRinnovo), Edizione, EdizioneRinnovo);
     OnStart: |-
       =ClearCollect(colUtente,
           {nome: "Amministratore di prova", email: "amministratore.prova@example.org", ruolo: "amministratore", id_espositore: Blank()},
           {nome: "Commerciale di prova", email: "commerciale.prova@example.org", ruolo: "commerciale", id_espositore: Blank()},
           {nome: "Staff di prova", email: "staff.prova@example.org", ruolo: "staff", id_espositore: Blank()}
       );
-      With({l: ARCADEMilanoAPI.leggiListino({edizione: Edizione})},
+      With({l: ARCADEMilanoAPI.leggiListino(EmailUtente, {edizione: Edizione})},
           ClearCollect(colListino, l.voci);
           ClearCollect(colCondizioni, l.condizioni);
           ClearCollect(colParametri, l.parametri_edizione)
       );
-      ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}));
-      ClearCollect(colEspositori, ARCADEMilanoAPI.elencoEspositori());
+      ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
+      ClearCollect(colEspositori, ARCADEMilanoAPI.elencoEspositori(EmailUtente));
       Set(varRuolo, "commerciale")
     StartScreen: =HomeScreen
     Theme: =PowerAppsTheme

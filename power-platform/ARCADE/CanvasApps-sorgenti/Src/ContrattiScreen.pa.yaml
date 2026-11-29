@@ -12,9 +12,9 @@ Screens:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
       OnVisible: |-
-        =UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false, ctxEsito: Blank(), ctxErrore: Blank()});
+        =UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false, ctxEsito: Blank(), ctxErrore: Blank(), ctxRichiesta: Blank()});
         IfError(
-            ClearCollect(colContratti, ARCADEMilanoAPI.elencoContratti({edizione: Edizione})),
+            ClearCollect(colContratti, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione})),
             Notify("Non è stato possibile leggere i contratti. Riprova tra poco.", NotificationType.Error)
         )
     Children:
@@ -834,7 +834,7 @@ Screens:
             Size: =12
             TabIndex: =0
             Text: |-
-              =Switch(galContrElenco.Selected.stato, "in approvazione", "In attesa dell'approvazione del direttore commerciale: finché non arriva non si può firmare.", "annullato", "Preventivo rifiutato dal direttore commerciale: non si può firmare.", "da firmare", If(varRuolo = "amministratore" Or varRuolo = "commerciale", "", "Solo commerciale e amministratore possono firmare."), "")
+              =Switch(galContrElenco.Selected.stato, "in approvazione", If(ctxRichiesta = galContrElenco.Selected.id_contratto, "Richiesta inviata al direttore commerciale. Il contratto resta «in approvazione» finché risponde: riapri Contratti per vedere l'esito.", "In attesa dell'approvazione del direttore commerciale: finché non arriva non si può firmare."), "annullato", "Preventivo rifiutato dal direttore commerciale: non si può firmare.", "da firmare", If(varRuolo = "amministratore" Or varRuolo = "commerciale", "", "Solo commerciale e amministratore possono firmare."), "")
             Visible: =Not(IsBlank(galContrElenco.Selected))
             Width: =400
             X: =rectContrDettaglio.X + 20
@@ -922,7 +922,34 @@ Screens:
               UpdateContext({ctxConferma: true, ctxFirmaDisegnata: false, ctxErrore: Blank()})
             Size: =14
             Text: ="Firma"
-            Visible: =Not(IsBlank(galContrElenco.Selected)) And (galContrElenco.Selected.stato = "da firmare" Or galContrElenco.Selected.stato = "in approvazione") And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+            Visible: =Not(IsBlank(galContrElenco.Selected)) And galContrElenco.Selected.stato = "da firmare" And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+            Width: =400
+            X: =rectContrDettaglio.X + 20
+            Y: =620
+      - btnContrChiediApprovazione:
+          Control: ModernButton@1.0.0
+          Properties:
+            AccessibleLabel: ="Chiedi l'approvazione del contratto " & galContrElenco.Selected.id_contratto
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            DisplayMode: =If(ctxRichiesta = galContrElenco.Selected.id_contratto, DisplayMode.Disabled, DisplayMode.Edit)
+            Height: =44
+            OnSelect: |-
+              =UpdateContext({ctxErrore: Blank(), ctxRichiesta: Blank()});
+              With(
+                  {direttore: IfError(ARCADEMilanoAPI.leggiListino(EmailUtente, {edizione: Edizione}).destinatari.direttore_commerciale, Blank())},
+                  If(
+                      IsBlank(direttore),
+                      UpdateContext({ctxErrore: {id_contratto: galContrElenco.Selected.id_contratto, stato: 0, messaggio: "Manca l'indirizzo del direttore commerciale: va scritto nella pagina Gestione."}}),
+                      IfError(
+                          Approvazionesconti.Run(galContrElenco.Selected.id_contratto, direttore),
+                          UpdateContext({ctxErrore: {id_contratto: galContrElenco.Selected.id_contratto, stato: 0, messaggio: "Non è stato possibile avviare la richiesta di approvazione. Riprova tra poco."}}),
+                          UpdateContext({ctxRichiesta: galContrElenco.Selected.id_contratto})
+                      )
+                  )
+              )
+            Size: =14
+            Text: =If(ctxRichiesta = galContrElenco.Selected.id_contratto, "Richiesta inviata", "Chiedi approvazione")
+            Visible: =Not(IsBlank(galContrElenco.Selected)) And galContrElenco.Selected.stato = "in approvazione" And (varRuolo = "amministratore" Or varRuolo = "commerciale")
             Width: =400
             X: =rectContrDettaglio.X + 20
             Y: =620
@@ -1051,13 +1078,13 @@ Screens:
               =Reset(penContrFirma);
               UpdateContext({ctxConferma: false, ctxFirmaDisegnata: false, ctxErrore: Blank(), ctxEsito: Blank()});
               UpdateContext({ctxEsito: IfError(
-                  ARCADEMilanoAPI.firmaContratto(galContrElenco.Selected.id_contratto),
+                  ARCADEMilanoAPI.firmaContratto(galContrElenco.Selected.id_contratto, EmailUtente),
                   UpdateContext({ctxErrore: {id_contratto: galContrElenco.Selected.id_contratto, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile firmare il contratto. Riprova tra poco.", m))}});
                   Blank()
               )});
               If(Not(IsBlank(ctxEsito)),
                   Patch(colContratti, LookUp(colContratti, id_contratto = ctxEsito.id_contratto), ctxEsito);
-                  ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}))
+                  ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}))
               )
             Size: =14
             Text: ="Conferma firma"

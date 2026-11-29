@@ -1,0 +1,447 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedarcade20milano5f3bd310e4d74e5c645f6d32bc37d7752fe4_462eb"
+        },
+        "api": {
+          "name": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+          "logicalName": "key_arcade-20milano"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedoffice365_5238a"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "startTime": "2026-11-28T08:30:00Z",
+            "timeZone": "W. Europe Standard Time"
+          },
+          "metadata": {
+            "operationMetadataId": "fb675641-1f7b-4bf7-be52-ad4f8d7bf631"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Variabile_in_prova": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "inProva",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          }
+        },
+        "Variabile_giorno_di_prova": {
+          "runAfter": {
+            "Variabile_in_prova": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "giornoDiProva",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "Oggi": {
+          "runAfter": {
+            "Variabile_giorno_di_prova": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(empty(variables('giornoDiProva')),formatDateTime(convertFromUtc(utcNow(),'W. Europe Standard Time'),'yyyy-MM-dd'),variables('giornoDiProva'))"
+        },
+        "Scadenza_promemoria": {
+          "runAfter": {
+            "Oggi": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@addDays(outputs('Oggi'),7,'yyyy-MM-dd')"
+        },
+        "Scadenza_sollecito": {
+          "runAfter": {
+            "Scadenza_promemoria": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@addDays(outputs('Oggi'),-1,'yyyy-MM-dd')"
+        },
+        "Scadenza_passaggio": {
+          "runAfter": {
+            "Scadenza_sollecito": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@addDays(outputs('Oggi'),-16,'yyyy-MM-dd')"
+        },
+        "Legge_il_listino": {
+          "runAfter": {
+            "Scadenza_passaggio": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "edizione": 2026,
+              "X-Utente-Email": "demo.commerciale@esempio.test"
+            },
+            "host": {
+              "apiId": "",
+              "operationId": "leggiListino",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+            }
+          }
+        },
+        "Elenca_i_contratti": {
+          "runAfter": {
+            "Legge_il_listino": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "edizione": 2026,
+              "X-Utente-Email": "demo.commerciale@esempio.test"
+            },
+            "host": {
+              "apiId": "",
+              "operationId": "elencoContratti",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+            }
+          }
+        },
+        "Indirizzi_presenti": {
+          "runAfter": {
+            "Elenca_i_contratti": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@and(not(empty(body('Legge_il_listino')?['destinatari']?['amministrazione'])),not(empty(body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])))"
+        },
+        "Contratti_da_trattare": {
+          "runAfter": {
+            "Indirizzi_presenti": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Elenca_i_contratti')",
+            "where": "@or(equals(item()?['stato'],'firmato'),equals(item()?['stato'],'acconto pagato'))"
+          }
+        },
+        "Per_ogni_contratto": {
+          "foreach": "@body('Contratti_da_trattare')",
+          "actions": {
+            "Rate_promemoria": {
+              "runAfter": {},
+              "type": "Query",
+              "inputs": {
+                "from": "@items('Per_ogni_contratto')?['pagamenti']",
+                "where": "@and(empty(item()?['pagato_il']),equals(item()?['scadenza'],outputs('Scadenza_promemoria')))"
+              }
+            },
+            "Promemoria": {
+              "actions": {
+                "Righe_promemoria": {
+                  "runAfter": {},
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Rate_promemoria')",
+                    "select": "@concat(item()?['tipo'],': ',if(equals(item()?['importo_previsto_eur'],null),'importo non registrato',concat('€ ',formatNumber(item()?['importo_previsto_eur'],'N2','it-IT'))),', scadenza ',formatDateTime(item()?['scadenza'],'dd/MM/yyyy'))"
+                  }
+                },
+                "Invia_promemoria": {
+                  "actions": {
+                    "Messaggio_promemoria": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/To": "@if(variables('inProva'),body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'],items('Per_ogni_contratto')?['espositore']?['email_referente'])",
+                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
+                          "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Promemoria di pagamento, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
+                          "emailMessage/Body": "<p>Gentile @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']},</p><p>vi ricordiamo che per il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) fra 7 giorni scade il termine di pagamento per:</p><ul><li>@{join(body('Righe_promemoria'),'</li><li>')}</li></ul><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2",
+                          "connectionName": "shared_office365"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Righe_promemoria": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Indirizzi_presenti')",
+                      true
+                    ]
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Rate_promemoria": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('Rate_promemoria'))",
+                  0
+                ]
+              },
+              "type": "If"
+            },
+            "Rate_sollecito": {
+              "runAfter": {
+                "Promemoria": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@items('Per_ogni_contratto')?['pagamenti']",
+                "where": "@and(empty(item()?['pagato_il']),equals(item()?['scadenza'],outputs('Scadenza_sollecito')))"
+              }
+            },
+            "Sollecito": {
+              "actions": {
+                "Righe_sollecito": {
+                  "runAfter": {},
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Rate_sollecito')",
+                    "select": "@concat(item()?['tipo'],': ',if(equals(item()?['importo_previsto_eur'],null),'importo non registrato',concat('€ ',formatNumber(item()?['importo_previsto_eur'],'N2','it-IT'))),', scadenza ',formatDateTime(item()?['scadenza'],'dd/MM/yyyy'))"
+                  }
+                },
+                "Invia_sollecito": {
+                  "actions": {
+                    "Messaggio_sollecito": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/To": "@if(variables('inProva'),body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'],items('Per_ogni_contratto')?['espositore']?['email_referente'])",
+                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
+                          "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Sollecito di pagamento, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
+                          "emailMessage/Body": "<p>Gentile @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']},</p><p>per il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) ieri è scaduto il termine di pagamento per:</p><ul><li>@{join(body('Righe_sollecito'),'</li><li>')}</li></ul><p>Se il pagamento è già stato fatto, vi chiediamo di ignorare questo messaggio.</p><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2",
+                          "connectionName": "shared_office365"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Righe_sollecito": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Indirizzi_presenti')",
+                      true
+                    ]
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Rate_sollecito": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('Rate_sollecito'))",
+                  0
+                ]
+              },
+              "type": "If"
+            },
+            "Rate_passaggio": {
+              "runAfter": {
+                "Sollecito": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@items('Per_ogni_contratto')?['pagamenti']",
+                "where": "@and(empty(item()?['pagato_il']),equals(item()?['scadenza'],outputs('Scadenza_passaggio')))"
+              }
+            },
+            "Passaggio_all_amministrazione": {
+              "actions": {
+                "Righe_passaggio": {
+                  "runAfter": {},
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Rate_passaggio')",
+                    "select": "@concat(item()?['tipo'],': ',if(equals(item()?['importo_previsto_eur'],null),'importo non registrato',concat('€ ',formatNumber(item()?['importo_previsto_eur'],'N2','it-IT'))),', scadenza ',formatDateTime(item()?['scadenza'],'dd/MM/yyyy'))"
+                  }
+                },
+                "Invia_passaggio": {
+                  "actions": {
+                    "Messaggio_passaggio": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/To": "@body('Legge_il_listino')?['destinatari']?['amministrazione']",
+                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
+                          "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Pratica da seguire: pagamento scaduto da 16 giorni, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
+                          "emailMessage/Body": "<p>Il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) dell'espositore @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']} ha pagamenti scaduti da 16 giorni e non incassati:</p><ul><li>@{join(body('Righe_passaggio'),'</li><li>')}</li></ul><p>Il promemoria e il sollecito sono già stati mandati. La pratica passa all'amministrazione.</p><p>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2",
+                          "connectionName": "shared_office365"
+                        }
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Righe_passaggio": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": {
+                    "equals": [
+                      "@outputs('Indirizzi_presenti')",
+                      true
+                    ]
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Rate_passaggio": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('Rate_passaggio'))",
+                  0
+                ]
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Contratti_da_trattare": [
+              "Succeeded"
+            ]
+          },
+          "type": "Foreach"
+        },
+        "Se_mancano_indirizzi": {
+          "actions": {
+            "Termina_indirizzi_mancanti": {
+              "runAfter": {},
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "INDIRIZZI_MANCANTI",
+                  "message": "Nel listino mancano gli indirizzi di amministrazione e ufficio commerciale: si scrivono nella pagina Gestione. Nessun messaggio è stato mandato."
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Per_ogni_contratto": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Indirizzi_presenti')",
+              false
+            ]
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

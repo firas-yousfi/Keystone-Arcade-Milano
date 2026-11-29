@@ -1,0 +1,398 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedarcade20milano5f3bd310e4d74e5c645f6d32bc37d7752fe4_462eb"
+        },
+        "api": {
+          "name": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+          "logicalName": "key_arcade-20milano"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedcommondataserviceforapps_0e591"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedoffice365_5238a"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Soglia allerta padiglione (key_Sogliaallertapadiglione)": {
+          "defaultValue": 0.9,
+          "type": "Float",
+          "metadata": {
+            "schemaName": "key_Sogliaallertapadiglione",
+            "description": "Percentuale soglia di allerta affollamento (0.90 = 90%)"
+          }
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5,
+            "startTime": "2026-11-26T09:00:00Z"
+          },
+          "metadata": {
+            "operationMetadataId": "97c4959c-9269-4397-b03e-04bcd6ddcf61"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Legge_le_presenze": {
+          "runAfter": {
+            "Legge_il_listino": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bd0b3a10-f2fb-4d79-b6c1-ff8faa6e8b22"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+              "operationId": "leggiPresenze",
+              "apiId": ""
+            },
+            "parameters": {
+              "giorno": "@outputs('Giorno')",
+              "origine": "@if(empty(variables('origineDiProva')),'reale',variables('origineDiProva'))",
+              "X-Utente-Email": "demo.approvatore@esempio.test"
+            }
+          }
+        },
+        "Elenca_righe": {
+          "runAfter": {
+            "Legge_le_presenze": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6505ba28-655a-4a77-98e6-267ad64951cf"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "key_statoallertapadigliones",
+              "$select": "key_padiglione,key_allertato,key_statoallertapadiglioneid",
+              "$top": 10
+            }
+          }
+        },
+        "Applica_a_ogni": {
+          "foreach": "@outputs('Legge_le_presenze')?['body/per_padiglione']",
+          "actions": {
+            "Capienza_padiglione": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "621313de-91d5-4a96-b397-0da69e59237c"
+              },
+              "type": "Compose",
+              "inputs": "@float(items('Applica_a_ogni')?['capienza'])"
+            },
+            "Filtra_matrice": {
+              "runAfter": {
+                "Capienza_padiglione": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1e50c5b3-c432-489c-81a5-cef29020c49c"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Elenca_righe')?['body/value']",
+                "where": "@equals(item()?['key_padiglione'], items('Applica_a_ogni')?['padiglione'])"
+              }
+            },
+            "Condizione": {
+              "actions": {
+                "Invia_un_messaggio_di_posta_elettronica_(v2)": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "2cc2ade0-b002-4ce5-8930-8035f14c6b02"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
+                      "emailMessage/Subject": "@concat('[ARCADE] Allerta soglia: padiglione ',items('Applica_a_ogni')?['padiglione'])",
+                      "emailMessage/Body": "<p>Il padiglione @{items('Applica_a_ogni')?['padiglione']} ha superato la soglia di affollamento del @{formatNumber(mul(float(outputs('Soglia')),100),'0.##','it-IT')}%.</p><p>Presenze stimate: @{formatNumber(items('Applica_a_ogni')?['presenti'],'N0','it-IT')} su una capienza di @{formatNumber(outputs('Capienza_padiglione'),'N0','it-IT')} (@{formatNumber(mul(div(float(items('Applica_a_ogni')?['presenti']),outputs('Capienza_padiglione')),100),'N1','it-IT')}%).</p><p>Giorno: @{formatDateTime(outputs('Giorno'),'dd/MM/yyyy')}. Le presenze sono una stima: ogni ingresso valido conta come una persona per la permanenza media.</p><p>Ufficio commerciale ARCADE Milano</p>",
+                      "emailMessage/Importance": "Normal"
+                    }
+                  }
+                },
+                "Aggiorna_una_riga": {
+                  "runAfter": {
+                    "Invia_un_messaggio_di_posta_elettronica_(v2)": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "8f3ab447-c7f5-46d3-b197-caaf8bd1de1b"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "key_statoallertapadigliones",
+                      "recordId": "@first(body('Filtra_matrice'))?['key_statoallertapadiglioneid']",
+                      "item/key_allertato": true
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Filtra_matrice": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Condizione_1": {
+                    "actions": {
+                      "Aggiorna_una_riga_1": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "0238f08c-c894-4712-b1f9-08e097ffe3b4"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "host": {
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                          },
+                          "parameters": {
+                            "entityName": "key_statoallertapadigliones",
+                            "recordId": "@first(body('Filtra_matrice'))?['key_statoallertapadiglioneid']",
+                            "item/key_allertato": false
+                          }
+                        }
+                      }
+                    },
+                    "runAfter": {},
+                    "expression": {
+                      "and": [
+                        {
+                          "less": [
+                            "@div(float(items('Applica_a_ogni')?['presenti']),float(outputs('Capienza_padiglione')))",
+                            "@float(outputs('Soglia'))"
+                          ]
+                        },
+                        {
+                          "equals": [
+                            "@first(body('Filtra_matrice'))?['key_allertato']",
+                            "@true"
+                          ]
+                        }
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "6b33b758-f04e-4e51-b718-b358efc680bd"
+                    },
+                    "type": "If"
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "greaterOrEquals": [
+                      "@div(float(items('Applica_a_ogni')?['presenti']),float(outputs('Capienza_padiglione')))",
+                      "@float(outputs('Soglia'))"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@first(body('Filtra_matrice'))?['key_allertato']",
+                      "@false"
+                    ]
+                  }
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "35cac58f-4c28-4796-a1de-48d5c0f12116"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Elenca_righe": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "28bac9da-3a16-4e23-b48c-2316e5306e35"
+          },
+          "type": "Foreach"
+        },
+        "Giorno": {
+          "runAfter": {
+            "Variabile_origine_di_prova": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(not(empty(variables('giornoDiProva'))),variables('giornoDiProva'),formatDateTime(convertFromUtc(utcNow(),'W. Europe Standard Time'),'yyyy-MM-dd'))"
+        },
+        "Legge_il_listino": {
+          "runAfter": {
+            "Soglia": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+              "operationId": "leggiListino",
+              "apiId": ""
+            },
+            "parameters": {
+              "edizione": 2026,
+              "X-Utente-Email": "demo.commerciale@esempio.test"
+            }
+          }
+        },
+        "Variabile_giorno_di_prova": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "giornoDiProva",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "Variabile_soglia_di_prova": {
+          "runAfter": {
+            "Variabile_giorno_di_prova": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "sogliaDiProva",
+                "type": "float",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Soglia": {
+          "runAfter": {
+            "Giorno": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(greater(variables('sogliaDiProva'),0),variables('sogliaDiProva'),float(parameters('Soglia allerta padiglione (key_Sogliaallertapadiglione)')))"
+        },
+        "Se_nessun_dato": {
+          "actions": {
+            "Termina_nessun_dato": {
+              "runAfter": {},
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Succeeded"
+              }
+            }
+          },
+          "runAfter": {
+            "Legge_le_presenze": [
+              "Failed"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Termina_errore_presenze": {
+                "runAfter": {},
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "ERRORE_PRESENZE",
+                    "message": "La lettura delle presenze non è riuscita: nessun avviso è stato mandato."
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Legge_le_presenze')?['statusCode']",
+              404
+            ]
+          },
+          "type": "If"
+        },
+        "Variabile_origine_di_prova": {
+          "runAfter": {
+            "Variabile_soglia_di_prova": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "origineDiProva",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -78,7 +78,11 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="key_statoallertapadiglione" behavior="0" />
       <RootComponent type="29" id="{2762ecb4-66e6-f111-84e9-70a8a57e96ce}" behavior="0" />
+      <RootComponent type="29" id="{a7e09b7f-94e9-f111-84e9-70a8a57e96ce}" behavior="0" />
+      <RootComponent type="29" id="{dcbb8b19-32e7-f111-84e7-70a8a5801d67}" behavior="0" />
+      <RootComponent type="29" id="{eaf548d8-f1e7-f111-84e7-e4fb1ef76c09}" behavior="0" />
       <RootComponent type="300" schemaName="key_arcadebackoffice_310e8" behavior="0" />
       <RootComponent type="372" id="{c4d6a91b-ae31-44c6-a075-99e5adf6fb2a}" schemaName="key_arcade-20milano" behavior="0" />
       <RootComponent type="66" schemaName="key_Keystone.PlanimetriaV1" behavior="0" />

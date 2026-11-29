@@ -1,0 +1,409 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedarcade20milano5f3bd310e4d74e5c645f6d32bc37d7752fe4_462eb"
+        },
+        "api": {
+          "name": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+          "logicalName": "key_arcade-20milano"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "key_sharedoffice365_5238a"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "254463b4-e10d-495a-9fe7-b307502a3333"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "EdizioneRinnovo",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Immettere l'input",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "boolean": {
+                  "title": "ConfermaInvio",
+                  "type": "boolean",
+                  "x-ms-dynamically-added": true,
+                  "description": "Scegliere Sì o No",
+                  "x-ms-content-hint": "BOOLEAN"
+                }
+              },
+              "required": [
+                "text",
+                "boolean"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Condizione": {
+          "actions": {
+            "Oggi": {
+              "metadata": {
+                "operationMetadataId": "a8c9abe1-6609-42ee-9275-81430b6ccc8b"
+              },
+              "type": "Compose",
+              "inputs": "@formatDateTime(convertFromUtc(utcNow(),'W. Europe Standard Time'),'yyyy-MM-dd')"
+            },
+            "Edizione_precedente": {
+              "runAfter": {
+                "Oggi": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "1daa0ce8-d197-478a-b4b8-dacea30b7b0c"
+              },
+              "type": "Compose",
+              "inputs": "@sub(int(triggerBody()['text']),1)"
+            },
+            "Legge_il_listino": {
+              "runAfter": {
+                "Edizione_precedente": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "adb51e3a-84c2-4720-88f4-f4f8c12d4323"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "X-Utente-Email": "demo.commerciale@esempio.test",
+                  "edizione": "@int(triggerBody()['text'])"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "leggiListino",
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                }
+              }
+            },
+            "Indirizzi_presenti": {
+              "runAfter": {
+                "Legge_il_listino": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "0f22b3b6-8474-49c5-a370-752ff52bff82"
+              },
+              "type": "Compose",
+              "inputs": "@not(empty(body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']))"
+            },
+            "Testo_prelazione": {
+              "runAfter": {
+                "Indirizzi_presenti": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "842beb9e-502b-4b43-a39f-27e6e8012eef"
+              },
+              "type": "Compose",
+              "inputs": "@if(empty(body('Legge_il_listino')?['parametri_edizione']?['scadenza_prelazione']),'La scadenza della prelazione non è ancora stata fissata.',if(greaterOrEquals(body('Legge_il_listino')?['parametri_edizione']?['scadenza_prelazione'],outputs('Oggi')),concat('La prelazione sul vostro stand è valida fino al ',formatDateTime(body('Legge_il_listino')?['parametri_edizione']?['scadenza_prelazione'],'dd/MM/yyyy'),'.'),concat('La prelazione sul vostro stand è scaduta il ',formatDateTime(body('Legge_il_listino')?['parametri_edizione']?['scadenza_prelazione'],'dd/MM/yyyy'),'.')))"
+            },
+            "Elenca_i_contratti": {
+              "runAfter": {
+                "Testo_prelazione": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ed450b5b-8288-4e59-ac51-21f270303dcd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "X-Utente-Email": "demo.commerciale@esempio.test",
+                  "edizione": "@outputs('Edizione_precedente')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "elencoContratti",
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                }
+              }
+            },
+            "Elenca_i_contratti_nuova_edizione": {
+              "runAfter": {
+                "Elenca_i_contratti": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b8d891fa-1818-48d6-96d4-4fcde285b9aa"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "X-Utente-Email": "demo.commerciale@esempio.test",
+                  "edizione": "@int(triggerBody()['text'])"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "elencoContratti",
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                }
+              }
+            },
+            "Contratti_gia_rinnovati": {
+              "runAfter": {
+                "Elenca_i_contratti_nuova_edizione": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "303c572f-f096-440d-92ca-a9ec2ec21b4a"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Elenca_i_contratti_nuova_edizione')",
+                "where": "@and(not(equals(item()?['stato'],'annullato')),not(equals(item()?['stato'],'disdetto')))"
+              }
+            },
+            "Espositori_gia_rinnovati": {
+              "runAfter": {
+                "Contratti_gia_rinnovati": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "52ca9c08-974a-44bd-9bb7-ba2fe3f08a32"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Contratti_gia_rinnovati')",
+                "select": "@item()?['id_espositore']"
+              }
+            },
+            "Contratti_rinnovabili": {
+              "runAfter": {
+                "Espositori_gia_rinnovati": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "bd0c89c2-237a-4cdd-8fd1-9388ab3f4922"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Elenca_i_contratti')",
+                "where": "@and(or(equals(item()?['stato'],'firmato'),equals(item()?['stato'],'acconto pagato'),equals(item()?['stato'],'saldato')),not(contains(body('Espositori_gia_rinnovati'),item()?['id_espositore'])))"
+              }
+            },
+            "Id_espositori_rinnovabili": {
+              "runAfter": {
+                "Contratti_rinnovabili": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e00cb295-e401-4c83-b30c-0e1d642e4cb1"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Contratti_rinnovabili')",
+                "select": "@item()?['id_espositore']"
+              }
+            },
+            "Espositori_da_invitare": {
+              "runAfter": {
+                "Espositori_di_prova": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(variables('inProva'),body('Espositori_di_prova'),outputs('Espositori_unici'))"
+            },
+            "Se_indirizzi_presenti": {
+              "actions": {
+                "Per_ogni_espositore": {
+                  "foreach": "@outputs('Espositori_da_invitare')",
+                  "actions": {
+                    "Contratti_dell_espositore": {
+                      "metadata": {
+                        "operationMetadataId": "d6d71a3b-7a0f-48c4-9a5d-87910dbd2731"
+                      },
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Contratti_rinnovabili')",
+                        "where": "@equals(item()?['id_espositore'],items('Per_ogni_espositore'))"
+                      }
+                    },
+                    "Stand_dell_espositore": {
+                      "runAfter": {
+                        "Contratti_dell_espositore": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "f6d05434-73be-49b6-aeee-c51858f242e7"
+                      },
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@body('Contratti_dell_espositore')",
+                        "select": "@item()?['codice_stand']"
+                      }
+                    },
+                    "Invito": {
+                      "runAfter": {
+                        "Stand_dell_espositore": [
+                          "Succeeded"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "3fe062e8-e0c9-4d75-b1db-b3276138fc26"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "emailMessage/To": "@first(body('Contratti_dell_espositore'))?['espositore']?['email_referente']",
+                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
+                          "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'Invito a rinnovare per ARCADE Milano ',triggerBody()['text'])",
+                          "emailMessage/Body": "<p>Gentile @{first(body('Contratti_dell_espositore'))?['espositore']?['ragione_sociale']},</p><p>vi invitiamo a rinnovare la partecipazione ad ARCADE Milano @{triggerBody()['text']}.</p><p>Stand @{outputs('Edizione_precedente')}: @{join(body('Stand_dell_espositore'),', ')}.</p><p>@{outputs('Testo_prelazione')}</p><p>Per confermare il rinnovo e mantenere lo stand, rispondete a questa email o contattate l'ufficio commerciale entro la scadenza indicata.</p><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2",
+                          "connectionName": "shared_office365"
+                        }
+                      }
+                    }
+                  },
+                  "metadata": {
+                    "operationMetadataId": "66e2dd41-399e-4224-ade3-60f91132436f"
+                  },
+                  "type": "Foreach"
+                }
+              },
+              "runAfter": {
+                "Espositori_da_invitare": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Termina_indirizzi_mancanti": {
+                    "metadata": {
+                      "operationMetadataId": "5ae8e18b-67ba-4fa0-a434-c7770c6b893a"
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed",
+                      "runError": {
+                        "code": "INDIRIZZI_MANCANTI",
+                        "message": "Nel listino manca l'indirizzo dell'ufficio commerciale: si scrive nella pagina Gestione. Nessun invito è stato mandato."
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Indirizzi_presenti')",
+                  true
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cceabbd1-b054-4e2d-94c9-25fc997e5ba9"
+              },
+              "type": "If"
+            },
+            "Espositori_unici": {
+              "runAfter": {
+                "Id_espositori_rinnovabili": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@union(body('Id_espositori_rinnovabili'),body('Id_espositori_rinnovabili'))"
+            },
+            "Espositori_di_prova": {
+              "runAfter": {
+                "Espositori_unici": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Espositori_unici')",
+                "where": "@contains(createArray('ESP9001','ESP9002'),item())"
+              }
+            }
+          },
+          "runAfter": {
+            "Variabile_in_prova": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "equals": [
+              "@triggerBody()['boolean']",
+              "@true"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9343ae1d-ebf1-4e2f-a7a6-b4bb1c81895a"
+          },
+          "type": "If"
+        },
+        "Variabile_in_prova": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "0e35c376-be88-497d-bb08-f1bceee129d3"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "inProva",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -11,6 +11,27 @@ Screens:
     Properties:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      OnVisible: |-
+        =UpdateContext({ctxSenza2027: IfError(IsEmpty(ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: EdizioneRinnovo})), true)});
+        Reset(drpRinnStato);
+        IfError(
+            ClearCollect(colRinnovi27, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: EdizioneRinnovo})),
+            Clear(colRinnovi27);
+            Notify("Non è stato possibile leggere i contratti " & EdizioneRinnovo & ". Lo stato «esercitata» potrebbe non essere aggiornato.", NotificationType.Warning)
+        );
+        IfError(
+            ClearCollect(colRinnovi,
+                AddColumns(
+                    Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), stato = "firmato" Or stato = "acconto pagato" Or stato = "saldato"),
+                    ragione_sociale, espositore.ragione_sociale,
+                    mq, With({c: codice_stand}, LookUp(colStand, codice_stand = c, mq)),
+                    posizione, With({c: codice_stand}, LookUp(colStand, codice_stand = c, posizione)),
+                    contratto27, With({e: id_espositore}, LookUp(colRinnovi27, id_espositore = e And stato <> "annullato", id_contratto)),
+                    stato_prelazione, With({e: id_espositore}, If(CountRows(Filter(colRinnovi27, id_espositore = e And stato <> "annullato")) > 0, "esercitata", If(IsBlank(ScadenzaPrelazione), "da definire", If(Today() <= ScadenzaPrelazione, "valida", "scaduta"))))
+                )
+            ),
+            Notify("Non è stato possibile leggere i contratti. Riprova tra poco.", NotificationType.Error)
+        )
     Children:
       - rectRinnTestata:
           Control: Rectangle@2.3.0
@@ -36,14 +57,27 @@ Screens:
             FocusedBorderColor: =RGBA(56, 96, 178, 1)
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
-            Height: =44
+            Height: =36
             Role: =TextRole.Heading1
             Size: =20
             TabIndex: =0
             Text: ="Rinnovi"
             Width: =400
             X: =32
-            Y: =14
+            Y: =8
+      - lblRinnSottotitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =22
+            Size: =12
+            TabIndex: =0
+            Text: ="Rinnovo per l'edizione " & EdizioneRinnovo & " · espositori con un contratto " & Edizione & " firmato"
+            Width: =Parent.Width - 240
+            X: =32
+            Y: =44
       - btnRinnIndietro:
           Control: ModernButton@1.0.0
           Properties:
@@ -58,3 +92,478 @@ Screens:
             Width: =140
             X: =Parent.Width - 32 - 140
             Y: =14
+      - rectRinnElenco:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =Parent.Width - 528
+            X: =32
+            Y: =92
+      - lblRinnFiltroEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =36
+            Size: =12
+            TabIndex: =0
+            Text: ="Prelazione"
+            Width: =96
+            Wrap: =false
+            X: =rectRinnElenco.X + 16
+            Y: =104
+      - lblRinnConteggio:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =36
+            Size: =12
+            TabIndex: =0
+            Text: =galRinnElenco.AllItemsCount & If(galRinnElenco.AllItemsCount = 1, " espositore", " espositori")
+            Width: =220
+            X: =rectRinnElenco.X + rectRinnElenco.Width - 16 - 220
+            Y: =104
+      - rectRinnIntestazione:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =RGBA(247, 249, 251, 1)
+            Height: =34
+            TabIndex: =0
+            Width: =rectRinnElenco.Width
+            X: =rectRinnElenco.X
+            Y: =148
+      - lblRinnColEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =11
+            TabIndex: =0
+            Text: ="ESPOSITORE"
+            Width: =200
+            X: =rectRinnElenco.X + 16
+            Y: =148
+      - lblRinnColStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =11
+            TabIndex: =0
+            Text: ="STAND " & Edizione
+            Width: =220
+            X: =rectRinnElenco.X + rectRinnElenco.Width - 512
+            Y: =148
+      - lblRinnColPrel:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =34
+            Size: =11
+            TabIndex: =0
+            Text: ="PRELAZIONE"
+            Width: =120
+            X: =rectRinnElenco.X + rectRinnElenco.Width - 280
+            Y: =148
+      - galRinnElenco:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Espositori che possono rinnovare"
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =rectRinnElenco.Height - 91
+            Items: |-
+              =SortByColumns(
+                  Filter(colRinnovi, IsBlank(drpRinnStato.Selected) Or drpRinnStato.Selected.Value = "Tutti" Or stato_prelazione = drpRinnStato.Selected.Value),
+                  "ragione_sociale",
+                  SortOrder.Ascending
+              )
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =60
+            Width: =rectRinnElenco.Width
+            X: =rectRinnElenco.X
+            Y: =183
+          Children:
+            - lblRinnRNome:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  Size: =12
+                  TabIndex: =0
+                  Text: =ThisItem.ragione_sociale
+                  Width: =Parent.TemplateWidth - 540
+                  Wrap: =false
+                  X: =16
+                  Y: =8
+            - lblRinnRMeta:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =20
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.id_espositore & " · " & If(ThisItem.stato_prelazione = "esercitata", ThisItem.id_contratto & " → " & ThisItem.contratto27, "contratto " & ThisItem.id_contratto)
+                  Width: =Parent.TemplateWidth - 540
+                  Wrap: =false
+                  X: =16
+                  Y: =32
+            - lblRinnRStand:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(11, 32, 72, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =ThisItem.codice_stand & If(IsBlank(ThisItem.mq), "", " · " & ThisItem.mq & " m²") & If(IsBlank(ThisItem.posizione), "", " · " & ThisItem.posizione)
+                  Width: =220
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 512
+            - bdgRinnRStato:
+                Control: ModernBadge@1.0.0
+                Properties:
+                  AccessibleLabel: ="Prelazione " & ThisItem.stato_prelazione
+                  BorderColor: =Switch(ThisItem.stato_prelazione, "valida", RGBA(46, 139, 78, 1), "scaduta", RGBA(195, 52, 45, 1), "esercitata", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =RGBA(11, 32, 72, 1)
+                  Content: =ThisItem.stato_prelazione
+                  Fill: =Switch(ThisItem.stato_prelazione, "valida", RGBA(46, 139, 78, 0.14), "scaduta", RGBA(195, 52, 45, 0.12), "esercitata", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 1))
+                  Height: =28
+                  Shape: =BadgeShape.Rounded
+                  Size: =11
+                  Width: =120
+                  X: =Parent.TemplateWidth - 280
+                  Y: =(Parent.TemplateHeight - 28) / 2
+            - lblRinnRAzione:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(86, 99, 111, 1)
+                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  FocusedBorderThickness: =1
+                  Height: =Parent.TemplateHeight
+                  Size: =11
+                  TabIndex: =0
+                  Text: =Switch(ThisItem.stato_prelazione, "scaduta", "dalla planimetria", "esercitata", "già rinnovato", "")
+                  Visible: =ThisItem.stato_prelazione <> "valida"
+                  Width: =128
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 144
+            - btnRinnRRinnova:
+                Control: ModernButton@1.0.0
+                Properties:
+                  AccessibleLabel: ="Rinnova lo stand " & ThisItem.codice_stand & " per l'edizione " & EdizioneRinnovo
+                  BasePaletteColor: =RGBA(184, 66, 15, 1)
+                  DisplayMode: =If(ctxSenza2027, DisplayMode.Disabled, DisplayMode.Edit)
+                  Height: =36
+                  OnSelect: |-
+                    =With({s: IfError(LookUp(ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: EdizioneRinnovo}), codice_stand = ThisItem.codice_stand), Blank())},
+                        If(IsBlank(s),
+                            Notify("Non è stato possibile aprire il preventivo di rinnovo. Controlla che l'edizione " & EdizioneRinnovo & " sia nel database.", NotificationType.Error),
+                            Set(varStandPreventivo, s);
+                            Set(varRinnovo, ThisItem.id_espositore);
+                            Navigate(PreventiviScreen, ScreenTransition.Cover)
+                        )
+                    )
+                  Size: =13
+                  Text: ="Rinnova"
+                  Visible: =ThisItem.stato_prelazione = "valida" And (varRuolo = "amministratore" Or varRuolo = "commerciale")
+                  Width: =128
+                  X: =Parent.TemplateWidth - 144
+                  Y: =(Parent.TemplateHeight - 36) / 2
+            - rectRinnRSeparatore:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(230, 234, 238, 1)
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - lblRinnVuoto:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =80
+            TabIndex: =0
+            Text: =If(CountRows(colRinnovi) = 0, "Nessun contratto " & Edizione & " firmato. Gli espositori da rinnovare compaiono qui quando un contratto " & Edizione & " è firmato.", "Nessun espositore con questo stato.")
+            Visible: =galRinnElenco.AllItemsCount = 0
+            Width: =rectRinnElenco.Width - 48
+            X: =rectRinnElenco.X + 24
+            Y: =260
+      - rectRinnRiepilogo:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =Parent.Height - 116
+            TabIndex: =0
+            Width: =440
+            X: =Parent.Width - 472
+            Y: =92
+      - lblRinnRiepTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Role: =TextRole.Heading2
+            TabIndex: =0
+            Text: ="Riepilogo"
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =108
+      - rectRinnTileV:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =64
+            TabIndex: =0
+            Width: =126
+            X: =rectRinnRiepilogo.X + 20
+            Y: =140
+      - lblRinnNumV:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =22
+            TabIndex: =0
+            Text: =CountRows(Filter(colRinnovi, stato_prelazione = "valida"))
+            Width: =110
+            X: =rectRinnRiepilogo.X + 20 + 8
+            Y: =144
+      - lblRinnTxtV:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =11
+            TabIndex: =0
+            Text: ="valide"
+            Width: =110
+            X: =rectRinnRiepilogo.X + 20 + 8
+            Y: =178
+      - rectRinnTileS:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =64
+            TabIndex: =0
+            Width: =126
+            X: =rectRinnRiepilogo.X + 157
+            Y: =140
+      - lblRinnNumS:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =22
+            TabIndex: =0
+            Text: =CountRows(Filter(colRinnovi, stato_prelazione = "scaduta"))
+            Width: =110
+            X: =rectRinnRiepilogo.X + 157 + 8
+            Y: =144
+      - lblRinnTxtS:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =11
+            TabIndex: =0
+            Text: ="scadute"
+            Width: =110
+            X: =rectRinnRiepilogo.X + 157 + 8
+            Y: =178
+      - rectRinnTileE:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderThickness: =1
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =64
+            TabIndex: =0
+            Width: =126
+            X: =rectRinnRiepilogo.X + 294
+            Y: =140
+      - lblRinnNumE:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Size: =22
+            TabIndex: =0
+            Text: =CountRows(Filter(colRinnovi, stato_prelazione = "esercitata"))
+            Width: =110
+            X: =rectRinnRiepilogo.X + 294 + 8
+            Y: =144
+      - lblRinnTxtE:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =20
+            Size: =11
+            TabIndex: =0
+            Text: ="esercitate"
+            Width: =110
+            X: =rectRinnRiepilogo.X + 294 + 8
+            Y: =178
+      - rectRinnAvviso:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =RGBA(184, 125, 5, 1)
+            BorderThickness: =1
+            Fill: =RGBA(184, 125, 5, 0.14)
+            Height: =72
+            TabIndex: =0
+            Visible: =ctxSenza2027 Or IsBlank(ScadenzaPrelazione)
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =224
+      - lblRinnAvviso:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =64
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              =If(ctxSenza2027,
+                  "L'edizione " & EdizioneRinnovo & " non è ancora nel database: nessun espositore risulta «esercitata» e il pulsante «Rinnova» resta spento.",
+                  "La scadenza della prelazione " & EdizioneRinnovo & " non è nel database: gli espositori risultano «da definire» e il pulsante «Rinnova» resta spento.")
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =ctxSenza2027 Or IsBlank(ScadenzaPrelazione)
+            Width: =380
+            X: =rectRinnRiepilogo.X + 30
+            Y: =228
+      - lblRinnRegolaTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Role: =TextRole.Heading3
+            TabIndex: =0
+            Text: ="La regola"
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =224 + If(ctxSenza2027 Or IsBlank(ScadenzaPrelazione), 88, 0)
+      - lblRinnRegola:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =96
+            Size: =12
+            TabIndex: =0
+            Text: ="La prelazione è il diritto degli espositori del " & Edizione & " di rinnovare lo stesso stand per il " & EdizioneRinnovo & If(IsBlank(ScadenzaPrelazione), " (scadenza non ancora definita).", ", fino al " & Text(ScadenzaPrelazione, DateTimeFormat.ShortDate) & " (data provvisoria, da confermare). Dopo quella data lo stand si vende dalla planimetria.")
+            VerticalAlign: =VerticalAlign.Top
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =250 + If(ctxSenza2027 Or IsBlank(ScadenzaPrelazione), 88, 0)
+      - lblRinnRinnovaTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(11, 32, 72, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            Role: =TextRole.Heading3
+            TabIndex: =0
+            Text: ="Rinnova"
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =360 + If(ctxSenza2027 Or IsBlank(ScadenzaPrelazione), 88, 0)
+      - lblRinnRinnova:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(86, 99, 111, 1)
+            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderThickness: =1
+            Height: =84
+            Size: =12
+            TabIndex: =0
+            Text: ="Apre il preventivo per l'edizione " & EdizioneRinnovo & " sullo stesso stand, con l'espositore già scelto. Il pulsante c'è solo con la prelazione valida, per amministratore e commerciale."
+            VerticalAlign: =VerticalAlign.Top
+            Width: =400
+            X: =rectRinnRiepilogo.X + 20
+            Y: =386 + If(ctxSenza2027 Or IsBlank(ScadenzaPrelazione), 88, 0)
+      - drpRinnStato:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Filtra gli espositori per stato della prelazione"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: |-
+              ={Value: "Tutti"}
+            Height: =36
+            ItemDisplayText: =ThisItem.Value
+            Items: =["Tutti", "valida", "scaduta", "esercitata"]
+            Width: =200
+            X: =rectRinnElenco.X + 116
+            Y: =104

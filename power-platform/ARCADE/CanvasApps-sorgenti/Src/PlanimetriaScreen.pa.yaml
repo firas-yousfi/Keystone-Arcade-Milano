@@ -12,7 +12,8 @@ Screens:
       Fill: =RGBA(239, 242, 245, 1)
       LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
       OnVisible: |-
-        =ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione}));
+        =Set(varRinnovo, Blank());
+        ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
         UpdateContext({standScelto: Blank()})
     Children:
       - rectPlanFascia:
