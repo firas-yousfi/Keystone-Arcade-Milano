@@ -26,6 +26,7 @@ Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa 
 - **Novità del 21/11 per Babacar.** Le due prove con il cronometro cadono dopo M8 - T6, T7 e T8, che finiscono il 2/12: la prima prova il pomeriggio del 2/12, la seconda la mattina del 3/12, una delle due con il piano B. Se una fase non è pronta, il copione la mostra con le registrazioni dello schermo fatte nelle prove.
 - **Novità del 26/11 per Babacar (risposte del cliente, `docs/decisioni/2026-11-26-risposte-del-cliente-e-pagina-gestione.md`).** Solo fatti nuovi, nessun lavoro in più. Il costo per contatto della fiera 2025 è **396,28 €** (non più 400,56 €). C'è la pagina `gestione.html` (listino, utenti, disdetta, IVA): si può mostrare, se Firas la vuole nella demo. Il cliente ha risposto a tutte le domande il 26/11: il 4/12 restano solo le proposte per il futuro (passaporto; sconti per rinnovo e per più stand).
 - **Novità del 28/11 per Babacar (ricontrollo delle task, `docs/decisioni/2026-11-28-ricontrollo-delle-task.md`). Un fatto nuovo, nessun lavoro in più.** I contratti, i preventivi e le letture creati nelle due prove con il cronometro li toglie Andrea Asselle (Firas il 28/11): quando una prova è finita scrivilo nel gruppo, come per le altre. Non lanciare `npm run demo -- --togli`.
+- **Novità del 29/11 per Babacar. Un fatto nuovo, nessun lavoro in più.** Il simulatore, nelle due prove con il cronometro e il 4/12, lo lancia e lo azzera Vincenzo (Firas il 29/11): nella preparazione del copione scrivi quando deve farlo partire.
 
 ## Input
 
