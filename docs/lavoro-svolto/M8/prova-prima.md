@@ -11,8 +11,13 @@ Prima della prova, le correzioni che M8 - T6 chiedeva (note del 26/11 e del 28/1
 - **Variabili d'ambiente (29/11).** Tolte dalla soluzione le cinque che l'allerta non usa più (tre capienze, giorno, destinatario). Resta la soglia.
 - **Allerta e simulatore (29/11).** Il flusso passava `origine` fissa a `reale`: ora c'è la variabile di prova `origineDiProva` (vuota = `reale`). Per provare con il simulatore (M8 - T7) si imposta `simulatore`. Dettagli in [allerta-soglia.md](../M5/allerta-soglia.md).
 - **Flussi senza indirizzi scritti dentro.** I destinatari si leggono dal listino. Restano scritti solo due indirizzi di prova fittizi per `X-Utente-Email`.
+- **Parti dell'app (29/11, pubblicata alle 16:12 circa).**
+  - Stato `disdetto` nel filtro e nei badge di Contratti, e nell'elenco di Pagamenti ([contratto.md](../M4/contratto.md), [acconti-e-saldi.md](../M4/acconti-e-saldi.md)).
+  - IVA con l'aliquota del contratto nel dettaglio di Contratti (`aliquota_iva`, `iva_eur`, `totale_con_iva_eur`).
+  - Rinnovi: tolta la dicitura «data provvisoria, da confermare», perché il cliente ha confermato il 31/3/2027 ([prelazione-e-rinnovo.md](../M4/prelazione-e-rinnovo.md)).
+  - Il messaggio del `409` della prelazione non ha richiesto modifiche: l'app mostra già il testo dell'API.
 
-Ancora da fare prima della prova: stato `disdetto`, IVA con l'aliquota del contratto e messaggio del `409` della prelazione nell'app; dicitura «data provvisoria» in Rinnovi, se c'è ancora; `X-Utente-Email` per ruolo di prova.
+Ancora da fare prima della prova: `X-Utente-Email` per ruolo di prova.
 
 ## Persone e utenti
 
@@ -80,7 +85,7 @@ Per ora solo le prove di preparazione, dall'anteprima di Studio e dalla cronolog
 ## Cosa resta aperto
 
 1. **Fare la prova dello scenario** con almeno tre persone e completare le tabelle.
-2. **Parti dell'app ancora da fare:** stato `disdetto`, IVA con l'aliquota del contratto, messaggio del `409` della prelazione, `X-Utente-Email` per ruolo.
+2. **`X-Utente-Email` per ruolo di prova** nell'app: oggi è un valore fisso (un utente amministratore di prova) per tutti. Da decidere, perché cambiare l'utente può far rifiutare all'API alcune operazioni.
 3. **Il direttore commerciale per la demo:** va scelto con il team (deve essere un utente dell'organizzazione).
 4. **Alla fine della prova**, togliere i contratti 2026 di prova (devono restare solo `C2026-9001` e `C2026-9002`) e i preventivi 2027 creati, poi avvisare Andrea Comin (report Power BI) e Alessio Bonina (M8 - T8).
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».

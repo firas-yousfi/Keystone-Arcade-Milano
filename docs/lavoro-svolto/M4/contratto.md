@@ -68,6 +68,7 @@ Quando il pulsante non c'è o è spento:
 | da firmare | «Firma» attivo (solo `commerciale` e `amministratore`; per gli altri ruoli una nota) |
 | in approvazione | «Firma» **grigio** e la nota sull'approvazione del direttore commerciale (dal 26/11 al suo posto c'è «Chiedi approvazione») |
 | annullato | nessun pulsante, nota «Preventivo rifiutato dal direttore commerciale» |
+| disdetto | nessun pulsante; badge rosso scuro, distinto dall'«annullato» grigio (dal 29/11) |
 | firmato e oltre | nessun pulsante; si vedono data, chiusore e scadenze |
 
 ![Finestra della firma](immagini/contratto-finestra-firma.png)
@@ -157,6 +158,17 @@ Scelte di Andrea Asselle (21/11)<!-- solo team -->, da confermare dove segnato<!
 11. **Ruolo staff: la prova è che la schermata non si raggiunge.** Il pulsante «Firma» ha anche la condizione sul ruolo
     (`commerciale` o `amministratore`), ma non l'ho provata da sola: per farlo avevo aggiunto due pulsanti provvisori in
     testata (poi tolti) e Andrea ha osservato che lo staff non può comunque arrivare alla schermata.
+
+## Aggiornamento del 29/11 (M8 - T6): `disdetto` e IVA
+
+Due cambiamenti nell'elenco e nel dettaglio dei contratti, chiesti dalle risposte del cliente del 26/11:
+
+- **Stato `disdetto`.** Un contratto firmato e poi disdetto dalla pagina Gestione compare con un badge rosso scuro, nell'elenco e nel dettaglio, ed è nel filtro per stato. Non ha pulsanti: lo stand è tornato libero. Il testo del badge è lo stato scritto dall'API.
+- **IVA.** Nel dettaglio, a destra di «Chiuso da», compaiono due righe: «IVA 22%: *importo* €», con l'aliquota **del contratto** (quella dell'edizione, oppure quella decisa dall'amministrazione per quel contratto), e «Totale *importo* €», cioè l'imponibile più l'IVA. Se l'API non restituisce i campi (`aliquota_iva`, `iva_eur`, `totale_con_iva_eur`) compaiono «IVA» e «—». L'imponibile resta quello su cui si calcolano contratti e pagamenti.
+
+La colonna «Chiuso da» è larga 262 perché l'email del chiusore si legga intera; con 220 era tagliata.
+
+Provato in anteprima da Andrea Asselle il 29/11: il filtro con «disdetto» e le righe dell'IVA nel dettaglio compaiono; la prima versione tagliava l'email del chiusore e la colonna è stata allargata. **La versione allargata, pubblicata lo stesso giorno, non è stata riguardata a schermo.** Non provato con un contratto disdetto vero: la disdetta si prova in M8 - T6 da Gestione, su un contratto nuovo.
 
 ## Cosa resta aperto
 
