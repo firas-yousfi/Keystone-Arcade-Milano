@@ -17,7 +17,7 @@ Screens:
         Reset(datPagData);
         UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
         IfError(
-            ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti({edizione: Edizione})),
+            ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione})),
             Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
         )
     Children:
@@ -992,7 +992,7 @@ Screens:
                   IsBlank(datPagData.SelectedDate),
                   UpdateContext({ctxErrore: {id_contratto: galPagElenco.Selected.id_contratto, stato: 422, messaggio: "Manca la data di pagamento: senza data il pagamento non si registra."}}),
                   UpdateContext({ctxEsito: IfError(
-                      ARCADEMilanoAPI.registraPagamento(galPagElenco.Selected.id_contratto, drpPagTipo.Selected.tipo, Text(datPagData.SelectedDate, "yyyy-mm-dd", "en-US")),
+                      ARCADEMilanoAPI.registraPagamento(galPagElenco.Selected.id_contratto, EmailUtente, drpPagTipo.Selected.tipo, Text(datPagData.SelectedDate, "yyyy-mm-dd", "en-US")),
                       UpdateContext({ctxErrore: {id_contratto: galPagElenco.Selected.id_contratto, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile registrare il pagamento. Riprova tra poco.", m))}});
                       Blank()
                   )});
@@ -1037,7 +1037,7 @@ Screens:
               =Reset(datPagData);
               UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
               IfError(
-                  ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti({edizione: drpPagEdizione.Selected.Value})),
+                  ClearCollect(colPagamenti, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: drpPagEdizione.Selected.Value})),
                   Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
               )
             Width: =92

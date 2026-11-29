@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>key_arcadebackoffice_310e8</Name>
-  <AppVersion>2026-11-23T10:40:30Z</AppVersion>
+  <AppVersion>2026-11-29T13:03:34Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>3.26103.35.0</CreatedByClientVersion>
   <MinClientVersion>3.26103.35.0</MinClientVersion>
@@ -10,11 +10,11 @@
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
   <DisplayName>ARCADE Back-office</DisplayName>
-  <Description>version 1 test</Description>
+  <Description>version senza grfica+ api versione finale</Description>
   <CommitMessage xsi:nil="true"></CommitMessage>
   <Publisher xsi:nil="true"></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
-  <ConnectionReferences>{"ccea3d39-4078-4b51-a7cd-11b1f4d7b7ce":{"id":"/providers/microsoft.powerapps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4","displayName":"ARCADE Milano","iconUri":"https://defaulticons.powerapps.com/defaulticons/api-dedicated.png","dataSources":["ARCADEMilanoAPI"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["leggiListino","elencoStand","elencoEspositori","elencoContratti","registraPagamento","creaPreventivo","firmaContratto"],"customApiLogicalName":"key_arcade-20milano","isCustomApiSolutionAware":true}}</ConnectionReferences>
+  <ConnectionReferences>{"59c12f17-8ea7-4b8a-b679-bd7715bebfb3":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"Flussi di logica","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1766/1.0.1766.4330/logicflows/icon.png","dataSources":["Approvazionesconti"],"dependencies":["ccea3d39-4078-4b51-a7cd-11b1f4d7b7ce","f1e7b6c1-4883-4877-81ae-e11ca25e9595"],"dependents":[],"parameterHints":{"workflowName":{"value":"3cdc0c46-3fce-4ca3-a5f3-719435d4c58a"},"workflowEntityId":{"value":"2762ecb4-66e6-f111-84e9-70a8a57e96ce"},"workflowDisplayName":{"value":"Approvazione sconti"},"ccea3d39-4078-4b51-a7cd-11b1f4d7b7ce":{"value":"shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"},"f1e7b6c1-4883-4877-81ae-e11ca25e9595":{"value":"shared_approvals_2"}},"parameterHintsV2":{"workflowName":{"value":"3cdc0c46-3fce-4ca3-a5f3-719435d4c58a"},"workflowEntityId":{"value":"2762ecb4-66e6-f111-84e9-70a8a57e96ce"},"workflowDisplayName":{"value":"Approvazione sconti"},"shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4":{"value":"ccea3d39-4078-4b51-a7cd-11b1f4d7b7ce"},"shared_approvals_2":{"value":"f1e7b6c1-4883-4877-81ae-e11ca25e9595"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"],"isCustomApiSolutionAware":false},"ccea3d39-4078-4b51-a7cd-11b1f4d7b7ce":{"id":"/providers/microsoft.powerapps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4","displayName":"ARCADE Milano","iconUri":"https://defaulticons.powerapps.com/defaulticons/api-dedicated.png","dataSources":["ARCADEMilanoAPI"],"dependencies":[],"dependents":["59c12f17-8ea7-4b8a-b679-bd7715bebfb3"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["leggiListino","elencoStand","elencoEspositori","elencoContratti","registraPagamento","elencoAnomalie","aggiornaAnomalia","creaPreventivo","firmaContratto"],"customApiLogicalName":"key_arcade-20milano","isCustomApiSolutionAware":true},"f1e7b6c1-4883-4877-81ae-e11ca25e9595":{"id":"/providers/microsoft.powerapps/apis/shared_approvals","displayName":"Standard approvals","iconUri":"https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4893/approvals/icon.png","dataSources":[],"dependencies":[],"dependents":["59c12f17-8ea7-4b8a-b679-bd7715bebfb3"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","isCustomApiSolutionAware":false}}</ConnectionReferences>
   <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified"}},"components":[{"componentName":"CustomControl","identifier":"key_Keystone.PlanimetriaV1","identifierType":"LogicalName","capabilities":{"pcfExternalServiceUsageAllowed":false}}]}}</DatabaseReferences>
   <AppComponents>[]</AppComponents>
   <AppComponentDependencies>[]</AppComponentDependencies>
@@ -24,7 +24,7 @@
   <AdminControlBypassConsent>0</AdminControlBypassConsent>
   <EmbeddedApp xsi:nil="true"></EmbeddedApp>
   <IntroducedVersion>1.0</IntroducedVersion>
-  <CdsDependencies>{"cdsdependencies":[{"logicalname":"key_arcade-20milano","componenttype":372,"componenttypeplatformname":"connector"},{"dependencyid":"","logicalname":"key_Keystone.PlanimetriaV1","componenttype":66,"componenttypeplatformname":"CustomControl"}]}</CdsDependencies>
+  <CdsDependencies>{"cdsdependencies":[{"logicalname":"key_arcade-20milano","componenttype":372,"componenttypeplatformname":"connector"},{"dependencyid":"2762ecb4-66e6-f111-84e9-70a8a57e96ce","componenttype":29,"componenttypeplatformname":"Workflow"},{"dependencyid":"","logicalname":"key_Keystone.PlanimetriaV1","componenttype":66,"componenttypeplatformname":"CustomControl"}]}</CdsDependencies>
   <IsCustomizable>1</IsCustomizable>
   <BackgroundImageUri>/CanvasApps/key_arcadebackoffice_310e8_BackgroundImageUri</BackgroundImageUri>
   <DocumentUri>/CanvasApps/key_arcadebackoffice_310e8_DocumentUri.msapp</DocumentUri>

@@ -68,7 +68,7 @@ Screens:
             FocusedBorderThickness: =1
             Height: =44
             TabIndex: =0
-            Text: ="Edizione " & Edizione
+            Text: ="Edizione " & EdizionePreventivo & If(IsBlank(varRinnovo), "", " · rinnovo")
             Width: =300
             X: =360
             Y: =14
@@ -314,6 +314,7 @@ Screens:
             AccessibleLabel: ="Espositore"
             Appearance: =Appearance.Outline
             BasePaletteColor: =RGBA(184, 66, 15, 1)
+            Default: =LookUp(colEspositori, id_espositore = varRinnovo)
             Height: =40
             ItemDisplayText: =ThisItem.id_espositore & " · " & ThisItem.ragione_sociale
             Items: =colEspositori
@@ -1073,12 +1074,12 @@ Screens:
             OnSelect: |-
               =UpdateContext({ctxErrore: Blank(), ctxEsito: Blank()});
               UpdateContext({ctxEsito: IfError(
-                  ARCADEMilanoAPI.creaPreventivo(Edizione, varStandPreventivo.codice_stand, drpPrevEsp.Selected.id_espositore, {sconto_pct: ctxSconto, righe: colRighe}),
+                  ARCADEMilanoAPI.creaPreventivo(EmailUtente, EdizionePreventivo, varStandPreventivo.codice_stand, drpPrevEsp.Selected.id_espositore, {sconto_pct: ctxSconto, righe: colRighe}),
                   UpdateContext({ctxErrore: {stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile salvare il preventivo. Riprova tra poco.", m))}});
-                  If(FirstError.Details.HttpStatusCode = 409, ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)));
+                  If(FirstError.Details.HttpStatusCode = 409, If(IsBlank(varRinnovo), ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)), Set(varStandPreventivo, LookUp(ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: EdizioneRinnovo}), codice_stand = varStandPreventivo.codice_stand))));
                   Blank()
               )});
-              If(Not(IsBlank(ctxEsito)), ClearCollect(colStand, ARCADEMilanoAPI.elencoStand({edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)))
+              If(Not(IsBlank(ctxEsito)), If(IsBlank(varRinnovo), ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione})); Set(varStandPreventivo, LookUp(colStand, codice_stand = varStandPreventivo.codice_stand)), Set(varStandPreventivo, LookUp(ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: EdizioneRinnovo}), codice_stand = varStandPreventivo.codice_stand))))
             Size: =14
             Text: ="Salva"
             Visible: =HaStand And IsBlank(ctxEsito)

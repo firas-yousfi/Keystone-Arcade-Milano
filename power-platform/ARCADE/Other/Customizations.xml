@@ -14,6 +14,14 @@
   <CanvasApps />
   <Connectors />
   <connectionreferences>
+    <connectionreference connectionreferencelogicalname="key_sharedapprovals_296d6">
+      <connectionreferencedisplayname>Standard approvals ARCADE-296d6</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="key_sharedapprovals_87680">
       <connectionreferencedisplayname>Standard approvals ARCADE-87680</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
@@ -28,6 +36,22 @@
       <customconnectorid>
         <connectorid>c4d6a91b-ae31-44c6-a075-99e5adf6fb2a</connectorid>
       </customconnectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="key_sharedcommondataserviceforapps_0e591">
+      <connectionreferencedisplayname>Microsoft Dataverse ARCADE-0e591</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="key_sharedoffice365_5238a">
+      <connectionreferencedisplayname>Office 365 Outlook ARCADE-5238a</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>
       <statecode>0</statecode>

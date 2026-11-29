@@ -11,10 +11,10 @@
           "logicalName": "key_arcade-20milano"
         }
       },
-      "shared_approvals": {
+      "shared_approvals_2": {
         "runtimeSource": "invoker",
         "connection": {
-          "connectionReferenceLogicalName": "key_sharedapprovals_87680"
+          "connectionReferenceLogicalName": "key_sharedapprovals_296d6"
         },
         "api": {
           "name": "shared_approvals"
@@ -25,13 +25,13 @@
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$connections": {
-          "defaultValue": {},
-          "type": "Object"
-        },
         "$authentication": {
           "defaultValue": {},
           "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
         }
       },
       "triggers": {
@@ -71,21 +71,25 @@
       },
       "actions": {
         "Elenca_i_contratti": {
-          "runAfter": {},
+          "runAfter": {
+            "Inizializza_variabile_3": [
+              "Succeeded"
+            ]
+          },
           "metadata": {
             "operationMetadataId": "29ef6e82-bfeb-4393-a144-1b52d331c5fa"
           },
           "type": "OpenApiConnection",
           "inputs": {
-            "host": {
-              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-              "operationId": "elencoContratti",
-              "apiId": ""
-            },
             "parameters": {
-              "id_contratto": "@triggerBody()['text']"
+              "id_contratto": "@triggerBody()['text']",
+              "X-Utente-Email": "demo.commerciale@esempio.test"
             },
-            "authentication": "@parameters('$authentication')"
+            "host": {
+              "apiId": "",
+              "operationId": "elencoContratti",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+            }
           }
         },
         "Applica_a_ogni": {
@@ -93,116 +97,147 @@
           "actions": {
             "Condizione": {
               "actions": {
-                "Avvia_e_attendi_un'approvazione": {
-                  "runAfter": {},
-                  "metadata": {
-                    "operationMetadataId": "08f4e5d6-0213-49cd-8b07-dc98329a30db"
-                  },
-                  "type": "OpenApiConnectionWebhook",
-                  "inputs": {
-                    "host": {
-                      "connectionName": "shared_approvals",
-                      "operationId": "StartAndWaitForAnApproval",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
-                    },
-                    "parameters": {
-                      "approvalType": "Basic",
-                      "WebhookApprovalCreationInput/title": "Approvazione sconto contratto@{triggerBody()['text']}",
-                      "WebhookApprovalCreationInput/assignedTo": "@{triggerBody()['email']};",
-                      "WebhookApprovalCreationInput/details": "Espositore@{item()?['espositore/ragione_sociale']}- Sconto richiesto: % (inserire commento obbligatorio)@{item()?['sconto_pct']}",
-                      "WebhookApprovalCreationInput/enableNotifications": true,
-                      "WebhookApprovalCreationInput/enableReassignment": true
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                },
                 "Condizione_2": {
                   "actions": {
-                    "Applica_a_ogni_2": {
-                      "foreach": "@outputs('Avvia_e_attendi_un''approvazione')?['body/responses']",
-                      "actions": {
-                        "Registra_l'esito_dell'approvazione": {
-                          "runAfter": {},
-                          "metadata": {
-                            "operationMetadataId": "d621cac7-f330-4337-a2b6-5438a556d19c"
-                          },
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "host": {
-                              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                              "operationId": "registraEsitoApprovazione",
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
-                            },
-                            "parameters": {
-                              "id_contratto": "@triggerBody()['text']",
-                              "approvazione/esito": "approvato",
-                              "approvazione/commento": "@items('Applica_a_ogni_2')?['comments']",
-                              "approvazione/approvato_da": "@triggerBody()['email']"
-                            },
-                            "authentication": "@parameters('$authentication')"
-                          }
+                    "Registra_l'esito_dell'approvazione": {
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "id_contratto": "@triggerBody()?['text']",
+                          "approvazione/esito": "@if(equals(body('Avvia_e_attendi_un''approvazione')?['outcome'], 'Approve'), 'approvato', 'rifiutato')",
+                          "approvazione/commento": "@variables('commento')",
+                          "approvazione/approvato_da": "@triggerBody()?['email']",
+                          "X-Utente-Email": "demo.approvatore@esempio.test"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                          "operationId": "registraEsitoApprovazione",
+                          "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
                         }
+                      }
+                    },
+                    "Imposta_variabile_3": {
+                      "runAfter": {
+                        "Registra_l'esito_dell'approvazione": [
+                          "Failed",
+                          "TimedOut"
+                        ]
                       },
-                      "runAfter": {},
-                      "metadata": {
-                        "operationMetadataId": "77e61a19-f392-4e70-a7e5-d3602214755c"
-                      },
-                      "type": "Foreach"
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "motivo",
+                        "value": "@concat('Esito non registrato per il contratto ', triggerBody()?['text'], ': ', coalesce(body('Registra_l''esito_dell''approvazione')?['errore'], 'errore della chiamata all''API'), ' Il contratto non è stato modificato.')"
+                      }
                     }
                   },
                   "runAfter": {
-                    "Avvia_e_attendi_un'approvazione": [
+                    "Do_until": [
                       "Succeeded"
                     ]
                   },
                   "else": {
                     "actions": {
-                      "Applica_a_ogni_3": {
-                        "foreach": "@outputs('Avvia_e_attendi_un''approvazione')?['body/responses']",
-                        "actions": {
-                          "Registra_l'esito_dell'approvazione_2": {
-                            "runAfter": {},
-                            "metadata": {
-                              "operationMetadataId": "d0db79dd-6372-4b88-8f56-8b423208f614"
-                            },
-                            "type": "OpenApiConnection",
-                            "inputs": {
-                              "host": {
-                                "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                                "operationId": "registraEsitoApprovazione",
-                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
-                              },
-                              "parameters": {
-                                "id_contratto": "@triggerBody()['text']",
-                                "approvazione/esito": "rifiutato",
-                                "approvazione/commento": "@items('Applica_a_ogni_3')?['comments']",
-                                "approvazione/approvato_da": "@triggerBody()['email']"
-                              },
-                              "authentication": "@parameters('$authentication')"
-                            }
-                          }
-                        },
-                        "runAfter": {},
-                        "metadata": {
-                          "operationMetadataId": "06c85480-64f2-4142-b888-e4a0a9039fc0"
-                        },
-                        "type": "Foreach"
+                      "Imposta_variabile_2": {
+                        "type": "SetVariable",
+                        "inputs": {
+                          "name": "motivo",
+                          "value": "@concat('Esito non registrato per il contratto ', triggerBody()?['text'], ': nessun commento dopo ', string(variables('tentativi')), ' richieste. Il contratto resta «in approvazione»: si può premere di nuovo «Chiedi approvazione».')"
+                        }
                       }
                     }
                   },
                   "expression": {
-                    "equals": [
-                      "@outputs('Avvia_e_attendi_un''approvazione')?['body/outcome']",
-                      "Approve"
+                    "and": [
+                      {
+                        "greater": [
+                          "@length(variables('commento'))",
+                          0
+                        ]
+                      }
                     ]
                   },
                   "metadata": {
                     "operationMetadataId": "8928e4f9-9988-418d-91be-815eb4204100"
                   },
                   "type": "If"
+                },
+                "Do_until": {
+                  "actions": {
+                    "Incrementa_variabile": {
+                      "type": "IncrementVariable",
+                      "inputs": {
+                        "name": "tentativi",
+                        "value": 1
+                      }
+                    },
+                    "Avvia_e_attendi_un'approvazione": {
+                      "runAfter": {
+                        "Incrementa_variabile": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnectionWebhook",
+                      "inputs": {
+                        "parameters": {
+                          "approvalType": "Basic",
+                          "WebhookApprovalCreationInput/title": "@concat('Approvazione sconto contratto ', triggerBody()?['text'])",
+                          "WebhookApprovalCreationInput/assignedTo": "@triggerBody()?['email']",
+                          "WebhookApprovalCreationInput/details": "@concat(if(greater(variables('tentativi'), 1), concat('**Serve un commento per registrare la risposta.** Rispondi di nuovo scrivendo il commento (tentativo ', string(variables('tentativi')), ' di 3).', decodeUriComponent('%0A%0A')), ''), 'Espositore: ', item()?['espositore']?['ragione_sociale'], decodeUriComponent('%0A%0A'), 'Stand: ', item()?['codice_stand'], decodeUriComponent('%0A%0A'), 'Sconto richiesto: ', formatNumber(mul(float(item()?['sconto_pct']), 100), '0.##', 'it-IT'), '%', decodeUriComponent('%0A%0A'), 'Totale (imponibile, IVA esclusa): ', formatNumber(float(item()?['imponibile_eur']), 'N2', 'it-IT'), ' €', decodeUriComponent('%0A%0A'), 'Scrivi un commento: è obbligatorio, sia per approvare sia per rifiutare.')",
+                          "WebhookApprovalCreationInput/enableNotifications": true,
+                          "WebhookApprovalCreationInput/enableReassignment": true
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                          "operationId": "StartAndWaitForAnApproval",
+                          "connectionName": "shared_approvals_2"
+                        }
+                      }
+                    },
+                    "Imposta_variabile_1": {
+                      "runAfter": {
+                        "Avvia_e_attendi_un'approvazione": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "SetVariable",
+                      "inputs": {
+                        "name": "commento",
+                        "value": "@trim(coalesce(first(body('Avvia_e_attendi_un''approvazione')?['responses'])?['comments'], ''))"
+                      }
+                    }
+                  },
+                  "expression": "@or(greater(length(variables('commento')), 0), greaterOrEquals(variables('tentativi'), 3))",
+                  "limit": {
+                    "count": 3,
+                    "timeout": "P30D"
+                  },
+                  "type": "Until"
+                },
+                "Imposta_variabile_4": {
+                  "runAfter": {
+                    "Do_until": [
+                      "Failed",
+                      "TimedOut"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "motivo",
+                    "value": "@concat('Richiesta di approvazione non creata per il contratto ', triggerBody()?['text'], ': di solito l''approvatore non è un utente dell''organizzazione (direttore commerciale in Gestione) oppure la connessione Approvals non è valida. Il contratto non è stato modificato.')"
+                  }
                 }
               },
-              "runAfter": {},
+              "else": {
+                "actions": {
+                  "Imposta_variabile": {
+                    "type": "SetVariable",
+                    "inputs": {
+                      "name": "motivo",
+                      "value": "@concat('Richiesta di approvazione non inviata per il contratto ', triggerBody()?['text'], ': stato «', coalesce(item()?['stato'], '-'), '», sconto ', formatNumber(mul(float(coalesce(item()?['sconto_pct'], 0)), 100), '0.##', 'it-IT'), '%, valido fino al ', coalesce(item()?['valido_fino_al'], '-'), '. La richiesta parte solo per un contratto «in approvazione», con sconto oltre il 10% e fino al 20%, non scaduto.')"
+                    }
+                  }
+                }
+              },
               "expression": {
                 "and": [
                   {
@@ -215,6 +250,18 @@
                     "lessOrEquals": [
                       "@item()?['sconto_pct']",
                       0.2
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@item()?['stato']",
+                      "in approvazione"
+                    ]
+                  },
+                  {
+                    "lessOrEquals": [
+                      "@formatDateTime(convertFromUtc(utcNow(), 'W. Europe Standard Time'), 'yyyy-MM-dd')",
+                      "@coalesce(item()?['valido_fino_al'], '9999-12-31')"
                     ]
                   }
                 ]
@@ -234,6 +281,85 @@
             "operationMetadataId": "fc8c9aa6-a3ca-4017-95d0-4ebe43e620c7"
           },
           "type": "Foreach"
+        },
+        "Inizializza_variabile": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "commento",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Inizializza_variabile_2": {
+          "runAfter": {
+            "Inizializza_variabile": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "motivo",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "Inizializza_variabile_3": {
+          "runAfter": {
+            "Inizializza_variabile_2": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "tentativi",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Condizione_1": {
+          "actions": {
+            "Termina": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "APPROVAZIONE_NON_COMPLETATA",
+                  "message": "@variables('motivo')"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Applica_a_ogni": [
+              "Succeeded",
+              "Failed"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(variables('motivo'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "type": "If"
         }
       }
     },

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{54ea766a-1fff-4dac-85a8-5d1349d167c4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="key_padiglione" select="1" icon="1" preview="1">
+        <row name="result" id="key_statoallertapadiglioneid">
+          <cell name="key_padiglione" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="key_statoallertapadiglione">
+          <attribute name="key_statoallertapadiglioneid" />
+          <attribute name="key_padiglione" />
+          <attribute name="createdon" />
+          <order attribute="key_padiglione" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Stato Allerta Padiglione inattivi/e" languagecode="1040" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

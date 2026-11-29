@@ -1,1 +1,1 @@
-[{"templateId":"setheader","title":"Utente commerciale","parameters":{"x-ms-apimTemplateParameter.name":"X-Utente-Email","x-ms-apimTemplateParameter.value":"amministratore@esempio.test","x-ms-apimTemplateParameter.existsAction":"override","x-ms-apimTemplate-policySection":"Request","x-ms-apimTemplate-operationName":["chiSonoIo","leggiListino","elencoStand","elencoEspositori","creaPreventivo","elencoContratti","registraEsitoApprovazione","firmaContratto","registraPagamento","elencoAnomalie","aggiornaAnomalia","leggiPresenze"]}}]
+[]
