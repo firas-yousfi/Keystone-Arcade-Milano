@@ -244,6 +244,16 @@ prima di incollare, e controllare l'esito con una query.
   di una persona e il lavoro è di Babacar.
 <!-- fine solo team -->
 
+## Aggiornamento del 29/11 (M8 - T6): i contratti disdetti
+
+L'elenco dei pagamenti mostra anche i contratti **disdetti**, con il badge rosso scuro: dopo la disdetta si registra ancora
+l'acconto (e il saldo solo se è dovuto l'intero importo), quindi non devono sparire. Prima l'elenco teneva solo
+«firmato», «acconto pagato» e «saldato».
+
+**Non provato a schermo.** La modifica aggiunge «disdetto» al filtro dell'elenco e al colore del badge; compila, e l'app
+è stata salvata e pubblicata il 29/11. Si prova con la disdetta di M8 - T6, da Gestione, su un contratto nuovo: il
+contratto disdetto deve restare nell'elenco dei pagamenti.
+
 ## Cosa resta aperto
 
 <!-- solo team -->

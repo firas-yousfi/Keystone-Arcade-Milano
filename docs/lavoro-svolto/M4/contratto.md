@@ -68,6 +68,7 @@ Quando il pulsante non c'è o è spento:
 | da firmare | «Firma» attivo (solo `commerciale` e `amministratore`; per gli altri ruoli una nota) |
 | in approvazione | «Firma» **grigio** e la nota sull'approvazione del direttore commerciale (dal 26/11 al suo posto c'è «Chiedi approvazione») |
 | annullato | nessun pulsante, nota «Preventivo rifiutato dal direttore commerciale» |
+| disdetto | nessun pulsante; badge rosso scuro, distinto dall'«annullato» grigio (dal 29/11) |
 | firmato e oltre | nessun pulsante; si vedono data, chiusore e scadenze |
 
 ![Finestra della firma](immagini/contratto-finestra-firma.png)
@@ -158,6 +159,31 @@ Scelte di Andrea Asselle (21/11)<!-- solo team -->, da confermare dove segnato<!
     (`commerciale` o `amministratore`), ma non l'ho provata da sola: per farlo avevo aggiunto due pulsanti provvisori in
     testata (poi tolti) e Andrea ha osservato che lo staff non può comunque arrivare alla schermata.
 
+## Aggiornamento del 29/11 (M8 - T6): `disdetto` e IVA
+
+Due cambiamenti nell'elenco e nel dettaglio dei contratti, chiesti dalle risposte del cliente del 26/11:
+
+- **Stato `disdetto`.** Un contratto firmato e poi disdetto dalla pagina Gestione compare con un badge rosso scuro, nell'elenco e nel dettaglio, ed è nel filtro per stato. Non ha pulsanti: lo stand è tornato libero. Il testo del badge è lo stato scritto dall'API.
+- **IVA.** Nel dettaglio, a destra di «Chiuso da», compaiono due righe: «IVA 22%: *importo* €», con l'aliquota **del contratto** (quella dell'edizione, oppure quella decisa dall'amministrazione per quel contratto), e «Totale *importo* €», cioè l'imponibile più l'IVA. Se l'API non restituisce i campi (`aliquota_iva`, `iva_eur`, `totale_con_iva_eur`) compaiono «IVA» e «—». L'imponibile resta quello su cui si calcolano contratti e pagamenti.
+
+La colonna «Chiuso da» è larga 262 perché l'email del chiusore si legga intera; con 220 era tagliata.
+
+Provato in anteprima da Andrea Asselle il 29/11: il filtro con «disdetto» e le righe dell'IVA nel dettaglio compaiono; la prima versione tagliava l'email del chiusore e la colonna è stata allargata. **La versione allargata, pubblicata lo stesso giorno, non è stata riguardata a schermo.** Non provato con un contratto disdetto vero: la disdetta si prova in M8 - T6 da Gestione, su un contratto nuovo.
+
+## Aggiornamento del 29/11 (M8 - T6): l'utente delle chiamate dipende dal ruolo di prova
+
+Prima l'app diceva all'API, in ogni chiamata, di essere sempre lo stesso utente amministratore di prova, qualunque ruolo si scegliesse nel menu «Ruolo di prova». Ora la formula `EmailUtente` (in `App.Formulas`) dipende dal ruolo scelto:
+
+| Ruolo di prova | Utente demo che l'app dichiara all'API |
+|---|---|
+| commerciale (quello di partenza e il valore se il ruolo è vuoto) | `demo.commerciale` |
+| amministratore | `demo.approvatore` (ruolo `amministratore`) |
+| staff | `demo.staff` |
+
+Le operazioni che l'app chiama sono permesse sia al commerciale sia all'amministratore, quindi non ci sono `403`. Lo staff non può leggere niente dall'API, ed è quello che si vuole: con lo staff l'app non apre nessuna schermata. Il «Chiuso da» di un contratto firmato dall'app mostra ora l'utente demo del ruolo e non più un amministratore generico.
+
+Provato in anteprima da Andrea Asselle il 29/11: i tre ruoli (Planimetria, Contratti e Pagamenti per commerciale e amministratore; per lo staff la Home senza voci e con il messaggio) e la firma di un contratto di prova con il commerciale. Funziona: Andrea Asselle lo ha confermato, non ho screenshot. Salvato e pubblicato il 29/11.
+
 ## Cosa resta aperto
 
 1. **Salvare la firma disegnata: non serve per ora.** Sarebbe una funzione nuova: servirebbero un campo nel contratto e
@@ -222,7 +248,8 @@ Scelte di Andrea Asselle (21/11)<!-- solo team -->, da confermare dove segnato<!
    insieme** (il parametro diventa obbligatorio in ogni chiamata): passare l'email dell'**utente demo** che corrisponde
    al «Ruolo di prova» scelto (`demo.commerciale@esempio.test`, `demo.approvatore@esempio.test`; devono essere utenti
    attivi di `accesso.utente` e li crea Alessio), **non** `User().Email`; mostrare il commento dell'approvatore e
-   riconoscere un preventivo scaduto da `valido_fino_al`.
+   riconoscere un preventivo scaduto da `valido_fino_al`. **Fatto il 29/11** per l'email (vedi «Aggiornamento del
+   29/11 … l'utente delle chiamate»).
 <!-- fine solo team -->
 5. **Non provato su un tablet vero.** Tutte le prove sono con il mouse nel browser. Microsoft scrive che nell'app per
    Windows mouse e touch tracciano a tratti. «Conferma firma» si accende con il tocco del riquadro: va provato con dito e

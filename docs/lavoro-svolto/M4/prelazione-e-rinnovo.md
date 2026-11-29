@@ -203,6 +203,21 @@ aperta.
 - **I nomi delle colonne di `AddColumns` sono identificatori**, non stringhe: con le virgolette questa versione dà errore.
 
 <!-- solo team -->
+## Aggiornamento del 29/11 (M8 - T6): la data non è più «provvisoria»
+
+Il cliente ha confermato il 26/11 la scadenza della prelazione al 31/3/2027. Nella scheda Rinnovi la frase che la scrive
+non dice più «(data provvisoria, da confermare)»: ora dice «…fino al 31/03/2027. Dopo quella data lo stand si vende dalla
+planimetria.». La data continua a venire dal database (`parametri_edizione.scadenza_prelazione`); se non è definita la
+frase dice «scadenza non ancora definita».
+
+**Il `409` della prelazione.** Quando un altro espositore prova a prendere uno stand in prelazione, l'API risponde `409`
+«Stand in prelazione fino al *data*: può riconfermarlo solo l'espositore dell'edizione precedente.» e l'app mostra
+quel testo nel riquadro d'errore dei preventivi (titolo «Conflitto con lo stato attuale»). Non serve altro nell'app.
+Dalla planimetria il 2027 non si sceglie, quindi il rifiuto si prova dalla scheda Test del connector (`creaPreventivo`
+2027, altro espositore, stesso stand): è in M8 - T6.
+
+Provato in anteprima da Andrea Asselle il 29/11 (la frase di Rinnovi); salvato e pubblicato lo stesso giorno.
+
 ## Cosa resta aperto
 
 1. **Scadenza della prelazione 2027: da confermare, e la conferma spetta a Firas.** Il cliente non ha dato la data; il
