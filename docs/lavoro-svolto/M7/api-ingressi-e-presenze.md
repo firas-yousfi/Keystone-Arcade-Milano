@@ -2,6 +2,8 @@
 
 Autore: Vincenzo Angellotti (BID) · fatto il 23/11/2026 (entro 23/11) · ramo `m7-t4-api-fiera-ingressi-e-presenze`
 
+Aggiornato il 29/11 (raccolta di M7) con le risposte del cliente del 26/11.
+
 Due operazioni nel progetto `api/arcade/`: `POST /api/ingressi` (i varchi e il simulatore mandano le letture, una o a blocchi) e `GET /api/presenze` (le presenze stimate di un giorno per padiglione, il picco e il confronto con la soglia). Il contratto è quello delle schede 12 e 13 di `docs/lavoro-svolto/M1/operazioni-api.md` e, per `leggiPresenze`, la specifica 1.2.0: non l'ho cambiato. Nessuna migrazione nuova.
 
 ## 1. Cosa ho fatto
@@ -40,7 +42,7 @@ Intestazione `X-Api-Key` con la chiave dei varchi. Nessuna email, nessuna sessio
 ```
 curl -s -X POST http://localhost:8080/api/ingressi -H 'X-Api-Key: <chiave dei varchi>' -H 'Content-Type: application/json' -d '{"eventi":[
   {"id_evento":"V-0001","codice_biglietto":"T25041075","varco":"P1-Sud","istante":"2025-12-19T09:00:05+01:00","esito":"OK","origine":"simulatore"},
-  {"id_evento":"V-0002","codice_biglietto":"T25999999","varco":"P1-Sud","istante":"2025-12-19T09:00:09+01:00","esito":"OK","origine":"simulatore"}]}'
+  {"id_evento":"V-0002","codice_biglietto":"T25999999","varco":"P1-Sud","istante":"2025-12-19T09:00:09+01:00","esito":"KO","origine":"simulatore"}]}'
 ```
 
 ```json
@@ -53,7 +55,8 @@ curl -s -X POST http://localhost:8080/api/ingressi -H 'X-Api-Key: <chiave dei va
 | Caso | Cosa succede |
 |---|---|
 | `id_evento` già arrivato (in un'altra chiamata o più su nello stesso blocco) | conta in `gia_viste`; resta nel grezzo, non va nel pulito né di nuovo in quarantena. Vale la prima arrivata |
-| Codice che non è fra i biglietti dell'edizione dell'anno della lettura | quarantena `Q-TOR-06`, `OK` o `KO` che sia |
+| Codice che non è fra i biglietti dell'edizione dell'anno della lettura, respinto dal varco (`KO`) | quarantena `Q-TOR-06` |
+| Lo stesso codice sconosciuto, accettato dal varco (`OK`) | entra nel pulito e conta subito (risposta del cliente del 26/11, `V020`). La sera si completa con il file della biglietteria: una lettura vera il cui codice lì non c'è va fra le anomalie (`Q-ING-01`) e continua a contare. Finché il biglietto non c'è non è un Family |
 | Giornaliero nel giorno sbagliato; Business Day fuori dal venerdì fino alle 12:00 | quarantena `Q-TOR-07`, `Q-TOR-08` |
 | `KO` di un biglietto noto | nel pulito come `rifiutato`, 0 persone |
 | Doppia lettura, rientro, componente del gruppo | nel pulito con il loro tipo, come in M2 - T7; si cercano solo fra letture della stessa origine, anche a cavallo di due blocchi |
@@ -65,7 +68,7 @@ curl -s -X POST http://localhost:8080/api/ingressi -H 'X-Api-Key: <chiave dei va
 
 ## 3. `GET /api/presenze`
 
-Parametri `giorno` (obbligatorio, `AAAA-MM-GG`) e `origine` (`reale` se manca). Amministratore dal connector, staff dal login web. Risposta vera per il 20/12/2025:
+Parametri `giorno` (obbligatorio, `AAAA-MM-GG`) e `origine` (`reale` se manca). Amministratore (dal connector o, dal 26/11, dal login web) e staff (dal login web). Risposta vera per il 20/12/2025:
 
 ```json
 { "giorno": "2025-12-20", "origine": "reale", "permanenza_ore": 4,
@@ -73,14 +76,14 @@ Parametri `giorno` (obbligatorio, `AAAA-MM-GG`) e `origine` (`reale` se manca). 
     { "padiglione": "P1", "presenti": 13406, "capienza": 14000, "percentuale": 0.9576, "soglia_superata": true },
     { "padiglione": "P2", "presenti": 3893, "capienza": 4200, "percentuale": 0.9269, "soglia_superata": true },
     { "padiglione": "P3", "presenti": 1944, "capienza": 2300, "percentuale": 0.8452, "soglia_superata": false } ],
-  "capienze_provvisorie": true, "soglia_pct": 0.9000,
+  "capienze_provvisorie": false, "soglia_pct": 0.9000,
   "picco": { "istante": "2025-12-20T13:30:00+01:00", "presenti": 19243 },
   "picco_persone_ora": { "ora": "2025-12-20T10:00:00+01:00", "persone": 7544 } }
 ```
 
 - **Che istante sono i `presenti`** (il contratto non lo dice; **ASSUNZIONE** mia del 23/11): per un giorno reale passato il momento del picco (come nell'esempio della scheda 12); per oggi, adesso; per il simulatore, il momento dell'ultima lettura valida arrivata.
 - **Soglia.** `soglia_superata` è vero quando le persone raggiungono o superano soglia × capienza, senza arrotondare. Un padiglione senza capienza nel database non ha `capienza`, `percentuale` né `soglia_superata`.
-- **Da dove vengono i valori.** Permanenza: `kpi.parametro`. Capienze: `pulito.padiglione`. Soglia: `pulito.edizione`. `capienze_provvisorie` non ha una colonna nel database: è l'impostazione `ARCADE_CAPIENZE_PROVVISORIE` dell'API, predefinita a vero.
+- **Da dove vengono i valori.** Permanenza: `kpi.parametro`. Capienze: `pulito.padiglione`. Soglia: `pulito.edizione`. `capienze_provvisorie` non ha una colonna nel database: è l'impostazione `ARCADE_CAPIENZE_PROVVISORIE` dell'API, predefinita a falso dal 26/11, perché le capienze sono quelle ufficiali.
 - **Errori:** `404` «Nessun dato per il giorno richiesto.»; `422` «Giorno non valido.» e «Origine non valida: reale o simulatore.»; `401`, `403`.
 
 ## 4. Come l'ho provato
@@ -122,10 +125,14 @@ Non provato: Azure, e la permanenza o il fuso con letture vere del 2026.
 
 ## 6. Cosa resta aperto
 
-1. **Le viste KPI non filtrano l'origine** (per Firas e Alessio). `kpi.presenze_giornaliere` somma anche le letture del simulatore: dopo il 20/12/2025 simulato il 2025 passa da **54.619 a 75.932** (misurato sulla copia). `kpi.visitatori_unici` in questa prova non cambia (49.441), ma non filtra nemmeno lei. Va corretto con una migrazione nuova, **V019** (V018 è già usata), prima di M7 - T5. Qui non l'ho fatto.
-2. **I biglietti 2026 venduti in giornata.** La biglietteria arriva a file a fine giornata: chi compra ed entra lo stesso giorno ha un codice che non c'è ancora, la lettura va in quarantena (`Q-TOR-06`) e **non conta nelle presenze in diretta**. Nessuna task rilegge quelle righe quando arriva il file: da decidere con Firas prima del 18/12.
+1. **Chiuso il 25/11: le letture del simulatore non si sommano a quelle vere.** Le viste delle presenze e dei visitatori contano solo le letture `reale` (`V019`). Prima, un 20/12/2025 simulato portava il 2025 da 54.619 a 75.932 presenze (misurato su una copia).
+2. **Chiuso il 26/11: i biglietti venduti in giornata.** Un passaggio accettato conta subito, anche se il codice non è ancora nel database (risposta del cliente, `V020`, tabella della sezione 2). Resta un limite: un biglietto che si scopre del giorno sbagliato solo la sera non viene scartato.
+<!-- solo team -->
 3. **Andrea Comin: `ARCADE_CHIAVE_VARCHI` su Azure.** Va impostata sull'App Service quando ripubblica (25/11), diversa da `ARCADE_CHIAVE_API`: senza, l'API non parte. Il pacchetto si costruisce dal repository intero, non dalla sola `api/arcade/`: senza `caricamento/tornelli/sql/` Maven non dà errore ma l'API non parte («Manca regole-tornelli/03-regole.sql»). Su Azure va anche controllato che `ruolo_api` possa creare tabelle temporanee (in PostgreSQL è il permesso predefinito di ogni database).
 4. **M7 - T5 (simulatore).** `id_evento` è unico anche fra le origini: serve un prefisso proprio (per esempio `S-`). Per azzerare la simulazione bisogna togliere le righe anche da `grezzo.ingressi_api`, altrimenti le letture rimandate risultano `gia_viste`.
+<!-- fine solo team -->
 5. **L'istante dei `presenti`** è un'ASSUNZIONE (sezione 3): la dicono M5 - T4 e M7 - T6 quando la usano. Con il simulatore l'allerta segue l'ultima lettura, con un giorno reale passato vede il picco.
+<!-- solo team -->
 6. **`GET /api/presenze` su Azure** può essere più lenta di qui: il cruscotto (M7 - T6) scelga l'intervallo dopo averla misurata.
+<!-- fine solo team -->
 7. **`grezzo.ingressi_api` non ha un indice su `id_evento`**: con le letture di un'edizione non serve; con molte di più i blocchi rallentano.

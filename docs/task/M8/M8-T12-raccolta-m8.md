@@ -22,6 +22,7 @@ Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, i
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M8/`: per primo `riepilogo-M8.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
 - Risultati attesi di M8: `riconciliazione-numeri.md`, `prova-isolamento-e-minori.md`, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `copione-demo.md`, `dati-di-prova.md`, `stato-2026-11-20.md`, `stato-2026-11-27.md`, `congelamento-delle-funzioni.md` e `readme-finale.md`.
+- **Novità del 29/11 (raccolta di M7, `docs/decisioni/2026-11-29-raccolta-m7.md`): tre cose in `prova-isolamento-e-minori.md` prima di generare il Word.** (1) La riga 9 dice che `ruolo_api` ha `UPDATE` solo su `password_hash` e `deve_cambiare_password`: è falso. Secondo le migrazioni di `db/migrazioni/` scrive anche ingressi, visite, contratti, righe, pagamenti, prelazione, anomalie, utenti, listino, destinatari e date dell'edizione, e legge le tabelle di tutti gli schemi che usa: è il disegno, non una perdita, ma va scritto giusto. (2) L'indirizzo del server in «Cosa ho fatto» va fra i marcatori «solo team». (3) La riga 2 (utente inesistente, `403`) non ha provato la password: l'esito vero è in `prova-dopo.md` (M8 - T8).
 
 ## Input
 

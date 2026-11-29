@@ -32,6 +32,10 @@ Scrivere il README finale del repository: architettura, scelte, strada A, nota o
   2. controlla che «Contratti 2026» e «Tre edizioni» mostrino quello che dicono i testi (2 stand, 28 m², 0,6%);
   3. salva il file stando sulla pagina «Visitatori e presenze» (il 27/11 si apriva su «Controllo», una pagina di verifica);
   4. committa il `.pbix`, spingi e apri la pull request.
+- **Novità del 29/11 per Andrea Comin (raccolta di M7, `docs/decisioni/2026-11-29-raccolta-m7.md`): finire il confronto dei numeri prima della demo** (le ore e la data della task non cambiano). In `docs/lavoro-svolto/M8/riconciliazione-numeri.md` i valori sono ripresi da controlli precedenti: non c'è stata una nuova lettura del database né un aggiornamento di Power BI. Quando aggiorni il report qui sopra:
+  1. leggi gli stessi indicatori nelle viste, in Power BI, nel cruscotto e nel portale sull'ambiente pubblicato (i valori attesi sono nel «Fatto quando» di M8 - T4) e aggiungi al documento la tabella `KPI | edizione | vista SQL | Power BI | cruscotto | portale | differenza`. Per cruscotto e portale servono l'utente staff di prova e quello del portale di `P1-A12`: le password si chiedono ad Alessio in privato;
+  2. scrivi `db/prove/riconciliazione.sql`, la query che estrae dalle viste i valori della tabella: M8 - T4 la chiede e non c'è;
+  3. correggi due frasi superate del documento: i contatti sono uno per indirizzo **e per espositore**, non le «persone diverse» (`V020`); la saturazione conta solo i contratti **firmati**, non tutti i «non annullati» (`V018`).
 
 ## Input
 

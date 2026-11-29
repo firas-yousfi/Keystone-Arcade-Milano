@@ -218,7 +218,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Solo se il cliente approva il passaporto: le soglie dello sconto sul biglietto 2027 e la classifica per classe di dimensione.
 - [ ] **M7 - T13** Proposta passaporto: codici sconto 2027 · Alessio (BID) · 2 h · entro 26/11 · **scartata il 27/11: non si fa** (il cliente non l'ha approvata il 5/11)
   - Cosa fare: Solo se il cliente approva il passaporto: a fine giornata assegnare a ogni biglietto che ha raggiunto una soglia il suo codice sconto per il biglietto 2027, in un formato che la biglietteria del cliente accetta.
-- [ ] **M7 - T14** Raccolta M7 · Firas (BID) · 1 h · entro 30/11
+- [x] **M7 - T14** Raccolta M7 · Firas (BID) · 1 h · entro 30/11 · fatto il 29/11
   - Cosa fare: Scrivere il riepilogo di M7 e produrre `docs/lavoro-svolto/M7/README-M7.docx`, il documento Word per il cliente.
 
 ## M8 — Test e demo

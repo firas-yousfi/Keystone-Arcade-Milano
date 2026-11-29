@@ -77,12 +77,14 @@ Poi `http://localhost:8080/accedi.html`.
 - **Riepilogo:** quattro riquadri come nel mockup, con i tre numeri chiesti dalla task (totale, giorno di punta, ora di punta) e le visite di quell'ora. Il giorno di punta lo calcola la pagina da `per_giorno`; a parità vale il primo, come per l'ora di punta.
 - **Selettore del giorno:** parte da «Tutti i giorni», come nel mockup.
 - **Un'ora senza registrazioni** mostra un trattino, non zero.
-- **Staff:** dopo l'accesso legge che non c'è ancora una pagina. M7 - T6 aggiunge il cruscotto in `js/api.js` (`PAGINE_DEL_RUOLO`).
+- **Staff:** dopo l'accesso va al cruscotto, aggiunto con M7 - T6 in `js/api.js` (`PAGINE_DEL_RUOLO`).
 
 ## Cosa resta aperto
 
+<!-- solo team -->
 1. **Azure:** il portale si vede all'indirizzo https solo dopo la ripubblicazione dell'API (Andrea Comin, 27/11). L'utente dell'espositore di `P1-A12` su Azure lo crea Alessio entro il 27/11.
+<!-- fine solo team -->
 2. **Edizione:** il portale non ha un selettore. Mostra l'ultima edizione in cui l'espositore ha visite: se un espositore avrà visite del 2026 (anche del simulatore), il 2025 non si vedrà più. Dopo il 27/11 aggiungerlo sarebbe una funzione nuova.
-3. **Firefox:** le prove nel browser sono state fatte con il motore di Chrome.
+3. **Firefox:** queste prove sono state fatte con il motore di Chrome; il portale è stato riprovato in Firefox il 25/11 con il cruscotto (M7 - T6). Il salvataggio delle password in Firefox non è provato.
 4. **Radice del sito:** `/` risponde «Risorsa non trovata.»; si entra da `/accedi.html`.
 5. **Intestazioni di sicurezza** delle pagine (`Content-Security-Policy`): non fatte, come già segnato in M7 - T3. Le pagine non hanno script o stili scritti dentro l'HTML.
