@@ -1,0 +1,100 @@
+﻿# M8-T4 – Riconciliazione dei numeri
+
+**Data:** 29 novembre 2026  
+**Operatore:** Andrea Comin  
+**Ambito:** database ARCADE, API e indicatori di reporting
+
+## 1. Obiettivo
+
+Verificare la coerenza degli indicatori di visitatori, presenze, saturazione, ricavi, picchi e visite agli stand, documentando le differenze dovute alle rispettive definizioni.
+
+Non sono state modificate le definizioni dei KPI, i dati sorgente o i report.
+
+## 2. Definizioni adottate
+
+Le viste dello schema `kpi` leggono i dati puliti.
+
+| Indicatore | Definizione |
+|---|---|
+| Visitatori unici | Persone associate a biglietti con almeno un ingresso accettato, conteggiate una volta nell'edizione |
+| Presenze | Persone conteggiate nei passaggi validi ai varchi |
+| Saturazione | Metri quadrati degli stand venduti divisi per i metri quadrati disponibili |
+| Ricavo per m² | Area e maggiorazioni di posizione dopo lo sconto, senza extra e sponsorizzazioni |
+| Picco di presenza | Stima delle persone presenti, con permanenza parametrica di 240 minuti e chiusura alle 19:00 |
+| Costo per contatto | Imponibile dei contratti firmati rapportato alle persone diverse registrate come contatti |
+| Costo per visita | Imponibile rapportato alle scansioni reali |
+
+## 3. Visitatori e presenze
+
+Valori già verificati nei precedenti controlli:
+
+| Indicatore | 2024 | 2025 |
+|---|---:|---:|
+| Persone con biglietto | 42.979 | 51.259 |
+| Persone entrate almeno una volta | 41.434 | 49.441 |
+| Presenze | 45.670 | 54.619 |
+
+Nel 2025 è entrato almeno una volta il 96,4% delle persone con biglietto.
+
+Le presenze sono superiori ai visitatori unici perché misurano i passaggi validi ai varchi e non le singole persone una sola volta. La differenza non costituisce di per sé un'anomalia.
+
+La migrazione V019 ha corretto le viste affinché le letture del simulatore non vengano conteggiate come ingressi reali.
+
+## 4. Saturazione e ricavo per m²
+
+Valori già verificati:
+
+| Indicatore | 2024 | 2025 |
+|---|---:|---:|
+| Saturazione | 66,1% | 70,8% |
+| Ricavo per m² | 159 € | 171 € |
+
+La saturazione considera gli stand con contratto non annullato e i metri quadrati disponibili per l'edizione.
+
+Il ricavo per m² considera le voci di area e maggiorazione dopo lo sconto. Non comprende extra e sponsorizzazioni.
+
+La migrazione V018 ha aggiornato saturazione e ricavo per m² per considerare soltanto i contratti firmati.
+
+## 5. Picco di presenza
+
+Il modello usa una permanenza ipotizzata di quattro ore, regolabile tra 120 e 300 minuti, e considera la chiusura alle 19:00.
+
+Il picco di circa 19.200 persone è stato rilevato per sabato 20 dicembre 2025, intorno alle 13:30, nella finestra di permanenza considerata.
+
+È una stima e non un conteggio diretto delle persone contemporaneamente presenti: i varchi registrano gli ingressi, non le uscite.
+
+Per la riconciliazione va quindi mantenuta distinta la misura delle presenze effettive registrate dal valore stimato di affollamento.
+
+## 6. Visite agli stand e contatti
+
+- Stand P1-A12: 1.005 visite nel 2025.
+- Contatti 2025: 1.684.
+- Costo per contatto 2025: 396,28 €.
+- Costo per visita 2025: 18,90 €.
+
+Il costo utilizza l'imponibile dei contratti firmati. Le visite considerate sono le scansioni reali; i contatti sono le persone diverse registrate nella tabella `pulito.contatto`.
+
+Gli stand senza visite non devono essere interpretati come aventi costo zero: la vista restituisce lo stato `nessun dato`.
+
+## 7. Modifiche e verifiche tecniche correlate
+
+- V018: KPI di saturazione e ricavo per m² basati sui contratti firmati.
+- V019: esclusione delle letture del simulatore dalle viste di presenze e visitatori.
+- V020: gestione degli ingressi senza biglietto e dei contatti.
+- V021: aggiornamenti della gestione.
+
+La prova automatizzata di V019 utilizza una transazione e termina con `ROLLBACK`, verificando che le letture simulate non alterino le viste e che una lettura reale venga conteggiata.
+
+L'esportazione della soluzione Power Platform è stata completata e ripetuta. Il secondo export ha prodotto lo stesso insieme di modifiche del primo. I file JSON esportati sono stati validati e `git diff --check` non ha segnalato errori di spaziatura.
+
+## 8. Limiti e conclusioni
+
+I valori riportati sono quelli già ottenuti e verificati nei precedenti controlli del progetto. In questa sessione non è stata eseguita una nuova interrogazione completa del database né un nuovo aggiornamento di Power BI.
+
+Le differenze tra visitatori unici, presenze e picco stimato dipendono dalle definizioni degli indicatori e non vanno corrette forzando i numeri a coincidere.
+
+Non sono state modificate le formule dei KPI, le migrazioni, i dati o i report.
+
+I flussi Power Platform che prevedono invii email sono stati soltanto esaminati: non sono stati eseguiti né attivati.
+
+**Esito:** riconciliazione documentale completata sulla base dei valori già verificati e delle definizioni ufficiali. Restano fuori da questa verifica una nuova interrogazione completa del database e un confronto live aggiornato con Power BI.
