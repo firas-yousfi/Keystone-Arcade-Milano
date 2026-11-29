@@ -170,6 +170,20 @@ La colonna «Chiuso da» è larga 262 perché l'email del chiusore si legga inte
 
 Provato in anteprima da Andrea Asselle il 29/11: il filtro con «disdetto» e le righe dell'IVA nel dettaglio compaiono; la prima versione tagliava l'email del chiusore e la colonna è stata allargata. **La versione allargata, pubblicata lo stesso giorno, non è stata riguardata a schermo.** Non provato con un contratto disdetto vero: la disdetta si prova in M8 - T6 da Gestione, su un contratto nuovo.
 
+## Aggiornamento del 29/11 (M8 - T6): l'utente delle chiamate dipende dal ruolo di prova
+
+Prima l'app diceva all'API, in ogni chiamata, di essere sempre lo stesso utente amministratore di prova, qualunque ruolo si scegliesse nel menu «Ruolo di prova». Ora la formula `EmailUtente` (in `App.Formulas`) dipende dal ruolo scelto:
+
+| Ruolo di prova | Utente demo che l'app dichiara all'API |
+|---|---|
+| commerciale (quello di partenza e il valore se il ruolo è vuoto) | `demo.commerciale` |
+| amministratore | `demo.approvatore` (ruolo `amministratore`) |
+| staff | `demo.staff` |
+
+Le operazioni che l'app chiama sono permesse sia al commerciale sia all'amministratore, quindi non ci sono `403`. Lo staff non può leggere niente dall'API, ed è quello che si vuole: con lo staff l'app non apre nessuna schermata. Il «Chiuso da» di un contratto firmato dall'app mostra ora l'utente demo del ruolo e non più un amministratore generico.
+
+Provato in anteprima da Andrea Asselle il 29/11: i tre ruoli (Planimetria, Contratti e Pagamenti per commerciale e amministratore; per lo staff la Home senza voci e con il messaggio) e la firma di un contratto di prova con il commerciale. Funziona: Andrea Asselle lo ha confermato, non ho screenshot. Salvato e pubblicato il 29/11.
+
 ## Cosa resta aperto
 
 1. **Salvare la firma disegnata: non serve per ora.** Sarebbe una funzione nuova: servirebbero un campo nel contratto e
@@ -234,7 +248,8 @@ Provato in anteprima da Andrea Asselle il 29/11: il filtro con «disdetto» e le
    insieme** (il parametro diventa obbligatorio in ogni chiamata): passare l'email dell'**utente demo** che corrisponde
    al «Ruolo di prova» scelto (`demo.commerciale@esempio.test`, `demo.approvatore@esempio.test`; devono essere utenti
    attivi di `accesso.utente` e li crea Alessio), **non** `User().Email`; mostrare il commento dell'approvatore e
-   riconoscere un preventivo scaduto da `valido_fino_al`.
+   riconoscere un preventivo scaduto da `valido_fino_al`. **Fatto il 29/11** per l'email (vedi «Aggiornamento del
+   29/11 … l'utente delle chiamate»).
 <!-- fine solo team -->
 5. **Non provato su un tablet vero.** Tutte le prove sono con il mouse nel browser. Microsoft scrive che nell'app per
    Windows mouse e touch tracciano a tratti. «Conferma firma» si accende con il tocco del riquadro: va provato con dito e

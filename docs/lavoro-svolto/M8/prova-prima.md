@@ -16,8 +16,9 @@ Prima della prova, le correzioni che M8 - T6 chiedeva (note del 26/11 e del 28/1
   - IVA con l'aliquota del contratto nel dettaglio di Contratti (`aliquota_iva`, `iva_eur`, `totale_con_iva_eur`).
   - Rinnovi: tolta la dicitura «data provvisoria, da confermare», perché il cliente ha confermato il 31/3/2027 ([prelazione-e-rinnovo.md](../M4/prelazione-e-rinnovo.md)).
   - Il messaggio del `409` della prelazione non ha richiesto modifiche: l'app mostra già il testo dell'API.
+  - **`X-Utente-Email` per ruolo di prova:** commerciale usa `demo.commerciale`, amministratore `demo.approvatore`, staff `demo.staff` (formula `EmailUtente`, [contratto.md](../M4/contratto.md)). Provato in anteprima con i tre ruoli e con una firma.
 
-Ancora da fare prima della prova: `X-Utente-Email` per ruolo di prova.
+Le correzioni dell'app chieste da M8 - T6 sono finite.
 
 ## Persone e utenti
 
@@ -85,7 +86,7 @@ Per ora solo le prove di preparazione, dall'anteprima di Studio e dalla cronolog
 ## Cosa resta aperto
 
 1. **Fare la prova dello scenario** con almeno tre persone e completare le tabelle.
-2. **`X-Utente-Email` per ruolo di prova** nell'app: oggi è un valore fisso (un utente amministratore di prova) per tutti. Da decidere, perché cambiare l'utente può far rifiutare all'API alcune operazioni.
+2. **Chi osserva e il direttore commerciale per la demo** (vedi sotto): le correzioni dell'app sono finite, restano le scelte sulle persone.
 3. **Il direttore commerciale per la demo:** va scelto con il team (deve essere un utente dell'organizzazione).
 4. **Alla fine della prova**, togliere i contratti 2026 di prova (devono restare solo `C2026-9001` e `C2026-9002`) e i preventivi 2027 creati, poi avvisare Andrea Comin (report Power BI) e Alessio Bonina (M8 - T8).
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
