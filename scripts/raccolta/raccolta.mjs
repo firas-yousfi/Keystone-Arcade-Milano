@@ -27,6 +27,10 @@ const FONT_CODICE = 'Consolas';
 const PAGINA = { larghezza: 11906, altezza: 16838, margine: 1247 };
 const LARGHEZZA_TESTO = PAGINA.larghezza - 2 * PAGINA.margine;
 const DIMENSIONE_TITOLO = { 1: 44, 2: 30, 3: 25, 4: 22 }; // mezzi punti
+// Immagini, in pixel (96 per pollice). Fuori dalle tabelle un'immagine è larga al massimo 580; dentro una tabella al
+// massimo quanto la sua cella. L'altezza massima tiene in pagina una schermata di telefono, alta e stretta.
+const LARGHEZZA_IMMAGINE = 580;
+const ALTEZZA_IMMAGINE = 620;
 
 const linea = (colore, spessore = 4) => ({ style: BorderStyle.SINGLE, size: spessore, color: colore });
 const sfondo = (colore) => ({ type: ShadingType.CLEAR, fill: colore, color: 'auto' });
@@ -80,17 +84,31 @@ function nomeMacrotask(macrotask) {
   return `${macrotask} — ${riga.slice(`## ${macrotask} —`.length).replace(/\s*\(.*\)\s*$/, '').trim()}`;
 }
 
-function dimensioniPng(dati) {
-  if (dati.length < 24 || dati.readUInt32BE(0) !== 0x89504e47) throw new Error('il file non è un PNG');
-  return { larghezza: dati.readUInt32BE(16), altezza: dati.readUInt32BE(20) };
+// Tipo, larghezza e altezza di un PNG o di un JPEG, letti dal file.
+function dimensioniImmagine(dati) {
+  if (dati.length >= 24 && dati.readUInt32BE(0) === 0x89504e47) {
+    return { tipo: 'png', larghezza: dati.readUInt32BE(16), altezza: dati.readUInt32BE(20) };
+  }
+  if (dati.length > 4 && dati.readUInt16BE(0) === 0xffd8) {
+    // Un JPEG è una fila di segmenti: le dimensioni stanno in quello di «inizio del fotogramma» (da C0 a CF, tolti
+    // C4, C8 e CC, che sono altro).
+    for (let i = 2; i + 9 < dati.length && dati[i] === 0xff;) {
+      const segno = dati[i + 1];
+      if (segno >= 0xc0 && segno <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(segno)) {
+        return { tipo: 'jpg', larghezza: dati.readUInt16BE(i + 7), altezza: dati.readUInt16BE(i + 5) };
+      }
+      i += segno === 0xff ? 1 : 2 + dati.readUInt16BE(i + 2);
+    }
+  }
+  throw new Error('il file non è un PNG né un JPEG che so leggere');
 }
 
-function immaginePng(file, larghezzaMax) {
+function immagine(file, larghezzaMax) {
   const dati = readFileSync(file);
-  const { larghezza, altezza } = dimensioniPng(dati);
-  const scala = Math.min(1, larghezzaMax / larghezza);
+  const { tipo, larghezza, altezza } = dimensioniImmagine(dati);
+  const scala = Math.min(1, larghezzaMax / larghezza, ALTEZZA_IMMAGINE / altezza);
   return new ImageRun({
-    type: 'png', data: dati,
+    type: tipo, data: dati,
     transformation: { width: Math.round(larghezza * scala), height: Math.round(altezza * scala) },
     altText: { title: path.basename(file), description: path.basename(file), name: path.basename(file) },
   });
@@ -134,11 +152,13 @@ function elementiInline(tokens, stile, contesto) {
   return elementi.flat();
 }
 
-// Le immagini locali in PNG entrano nel Word; le altre diventano la loro descrizione, con un avviso.
+// Le immagini locali in PNG o JPEG entrano nel Word; le altre diventano la loro descrizione, con un avviso.
 function immagineInline(t, contesto) {
   const file = path.resolve(contesto.cartella, decodeURI(t.href));
-  if (!/^https?:/i.test(t.href) && /\.png$/i.test(file) && existsSync(file)) return [immaginePng(file, 580)];
-  console.warn(`Avviso: l'immagine «${t.href}» in ${contesto.file} non è un PNG locale: nel Word c'è solo la descrizione.`);
+  if (!/^https?:/i.test(t.href) && /\.(png|jpe?g)$/i.test(file) && existsSync(file)) {
+    return [immagine(file, contesto.larghezzaImmagine)];
+  }
+  console.warn(`Avviso: l'immagine «${t.href}» in ${contesto.file} non è un PNG o un JPEG locale: nel Word c'è solo la descrizione.`);
   return [new TextRun({ text: `[immagine: ${t.text || t.href}]`, italics: true, color: COLORE.grigio })];
 }
 
@@ -228,14 +248,20 @@ function larghezzeColonne(t) {
 function tabella(t, contesto) {
   const larghezze = larghezzeColonne(t);
   const allineamento = (a) => (a === 'center' ? AlignmentType.CENTER : a === 'right' ? AlignmentType.RIGHT : AlignmentType.LEFT);
-  const cella = (dati, colonna, intestazione, zebra) => new TableCell({
-    width: { size: larghezze[colonna], type: WidthType.DXA },
-    shading: intestazione ? sfondo(COLORE.inchiostro) : zebra ? sfondo(COLORE.sfondoRiga) : undefined,
-    children: [new Paragraph({
-      alignment: allineamento(t.align[colonna]), spacing: { after: 0, line: 250 },
-      children: elementiInline(dati.tokens, intestazione ? { bold: true, color: 'FFFFFF', size: 19 } : { size: 19 }, contesto),
-    })],
-  });
+  const cella = (dati, colonna, intestazione, zebra) => {
+    // Un'immagine nella cella è larga al massimo quanto la cella senza i margini (100 twip per lato; 15 twip = 1 px).
+    contesto.larghezzaImmagine = Math.min(LARGHEZZA_IMMAGINE, Math.floor((larghezze[colonna] - 200) / 15));
+    const figli = elementiInline(dati.tokens, intestazione ? { bold: true, color: 'FFFFFF', size: 19 } : { size: 19 }, contesto);
+    contesto.larghezzaImmagine = LARGHEZZA_IMMAGINE;
+    return new TableCell({
+      width: { size: larghezze[colonna], type: WidthType.DXA },
+      shading: intestazione ? sfondo(COLORE.inchiostro) : zebra ? sfondo(COLORE.sfondoRiga) : undefined,
+      children: [new Paragraph({
+        alignment: allineamento(t.align[colonna]), spacing: { after: 0, line: 250 },
+        children: figli,
+      })],
+    });
+  };
   const righe = [
     new TableRow({ tableHeader: true, cantSplit: true, children: t.header.map((c, i) => cella(c, i, true)) }),
     ...t.rows.map((r, n) => new TableRow({ cantSplit: true, children: r.map((c, i) => cella(c, i, false, n % 2 === 1)) })),
@@ -271,7 +297,7 @@ function blocchi(tokens, contesto) {
 
 function copertina(nomeMacro, data, haLogo) {
   const riga = (testo, opzioniRun, opzioniParagrafo = {}) => new Paragraph({ ...opzioniParagrafo, children: [new TextRun({ text: testo, font: FONT, ...opzioniRun })] });
-  const logo = haLogo ? [new Paragraph({ children: [immaginePng(LOGO, 320)] })] : [];
+  const logo = haLogo ? [new Paragraph({ children: [immagine(LOGO, 320)] })] : [];
   return [
     ...logo,
     riga('DOCUMENTO DI AVANZAMENTO', { size: 22, bold: true, color: COLORE.chiaveScura, characterSpacing: 40 }, { spacing: { before: 3000, after: 120 } }),
@@ -329,7 +355,7 @@ async function main() {
   const haLogo = existsSync(LOGO);
   if (!haLogo) console.log('Nota: il logo non c\'è in _fuori-repository/LOGO/keystone-logo-ritagliato.png: la copertina è senza logo.');
 
-  const contesto = { cartella, file: '', primoTitolo: true, elenchiNumerati: 0, tabelle: 0 };
+  const contesto = { cartella, file: '', primoTitolo: true, elenchiNumerati: 0, tabelle: 0, larghezzaImmagine: LARGHEZZA_IMMAGINE };
   const capitoli = nomi.flatMap((nome) => {
     contesto.file = nome;
     contesto.primoTitolo = true;

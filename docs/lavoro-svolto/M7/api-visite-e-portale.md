@@ -35,7 +35,7 @@ I tre numeri della risposta ci sono solo per `scansionato_da = visitatore` con u
 
 ## `GET /api/espositori/me/visite`
 
-L'espositore è `utente.idEspositore()` del login: non c'è nessun parametro che lo scelga, e un `codice_stand` o `id_espositore` nell'indirizzo si ignora. Parametro `edizione` (facoltativo; se manca, l'ultima edizione in cui l'espositore ha visite, altrimenti l'ultima in cui ha un contratto). Lo stand è quello del suo contratto non annullato in quell'edizione. Risposta per `P1-A12` nel 2025:
+L'espositore è `utente.idEspositore()` del login: non c'è nessun parametro che lo scelga, e un `codice_stand` o `id_espositore` nell'indirizzo si ignora. Parametro `edizione` (facoltativo; se manca, l'ultima edizione in cui l'espositore ha visite, altrimenti l'ultima in cui ha un contratto). Lo stand è quello del suo contratto non annullato né disdetto (la disdetta c'è dal 26/11) in quell'edizione. Risposta per `P1-A12` nel 2025:
 
 ```json
 {
@@ -54,8 +54,8 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
 - **Test Java (eseguiti con `bash prova.sh`, 20/11/2026).** `Tests run: 219, Failures: 0, Errors: 0`, `BUILD SUCCESS`: tutta la suite, comprese le 25 prove nuove (`VisiteTest` 14, `VisiteEspositoreTest` 11). Le ho lanciate sul computer di Alessio, in Docker con PostgreSQL e le migrazioni da V001 a V017.
 - **Il difetto rimesso (passo 6 della task).** Due prove, ognuna con il codice poi ripristinato e la suite rilanciata (di nuovo 219 su 219):
   1. Tolto da `RepositoryVisiteEspositore.standDi` il filtro sui contratti annullati: 5 prove su 11 falliscono, l'espositore A riceve `P1-A10` (contratto annullato, 500 visite) invece di `P1-A12` (1.005).
-  2. Tolto il filtro per espositore (`id_espositore`) da `standDi`: `unEspositoreNonVedeLoStandDiUnAltro` fallisce, l'espositore B riceve lo stand `P1-A12` e i dati di A (1.005 visite).
-  Nel primo tentativo il difetto 2 non era stato applicato davvero (la prova passava): il controllo della riga ha mostrato l'errore, e la prova è stata rifatta.
+  2. Tolto il filtro per espositore (`id_espositore`) da `standDi`: `unEspositoreNonVedeLoStandDiUnAltro` fallisce, l'espositore B riceve lo stand `P1-A12` e i dati di A (1.005 visite).<!-- solo team -->
+  Nel primo tentativo il difetto 2 non era stato applicato davvero (la prova passava): il controllo della riga ha mostrato l'errore, e la prova è stata rifatta.<!-- fine solo team -->
 - Non provato su Azure (V017 c'è dal 20/11/2026, ma i test non girano lì).
 
 ## Cosa ho deciso
@@ -71,5 +71,5 @@ Errori: `403` «Questa pagina è solo per gli espositori.» (staff, amministrato
 
 1. **V017** (schema congelato): Firas ha dato il sì e l'ho applicata su Azure il 20/11/2026, quindi la quarantena di `POST /api/visite` può scrivere lì (senza il permesso la chiamata rispondeva `500`).
 2. **L'isolamento è nell'API, non nel database.** L'API gira come `ruolo_api`, che legge tutto: il filtro per espositore sta in `RepositoryVisiteEspositore` (la vista `portale.visite_mio_stand` di M2 - T14 richiederebbe un `SET ROLE` per richiesta, non fatto). È ciò che i test «A non vede B» controllano; punto già aperto in `docs/lavoro-svolto/M2/accesso-espositore-e-minori.md`.
-3. **Staff con cookie.** Se la pagina di scansione è usata da un utente già entrato (cookie di sessione), la `POST` deve mandare anche il token CSRF come le altre pagine. Senza cookie non serve.
-4. **Rate limit e abusi.** `POST /api/visite` è aperta a chiunque conosca il codice di uno stand e di un biglietto entrato oggi: non c'è un limite alle chiamate. Da decidere con M7 - T9.
+3. **Staff con cookie.** Se la pagina di scansione è usata da un utente già entrato (cookie di sessione), la `POST` deve mandare anche il token CSRF come le altre pagine. Senza cookie non serve. La pagina di scansione lo fa (M7 - T9).
+4. **Rate limit e abusi.** `POST /api/visite` è aperta a chiunque conosca il codice di uno stand e di un biglietto entrato oggi: non c'è un limite alle chiamate. M7 - T9 non l'ha aggiunto: resta un limite noto.

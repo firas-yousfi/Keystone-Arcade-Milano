@@ -49,6 +49,15 @@ Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rin
   4. **Prelazione:** basta la prova dall'API che hai già fatto (`409`): dalla planimetria dell'app il 2027 non si sceglie.
   5. **Prezzo cambiato:** l'anteprima del preventivo 2027 nell'app usa ancora i prezzi del 2026: che il listino ricaricato vale si vede **dopo «Salva»**, dal valore dell'API (l'app avvisa che non coincide con l'anteprima).
   6. **Non lanciare `npm run demo -- --togli`:** toglie gli utenti e gli espositori di prova che servono agli altri. Si toglie solo il preventivo, con la sequenza del punto 1.
+- **Novità del 29/11 per Alessio (raccolta di M7, `docs/decisioni/2026-11-29-raccolta-m7.md`): i controlli di isolamento e sui minori che mancano** (le ore e la data della task non cambiano). In `docs/lavoro-svolto/M8/prova-isolamento-e-minori.md` non risultano fatti sull'ambiente pubblicato, e il cliente questi due punti li valuta. Li chiediamo a te perché hai le password degli utenti di prova.
+  1. Sull'API di Azure entra nel portale come `demo.espositore1@esempio.test` e poi come `demo.espositore2@esempio.test`: ognuno vede solo il suo stand (`P1-Z91` il primo, `P1-Z92` il secondo). Aggiungendo all'indirizzo di `portale.html` `?codice_stand=` con lo stand dell'altro non cambia niente; con quella sessione, aprendo `/api/stand` nello stesso browser, la risposta è `403`.
+  2. Dalla pagina `accedi.html` prova a entrare con un utente che non esiste (`prova.inesistente@esempio.test`): atteso `401` «Email o password sbagliate.». Il `403` scritto nella prova di M8 - T5 è la risposta a una chiamata senza il token della pagina: la password non è stata nemmeno guardata.
+  3. Con la sessione di un espositore prova anche una chiamata dello staff e una dell'ufficio: `/api/presenze?giorno=2025-12-20` e `/api/contratti` rispondono `403`.
+  4. Premi «Esci», poi riapri `portale.html` e `/api/espositori/me/visite`: il portale torna all'accesso e l'API risponde `401`.
+  5. Da Cloud Shell, come `ruolo_analisi` (l'utente di Power BI), prova a leggere due tabelle fuori da `kpi`: `SELECT * FROM commerciale.contratto LIMIT 1;` e `SELECT * FROM pulito.visita LIMIT 1;` devono dare «permission denied».
+  6. Minori: guarda cosa ricevono un espositore (`/api/espositori/me/visite`), lo staff (`/api/presenze?giorno=2025-12-20`) e Power BI (le viste di `kpi`): niente email, nomi o fasce d'età di singole persone, e niente da `contatti_stand_2025`. L'email del proprio utente in `/api/io` non conta.
+
+  Scrivi l'esito di ogni controllo in `docs/lavoro-svolto/M8/prova-dopo.md`. Se un tentativo riesce, avvisa subito il team.
 
 ## Input
 

@@ -41,7 +41,7 @@ La nota di decisione è `docs/decisioni/2026-11-16-variante-pagina-di-scansione.
 
 ## Cosa resta aperto
 
-- **Da dove la pagina dello staff prende il codice dello stand**, visto che `POST /api/visite` non ha login. Lo decide M7 - T9, che deve anche correggere il suo passo 5 (nella variante del personale si digita il codice del biglietto, non quello dello stand).
-- **Il Family**, che ha un solo codice: con il vincolo unico su biglietto, stand e giorno vale una visita per stand al giorno. È una domanda per Firas.
-- **La visita «da verificare»** per i biglietti venduti in giornata è una scelta del team: la conferma Firas entro il 24/11 (`2026-11-08-esito-sal1.md`).
+- **Il codice dello stand. Deciso il 21/11:** arriva dall'indirizzo della pagina (`?stand=P1-A12`), un segnalibro per stand sul telefono dello staff (`docs/decisioni/2026-11-21-controllo-delle-task-aperte.md`).
+- **Il Family. Deciso il 21/11:** ha un solo codice e conta una visita per stand e per giorno.
+- **La visita «da verificare»** per i biglietti venduti in giornata. **Confermata il 21/11:** il biglietto non ancora nel database dà una visita «da verificare».
 - **Il passaporto come proposta per il futuro**, se a fine progetto avanza tempo (C13).

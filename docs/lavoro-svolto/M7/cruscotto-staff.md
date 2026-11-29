@@ -13,7 +13,7 @@ Lo staff entra con email e password e vede su una schermata le presenze stimate 
 | Testata | Scelta del giorno e dei dati (reali, predefiniti, o simulati), nome utente, «Esci» |
 | Quattro numeri | Presenti in fiera (stima), picco del giorno con l'ora, più persone entrate in un'ora, ora dei dati e dell'ultimo aggiornamento |
 | Avviso | Fascia rossa quando un padiglione arriva alla soglia (90%, dal database), con le quote |
-| Tre padiglioni | Presenti, quota della capienza, stato (regolare, affollato, soglia superata), capienza «provvisoria», barra con il segno della soglia, curva della giornata con la linea della soglia |
+| Tre padiglioni | Presenti, quota della capienza, stato (regolare, affollato, soglia superata), capienza (ufficiale dal 26/11), barra con il segno della soglia, curva della giornata con la linea della soglia |
 | Curva del totale | Presenze stimate in fiera lungo la giornata, con il picco segnato |
 
 Le diciture sono quelle di M2 - T5 (§7): ogni numero di presenze è detto «stima», per padiglione sono le persone «entrate da qui nelle ultime 4 ore», le persone entrate in un'ora (una misura) stanno in un riquadro a parte. Nessun dato di singole persone.
@@ -83,8 +83,10 @@ Nella stessa occasione è stato riprovato in Firefox anche il portale (M7 - T10)
 
 ## Cosa resta aperto
 
+<!-- solo team -->
 1. **Azure:** il cruscotto si vede all'indirizzo https solo dopo la ripubblicazione dell'API (Andrea Comin, 27/11), con un utente staff che là va controllato o creato.
-2. **Letture in diretta:** il simulatore (M7 - T5) non c'è ancora; la curva che cresce si prova in M8 - T7. Con il simulatore va scelto «Simulati».
-3. **Amministratore:** non ha una password web (M7 - T3) e quindi non apre il cruscotto; le presenze le legge dal connector e dai report.
-4. **Capienze:** provvisorie finché il cliente non le comunica. Si cambiano nel database, senza toccare la pagina.
+<!-- fine solo team -->
+2. **Letture in diretta:** il simulatore c'è dal 28/11 (`simulatore.md`); la curva che cresce con le sue letture si prova in M8 - T7, scegliendo «Simulati».
+3. **Amministratore:** dal 26/11 può avere una password, per la pagina Gestione, e con quella apre anche il cruscotto.
+4. **Capienze:** ufficiali dal 26/11 (risposta del cliente). Si cambiano nel database, senza toccare la pagina. Le schermate di questa pagina sono state rifatte il 29/11.
 5. **Firefox e le password salvate:** il salvataggio e la compilazione automatica non sono provati (il profilo era nuovo).

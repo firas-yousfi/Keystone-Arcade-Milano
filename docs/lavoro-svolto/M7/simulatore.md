@@ -138,6 +138,7 @@ contratto 2026 non annullato né disdetto su uno stand che ha visite nel 2025**,
 
 - **In locale:** nessuno. I soli contratti 2026 sono i dimostrativi C2026-9001 (P1-Z91) e C2026-9002 (P1-Z92), stand
   senza visite nel 2025: il simulatore non ci manda niente.
+<!-- solo team -->
 - **Su Azure:** da controllare prima di lanciarlo, in sola lettura (C2026-9004 c'è solo là, e restano i contratti di prova
   di M4). La domanda:
 
@@ -148,6 +149,7 @@ SELECT c.id_contratto, c.codice_stand, c.stato
    AND EXISTS (SELECT 1 FROM pulito.visita_oraria v
                 WHERE v.codice_stand = c.codice_stand AND v.edizione = 2025 AND v.origine = 'reale');
 ```
+<!-- fine solo team -->
 
 ## 5. Cosa ho deciso
 
@@ -166,11 +168,14 @@ SELECT c.id_contratto, c.codice_stand, c.stato
 
 ## 6. Cosa resta aperto
 
-1. **Azure.** Lanciarlo solo con il sì di Vincenzo: prima la domanda della sezione 4 sui portali, poi la prova, poi
-   `--azzera --non-locale`. Servono la chiave dei varchi di Azure e l'amministratore del database, solo dall'ambiente.
+1. **Azure.** Non è ancora stato lanciato sull'ambiente pubblicato: si fa nella prova «durante» (M8 - T7).<!-- solo team --> Lanciarlo
+   solo con il sì di Vincenzo: prima la domanda della sezione 4 sui portali, poi la prova, poi `--azzera --non-locale`.
+   Servono la chiave dei varchi di Azure e l'amministratore del database, solo dall'ambiente.<!-- fine solo team -->
 2. **Le visite simulate stanno nel 2026 con la data di oggi.** Il portale le mostra come visite del 2026, non del
    20/12/2025; finché non si azzera, gli espositori della sezione 4 le vedono. Per vederle «all'ora giusta» servirebbe
    un'ora nella chiamata, cioè cambiare il contratto: non l'ho fatto.
 3. **Il grezzo dei rilanci.** Ogni rilancio aggiunge le chiamate a `grezzo.ingressi_api` (copia fedele di quello che
    arriva): l'azzeramento le toglie.
+<!-- solo team -->
 4. Questa task finisce dopo il congelamento del 27/11: la dichiara M8 - T3 (Novità del 23/11, punto 5).
+<!-- fine solo team -->

@@ -4,6 +4,8 @@ Autore: Firas Yousfi (BID) · fatto il 6/11/2026 · ramo `m7-t3-api-login-ruoli-
 
 Staff ed espositori entrano dal web con email e password, l'API apre una sessione e ognuno vede solo quello che il suo ruolo permette. Amministratore e commerciale continuano a entrare dal connector con la chiave e l'email (decisione del 3/11, M7 - T1, scelta A). Tutto sta in `api/arcade/`; i percorsi, le variabili e i limiti sono in `api/arcade/LEGGIMI.md`, sezione «Il login web».
 
+Aggiornato il 29/11 (raccolta di M7): dal 26/11, con le risposte del cliente, anche amministratore e commerciale possono avere una password, per la pagina Gestione, e dopo 5 password sbagliate l'email aspetta.
+
 ## Percorsi di login
 
 Non fanno parte delle dodici operazioni del connector: il contratto (1.1.0) non cambia.
@@ -11,7 +13,7 @@ Non fanno parte delle dodici operazioni del connector: il contratto (1.1.0) non 
 | Percorso | Cosa fa |
 |---|---|
 | `GET /web/sessione` | Chi sono, con la sessione (`nome`, `email`, `ruolo`, `id_espositore`, `deve_cambiare_password`); senza sessione `401`. Fa nascere il cookie `XSRF-TOKEN` |
-| `POST /web/login` | Modulo con `email` e `password` e l'intestazione `X-XSRF-TOKEN`. `200` con la risposta di `/web/sessione`; `401` «Email o password sbagliate.», sempre uguale |
+| `POST /web/login` | Modulo con `email` e `password` e l'intestazione `X-XSRF-TOKEN`. `200` con la risposta di `/web/sessione`; `401` «Email o password sbagliate.», sempre uguale; dal 26/11, dopo 5 errori in 15 minuti sulla stessa email, `429` «Troppi tentativi: riprova fra 15 minuti.» |
 | `POST /web/logout` | `204`, chiude la sessione |
 | `POST /web/password` | JSON con `password_attuale` e `password_nuova`; `204`, oppure `422` con il motivo. Dopo il cambio l'utente ha di nuovo il suo ruolo |
 
@@ -19,7 +21,8 @@ Non fanno parte delle dodici operazioni del connector: il contratto (1.1.0) non 
 
 | | amministratore | commerciale | staff | espositore |
 |---|---|---|---|---|
-| Come entra | connector (chiave + email) | connector | login web | login web |
+| Come entra | connector (chiave + email) e, dal 26/11, login web | connector e, dal 26/11, login web | login web | login web |
+| Pagina Gestione (dal 26/11, solo con il login web) | sì | solo il listino | no | no |
 | `GET /api/io` | sì | sì | sì | sì |
 | Listino, stand, espositori, preventivi, contratti, firma, pagamenti, anomalie | sì | sì | no | no |
 | Esito dell'approvazione di uno sconto | sì | no | no | no |
@@ -30,9 +33,11 @@ La tabella viene da `docs/lavoro-svolto/M1/operazioni-api.md` (colonna «Chi pu�
 
 **L'espositore e il suo stand.** `GET /api/espositori/me/visite` (M7 - T7) non avrà un parametro che scelga lo stand: l'espositore è quello della sessione, `utente.idEspositore()` (criterio CA-42). Le altre chiamate che lascerebbero chiedere uno stand (`GET /api/stand` e le altre commerciali) sono dei ruoli commerciali: per un espositore è `403`, e la risposta non contiene niente degli altri stand.
 
+<!-- solo team -->
 ## Come creare un utente di prova
 
-Staff ed espositori: `bash api/arcade/crea-utente.sh staff@esempio.test "Staff di prova" staff` oppure `… espositore@esempio.test "Espositore di prova" espositore ESP001`. Lo script inventa una password temporanea (la scrive una sola volta), calcola l'impronta bcrypt dentro un contenitore Docker con la libreria di Spring Security e inserisce l'utente con l'obbligo di cambiare la password. Amministratore e commerciale non hanno password e si inseriscono senza `password_hash`. Gli indirizzi sono finti (`@esempio.test`): nessun dato personale vero. Nei test le password si inventano a ogni esecuzione e nel database finiscono solo le impronte.
+Staff ed espositori: `bash api/arcade/crea-utente.sh staff@esempio.test "Staff di prova" staff` oppure `… espositore@esempio.test "Espositore di prova" espositore ESP001`. Lo script inventa una password temporanea (la scrive una sola volta), calcola l'impronta bcrypt dentro un contenitore Docker con la libreria di Spring Security e inserisce l'utente con l'obbligo di cambiare la password. Dal 26/11 lo script crea anche `amministratore` e `commerciale`; senza password usano solo il connector. Gli indirizzi sono finti (`@esempio.test`): nessun dato personale vero. Nei test le password si inventano a ogni esecuzione e nel database finiscono solo le impronte.
+<!-- fine solo team -->
 
 ## Cosa ho fatto
 
@@ -64,7 +69,10 @@ Su Docker, PostgreSQL 18.6, `eclipse-temurin:25-jdk`.
 | Password nel database | Solo impronte `{bcrypt}$2…`; dopo un cambio l'impronta è diversa e non contiene la password |
 | **Rimetti il difetto, dodici volte** (una riga cambiata, `prova.sh`, file rimesso; il controllo senza difetti passa con 84 su 84) | Fermati dai test: la password con un prefisso sconosciuto (`{noop}`) accettata; niente protezione CSRF (4 test falliti); la chiave del connector valida anche per staff ed espositori; «le mie visite» aperte a ogni utente; le presenze aperte a ogni utente; **un controllo di ruolo tolto su listino, stand ed espositori** (come chiede la task, 6 falliti); il cambio password che non controlla la password attuale; la password temporanea che dà già il ruolo; la password nuova salvata in chiaro; una risposta `401` che crea una sessione (3 falliti); il filtro del cookie del token tolto (32 falliti). **Il dodicesimo, «un utente sconosciuto ha un messaggio diverso», passava**: le difese contro la scoperta delle email sono due (Spring Security nasconde «utente non trovato» e il gestore scrive sempre lo stesso messaggio) e un guasto solo non cambia nulla. Togliendo tutte e due le difese i test falliscono (2 test), quindi il test c'è |
 | **Prova a mano con `curl`** su un'API vera in Docker (come in esercizio: ruolo `ruolo_api`, chiave dall'ambiente, cookie `Secure`, costo bcrypt 12) su un database usa e getta, con tre utenti creati da `crea-utente.sh` | Tutto come atteso. **Cookie veri:** `XSRF-TOKEN` con `Path=/; Secure; SameSite=Strict` (senza `HttpOnly`, perché JavaScript lo deve leggere); `ARCADE_SESSIONE` con `Path=/; Secure; HttpOnly; SameSite=Strict`; il login scrive in ordine la cancellazione del token vecchio, il cookie di sessione e il token nuovo. **Login:** senza token `403`; password sbagliata `401`; giusto `200` con `deve_cambiare_password: true`. **Password temporanea:** `/api/io` `200`, `/api/presenze` e `/api/listino` `403` «Devi cambiare la password…»; password nuova di 5 caratteri `422`; cambio giusto `204`; l'identificatore di sessione cambia; il vecchio non vale più (`401`); `/api/presenze` diventa `404` (ammesso). **Tempi con bcrypt 12:** password sbagliata di un utente vero 0,393 e 0,397 s, utente inesistente 0,399 e 0,397 s; stessa risposta. **Isolamento:** gli espositori A e B vedono ognuno il proprio `id_espositore`; A su `/api/stand`, `?padiglione=P1`, `/api/espositori`, `/api/listino`, `/api/presenze`: `403` senza niente di P1-A02 né ESP002; `/api/espositori/me/visite`: `404` (ammesso). **Connector:** chiave e commerciale `200` (`/api/io`, `/api/stand`), nessun cookie scritto; chiave con l'email dello staff `403`; chiave sbagliata `401`; `POST /api/preventivi` con la chiave e senza token `404` (la CSRF non lo ferma). **Furto di sessione:** login con un cookie di sessione inventato: l'identificatore dopo il login è nuovo e il cookie inventato non apre niente (`401`). **Uscita:** senza token `403`; con token `204` e cookie cancellato; il cookie vecchio poi dà `401`. **Nel database:** `{bcrypt}$2a$12$…`, 68 caratteri, per le tre password temporanee e per quella cambiata; la password temporanea è lunga 24 caratteri. **Log dell'API:** 55 righe, nessuna con la chiave, con la password del database, con le password temporanee o con un'impronta `$2a$` |
-| Nel repository non ci sono password né chiavi | `git grep` dei tre valori di `db/.env` nei file tracciati e nuovi: 0 risultati. Le password di prova dei test si inventano a ogni esecuzione |
+
+<!-- solo team -->
+Nel repository non ci sono password né chiavi: `git grep` dei tre valori di `db/.env` nei file tracciati e nuovi, 0 risultati. Le password di prova dei test si inventano a ogni esecuzione.
+<!-- fine solo team -->
 
 **Cosa non ho potuto provare.** Il browser vero: la pagina di login la scrive M7 - T10; qui ho provato le chiamate, con un browser finto nei test e con `curl` nella prova a mano.
 
@@ -82,9 +90,9 @@ Su Docker, PostgreSQL 18.6, `eclipse-temurin:25-jdk`.
 
 ## Cosa resta aperto
 
-- **L'amministratore non apre le pagine web.** Non ha una password (vincolo `ck_utente_password_assente` di V006) e il login web è di staff ed espositori. Il cruscotto e il portale sono quindi di staff ed espositori; l'amministratore legge le presenze dal connector e dai report. M7 - T6 scrive «solo il ruolo staff (e l'amministratore) vede il cruscotto» (matrice di M1 - T3): se serve che l'amministratore apra il cruscotto, serve una password per lui, cioè una migrazione nuova (`V009`) con il sì di Firas.
-- **Recupero della password manuale** e **nessun blocco dopo i tentativi sbagliati** (limiti noti della decisione del 3/11).
-- **Il login non è stato provato con HTTPS vero:** i cookie sono `Secure`; in locale su `http` servono `ARCADE_COOKIE_SICURO=false`. L'hosting in HTTPS è M3 - T1/M9.
-- **`POST /api/ingressi` e `POST /api/visite`** non hanno ancora le loro regole di accesso (la chiave dei varchi e il «nessun login»): le scrivono M7 - T4 e M7 - T7; nelle loro task c'è la nota.
+- **Chiuso il 26/11: l'amministratore e le pagine web.** Amministratore e commerciale possono avere una password (`V021`) ed entrano nella pagina Gestione; l'amministratore apre anche il cruscotto.
+- **Recupero della password manuale:** dal 26/11 l'amministratore ne dà una nuova dalla pagina Gestione. Il blocco dopo 5 password sbagliate c'è dal 26/11 e sta in memoria: un riavvio lo azzera.
+- **HTTPS:** il login sull'API pubblicata in HTTPS è stato provato il 27/11 (M8 - T8). I cookie sono `Secure`; in locale su `http` serve `ARCADE_COOKIE_SICURO=false`.
+- **Chiuso:** `POST /api/ingressi` vuole la chiave dei varchi (M7 - T4) e `POST /api/visite` è senza login (M7 - T7).
 - **`GET /api/classifica` e `GET /api/passaporto`** non entrano nella 1.x e non hanno regole.
 - **Intestazioni di sicurezza delle pagine** (per esempio una `Content-Security-Policy`): non in questa task.
