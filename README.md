@@ -1,46 +1,306 @@
 # ARCADE Milano
 
-Piattaforma per vendere gli stand di ARCADE Milano (preventivo, contratto, incasso, rinnovo) e per
-capire i numeri della fiera (biglietti, ingressi, visite agli stand). Cliente: Factory Studios.
-Progetto del team **Keystone** (BID e BAD).
+ARCADE Milano è una piattaforma realizzata dal team Keystone per supportare la gestione commerciale degli stand e il monitoraggio dei visitatori di un evento organizzato da Factory Studios.
 
-Le tre fasi della fiera:
+Il sistema copre tre momenti:
 
-- **Prima**: vendita di uno stand, dal preventivo al contratto.
-- **Durante**: affluenza nei padiglioni e visite agli stand in tempo reale.
-- **Dopo**: riepilogo all'espositore, confronto tra edizioni, rinnovo.
+1. **Prima dell'evento:** gestione di espositori, listino, stand, preventivi, contratti, approvazioni e pagamenti.
+2. **Durante l'evento:** gestione di biglietti, ingressi, passaggi ai varchi e visite agli stand.
+3. **Dopo l'evento:** consultazione dei risultati, confronto tra edizioni e gestione dei rinnovi.
 
-## Il team
+Il progetto è stato sviluppato come prototipo dimostrativo. Le condizioni di licenza, hosting e gestione necessarie per un eventuale utilizzo continuativo devono essere definite dal cliente.
 
-| Squadra | Persone |
+## Architettura
+
+L'architettura separa l'interfaccia, la logica applicativa e la conservazione dei dati.
+
+- **Interfacce:** applicazione Power Apps, pagine web e strumenti di consultazione.
+- **API:** applicazione Spring Boot che centralizza le operazioni e l'accesso ai dati.
+- **Database:** PostgreSQL, che conserva i dati e mette a disposizione le viste utilizzate per le verifiche e le analisi.
+- **Adattatori e simulatori:** strumenti per caricare dati e simulare eventi.
+- **Report:** Power BI per la consultazione e il confronto degli indicatori.
+
+```mermaid
+flowchart TD
+    subgraph Prima["PRIMA - Vendita degli stand"]
+        A["Commerciale"] --> B["Power Apps - Back-office"]
+        B --> C["Connettore personalizzato"]
+        C --> D["API Spring Boot"]
+        D --> DB[("PostgreSQL")]
+    end
+
+    subgraph Durante["DURANTE - Ingressi e visite"]
+        E["Biglietteria e adattatori"] --> D
+        F["Varchi e simulatore"] --> D
+        D --> G["Pagine web e cruscotto"]
+    end
+
+    subgraph Stand["STAND - Gestione operativa"]
+        H["Planimetria e listino"] --> B
+        D --> I["Gestione e portale web"]
+    end
+
+    subgraph Dopo["DOPO - Analisi e rinnovi"]
+        DB --> J["Viste SQL e indicatori"]
+        J --> K["Power BI"]
+        DB --> B
+    end
+```
+
+### Percorsi dei dati
+
+- **Prima:** il personale commerciale gestisce le operazioni nell'applicazione; le richieste passano dal connettore all'API e vengono registrate nel database.
+- **Durante:** i dati di biglietteria, ingressi e visite vengono acquisiti tramite gli adattatori e l'API; le interfacce permettono di consultare le informazioni operative.
+- **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand, attraverso l'applicazione e le pagine web.
+- **Dopo:** le viste del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
+
+## Tecnologie utilizzate
+
+| Componente | Tecnologia |
 |---|---|
-| BID | Firas Yousfi (team lead), Vincenzo Angellotti, Alessio Bonina |
-| BAD | Andrea Asselle (vice team lead), Albert Buche Spinu, Andrea Comin, Babacar Sy |
+| Database | PostgreSQL 18 |
+| API | Java 25, Spring Boot 4.1.2 |
+| Accesso ai dati | JdbcClient |
+| Build API | Maven Wrapper |
+| Applicazione gestionale | Microsoft Power Apps |
+| Integrazione | Connettore personalizzato e flussi Power Automate |
+| Report | Power BI |
+| Adattatori e simulatore | Node.js |
 
-## Come si lavora
+## Avvio dell'ambiente di sviluppo
 
-Prima di fare qualsiasi cosa leggi [`AGENTS.md`](AGENTS.md): lingua, file intoccabili, commit, ramo e
-pull request, quando fermarsi e chiedere.
+Le procedure seguenti sono destinate allo sviluppo e alle prove. Non devono essere considerate istruzioni per la messa in produzione.
 
-- Le task e il loro stato: [`docs/task/README-STATO.md`](docs/task/README-STATO.md). Ogni task ha il suo file in `docs/task/Mn/`.
-- Il risultato di ogni task va in `docs/lavoro-svolto/Mn/`: è lo storico di quello che è stato fatto.
+### 1. Database
 
-## Cartelle
+Requisiti: PostgreSQL tramite Docker e ambiente Bash.
 
-| Cartella | Cosa c'è |
+Dalla cartella `db/`:
+
+```bash
+cp .env.example .env
+```
+
+Configurare le credenziali locali nel file `.env`, senza condividerlo o inserirlo nel repository.
+
+Avviare il database:
+
+```bash
+docker compose up -d --wait
+```
+
+Applicare le migrazioni:
+
+```bash
+bash applica.sh
+```
+
+Il comando `bash da-zero.sh` ricrea il database da zero e può cancellare i dati: usarlo esclusivamente in un ambiente di sviluppo quando è previsto.
+
+Istruzioni: `db/LEGGIMI.md`.
+
+### 2. API
+
+Requisiti: Java 25 Temurin e ambiente Bash.
+
+Dalla cartella `api/arcade/`:
+
+```bash
+bash avvia.sh
+```
+
+L'applicazione utilizza il database e rende disponibili le operazioni tramite API e pagine web. In ambiente locale l'indirizzo base è:
+
+```text
+http://localhost:8080
+```
+
+Per interrompere l'applicazione usare `Ctrl+C`.
+
+Le chiavi e le credenziali devono essere configurate nell'ambiente e non inserite nei file del repository.
+
+Istruzioni: `api/arcade/LEGGIMI.md`.
+
+### 3. Adattatori e simulatore
+
+Requisiti: Node.js 20.12 o successivo.
+
+Dalla cartella `caricamento/`, installare le dipendenze:
+
+```bash
+npm ci
+```
+
+Con database e API avviati, è possibile eseguire il simulatore:
+
+```bash
+npm run simulatore -- --giorno=2025-12-20 --velocita=5 --da=13:00 --a=13:30
+```
+
+Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
+
+Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
+
+### 4. Utenti e dati dimostrativi
+
+Il progetto mette a disposizione uno script per creare e rimuovere i dati inventati per le dimostrazioni.
+
+Dalla cartella `caricamento/`:
+
+```bash
+npm run demo
+```
+
+Per controllare i dati senza modificarli:
+
+```bash
+npm run demo -- --stato
+```
+
+Per rimuovere i dati di prova:
+
+```bash
+npm run demo -- --togli
+```
+
+Lo script richiede un database di sviluppo con le migrazioni previste e una password dimostrativa configurata nell'ambiente. Non utilizzare password reali.
+
+Istruzioni: `caricamento/demo/LEGGIMI.md`.
+
+### 5. Pagine web
+
+Le pagine web sono distribuite con l'API e vengono servite dall'applicazione.
+
+Tra gli indirizzi disponibili nell'ambiente locale:
+
+| Pagina | Percorso |
 |---|---|
-| `docs/task/` | Lista e descrizione delle task |
-| `docs/lavoro-svolto/` | Il lavoro svolto, task per task |
-| `docs/cliente/` | Brief e commessa del cliente |
-| `docs/analisi/` | Analisi: requisiti, KPI, dati, roadmap, domande |
-| `docs/decisioni/` | Le decisioni prese e il loro perché |
-| `docs/piano/` | Il piano approvato con ore e scadenze |
-| `dati/originali/` | I dati del cliente, intatti (non si modificano mai) |
-| `SAL 1/`, `SAL 2/` | Una cartella per ogni SAL, con quello che serve per presentarlo. In `SAL 1/`: il mockup (una sola pagina HTML, con foto del team e logo dentro il file), il testo della presentazione, le domande al cliente e le sue risposte |
+| Accesso | `/accedi.html` |
+| Gestione | `/gestione.html` |
+| Portale espositore | `/portale.html` |
+| Cruscotto | `/cruscotto.html` |
+| Scansione stand | `/scansione.html?stand=P1-A12` |
 
-Le altre cartelle (`db/`, `caricamento/`, `api/`, `power-platform/`, `power-bi/`, `scripts/`) nascono con le task
-che le creano. Il README completo, con architettura e scelte, si scrive a fine progetto (M8 - T9).
+Per utilizzarle, avviare prima l'API.
 
-## Date
+### 6. Power Apps e flussi
 
-SAL 1 venerdì 6/11 · SAL 2 venerdì 13/11 · presentazione finale venerdì 4/12.
+L'applicazione gestionale e i flussi fanno parte della soluzione Power Platform presente in `power-platform/ARCADE/`.
+
+La cartella contiene, tra gli altri elementi:
+
+- `CanvasApps/` e `CanvasApps-sorgenti/`: applicazione e relativi sorgenti;
+- `Connectors/`: connettori;
+- `Workflows/`: flussi;
+- `Entities/`, `Controls/` e `environmentvariabledefinitions/`: componenti della soluzione.
+
+Questi elementi non si avviano con un comando locale: vengono gestiti nell'ambiente Power Platform in cui la soluzione è importata e configurata.
+
+Il connettore personalizzato è documentato in `power-platform/connettore/`.
+
+### 7. Report Power BI
+
+Il report è disponibile in:
+
+```text
+power-bi/arcade-direzione.pbix
+```
+
+Per consultarlo o aggiornarlo:
+
+1. Aprire il file con Power BI Desktop.
+2. Configurare le connessioni e le credenziali richieste dall'ambiente.
+3. Eseguire l'aggiornamento dei dati.
+4. Verificare gli indicatori e le pagine del report.
+
+L'aggiornamento dipende dalla disponibilità del database e delle relative credenziali. Il file PBIX nel repository non garantisce da solo la disponibilità di un report pubblicato o condiviso.
+
+## Verifica dei dati
+
+La verifica dei risultati deve confrontare le informazioni mostrate dalle interfacce con quelle restituite dalle viste SQL del database.
+
+Gli indicatori devono essere confrontati utilizzando la stessa edizione, lo stesso perimetro e le stesse definizioni.
+
+Per la riconciliazione dei numeri e i controlli effettuati si rimanda a:
+
+- `docs/lavoro-svolto/M8/riconciliazione-numeri.md`
+- `db/LEGGIMI.md`
+
+Un valore visualizzato in un report non deve essere considerato automaticamente corretto: occorre verificare la definizione dell'indicatore e la corrispondente fonte dati.
+
+## Scelte architetturali
+
+Le decisioni progettuali sono documentate nella cartella `docs/decisioni/`.
+
+Tra le principali:
+
+- **API centralizzata:** le interfacce non devono implementare autonomamente la logica di accesso ai dati.
+- **PostgreSQL:** database relazionale unico per la conservazione dei dati applicativi.
+- **Power Platform:** utilizzata per l'applicazione gestionale e i flussi di automazione.
+- **Power BI:** utilizzato per la consultazione degli indicatori e il confronto tra edizioni.
+- **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo devono essere distinti.
+
+Riferimenti:
+
+- `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md`
+- `docs/decisioni/2026-11-16-regione-e-pubblicazione-dell-api-vera.md`
+- `docs/decisioni/2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`
+
+### Pubblicazione e continuità dell'ambiente
+
+L'API è pubblicata su Azure nella regione Norway East. Il database e l'API sono ospitati nell'ambiente Azure associato alla sottoscrizione Azure for Students utilizzata durante lo sviluppo.
+
+L'ambiente Power Platform Developer condiviso è destinato allo sviluppo e alle prove: è prevista la sospensione dal 15 dicembre 2026 e la successiva eliminazione dal 15 gennaio 2027.
+
+La decisione del 26 novembre prevede l'esportazione della soluzione e la sua eventuale importazione in una sandbox ITS già esistente, subordinatamente alla conferma di disponibilità, capacità e licenze. Questa possibilità non deve essere considerata già garantita.
+
+Dopo la consegna, la gestione e il pagamento delle risorse Azure dovranno essere definiti da Factory Studios. Un eventuale trasferimento delle risorse nel tenant del cliente dovrà essere valutato separatamente.
+
+## Licenze e costi
+
+La soluzione utilizza servizi e componenti Microsoft con requisiti di licenza differenti.
+
+- **Power Apps:** l'ambiente Developer è adatto allo sviluppo e ai test, non all'utilizzo in produzione. L'applicazione gestionale richiede licenze Power Apps Premium per gli utenti, secondo le condizioni applicabili.
+- **Power Automate:** i flussi devono essere eseguiti da un'identità con le licenze e le autorizzazioni necessarie. Per un utilizzo continuativo è opportuno definire un account di servizio e verificarne i requisiti.
+- **Power BI:** la condivisione dei report richiede licenze adeguate. In generale, Power BI Pro o Premium Per User sono necessarie per gli scenari di condivisione ordinari; la consultazione da parte di utenti Free può essere prevista in capacità Fabric F64 o superiore, secondo le condizioni Microsoft.
+- **Azure:** hosting dell'API e database possono generare costi al di fuori dei servizi Microsoft inclusi negli ambienti di sviluppo.
+- **PostgreSQL:** il software è open source, ma l'infrastruttura su cui viene eseguito può avere un costo.
+
+Non sono indicati importi complessivi perché non è stata verificata una configurazione definitiva di licenze, risorse, utenti e durata del servizio.
+
+La scelta delle licenze e la titolarità dei costi devono essere confermate prima di un utilizzo in produzione.
+
+## Limiti noti e aspetti da completare
+
+- L'ambiente Power Platform Developer utilizzato per lo sviluppo non è un ambiente di produzione permanente.
+- La disponibilità della sandbox ITS per ospitare la soluzione deve essere confermata.
+- La continuità dell'hosting Azure dopo la consegna deve essere concordata con Factory Studios.
+- La chiave condivisa utilizzata per l'integrazione del connettore è meno sicura di un sistema basato su credenziali personali.
+- La permanenza media dei visitatori pari a quattro ore è una stima dichiarata e non una misurazione individuale certificata.
+- Il portale visitatore è un mockup dimostrativo e non rappresenta una funzionalità completa pronta per la produzione.
+- Il blocco dopo cinque tentativi di password errati è gestito in memoria: chi conosce l'indirizzo e-mail di un amministratore può provocare un blocco temporaneo dell'accesso.
+- Il controllo dei biglietti 2026 non scarta automaticamente un biglietto del giorno sbagliato individuato soltanto a fine giornata.
+- Lo scanner dei biglietti 2026 presume il formato dei codici che iniziano con `T` seguito da cifre.
+- Le vendite del giorno non interrompono automaticamente il conteggio delle presenze: il passaggio accettato viene conteggiato subito e il completamento avviene successivamente.
+- Il caricamento del listino è gestito dall'ufficio commerciale; la gestione degli utenti è riservata agli amministratori tramite la pagina di gestione.
+- I crediti aperti relativi a edizioni passate senza invio di solleciti rappresentano una scelta concordata con il cliente, non un malfunzionamento.
+- Il titolare del trattamento dei dati dei visitatori è Factory Studios.
+
+Questi limiti devono essere considerati nella valutazione di un eventuale passaggio all'utilizzo operativo.
+
+## Documentazione
+
+La documentazione del progetto è organizzata nelle seguenti cartelle:
+
+| Percorso | Contenuto |
+|---|---|
+| `docs/decisioni/` | Decisioni architetturali e organizzative |
+| `docs/task/` | Task e stato di avanzamento |
+| `docs/lavoro-svolto/` | Attività completate e verifiche |
+| `db/` | Database e migrazioni |
+| `api/` | API, specifiche e pagine web |
+| `caricamento/` | Adattatori, importazioni e simulatori |
+| `power-platform/` | Soluzione Power Platform e connettore |
+| `power-bi/` | Report e file Power BI |
+
+Per ulteriori dettagli operativi, fare riferimento ai file `LEGGIMI.md` presenti nelle singole cartelle.
