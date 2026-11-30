@@ -110,7 +110,7 @@ Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-
 ## Cosa resta aperto
 
 1. **Il direttore commerciale per la demo:** oggi è Alessio Bonina (decisione del 30/11 per la prova); per la demo va scelto con il team (deve essere un utente dell'organizzazione).
-2. **Gli indirizzi finti nei flussi:** deciso con Firas (30/11), restano: vedi «Cosa ho deciso». Il controllo sugli indirizzi è stato fatto sulla copia esportata in Git il 29/11 (ultima esportazione di Andrea Comin); le prove di questa sera, che hanno fatto partire i flussi veri, hanno mandato i messaggi solo alla casella del team. Nell'ambiente nuovo vanno creati o cambiati (M9 - T2).
+2. **Gli indirizzi finti nei flussi** (`demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
 3. **I problemi P5, P6, P7, P8 e P9** hanno ognuno chi li risolve.
 4. **Conferma di Alessio** che per `ESP9002` non è arrivato nessun invito di rinnovo.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
