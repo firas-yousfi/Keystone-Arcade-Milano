@@ -39,7 +39,7 @@ Caso di controllo: stand `P1-A07` (144 m², angolo), arredo base, allaccio 6 kW,
 | 3 | «Chiedi approvazione» | vende | la richiesta parte e arriva al direttore scritto in Gestione | provato il 29/11 su altri stand (`C2026-9007`, `C2026-9008`): la richiesta arriva all'indirizzo di Gestione | da rifare nello scenario |
 | 4 | Il direttore **approva** con un commento | approva | contratto «da firmare», approvatore e commento salvati | `C2026-9007`: «da firmare», commento salvato (29/11) | da rifare nello scenario |
 | 5 | Il direttore **rifiuta** con un commento (su un altro preventivo) | approva | contratto «annullato», stand libero | `C2026-9008`: «annullato», stand libero (29/11) | da rifare nello scenario |
-| 6 | Firma del contratto | vende | «firmato», stand «venduto», chiusore registrato | — | da fare |
+| 6 | Firma del contratto, disegnata sullo schermo | vende | «firmato», stand «venduto», chiusore registrato; la firma si disegna col dito, con la penna e con il mouse | Andrea Asselle il 30/11: la firma disegnata funziona su un tablet Samsung S7, sia con la penna sia con il dito, e anche da PC con il mouse. Dichiarato da lei, non ancora su un contratto dello scenario | da rifare nello scenario, firmando dal tablet |
 | 7 | Acconto | vende | «acconto pagato» | — | da fare |
 | 8 | Scadenza e sollecito (variabile `giornoDiProva` di «Scadenze e solleciti») | osserva | promemoria, sollecito e passaggio all'amministrazione arrivano solo a indirizzi del team | provato il 28/11 su `C2026-9004`: i tre messaggi ai tre giorni di prova | da rifare nello scenario |
 | 9 | «Rinnova» | vende | si apre un preventivo 2027 sullo stesso stand | — | da fare |
