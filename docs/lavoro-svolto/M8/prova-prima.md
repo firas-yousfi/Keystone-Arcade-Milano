@@ -112,6 +112,5 @@ Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-
 1. **Il direttore commerciale per la demo:** oggi è Alessio Bonina (decisione del 30/11 per la prova); per la demo va scelto con il team (deve essere un utente dell'organizzazione).
 2. **Gli indirizzi finti nei flussi** (`demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
 3. **I problemi P5, P6, P7, P8 e P9** hanno ognuno chi li risolve.
-4. **Conferma di Alessio** che per `ESP9002` non è arrivato nessun invito di rinnovo.
+4. **Invito di rinnovo a Demo Due:** in prova la campagna doveva mandare un solo invito, a Demo Uno (`ESP9001`), perché Demo Due (`ESP9002`) ha già un contratto 2027 (`C2027-0001`). Alessio, che legge la casella, deve confermare che non ne è arrivato uno anche per Demo Due: nello schermo c'è solo quello di Demo Uno.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
-6. **Avvisi:** Alessio Bonina (M8 - T8) e Andrea Comin (M8 - T9, report Power BI) vanno avvisati che i contratti 2026 sono tornati a `C2026-9001` e `C2026-9002`.
