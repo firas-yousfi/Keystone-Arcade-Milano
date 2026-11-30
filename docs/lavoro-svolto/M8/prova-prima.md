@@ -1,6 +1,6 @@
 # M8 - T6 · Prova «prima»
 
-**BOZZA del 29/11/2026. La prova dello scenario non è ancora stata fatta**: i passi con «—» in «Ottenuto» non sono provati. Il documento si completa durante la prova e si consegna con la pull request di M8 - T6.
+**Prova fatta il 30/11/2026 (sera), con tre persone.** Il documento dice cosa è stato fatto, come è stato provato, cosa è stato deciso e cosa resta aperto.
 
 ## Cosa ho fatto
 
@@ -24,44 +24,58 @@ Le correzioni dell'app chieste da M8 - T6 sono finite.
 
 | Ruolo nella prova | Chi | Utente |
 |---|---|---|
-| Chi vende | — | utente demo `commerciale` |
-| Chi approva (il direttore commerciale) | — | utente dell'organizzazione scritto in Gestione come `direttore_commerciale` |
-| Chi osserva | — | nessun utente: guarda l'app, i flussi e il report Power BI |
+| Chi vende | Andrea Asselle (decisione del 30/11) | utente demo `commerciale` |
+| Chi approva (il direttore commerciale) | Alessio Bonina (decisione del 30/11) | utente dell'organizzazione scritto in Gestione come `direttore_commerciale` |
+| Chi osserva | Albert Buche Spinu (decisione del 30/11) | nessun utente e nessun accesso all'app: segue la prova in una chat con i messaggi di chi vende e controlla il report Power BI prima e dopo |
 
 ## Scenario, passo per passo
 
-Caso di controllo: stand `P1-A07` (144 m², angolo), arredo base, allaccio 6 kW, sconto 10%: totale a listino 34.116,00 €, imponibile 30.704,40 €. Per l'approvazione si usa un secondo preventivo con sconto 15% (imponibile 28.998,60 €).
+Prova del 30/11/2026, dalle 21:00 circa a mezzanotte, a distanza con una chat di gruppo. Vende: Andrea Asselle (utente demo commerciale: firma da PC col mouse e dal tablet col dito). Approva: Alessio Bonina (direttore commerciale). Osserva: Albert Buche Spinu, dal report Power BI e dalla chat.
+
+Tre preventivi, tutti per `ESP9001`, su tre stand diversi (uno stand non può avere due preventivi insieme):
+
+- **A** = `P1-A07` (144 m², angolo), arredo base, allaccio 6 kW, sconto 10%: il caso di controllo. Totale a listino 34.116,00 €, imponibile 30.704,40 €; si firma senza approvazione. Diventa `C2026-9004`.
+- **B** = `P1-A09` (144 m², angolo), sconto 15%: va in approvazione e viene approvato. Imponibile 28.998,60 €, quello del «secondo preventivo» della task. Diventa `C2026-9005`.
+- **C** = `P1-A04` (144 m², «linea», senza maggiorazione d'angolo), sconto 15%: va in approvazione e viene rifiutato. Totale a listino 31.380,00 €, imponibile 26.673,00 €. Diventa `C2026-9006`.
 
 | # | Passo | Chi | Atteso | Ottenuto | Esito |
 |---|---|---|---|---|---|
-| 1 | Preventivo di controllo su `P1-A07`, sconto 10% | vende | imponibile 30.704,40 €; senza approvazione, «da firmare» | — | da fare |
-| 2 | Secondo preventivo, sconto 15% | vende | imponibile 28.998,60 €; «in approvazione» | — | da fare |
-| 3 | «Chiedi approvazione» | vende | la richiesta parte e arriva al direttore scritto in Gestione | provato il 29/11 su altri stand (`C2026-9007`, `C2026-9008`): la richiesta arriva all'indirizzo di Gestione | da rifare nello scenario |
-| 4 | Il direttore **approva** con un commento | approva | contratto «da firmare», approvatore e commento salvati | `C2026-9007`: «da firmare», commento salvato (29/11) | da rifare nello scenario |
-| 5 | Il direttore **rifiuta** con un commento (su un altro preventivo) | approva | contratto «annullato», stand libero | `C2026-9008`: «annullato», stand libero (29/11) | da rifare nello scenario |
-| 6 | Firma del contratto | vende | «firmato», stand «venduto», chiusore registrato | — | da fare |
-| 7 | Acconto | vende | «acconto pagato» | — | da fare |
-| 8 | Scadenza e sollecito (variabile `giornoDiProva` di «Scadenze e solleciti») | osserva | promemoria, sollecito e passaggio all'amministrazione arrivano solo a indirizzi del team | provato il 28/11 su `C2026-9004`: i tre messaggi ai tre giorni di prova | da rifare nello scenario |
-| 9 | «Rinnova» | vende | si apre un preventivo 2027 sullo stesso stand | — | da fare |
-| 10 | Campagna di rinnovo | osserva | un invito a un espositore demo senza contratto 2027 | provato il 28/11: un invito a `ESP9001`, `ESP9002` escluso perché già rinnovato | da rifare dopo la pulizia dei 2027 |
+| 0 | Numeri di partenza del report Power BI «Contratti 2026» | osserva | numeri scritti in chat | dopo «Aggiorna»: 2 stand, 28 m² venduti, contratti ed € «nessun dato». La prima lettura, prima di «Aggiorna», mostrava ancora i numeri del 27/11 (3 stand, 76 m², 3 contratti, 11.690 €) | OK, con la nota P9 |
+| 1 | Preventivo A su `P1-A07`, sconto 10% | vende | imponibile 30.704,40 €; senza approvazione, «da firmare» | `C2026-9004`: listino 34.116,00 €, imponibile 30.704,40 €, «da firmare», senza richiesta di approvazione | OK |
+| 2 | Preventivi B (`P1-A09`) e C (`P1-A04`), sconto 15% | vende | «in approvazione», imponibile = totale a listino × 0,85 | `C2026-9005`: 34.116,00 € → 28.998,60 €. `C2026-9006`: 31.380,00 € → 26.673,00 €. Tutti e due «in approvazione» | OK |
+| 3 | «Chiedi approvazione» su B e su C | vende | le richieste partono e arrivano al direttore scritto in Gestione | partite e arrivate ad Alessio, tutte e due (prima su `C2026-9005`, poi su `C2026-9006`). Provato il 29/11 anche su altri stand | OK, con la nota P8 |
+| 4 | Il direttore **approva** B con un commento | approva | B «da firmare», approvatore e commento salvati | `C2026-9005`: «da firmare»; dalla scheda Test, `elencoContratti`: `approvato_da` = l'account di Alessio, `commento_approvazione` = «approvo» | OK sull'API; l'app non lo mostra (P5) |
+| 5 | Il direttore **rifiuta** C con un commento | approva | C «annullato», `P1-A04` libero | `C2026-9006`: «annullato», `approvato_da` = l'account di Alessio, commento «rifiuto»; `P1-A04` libero in Planimetria | OK |
+| 6 | Firma di A, disegnata col mouse da PC | vende | «firmato», `P1-A07` «venduto», chiusore registrato | `C2026-9004` «firmato» il 30/11/2026; «Chiuso da» = l'utente demo commerciale; `P1-A07` «venduto»; scadenze: acconto 9.211,32 € e saldo 21.493,08 €, tutte e due il 15/12/2026 | OK |
+| 7 | Firma di B, disegnata col dito dal tablet | vende | «firmato»; si scrivono dispositivo ed esito | Samsung S7 FE, col dito, riuscita al primo tentativo: `C2026-9005` «firmato» | OK |
+| 8 | Acconto su A | vende | A «acconto pagato»; B senza pagamenti | `C2026-9004` «acconto pagato», acconto pagato il 30/11/2026 (9.211,32 €), saldo «da pagare» 21.493,08 €. `C2026-9005`: acconto e saldo «da pagare». In Pagamenti: 4 contratti firmati | OK |
+| 9 | Scadenza e sollecito: `giornoDiProva` di «Scadenze e solleciti» = scadenza meno 7 giorni, poi più 1, poi più 16 | vende lancia il flusso; approva legge la casella | un promemoria per B (acconto e saldo) e uno per A (solo il saldo), poi il sollecito, poi il passaggio all'amministrazione; tutti con «[PROVA]» e solo a indirizzi del team | scadenza 15/12/2026. Con `2026-12-08`: promemoria per `C2026-9005` (acconto 8.699,58 € e saldo 20.299,02 €) e per `C2026-9004` (solo saldo 21.493,08 €). Con `2026-12-16`: due solleciti («ieri è scaduto»). Con `2026-12-31`: due messaggi «Pratica da seguire: pagamento scaduto da 16 giorni». Esecuzioni di 4 secondi, tutte «Riuscito». Variabile rimessa vuota e flusso spento alla fine | OK, con le note P6 e P7 |
+| 10 | Campagna di rinnovo, **prima** di «Rinnova» | vende lancia; approva legge | un invito a `ESP9001`; `ESP9002` escluso perché ha già `C2027-0001` | un solo invito a Demo Uno, con tutti e tre gli stand 2026 (`P1-Z91`, `P1-A07`, `P1-A09`; `P1-A04`, annullato, non c'è) e la prelazione «valida fino al 31/03/2027». Destinatario e copia sono la stessa casella del team. Il testo dice «sul vostro stand» al singolare (lasciato così). Un invito per `ESP9002` non risulta, ma Alessio non l'ha confermato | OK, conferma su `ESP9002` da avere |
+| 11 | «Rinnova» su A | vende | si apre un preventivo 2027 sullo stesso stand | `C2027-0002`, `P1-A07`, `ESP9001`, imponibile 30.096,00 € (area 27.360 € più maggiorazione d'angolo 2.736 €, sconto 0%, nessun extra), «da firmare» | OK |
+| 12 | Report Power BI dopo «Aggiorna» (senza salvare) | osserva | numeri scritti in chat e confrontati con quelli di partenza | 3 stand, 172 m² (28 + 144), 3 contratti, 32.704,40 € (30.704,40 + 2 × 1.000). `C2026-9005`, disdetto, e `C2026-9006`, annullato, non contano | OK, con la nota P9 |
+| 13 | Nei flussi non ci sono indirizzi scritti dentro | vende (guarda i flussi) | nessun destinatario scritto | controllato nella copia esportata in `power-platform/ARCADE/Workflows/` (ultima esportazione di Andrea Comin, 29/11 alle 16:36), non nei flussi su Power Automate: gli unici indirizzi scritti sono `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`, valori del parametro `X-Utente-Email`, richiesti dalla nota del 26/11. Nessun destinatario scritto | OK; i due indirizzi finti sono un'eccezione voluta, confermata da Firas (vedi «Cosa ho deciso») |
 
 ### Errori (dalla scheda Test del connector: l'app non lascia sceglierli)
 
 | # | Prova | Atteso | Ottenuto | Esito |
 |---|---|---|---|---|
-| E1 | `creaPreventivo` sullo stesso stand una seconda volta | `409` «Stand già venduto…» | — | da fare |
-| E2 | `creaPreventivo` con sconto 25% | `422` | — | da fare |
-| E3 | Firma di un preventivo «in approvazione» | rifiutata | — | da fare |
-| E4 | `creaPreventivo` 2027 di un altro espositore sullo stesso stand, entro la prelazione | `409` | — | da fare |
+| E1 | `creaPreventivo` su uno stand già venduto (dopo la firma di A: `P1-A07`, per `ESP9002`) | `409` «Stand già venduto…» | `409` «Stand già venduto nell'edizione 2026.» (30/11, sera) | OK |
+| E2 | `creaPreventivo` con sconto 25% (`P1-A04`, `ESP9001`) | `422` | `422` «Sconto oltre il 20%: non ammesso.» | OK |
+| E3 | `firmaContratto` su B, mentre è «in approvazione» (prima di «Chiedi approvazione») | rifiutata | `409` «Il preventivo è in approvazione: non si può firmare.» | OK |
+| E4 | `creaPreventivo` 2027 di un altro espositore sullo stesso stand, entro la prelazione (`P1-A07`, per `ESP9002`) | `409` | `409` «Stand in prelazione fino al 31/03/2027: può riconfermarlo solo l'espositore dell'edizione precedente.» | OK |
 | E5 | Richiesta di approvazione con un indirizzo che non è un utente dell'organizzazione | richiesta non creata; il flusso finisce «non riuscito» con il motivo | provato il 28/11: `InvalidApprovalCreateRequestAssignedToNoValidUsers`, poi corretto il flusso | OK |
+
+Nessuna di queste prove ha creato un preventivo: in Contratti il numero è rimasto 6 dopo E1, E2, E3 ed E4. Un primo tentativo di E1 ha dato `422` «Codice voce non valido: SPAZIO-P1.» perché nella riga era stato scritto un codice che l'API calcola da sola: era un errore nell'input della prova, non dell'API.
 
 ### Disdetta
 
 | # | Prova | Atteso | Ottenuto | Esito |
 |---|---|---|---|---|
-| D1 | Disdetta, da Gestione, di un contratto nuovo creato per la prova (mai `C2026-9001` o `C2026-9002`) | «disdetto» nell'app e stand libero | — | da fare |
+| D1 | Disdetta, da Gestione, di B (firmato, senza pagamenti): mai su `C2026-9001` o `C2026-9002` | B «disdetto» nell'app, «dovuto» = tutto l'imponibile di B (la prova è dopo il 19/9), `P1-A09` libero | `C2026-9005`: «disdetto», «il 30/11/2026», «dovuto 28.998,60 €». In Contratti e in Pagamenti ha il badge «disdetto» (rosso scuro); `P1-A09` libero in Planimetria. In Pagamenti acconto e saldo restano «da pagare» (la somma, 28.998,60 €, è il dovuto) | OK |
 
-## Problemi trovati (finora)
+Durante la prova un clic su «Disdici» è andato per sbaglio sulla riga di `C2026-9002`: la finestra di conferma mostrava il contratto sbagliato e la disdetta è stata annullata prima di confermare. `C2026-9002` è rimasto «firmato».
+
+## Problemi trovati
 
 | # | Problema | Chi lo risolve | Stato |
 |---|---|---|---|
@@ -71,22 +85,32 @@ Caso di controllo: stand `P1-A07` (144 m², angolo), arredo base, allaccio 6 kW,
 <!-- solo team -->
 | P4 | Le modifiche all'app fatte dall'esterno non accendono «Salva» in Studio e Ctrl+S non scrive: la modifica del 28/11 sera si era persa | Andrea Asselle | trovato e risolto il 29/11 (vedi chiedi-approvazione.md) |
 <!-- fine solo team -->
+| P5 | L'app non mostra chi ha approvato né il suo commento (l'API li ha: `approvato_da`, `commento_approvazione`). È l'ultimo punto del punto 4 di «Cosa resta aperto» di `contratto.md` | Andrea Asselle | aperto |
+| P6 | I messaggi dei flussi partono dall'account Outlook di chi ha creato il flusso (Babacar per «Scadenze e solleciti», Andrea Asselle per «Campagna di rinnovo»). Il primo promemoria è finito in Spam su Gmail («Viola le linee guida sul mittente raccomandate da Google») e Alessio non lo vedeva | il team (account di servizio, già tra le cose aperte di M5) | aperto |
+| P7 | In due esecuzioni su tre di «Scadenze e solleciti» il secondo messaggio è arrivato circa 15 minuti dopo il primo, mentre il flusso finiva in 4 secondi; nella terza sono arrivati insieme. Causa non nota | Babacar | aperto |
+| P8 | In Contratti il pulsante «Chiedi approvazione» resta acceso dopo l'invio: premendolo di nuovo parte una seconda richiesta per lo stesso contratto | Andrea Asselle | aperto; da confermare |
+| P9 | Report Power BI: con i due contratti dimostrativi firmati, dopo «Aggiorna» contratti ed € erano «senza dati» (2 stand e 28 m² sì). Con un terzo contratto firmato compaiono (3 contratti, 32.704,40 €). La prima lettura, prima di «Aggiorna», mostrava ancora i dati di prima della pulizia del 30/11 | Andrea Comin (M8 - T9) | aperto |
 
 ## Come l'ho provato
 
-Per ora solo le prove di preparazione, dall'anteprima di Studio e dalla cronologia dei flussi, sull'API vera di Azure (28 e 29/11). Lo scenario completo, con tre persone, si fa con la tabella di sopra: la data e l'esito di ogni passo vanno scritti qui.
+Il 30/11/2026, dalle 21:00 circa a mezzanotte, con tre persone a distanza in una chat di gruppo, sull'app, sull'API vera di Azure e sui flussi di `ARCADE-dev`. Le prove degli errori dalla scheda Test del connector. Il passo 13 è un controllo sulla copia esportata in Git il 29/11, non sui flussi su Power Automate; le prove di questa sera, che hanno fatto partire i flussi veri, hanno mandato i messaggi solo alla casella del team. Le prove del 28 e 29/11 sono citate dove servono.
+
+Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-C09`, `ESP002`, «da firmare», non creato da me: è nato nel database condiviso durante la prova, e il team ha dato il via libera a toglierlo): in una transazione da Cloud Shell, con le tre `DELETE` che hanno dato 4, 14 e 5 righe come i conteggi. Dopo la cancellazione, nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001` (di Alessio). Nessuna riga di `prelazione` o di `aggancio_contratto_2024` puntava ai contratti tolti.
 
 ## Cosa ho deciso
 
-- Il caso di controllo si firma **senza approvazione** (sconto 10%, nota del 5/11); l'approvazione si prova sul secondo preventivo, al 15%.
-- Gli errori si provano dalla scheda Test del connector, perché l'app non lascia scegliere il 25%, né uno stand già venduto, né firmare un preventivo in approvazione.
-- La disdetta si prova su un contratto nuovo, mai sui due dimostrativi.
+- Il caso di controllo (A) si firma **senza approvazione** (sconto 10%, nota del 5/11); l'approvazione si prova su B, al 15%, e il rifiuto su C, al 15%. Sono tre stand diversi perché uno stand non può avere due preventivi insieme. `P1-A09`, come `P1-A07`, è da 144 m² d'angolo: B dà proprio i 28.998,60 € del «secondo preventivo» della task.
+- La campagna di rinnovo si fa **prima** di «Rinnova»: dopo, l'espositore ha già un contratto 2027 e non è più invitato.
+- Chi osserva è Albert Buche Spinu e non usa l'app: per aprirla gli servirebbero la chiave dell'API, che si passa in privato, una connessione propria al connector (che è di Andrea Comin) e forse una licenza. Segue la prova in chat e controlla il report Power BI prima e dopo; i flussi li controlla chi vende.
+- La disdetta si prova su un contratto nuovo (B), mai sui due dimostrativi.
+- **I due indirizzi finti restano nei flussi: è un'eccezione voluta** (risposta di Firas, 30/11). «Nei flussi non ci sono indirizzi scritti dentro» riguarda i destinatari dei messaggi, che ora arrivano dal listino. `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test` sono finti, stanno solo nella riga `X-Utente-Email` e li chiede la stessa task (nota del 26/11). Non si spostano in una variabile d'ambiente: cambierebbe quattro flussi a pochi giorni dalla demo senza un motivo. Gli utenti demo corrispondenti devono restare attivi nel database, quindi niente `npm run demo -- --togli`. Nell'ambiente nuovo vanno creati o cambiati: è già in M9 - T2.
 - I contratti e i preventivi di prova si tolgono **uno per uno** con la sequenza di [contratto.md](../M4/contratto.md), mai con `npm run demo -- --togli` e mai ripristinando il database: toglierebbero utenti ed espositori di prova che servono alle altre prove e alla demo.
+- Il testo «sul vostro stand» dell'invito, al singolare con più stand, e la mancanza dello sconto e degli extra nel preventivo di rinnovo restano com'erano: non sono errori.
 
 ## Cosa resta aperto
 
-1. **Fare la prova dello scenario** con almeno tre persone e completare le tabelle.
-2. **Chi osserva e il direttore commerciale per la demo** (vedi sotto): le correzioni dell'app sono finite, restano le scelte sulle persone.
-3. **Il direttore commerciale per la demo:** va scelto con il team (deve essere un utente dell'organizzazione).
-4. **Alla fine della prova**, togliere i contratti 2026 di prova (devono restare solo `C2026-9001` e `C2026-9002`) e i preventivi 2027 creati, poi avvisare Andrea Comin (report Power BI) e Alessio Bonina (M8 - T8).
+1. **Il direttore commerciale per la demo:** oggi è Alessio Bonina (decisione del 30/11 per la prova); per la demo va scelto con il team (deve essere un utente dell'organizzazione).
+2. **Gli indirizzi finti nei flussi** (`demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
+3. **I problemi P5, P6, P7, P8 e P9** hanno ognuno chi li risolve.
+4. **Invito di rinnovo a Demo Due:** in prova la campagna doveva mandare un solo invito, a Demo Uno (`ESP9001`), perché Demo Due (`ESP9002`) ha già un contratto 2027 (`C2027-0001`). Alessio, che legge la casella, deve confermare che non ne è arrivato uno anche per Demo Due: nello schermo c'è solo quello di Demo Uno.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
