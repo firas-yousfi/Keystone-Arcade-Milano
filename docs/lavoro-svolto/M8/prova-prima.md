@@ -53,7 +53,7 @@ Tre preventivi, tutti per `ESP9001`, su tre stand diversi (uno stand non può av
 | 10 | Campagna di rinnovo, **prima** di «Rinnova» | vende lancia; approva legge | un invito a `ESP9001`; `ESP9002` escluso perché ha già `C2027-0001` | un solo invito a Demo Uno, con tutti e tre gli stand 2026 (`P1-Z91`, `P1-A07`, `P1-A09`; `P1-A04`, annullato, non c'è) e la prelazione «valida fino al 31/03/2027». Destinatario e copia sono la stessa casella del team. Il testo dice «sul vostro stand» al singolare (lasciato così). Un invito per `ESP9002` non risulta, ma Alessio non l'ha confermato | OK, conferma su `ESP9002` da avere |
 | 11 | «Rinnova» su A | vende | si apre un preventivo 2027 sullo stesso stand | `C2027-0002`, `P1-A07`, `ESP9001`, imponibile 30.096,00 € (area 27.360 € più maggiorazione d'angolo 2.736 €, sconto 0%, nessun extra), «da firmare» | OK |
 | 12 | Report Power BI dopo «Aggiorna» (senza salvare) | osserva | numeri scritti in chat e confrontati con quelli di partenza | 3 stand, 172 m² (28 + 144), 3 contratti, 32.704,40 € (30.704,40 + 2 × 1.000). `C2026-9005`, disdetto, e `C2026-9006`, annullato, non contano | OK, con la nota P9 |
-| 13 | Nei flussi non ci sono indirizzi scritti dentro | vende (guarda i flussi) | nessun destinatario scritto | controllato nella copia esportata in `power-platform/ARCADE/Workflows/`, non nei flussi vivi: gli unici indirizzi scritti sono `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`, valori del parametro `X-Utente-Email`, richiesti dalla nota del 26/11. Nessun destinatario scritto | OK; i due indirizzi finti sono un'eccezione voluta, confermata da Firas (vedi «Cosa ho deciso») |
+| 13 | Nei flussi non ci sono indirizzi scritti dentro | vende (guarda i flussi) | nessun destinatario scritto | controllato nella copia esportata in `power-platform/ARCADE/Workflows/` (ultima esportazione di Andrea Comin, 29/11 alle 16:36), non nei flussi su Power Automate: gli unici indirizzi scritti sono `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`, valori del parametro `X-Utente-Email`, richiesti dalla nota del 26/11. Nessun destinatario scritto | OK; i due indirizzi finti sono un'eccezione voluta, confermata da Firas (vedi «Cosa ho deciso») |
 
 ### Errori (dalla scheda Test del connector: l'app non lascia sceglierli)
 
@@ -93,7 +93,7 @@ Durante la prova un clic su «Disdici» è andato per sbaglio sulla riga di `C20
 
 ## Come l'ho provato
 
-Il 30/11/2026, dalle 21:00 circa a mezzanotte, con tre persone a distanza in una chat di gruppo, sull'app, sull'API vera di Azure e sui flussi di `ARCADE-dev`. Le prove degli errori dalla scheda Test del connector. Il passo 13 è un controllo nel repository, non nei flussi vivi. Le prove del 28 e 29/11 sono citate dove servono.
+Il 30/11/2026, dalle 21:00 circa a mezzanotte, con tre persone a distanza in una chat di gruppo, sull'app, sull'API vera di Azure e sui flussi di `ARCADE-dev`. Le prove degli errori dalla scheda Test del connector. Il passo 13 è un controllo sulla copia esportata in Git il 29/11, non sui flussi su Power Automate; le prove di questa sera, che hanno fatto partire i flussi veri, hanno mandato i messaggi solo alla casella del team. Le prove del 28 e 29/11 sono citate dove servono.
 
 Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-C09`, `ESP002`, «da firmare», non creato da me: è nato nel database condiviso durante la prova, e il team ha dato il via libera a toglierlo): in una transazione da Cloud Shell, con le tre `DELETE` che hanno dato 4, 14 e 5 righe come i conteggi. Dopo la cancellazione, nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001` (di Alessio). Nessuna riga di `prelazione` o di `aggancio_contratto_2024` puntava ai contratti tolti.
 
@@ -110,7 +110,7 @@ Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-
 ## Cosa resta aperto
 
 1. **Il direttore commerciale per la demo:** oggi è Alessio Bonina (decisione del 30/11 per la prova); per la demo va scelto con il team (deve essere un utente dell'organizzazione).
-2. **Gli indirizzi finti nei flussi:** deciso con Firas (30/11), restano: vedi «Cosa ho deciso». Il controllo è stato fatto sulla copia in Git: da rifare sui flussi vivi se sono stati cambiati dopo l'esportazione. Nell'ambiente nuovo vanno creati o cambiati (M9 - T2).
+2. **Gli indirizzi finti nei flussi:** deciso con Firas (30/11), restano: vedi «Cosa ho deciso». Il controllo sugli indirizzi è stato fatto sulla copia esportata in Git il 29/11 (ultima esportazione di Andrea Comin); le prove di questa sera, che hanno fatto partire i flussi veri, hanno mandato i messaggi solo alla casella del team. Nell'ambiente nuovo vanno creati o cambiati (M9 - T2).
 3. **I problemi P5, P6, P7, P8 e P9** hanno ognuno chi li risolve.
 4. **Conferma di Alessio** che per `ESP9002` non è arrivato nessun invito di rinnovo.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
