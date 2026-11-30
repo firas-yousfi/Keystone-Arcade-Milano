@@ -117,3 +117,69 @@ La tabella va compilata dopo l'aggiornamento di Power BI e le verifiche sul crus
 | Costo per contatto | Da verificare | — | — | — | — | — |
 
 Se un indicatore non è esposto in una delle interfacce, indicare «non disponibile» invece di lasciare intendere che il confronto sia stato eseguito.
+
+### 9.1 Mappa delle fonti SQL
+
+| KPI | Vista SQL | Filtro / criterio | Unità |
+|---|---|---|---|
+| Visitatori unici | `kpi.visitatori_unici` | Nessuno | Persone |
+| Presenze | `kpi.presenze_giornaliere` | Somma delle presenze per edizione | Passaggi validi |
+| Saturazione | `kpi.saturazione` | `codice_padiglione = 'TUTTI'` | Frazione (0-1) |
+| Ricavo per m² | `kpi.ricavo_per_mq` | `codice_padiglione = 'TUTTI'` | Euro/m² |
+| Picco presenze stimate | `kpi.picco_presenza` | Origine reale, ambito edizione, padiglione TUTTI, misura presenze stimate | Persone |
+| Visite agli stand | `kpi.costo_per_contatto` | `codice_stand = 'TUTTI'` | Scansioni |
+| Contatti | `kpi.costo_per_contatto` | `codice_stand = 'TUTTI'` | Contatti |
+| Costo per visita | `kpi.costo_per_contatto` | `codice_stand = 'TUTTI'` | Euro |
+| Costo per contatto | `kpi.costo_per_contatto` | `codice_stand = 'TUTTI'` | Euro |
+
+**Attenzioni durante il confronto**
+- La saturazione considera esclusivamente i contratti firmati.
+- I contatti sono conteggiati uno per indirizzo e per espositore.
+- Il picco presenze stimate non va confuso con il numero di ingressi in un'ora.
+- Le visite agli stand sono scansioni reali.
+- La query è di sola lettura e va eseguita soltanto dopo il via libera del team.
+### 9.2 Checklist aggiornamento Power BI
+
+Da eseguire dopo la conferma della pulizia dei dati di prova.
+
+- [ ] Aprire `power-bi/arcade-direzione.pbix` con Power BI Desktop.
+- [ ] Verificare che il report si apra senza errori.
+- [ ] Se richiesto, verificare la connessione alla fonte dati.
+- [ ] Selezionare **Aggiorna**.
+- [ ] Attendere il completamento dell'aggiornamento.
+- [ ] Verificare che non siano presenti errori di caricamento.
+- [ ] Controllare la pagina **Visitatori e presenze**.
+- [ ] Controllare i KPI relativi alle edizioni 2024 e 2025.
+- [ ] Verificare **Contratti 2026** e **Tre edizioni**.
+- [ ] Confrontare i valori con la query SQL di riconciliazione.
+- [ ] Annotare eventuali differenze nella tabella della sezione 9.
+- [ ] Salvare il report aggiornato.
+
+**Nota:** i valori attesi già documentati (2 stand, 28 m² e 0,6% per Tre edizioni) sono riferimenti da riconfermare dopo l'aggiornamento, non risultati già verificati.
+
+**Attenzione:** salvare nella pagina **Visitatori e presenze**, non in **Controllo**.
+
+### 9.3 Checklist cruscotto e portale espositore
+
+Da eseguire dopo il via libera del team e la disponibilità delle credenziali.
+
+**Cruscotto ARCADE Back-office**
+- [ ] Accedere con il profilo autorizzato.
+- [ ] Verificare l'edizione selezionata.
+- [ ] Individuare gli indicatori disponibili.
+- [ ] Annotare i valori nella tabella della sezione 9.
+- [ ] Segnare «non disponibile» per gli indicatori non esposti.
+- [ ] Confrontare i risultati con SQL e Power BI.
+
+**Portale espositore**
+- [ ] Accedere con le credenziali demo fornite da Alessio.
+- [ ] Aprire lo stand P1-A12.
+- [ ] Verificare i dati e gli indicatori effettivamente visibili all'espositore.
+- [ ] Annotare i valori nella tabella della sezione 9.
+- [ ] Segnare «non disponibile» per gli indicatori non esposti.
+- [ ] Confrontare i risultati con SQL, Power BI e cruscotto.
+
+**Regole**
+- Non modificare preventivi, contratti o dati durante la verifica.
+- Non inviare comunicazioni reali agli espositori.
+- Annotare schermate o errori che impediscono il confronto.
