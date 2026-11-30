@@ -24,9 +24,9 @@ Le correzioni dell'app chieste da M8 - T6 sono finite.
 
 | Ruolo nella prova | Chi | Utente |
 |---|---|---|
-| Chi vende | — | utente demo `commerciale` |
-| Chi approva (il direttore commerciale) | — | utente dell'organizzazione scritto in Gestione come `direttore_commerciale` |
-| Chi osserva | — | nessun utente: guarda l'app, i flussi e il report Power BI |
+| Chi vende | Andrea Asselle (decisione del 30/11) | utente demo `commerciale` |
+| Chi approva (il direttore commerciale) | Alessio Bonina (decisione del 30/11) | utente dell'organizzazione scritto in Gestione come `direttore_commerciale` |
+| Chi osserva | da decidere (30/11) | nessun utente: guarda l'app, i flussi e il report Power BI |
 
 ## Scenario, passo per passo
 
@@ -49,10 +49,10 @@ Caso di controllo: stand `P1-A07` (144 m², angolo), arredo base, allaccio 6 kW,
 
 | # | Prova | Atteso | Ottenuto | Esito |
 |---|---|---|---|---|
-| E1 | `creaPreventivo` sullo stesso stand una seconda volta | `409` «Stand già venduto…» | — | da fare |
-| E2 | `creaPreventivo` con sconto 25% | `422` | — | da fare |
+| E1 | `creaPreventivo` sullo stesso stand una seconda volta | `409` «Stand già venduto…» | scheda Test del connector, 30/11: `P1-Z91` 2026, già firmato, per `ESP9002`: `409`; non è nato nessun preventivo. Il testo del messaggio non è stato riportato | OK sullo stato; testo da confermare |
+| E2 | `creaPreventivo` con sconto 25% | `422` | scheda Test del connector, 30/11: `P1-A04`, `ESP9001`, `sconto_pct` 0.25: `422`; non è nato nessun preventivo. Il testo del messaggio non è stato riportato | OK sullo stato; testo da confermare |
 | E3 | Firma di un preventivo «in approvazione» | rifiutata | — | da fare |
-| E4 | `creaPreventivo` 2027 di un altro espositore sullo stesso stand, entro la prelazione | `409` | — | da fare |
+| E4 | `creaPreventivo` 2027 di un altro espositore sullo stesso stand, entro la prelazione | `409` | scheda Test del connector, 30/11: `P1-Z91` 2027, `ESP9002` (lo stand era di `ESP9001` nel 2026): `409`; non è nato nessun preventivo. Il testo del messaggio non è stato riportato | OK sullo stato; testo da confermare |
 | E5 | Richiesta di approvazione con un indirizzo che non è un utente dell'organizzazione | richiesta non creata; il flusso finisce «non riuscito» con il motivo | provato il 28/11: `InvalidApprovalCreateRequestAssignedToNoValidUsers`, poi corretto il flusso | OK |
 
 ### Disdetta
