@@ -38,7 +38,7 @@ cosa resta aperto.
 6. **Due telefoni** su `scansione.html?stand=P1-Z91`, con il QR dei due biglietti.
 7. **Portale** (`demo.espositore1`): visite di `P1-Z91`.
 8. **Pulizia:** le due visite fatte col telefono (per id, dal pulito e dal grezzo), poi l'azzeramento del simulatore;
-   controlli dopo. Il flusso lo spegne Andrea Asselle, che rimette variabili e stato.
+   controlli dopo. Il flusso l'ha spento Andrea Asselle alle 21:40, con variabili e stato rimessi.
 
 ## Passi
 
@@ -52,7 +52,7 @@ cosa resta aperto.
 | 3. Presenze alle 13:30 | Circa 19.200 | 19.243 (P1 13.406, P2 3.893, P3 1.944), uguali a `reale` | ✅ |
 | 3. Picco | Intorno alle 13:30 | Presenze stimate: picco 19.243 alle 13:30; persone entrate in un'ora: 7.544 dalle 10:00. Uguali a `reale` | ✅ |
 | 3. Curva | Le presenze crescono come quelle vere | Nella vista, dalle 09:30 alle 13:55, 0 punti diversi tra `reale` e `simulatore` (ogni 5 minuti, per padiglione) | ✅ |
-| 3. Colori alle soglie | Le percentuali cambiano colore (affollato dal 70%, soglia al 90%) | Si guardano sul 20/12/2025 con «Dati reali», perché la giornata simulata è azzerata e nella vista i due sono identici in tutti i punti. Alle 13:30 la vista dà P1 95,8%, P2 92,7%, P3 84,5%; colori sullo schermo non ancora annotati | ⚠️ da confermare |
+| 3. Colori alle soglie | Le percentuali cambiano colore (affollato dal 70%, soglia al 90%) | Verificati sul 20/12/2025 con «Dati reali»: la giornata simulata è azzerata e nella vista è identica alla reale in tutti i punti. Banda rossa in alto «Soglia del 90% superata: P1 al 95,8% · P2 al 92,7%»; P1 95,8% e P2 92,7% con etichetta rossa «soglia superata»; P3 84,5% con etichetta gialla «affollato»; 19.243 alle 13:30 e 7.544 dalle 10:00 | ✅ |
 | 3. Giornata nel cruscotto | Il cruscotto mostra i dati simulati | Sì, ma la giornata va scelta a mano: 20/12/2025 e «Simulati» (o l'indirizzo con `?giorno=2025-12-20&origine=simulatore`). Aperto senza scelta mostra oggi con i dati reali | ⚠️ (vedi Problemi) |
 | 4. Un avviso per padiglione | Un avviso per padiglione, non uno a ogni controllo | 3 email alla casella del team: P1 alle 16:45 (11.577 su 14.000, 82,7%), P2 alle 16:45 (3.372 su 4.200, 80,3%), P3 alle 16:55 (1.911 su 2.300, 83,1%). Nessuna ripetizione | ✅ |
 | 4. Nessun avviso prima della soglia | L'avviso arriva solo dopo che le presenze simulate superano la soglia | Ogni avviso è al primo controllo dopo il passaggio dell'80% (vedi sotto) | ✅ |
@@ -65,8 +65,8 @@ cosa resta aperto.
 | 6. Portale | Le due visite in più, edizione 2026 | `demo.espositore1`: 1.104 visite (1.102 + 2), «martedì 1 dicembre: 2», fascia delle 21 con 2. Le visite simulate non compaiono | ✅ |
 | 8. Visite da telefono tolte | Solo quelle due, dal pulito e dal grezzo | Contate in sola lettura, poi tolte per id (prima a secco): 2 dal pulito e 2 dal grezzo; visite orarie e quarantena invariate | ✅ |
 | 8. Azzeramento | Solo gli eventi simulati | 19.972 letture (le 19.970 del simulatore e `S-PROVA-1`/`S-PROVA-2`) e 9.198 visite, pulito e grezzo; quarantena 0. Invariati: `visita_oraria` 2.504 righe e 37.132 scansioni (54 demo), letture reali 102.746, quarantena delle altre fonti 105 | ✅ |
-| 8. Dopo la pulizia | Nessun evento simulato; portale a 1.102; dati veri come prima | 0 letture e 0 visite simulate, `S-PROVA` assenti; `P1-Z91` 1.102; 20/12/2025 `reale`: 19.243 alle 13:30, 7.544 in un'ora; presenze 2025: 54.619 | ✅ |
-| 8. Flusso spento | Flusso spento, variabili vuote e `0` | Lo spegne Andrea Asselle dopo la prova, con variabili e stato | ⚠️ da confermare |
+| 8. Dopo la pulizia | Nessun evento simulato; portale a 1.102; dati veri come prima | 0 letture e 0 visite simulate, `S-PROVA` assenti; 20/12/2025 `reale`: 19.243 alle 13:30, 7.544 in un'ora; presenze 2025: 54.619. Portale di `demo.espositore1`: 1.102 visite in 3 giorni, il 1° dicembre non c'è più | ✅ |
+| 8. Flusso spento | Flusso spento, variabili vuote e `0` | Confermato da Andrea Asselle alle 21:40: flusso spento, `origineDiProva` e `giornoDiProva` vuote, `sogliaDiProva` a `0`, stato dei tre padiglioni rimesso a non avvisato | ✅ |
 
 ### Avvisi e soglia
 
@@ -86,13 +86,23 @@ punto delle 12:00 e quello delle 12:05.
 
 ## Immagini
 
-| Cruscotto, oggi con i due passaggi di prova | Portale di `P1-Z91` dopo le due visite |
-|---|---|
-| ![Cruscotto di oggi: 2 presenti in P1 alle 16:15](immagini/cruscotto-oggi-ingressi-di-prova.png) | ![Portale di P1-Z91: 1.104 visite, 2 il 1 dicembre alle 21](immagini/portale-p1-z91.png) |
+Il cruscotto sul 20/12/2025 con «Dati reali» (identico al simulato, che è azzerato), alle 13:30:
 
-| iPhone 15 Pro, Safari | Esecuzione del flusso |
+![Cruscotto del 20/12/2025: banda rossa per P1 e P2, P3 affollato, 19.243 alle 13:30](immagini/cruscotto-20-12-2025-dati-reali.png)
+
+| Cruscotto, oggi con i due passaggi di prova | Esecuzione del flusso |
 |---|---|
-| ![iPhone con Safari: visita registrata alle 21:16](immagini/iphone15pro-safari-registrata.png) | ![Esecuzione del flusso: condizione vera, email e riga di stato](immagini/allerta-esecuzione-flusso.png) |
+| ![Cruscotto di oggi: 2 presenti in P1 alle 16:15](immagini/cruscotto-oggi-ingressi-di-prova.png) | ![Esecuzione del flusso: condizione vera, email e riga di stato](immagini/allerta-esecuzione-flusso.png) |
+
+| iPhone 15 Pro, Safari | Galaxy S25, Samsung Internet |
+|---|---|
+| ![iPhone con Safari: visita registrata alle 21:16](immagini/iphone15pro-safari-registrata.png) | ![Galaxy S25 con Samsung Internet: visita registrata alle 21:16](immagini/s25-samsung-internet-registrata.png) |
+
+| Portale di `P1-Z91` dopo le due visite | Portale di `P1-Z91` dopo la pulizia |
+|---|---|
+| ![Portale di P1-Z91: 1.104 visite, 2 il 1 dicembre alle 21](immagini/portale-p1-z91.png) | ![Portale di P1-Z91 dopo la pulizia: 1.102 visite in 3 giorni](immagini/portale-p1-z91-dopo-pulizia.png) |
+
+L'immagine del Galaxy S25 è ritagliata sul solo riquadro «Visita registrata».
 
 | Avviso P1 | Avviso P2 | Avviso P3 |
 |---|---|---|
@@ -141,11 +151,4 @@ di prova.
 
 ## Cosa resta aperto
 
-1. **Flusso spento:** lo spegne Andrea Asselle dopo la prova e rimette `origineDiProva` e `giornoDiProva` vuote,
-   `sogliaDiProva` a `0` e lo stato dei padiglioni. Da confermare prima di unire la pull request.
-2. **Colori delle percentuali nel cruscotto** (affollato dal 70%, soglia al 90%): da annotare sul 20/12/2025 con «Dati
-   reali», identico al simulato in tutti i punti (la giornata simulata è azzerata). Alle 13:30 la vista dà P1 95,8%,
-   P2 92,7%, P3 84,5%: attesi «soglia superata» per P1 e P2 e «affollato» per P3.
-3. **Android con Chrome:** da provare se nel team si trova un telefono, al più tardi alla prova della demo.
-4. **La demo (M8 - T10):** stessi comandi di questa prova (simulatore, due passaggi di oggi, visite da telefono tolte
-   per id, `--azzera`). Il 4/12 l'IP della sede va messo nel firewall del database prima di partire.
+1. **Android con Chrome:** la pagina di scansione non è ancora provata su Chrome per Android.
