@@ -183,3 +183,25 @@ Da eseguire dopo il via libera del team e la disponibilità delle credenziali.
 - Non modificare preventivi, contratti o dati durante la verifica.
 - Non inviare comunicazioni reali agli espositori.
 - Annotare schermate o errori che impediscono il confronto.
+### 9.4 Esito aggiornamento Power BI – 1 dicembre 2026
+
+L'aggiornamento del report è stato eseguito con le credenziali disponibili. Le altre query sono state aggiornate, mentre due query hanno restituito un errore di connessione per timeout:
+
+- `Presenze giornaliere`
+- `Ricavo per mq`
+
+Nella pagina **Tre edizioni**, il grafico 2026 mostra:
+
+| Indicatore | Valore visualizzato |
+|---|---:|
+| Stand venduti | 3 |
+| Stand disponibili | 132 |
+| m² venduti | 76 |
+| m² disponibili | 4.705 |
+| Saturazione | 1,6% |
+
+I valori attesi dopo la pulizia dei dati di prova erano 2 stand, 28 m² e 0,6% di saturazione, riferiti ai contratti dimostrativi `C2026-9001` e `C2026-9002`.
+
+È stata quindi rilevata una discrepanza tra i valori attesi e quelli visualizzati dal report. La causa non è stata verificata e non sono state apportate modifiche ai dati o al report.
+
+La verifica viene lasciata in sospeso: i risultati delle due query in errore e la discrepanza sulla saturazione devono essere approfonditi prima di considerare completato il controllo Power BI.
