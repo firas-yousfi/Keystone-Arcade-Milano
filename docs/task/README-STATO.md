@@ -235,7 +235,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei minori non escono: tentativi di vedere quello che non si deve, che devono tutti fallire.
 - [x] **M8 - T6** Prova «prima» · Andrea Asselle (BAD) · 4 h · entro 2/12 · fatto il 30/11
   - Cosa fare: Provare la fase «prima» da capo a fondo con più persone: preventivo, approvazione, contratto, acconto, sollecito e rinnovo.
-- [ ] **M8 - T7** Prova «durante» · Vincenzo (BID) · 4 h · entro 2/12
+- [x] **M8 - T7** Prova «durante» · Vincenzo (BID) · 4 h · entro 2/12 · fatto il 1/12
   - Cosa fare: Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite agli stand e portale.
 - [ ] **M8 - T8** Prova «dopo» · Alessio (BID) · 3 h · entro 2/12
   - Cosa fare: Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
