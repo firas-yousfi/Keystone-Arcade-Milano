@@ -2,7 +2,7 @@
 
 Autore: Firas Yousfi (team Keystone) · 2/12/2026 · task M8 - T12
 
-M8 ha provato le tre fasi della fiera sul sistema pubblicato e ha preparato la demo del 4/12. **Non sono ancora chiuse M8 - T4** (confronto dei numeri dal vivo fra vista, report, cruscotto e portale) **e M8 - T9** (README finale e report aggiornato): ci sono i risultati, non tutto quello che chiedono. Dove un capitolo dice altro, vale questa pagina.
+M8 ha provato le tre fasi della fiera sul sistema pubblicato e ha preparato la demo del 4/12. **M8 - T4** e **M8 - T9** sono unite in `main` dal 2/12; il resto (confronto con report, cruscotto e portale; report riletto dopo la pulizia; README letto da un esterno) passa in M9 - T11, T12 e T13. Dove un capitolo dice altro, vale questa pagina.
 
 | Fase | Prova | Esito |
 |---|---|---|
@@ -16,7 +16,7 @@ M8 ha provato le tre fasi della fiera sul sistema pubblicato e ha preparato la d
 - Preventivo di controllo (`P1-A07`, sconto 10%): imponibile **30.704,40 €**, senza approvazione; al 15% serve l'approvazione.
 - 20/12/2025 alle 13:30: **19.243** presenze stimate, uguali ai dati veri; 7.544 entrate in un'ora; 3 avvisi, uno per padiglione.
 - Stand `P1-A12`: **1.005** visite. Rinnovi 2025: **70 su 88** (79,5%), 18 persi per 131.210 €, 40 nuovi per 195.684 €.
-- Dalle viste: visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; saturazione 66,1% e 70,8%; ricavo per m² 159 € e 171 €; costo per contatto 2025 396,28 €, per visita 18,90 €.
+- Dalle viste (rilette il 2/12): visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; saturazione 66,1% e 70,8%; ricavo per m² 159 € e 171 €; costo per contatto 2025 396,28 €, per visita 18,90 €.
 
 **Decisioni** (in `docs/decisioni/`): `2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`, `2026-11-26-congelamento-delle-funzioni.md`, `2026-11-26-risposte-del-cliente-e-pagina-gestione.md`, `2026-11-28-ricontrollo-delle-task.md`.
 
@@ -26,6 +26,6 @@ M8 ha provato le tre fasi della fiera sul sistema pubblicato e ha preparato la d
 - La forma dei codici dei biglietti 2026 (`T` e cifre) è da confermare dal cliente.
 - I messaggi dei flussi partono dall'account di una persona del team e possono finire in Spam: serve un account di servizio.
 - Il blocco dopo 5 password sbagliate sta in memoria.
-- Due interrogazioni del report Power BI sono andate in timeout: il confronto dal vivo non è completo.
+- Confronto dal vivo incompleto: report in timeout; «Tre edizioni» con 3 stand, 76 m², 1,6% invece di 2, 28, 0,6% (contratti di prova da togliere).
 
-**Cosa resta.** Entro il 4/12: confronto dei numeri, report e README (M8 - T4 e T9), la presentazione con le istruzioni della demo (M8 - T13) e le prove con il cronometro. Poi il pacchetto di consegna dell'11/12 (M9).
+**Cosa resta.** Prima del 4/12: togliere i contratti di prova, aggiornare il report (M9 - T7 e T11), presentazione e istruzioni della demo (M8 - T13). In M9: confronto dei numeri, correzioni all'app, controlli di isolamento, README, pacchetto di consegna dell'11/12 e cambio di password e chiavi. Dopo l'11/12 decide Factory Studios; dal 15/12 app e flussi del Developer non sono più raggiungibili.
