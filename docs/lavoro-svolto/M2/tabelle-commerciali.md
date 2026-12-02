@@ -1,5 +1,7 @@
 # M2 - T2 · Bozza tabelle commerciali
 
+**Nota del 2/12/2026:** dal 5/11 la soglia di approvazione è il **10%** (`docs/lavoro-svolto/M1/aggiornamenti-del-5-11.md`): dove questo documento dice 5%, vale 10%.
+
 Autore: Andrea Asselle (BAD) · fatto il 3/11/2026 · ramo `m2-t2-bozza-tabelle-commerciali`
 
 Le sette tabelle del processo di vendita dello stand: espositore, stand, voce di listino, contratto, riga di contratto,

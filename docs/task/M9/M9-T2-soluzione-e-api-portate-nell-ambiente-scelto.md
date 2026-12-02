@@ -9,12 +9,12 @@
 | **Ore** | 6 |
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
-| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1 |
-| **Sblocca** | M9 - T3 |
+| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5 |
+| **Sblocca** | M9 - T4 |
 
 ## Obiettivo
 
-Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della soluzione, connessioni rifatte, indirizzo del connector aggiornato, database e API online.
+Preparare il pacchetto di consegna dell'11/12: ultima esportazione della soluzione, elenco di cosa c'è nel repository, istruzioni per rifare tutto da zero e controllo finale dei numeri sul sistema consegnato. Non si installa in un altro ambiente (decisione del 2/12): lo farà il cliente.
 
 ## Contesto
 
@@ -30,6 +30,10 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 - **Novità del 28/11 per Andrea Comin (ricontrollo delle task, `docs/decisioni/2026-11-28-raccolta-m4.md`).** I quattro flussi di M5 ci sono tutti nell'ambiente (supera la frase del 26/11 che dava l'allerta «ancora in corso»): l'ultima esportazione li deve contenere, con la tabella Dataverse dello stato dell'allerta, e senza indirizzi email di persone (nota del 28/11 in M8 - T4). Si fa dopo che M8 - T6 è finita.
 - **Novità del 28/11 notte per Andrea Comin (ricontrollo delle task, `docs/decisioni/2026-11-28-ricontrollo-delle-task.md`): cosa devono dire le istruzioni sui flussi.** (1) Al passo 6 «Allerta soglia padiglione» e «Scadenze e solleciti» **restano spenti**: si accendono solo per le prove e nei giorni della fiera. (2) Le chiamate dei flussi passano utenti di prova scritti dentro: nell'ambiente nuovo vanno creati (script dei dati demo) o cambiati. (3) «Scadenze e solleciti» e «Campagna di rinnovo» hanno l'interruttore `inProva`: acceso, i messaggi restano al team e la campagna invita solo i due espositori demo; le istruzioni dicono quando e chi lo spegne, dopo aver scritto gli indirizzi veri nella pagina Gestione.
 
+- **Novità del 2/12 (Firas): ambito ridotto.** Consegniamo il progetto funzionante l'11/12; dopo, Factory Studios verifica come usarlo e se tenerlo. **Non si installa niente in un altro ambiente e non si cerca la sandbox ITS**: cadono i passi da 3 a 7 di prima e M9 - T3 (scartata). Restano: (1) l'ultima esportazione con la prova della modifica minima (procedura di M3 - T11) e data ed esito del connector 1.3.0 in `docs/lavoro-svolto/M3/connettore-prove.md`; (2) `trasloco.md`: cosa c'è nel repository (soluzione, API, database, adattatori), le variabili da impostare senza valori e i passi per rifare tutto da zero (le note del 26/11 e del 28/11 qui sopra dicono cosa devono contenere); (3) il controllo finale dei numeri sul sistema consegnato, con i valori di controllo di M9 - T3 e il preventivo di controllo; (4) il rimando del README a `trasloco.md`; (5) il cambio delle password e delle chiavi (nota del 2/12 sera qui sotto). L'esportazione (1) si fa dopo M9 - T5 (correzioni di Andrea Asselle all'app e al flusso). Titolo, file di risultato, ore e data non cambiano. **Dal 15/12 app e flussi dell'ambiente Developer non sono più raggiungibili:** `trasloco.md` lo dice.
+
+- **Nota del 2/12 sera (Firas): cambio delle password e delle chiavi.** La password di `ruolo_analisi` è finita in una foto (M6 - T1, punto aperto 5) e quella di `arcade_admin` è di 8 caratteri (scelta del 18/11, `docs/decisioni/2026-11-18-database-azure-e-v007.md`). Prima di consegnare si cambiano, insieme alla chiave dell'API, alla chiave dei varchi e alle password degli utenti `demo.*`. **Dopo la demo del 4/12 e dopo M9 - T5**, perché il cambio tocca Power BI, il connector, i flussi e il simulatore. Avvisa Andrea Asselle (la chiave del connector è nell'app e nei flussi), Vincenzo (file delle variabili del simulatore) e chi aggiorna Power BI.
+
 ## Input
 
 | Cosa | Dove |
@@ -41,47 +45,46 @@ Portare soluzione e API nell'ambiente scelto in M9 - T1: export e import della s
 
 ## Cosa produrre
 
-- La soluzione importata nell'ambiente scelto, con connessioni rifatte e connector aggiornato.
-- API e database online nel posto scelto.
-- `docs/lavoro-svolto/M9/trasloco.md`: passi fatti, comandi, cosa è cambiato (indirizzi), cosa è stato rifatto a mano.
+- L'ultima esportazione della soluzione in `power-platform/ARCADE/`, con la prova della modifica minima.
+- `docs/lavoro-svolto/M9/trasloco.md`: il pacchetto, le variabili senza valori, i passi per rifare tutto da zero, il controllo finale dei numeri e cosa succede dal 15/12.
 
 ## Passi
 
 1. Crea il ramo `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` da `origin/main` e spingilo.
-2. Esporta la soluzione dall'ambiente attuale (salva e pubblica prima) e fai l'ultimo aggiornamento in `power-platform/ARCADE/`.
-3. Prepara l'ambiente scelto e importa la soluzione.
-4. Rifai le connessioni (connector, posta, approvazioni) con i nuovi utenti e chiavi.
-5. Metti API e database nel posto scelto, applicando le migrazioni; porta i dati con gli adattatori (non copiando tabelle a mano) e aggiorna l'indirizzo nel connector.
-6. Riattiva i flussi e controlla i proprietari (account di servizio).
-7. Aggiorna il collegamento di Power BI e il file `.pbix`.
-8. Scrivi `docs/lavoro-svolto/M9/trasloco.md`. Commit, push e pull request.
+2. Dopo che Andrea Asselle ha finito M9 - T5, esporta la soluzione dall'ambiente attuale (salva e pubblica prima) e fai l'ultimo aggiornamento in `power-platform/ARCADE/`, con la prova della modifica minima di `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` (due esportazioni di fila: `git diff` vuoto; poi una riga cambiata: il diff mostra solo quella). Riscrivi la sezione 16 della procedura e scrivi data ed esito del connector 1.3.0 in `docs/lavoro-svolto/M3/connettore-prove.md`.
+3. Elenca il pacchetto: cosa c'è nel repository (soluzione, API, database con le migrazioni, adattatori) e le variabili da impostare, senza i valori.
+4. Scrivi i passi per rifare tutto da zero: primo amministratore con la password, indirizzi veri dei destinatari dalla pagina Gestione, flussi «Allerta» e «Scadenze» spenti, utenti `demo.*` usati dai flussi, connessioni da rifare, chi paga e gestisce Azure dopo la consegna.
+5. Cambia le password e le chiavi: (a) `ruolo_analisi` e `arcade_admin` sul server del database; (b) `ARCADE_CHIAVE_API` e `ARCADE_CHIAVE_VARCHI` nelle impostazioni dell'API, poi nella connessione del connector e nel file delle variabili del simulatore (fuori dal repository); (c) la password degli utenti `demo.*` dalla pagina Gestione; (d) in Power BI «Modifica autorizzazioni» dell'origine dati, su ogni computer che si collega. I valori nuovi sono lunghi e casuali, si passano in privato e non stanno in nessun file. Poi controlla che app, flussi, simulatore e report funzionino ancora.
+6. Controllo finale sul sistema consegnato: preventivo di controllo e valori di controllo di M9 - T3 (visitatori unici, presenze, `P1-A12`, costo per contatto, rinnovi, presenze alle 13:30) in Power BI, cruscotto e portale; scrivi atteso e ottenuto in `trasloco.md` e togli i contratti di prova.
+7. Scrivi `docs/lavoro-svolto/M9/trasloco.md` e fai rimandare il README a quel file. Commit, push e pull request.
 
 ## Fatto quando
 
-- La soluzione è nell'ambiente scelto e le connessioni funzionano.
-- API e database rispondono dal nuovo indirizzo in HTTPS.
-- Il connector punta al nuovo indirizzo e Power BI legge dal nuovo database.
-- Il documento elenca ogni indirizzo cambiato e ogni cosa rifatta a mano.
+- L'ultima esportazione è in `power-platform/ARCADE/` e la prova della modifica minima è scritta (due esportazioni di fila senza differenze).
+- `trasloco.md` elenca il pacchetto, le variabili da impostare (senza valori) e i passi per rifare tutto da zero.
+- Nel sistema consegnato il preventivo di controllo dà imponibile 30.704,40 € e Power BI, cruscotto e portale mostrano i valori di controllo.
+- Il documento dice che dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili e che dopo l'11/12 decide Factory Studios.
+- Le password di `ruolo_analisi` e `arcade_admin` e le chiavi dell'API e dei varchi sono cambiate (nessun valore scritto) e app, flussi, simulatore e Power BI funzionano con i valori nuovi.
 - Il file `docs/lavoro-svolto/M9/trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
-**Prova a mano:** apri l'app nel nuovo ambiente e crea il preventivo di controllo (`P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €); la prova completa è in M9 - T3.
+**Prova a mano:** apri l'app e crea il preventivo di controllo (`P1-A07`, arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €); poi togli il contratto di prova.
 
 ## Cosa NON fare
 
-- Non spegnere l'ambiente vecchio prima che il nuovo funzioni.
+- Non installare niente in un altro ambiente e non cercare la sandbox ITS: la verifica è del cliente dopo l'11/12.
 - Non copiare tabelle a mano: i dati arrivano dagli adattatori.
 - Non scrivere chiavi o password nei file o nel documento.
 - Non aspettare l'ultimo giorno: la consegna è l'11/12 e la sospensione dal 15/12.
 
 ## Dati
 
-Pulito. Porti nel nuovo database i dati del cliente passando dagli adattatori, non da copie. Anomalie: le stesse già trattate in M2
+Non porta dati: legge i numeri dalle viste e dai report. Nessuna anomalia da gestire.
 
 ## Consegna
 
 - **Ramo:** `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto`, staccato da `origin/main` come in `AGENTS.md`.
-- **Messaggio di commit** (una riga): `La soluzione, l'API e il database sono nel nuovo ambiente, pronti per l'edizione`
-- **Pull request:** titolo `M9 - T2 Soluzione e API portate nell'ambiente scelto`. Nel testo scrivi i passi fatti, gli indirizzi cambiati e cosa hai rifatto a mano.
+- **Messaggio di commit** (una riga): `Il pacchetto di consegna dice come rifare tutto da zero e i numeri del sistema consegnato tornano`
+- **Pull request:** titolo `M9 - T2 Soluzione e API portate nell'ambiente scelto`. Nel testo scrivi cosa c'è nel pacchetto e l'esito del controllo finale.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 8/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

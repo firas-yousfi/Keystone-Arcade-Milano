@@ -43,7 +43,8 @@ function esci(messaggio, codice = 1) {
 // ---------- Lettura dei file ----------
 
 // Controlli interni sul lavoro fra colleghi: stanno con il lavoro svolto, ma non vanno al cliente.
-const NON_PER_IL_CLIENTE = new Set(['controllo-flusso-approvazione-sconti.md', 'controllo-m5-t1-t2.md']);
+// Dal 2/12/2026 anche il copione della demo e i file di M8 - T13 (slide, speech, istruzioni): sono la preparazione del team.
+const NON_PER_IL_CLIENTE = new Set(['controllo-flusso-approvazione-sconti.md', 'controllo-m5-t1-t2.md', 'copione-demo.md', 'presentazione-sal.md', 'speech-sal.md', 'istruzioni-demo.md', 'istruzioni-pc-demo.md', 'piano-b-senza-rete.md']);
 
 function leggiMacrotask(macrotask) {
   const cartella = path.join(RADICE, 'docs', 'lavoro-svolto', macrotask);

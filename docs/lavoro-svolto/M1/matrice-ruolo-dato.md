@@ -2,6 +2,8 @@ Autore: Firas Yousfi (BID) · fatto il 3/11/2026 · ramo `m1-t3-matrice-ruolo-da
 
 # M1 - T3 · Matrice ruolo × dato
 
+**Nota del 2/12/2026:** dal 5/11 la soglia di approvazione è il **10%** (`aggiornamenti-del-5-11.md`): dove questo documento dice 5%, vale 10%.
+
 Chi vede e chi può fare cosa, per ruolo, su ogni tipo di dato. Da qui nascono la tabella utenti (M2 - T3), l'accesso per espositore e la tutela dei minori (M2 - T14), le scelte di autenticazione (M7 - T1), i pulsanti delle app (M4 - T1) e i controlli dell'API (M7 - T3). La prima consegna del 3/11 (Babacar Sy) non seguiva la task: aveva 7 righe su almeno 15 e nessuna regola su concorrenti e minori. Questa versione la sostituisce.
 
 **Marcatori.** **ASSUNZIONE**: l'abbiamo scelta noi, il cliente non l'ha detta. **IN ATTESA**: dipende da una risposta, col codice della domanda.

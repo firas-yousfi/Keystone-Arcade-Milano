@@ -1,6 +1,6 @@
 # ARCADE Milano · Stato del progetto
 
-Aggiornato al 26 novembre 2026. Autore: Firas Yousfi, team Keystone.
+Aggiornato al 2 dicembre 2026. Autore: Firas Yousfi, team Keystone.
 
 Questo è l'elenco di tutte le task, ognuna con una breve descrizione di cosa fare. Ogni task ha il suo
 file `docs/task/Mn/Mn-Tx-nome.md` con la descrizione completa: apri quello, non solo questa riga. Il
@@ -245,17 +245,23 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
 - [x] **M8 - T11** Dati di prova per la demo · Alessio (BID) · 2 h · entro 30/11 · fatto il 20/11
   - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio per le tre prove della demo.
-- [ ] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12
+- [ ] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12 · bozza pronta il 2/12: si chiude quando Andrea Comin ha unito M8 - T4 e M8 - T9
   - Cosa fare: Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, il documento Word per il cliente.
+- [ ] **M8 - T13** Presentazione e istruzioni per il SAL · Firas (BID) · 6 h · entro 3/12
+  - Cosa fare: Preparare la presentazione del SAL del 4/12: al massimo 7 slide, lo speech e le istruzioni per avviare la demo, in 12–15 minuti in tutto.
 
 ## M9 — Dopo la consegna
 
 - [x] **M9 - T1** Decisione: dove vive la soluzione dopo il 15/12 · Andrea Comin (BAD) prepara, decide il team · 2 h · entro 13/11 · fatto il 26/11
   - Cosa fare: Preparare per il team la scelta di cosa si consegna l'11/12 e in quale ambiente pulito si prova il pacchetto: dopo il 15/12 sarà Factory Studios a valutare come usare il sistema (nota del 23/11 nella task).
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 8/12
-  - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni) e installarlo nell'ambiente pulito scelto in M9 - T1, seguendo solo le istruzioni (nota del 23/11 nella task).
-- [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12
+  - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni) cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
+- [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12 · **scartata il 2/12: non si fa** (nessun trasloco: il controllo dei numeri è in M9 - T2)
   - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nell'installazione di M9 - T2, con gli stessi numeri di prima.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
+- [ ] **M9 - T5** Correzioni all'app e al flusso dopo il SAL · Andrea Asselle (BAD) · 3 h · entro 7/12
+  - Cosa fare: Dopo la demo, far mostrare all'app chi ha approvato, evitare la seconda richiesta di approvazione e scrivere giusto il messaggio dell'allerta; poi avvisare Andrea Comin per l'esportazione.
+- [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 9/12
+  - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
 

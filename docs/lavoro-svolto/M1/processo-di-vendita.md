@@ -1,5 +1,7 @@
 # M1 - T1 · Processo di vendita e regole del listino
 
+**Nota del 2/12/2026:** dal 5/11 la soglia di approvazione è il **10%** (`aggiornamenti-del-5-11.md`): dove questo documento dice 5%, vale 10%.
+
 Autore: Andrea Asselle (BAD) · fatto il 1/11/2026 · ramo `m1-t1-processo-di-vendita-e-regole-del-listino`
 
 Come si vende uno stand a ARCADE Milano, dal preventivo al rinnovo, con le regole di prezzo del listino 2026 scritte in

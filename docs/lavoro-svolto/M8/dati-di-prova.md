@@ -15,12 +15,12 @@ Uno script, `caricamento/demo/demo.mjs`, crea e toglie con un comando gli utenti
 
 | Email | Ruolo | Per cosa | Password |
 |---|---|---|---|
-| `demo.commerciale@esempio.test` | `commerciale` | chi vende: preventivo, firma, pagamenti; pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
-| `demo.approvatore@esempio.test` | `amministratore` | chi approva gli sconti oltre il 10% (rappresenta il direttore commerciale); pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
-| `demo.amministrazione@esempio.test` | `amministratore` | amministrazione; pagina Gestione | quella scelta |
-| `demo.staff@esempio.test` | `staff` | presenze e scansioni | quella scelta |
-| `demo.espositore1@esempio.test` | `espositore` (`ESP9001`) | vede solo il suo stand | quella scelta |
-| `demo.espositore2@esempio.test` | `espositore` (`ESP9002`) | vede solo il suo stand | quella scelta |
+| `demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `commerciale` | chi vende: preventivo, firma, pagamenti; pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
+| `demo.approvatore`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `amministratore` | chi approva gli sconti oltre il 10% (rappresenta il direttore commerciale); pagina Gestione | quella scelta (nel connector entra con la chiave e l'email) |
+| `demo.amministrazione`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `amministratore` | amministrazione; pagina Gestione | quella scelta |
+| `demo.staff`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `staff` | presenze e scansioni | quella scelta |
+| `demo.espositore1`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `espositore` (`ESP9001`) | vede solo il suo stand | quella scelta |
+| `demo.espositore2`<!-- solo team -->`@esempio.test`<!-- fine solo team --> | `espositore` (`ESP9002`) | vede solo il suo stand | quella scelta |
 
 L'osservatore non ha un utente: guarda l'app, i flussi e il report Power BI (decisione del 4/11). Dal 26/11 anche amministratori e commerciale hanno una password, per la pagina Gestione (`caricamento/demo/demo.mjs`); il 27/11 su Azure il login web con quella password dà `200` per tutti e sei gli utenti. Per staff ed espositori la password è quella di `ARCADE_PASSWORD_UTENTE` (come `crea-utente.sh`); l'obbligo di cambiarla al primo accesso è spento (`deve_cambiare_password = false`: solo per i dati di demo). L'impronta è `{bcrypt}$2a$12$…`, come quella di `crea-utente.sh`; la calcola il database con `pgcrypto`, acceso e spento dentro la transazione se non c'era già. Nel repository non c'è nessuna password né impronta.
 
@@ -29,7 +29,7 @@ L'osservatore non ha un utente: guarda l'app, i flussi e il report Power BI (dec
 | Cosa | Valore |
 |---|---|
 | Espositori | `ESP9001` «Demo Uno S.r.l.» e `ESP9002` «Demo Due S.r.l.» (nomi, settore e città inventati) |
-| Referenti | indirizzi finti `demo.referente1@esempio.test` e `…2@…`; con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` si usano indirizzi del team. Mai quelli dell'anagrafica |
+| Referenti | indirizzi finti `demo.referente1`<!-- solo team -->`@esempio.test`<!-- fine solo team --> e `demo.referente2`<!-- solo team -->`@esempio.test`<!-- fine solo team -->; con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` si usano indirizzi del team. Mai quelli dell'anagrafica |
 | Stand | `P1-Z91` (12 m², linea) di `ESP9001`, `P1-Z92` (16 m², angolo) di `ESP9002`: codici che nei dati veri non esistono |
 | Contratti | `C2026-9001` e `C2026-9002`, edizione 2026, firmati, 1.000,00 € senza sconto, firmati dal commerciale di prova |
 | Visite | 27 conteggi orari ciascuno (18, 19 e 20/12/2026, dalle 09 alle 17), origine `simulatore`: `P1-Z91` 1.102 visite, `P1-Z92` 729 |
@@ -48,7 +48,9 @@ Rilanciato non duplica niente: le righe che ci sono restano come sono (le passwo
 
 ## Come si tolgono
 
+<!-- solo team -->
 **Dal 28/11 e fino alla demo del 4/12 questo comando non si lancia sul database di Azure:** le prove di più persone usano gli stessi utenti ed espositori di prova, e il comando li toglie tutti, con `C2026-9001` e `C2026-9002`. I contratti di una prova si tolgono uno per uno con la sequenza di `docs/lavoro-svolto/M4/contratto.md`, «Cosa resta aperto» 2, dopo una `SELECT` che dice cosa c'è (`docs/decisioni/2026-11-28-ricontrollo-delle-task.md`).
+<!-- fine solo team -->
 
 ```
 npm run demo -- --togli
@@ -58,7 +60,7 @@ Toglie visite, contratti, stand, espositori e utenti di prova. Toglie anche i **
 
 ## Dove si ritrova il contratto 2026 dimostrativo
 
-Non l'ho inventato qui: è quello che si firma in M4 - T3 (stand `P1-A07`, arredo base, allaccio 6 kW). Per rifarlo da capo: se lo hai firmato come `demo.commerciale@esempio.test`, `npm run demo -- --togli` lo toglie e il numero riparte; poi rilancia lo script e rifai il preventivo di controllo (sconto 10%, imponibile 30.704,40 €) e quello di approvazione (sconto 15%, 28.998,60 €). Un preventivo non firmato non ha chi l'ha chiuso e `--togli` non lo vede: vedi «Cosa resta aperto».
+Non l'ho inventato qui: è quello che si firma in M4 - T3 (stand `P1-A07`, arredo base, allaccio 6 kW). Per rifarlo da capo: se lo hai firmato come `demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team -->, `npm run demo -- --togli` lo toglie e il numero riparte; poi rilancia lo script e rifai il preventivo di controllo (sconto 10%, imponibile 30.704,40 €) e quello di approvazione (sconto 15%, 28.998,60 €). Un preventivo non firmato non ha chi l'ha chiuso e `--togli` non lo vede: vedi «Cosa resta aperto».
 
 ## Come l'ho provato
 
@@ -82,6 +84,7 @@ Cosa non è stato provato: l'ultimo punto della prova a mano (amministratore, co
 - Non ho creato un contratto per la prova «prima»: il contratto 2026 dimostrativo resta quello di M4 - T3.
 - Non ho creato i ruoli del database per espositore (M2 - T14): il portale legge dall'API, che applica il filtro per espositore.
 
+<!-- solo team -->
 ## Su Azure il 27/11/2026 (M8 - T8)
 
 - **Demo rilanciata** dopo V020, V021 e la ripubblicazione dell'API (PR #236): da 5 a 6 utenti di prova (nuovo `demo.amministrazione`); gli altri dati di prova e i dati veri invariati.
@@ -91,10 +94,16 @@ Cosa non è stato provato: l'ultimo punto della prova a mano (amministratore, co
 - **V018 su Azure** (controllo previsto il 24/11, fatto il 27/11): `kpi.saturazione` contiene `firmato`; per il 2026 `stand_venduti` dà 3 nel totale. Sono i contratti firmati `C2026-9001`, `C2026-9002` e `C2026-9004`; i «da firmare» e gli annullati non contano. La task scriveva 2: il terzo non è dei demo.
 - Dettagli, atteso e ottenuto: `docs/lavoro-svolto/M8/prova-dopo.md`.
 
+<!-- fine solo team -->
+
 ## Cosa resta aperto
 
+Il 2/12 le prove su Azure sono fatte: login dei sei utenti di prova, espositore 2, rifiuto di un espositore sulle chiamate che non sono sue e utente del portale di `P1-A12` (esito in `prova-dopo.md`). Restano i preventivi non firmati creati nelle prove, che `--togli` non vede.
+
+<!-- solo team -->
 1. **Prova a mano con l'API accesa** (login di ogni utente, un espositore vede solo il suo stand): fatta il 20/11 su un database locale (vedi «Come l'ho provato») e il 23/11 su Azure per lo staff e per l'espositore 1 (voce 5); V014–V017 sono su Azure dal 20/11. Restano `demo.commerciale` e `demo.approvatore` (senza password: si provano dal connector con la chiave e l'email), l'espositore 2 e il `403` di un espositore, tutti su Azure.
 2. **Preventivi non firmati** creati nelle prove M8: non hanno chi li ha chiusi, quindi `--togli` non li vede. Non c'è un'operazione dell'API che li cancelli. Se serve ripulirli, serve una decisione di Firas (per esempio togliere i contratti 2026 non firmati di `P1-A07`).
 3. **Numerazione dei contratti** (vedi sopra): i contratti di prova alzano il prossimo numero. Se Firas preferisce numeri bassi, si può cambiare l'elenco nello script.
 4. **Indirizzi del team**: vanno impostati con `ARCADE_EMAIL_TEAM_1` e `ARCADE_EMAIL_TEAM_2` prima che i flussi scrivano agli espositori di prova.
 5. **Azure**: provato il 23/11/2026 da Cloud Shell. `pgcrypto` non è consentita (`azure.extensions`: «not allow-listed»), quindi `demo.mjs`, se non riesce ad accenderla, calcola le impronte in Node con `bcryptjs` (dipendenza opzionale; stessa forma `{bcrypt}$2a$12$…`). Questa parte l'ho provata prima su un database locale con `pgcrypto` spento apposta: le tre impronte sono di 68 caratteri e il database le accetta. Su Azure: prova a secco (`--senza-salvare`) e poi creazione, con 5 utenti, 2 espositori, 2 stand, 2 contratti e 54 conteggi orari di prova; i dati veri sono rimasti uguali e un secondo controllo (`--stato`) ha trovato gli stessi numeri. **Login su Azure** (23/11/2026, da Git Bash, sull'API pubblicata `arcade-keystone-vera`): lo staff e l'espositore 1 entrano (200) e `GET /api/io` dell'espositore 1 risponde con i suoi dati. `GET /api/espositori/me/visite` risponde 404 «Risorsa non trovata»: l'API pubblicata sembra non avere ancora M7 - T7 (su `main` dal 20/11), da ripubblicare (la pubblica Andrea Comin). Finché non è ripubblicata, la pagina delle visite dell'espositore non si può provare su Azure. Non ho provato l'espositore 2 su Azure. La password di staff ed espositori l'ho scelta io e la passo ai colleghi fuori dal repository.
+<!-- fine solo team -->

@@ -53,7 +53,7 @@ Tre preventivi, tutti per `ESP9001`, su tre stand diversi (uno stand non può av
 | 10 | Campagna di rinnovo, **prima** di «Rinnova» | vende lancia; approva legge | un invito a `ESP9001`; `ESP9002` escluso perché ha già `C2027-0001` | un solo invito a Demo Uno, con tutti e tre gli stand 2026 (`P1-Z91`, `P1-A07`, `P1-A09`; `P1-A04`, annullato, non c'è) e la prelazione «valida fino al 31/03/2027». Destinatario e copia sono la stessa casella del team. Il testo dice «sul vostro stand» al singolare (lasciato così). Un invito per `ESP9002` non risulta, ma Alessio non l'ha confermato | OK, conferma su `ESP9002` da avere |
 | 11 | «Rinnova» su A | vende | si apre un preventivo 2027 sullo stesso stand | `C2027-0002`, `P1-A07`, `ESP9001`, imponibile 30.096,00 € (area 27.360 € più maggiorazione d'angolo 2.736 €, sconto 0%, nessun extra), «da firmare» | OK |
 | 12 | Report Power BI dopo «Aggiorna» (senza salvare) | osserva | numeri scritti in chat e confrontati con quelli di partenza | 3 stand, 172 m² (28 + 144), 3 contratti, 32.704,40 € (30.704,40 + 2 × 1.000). `C2026-9005`, disdetto, e `C2026-9006`, annullato, non contano | OK, con la nota P9 |
-| 13 | Nei flussi non ci sono indirizzi scritti dentro | vende (guarda i flussi) | nessun destinatario scritto | controllato nella copia esportata in `power-platform/ARCADE/Workflows/` (ultima esportazione di Andrea Comin, 29/11 alle 16:36), non nei flussi su Power Automate: gli unici indirizzi scritti sono `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`, valori del parametro `X-Utente-Email`, richiesti dalla nota del 26/11. Nessun destinatario scritto | OK; i due indirizzi finti sono un'eccezione voluta, confermata da Firas (vedi «Cosa ho deciso») |
+| 13 | Nei flussi non ci sono indirizzi scritti dentro | vende (guarda i flussi) | nessun destinatario scritto | controllato nella copia esportata in `power-platform/ARCADE/Workflows/` (ultima esportazione di Andrea Comin, 29/11 alle 16:36), non nei flussi su Power Automate: gli unici indirizzi scritti sono `demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team --> e `demo.approvatore`<!-- solo team -->`@esempio.test`<!-- fine solo team -->, valori del parametro `X-Utente-Email`, richiesti dalla nota del 26/11. Nessun destinatario scritto | OK; i due indirizzi finti sono un'eccezione voluta, confermata da Firas (vedi «Cosa ho deciso») |
 
 ### Errori (dalla scheda Test del connector: l'app non lascia sceglierli)
 
@@ -79,9 +79,9 @@ Durante la prova un clic su «Disdici» è andato per sbaglio sulla riga di `C20
 
 | # | Problema | Chi lo risolve | Stato |
 |---|---|---|---|
-| P1 | Con il direttore in Gestione su un indirizzo esterno (Gmail) la richiesta di approvazione non viene creata: Approvals accetta solo utenti dell'organizzazione | chi scrive gli indirizzi in Gestione | risolto il 29/11: il direttore è un utente `edu-its`; per la demo va scelto chi risponde |
+| P1 | Con il direttore in Gestione su un indirizzo esterno (Gmail) la richiesta di approvazione non viene creata: Approvals accetta solo utenti dell'organizzazione | chi scrive gli indirizzi in Gestione | risolto il 29/11: il direttore è un utente dell'organizzazione<!-- solo team --> (`edu-its`)<!-- fine solo team -->; per la demo va scelto chi risponde |
 | P2 | Se la richiesta non viene creata il flusso «Approvazione sconti» finiva «Riuscito» | Andrea Asselle | corretto il 28/11 |
-| P3 | L'app dice «Richiesta inviata» anche se il flusso poi fallisce: il flusso non risponde all'app | da decidere | aperto: si vede solo dalla cronologia del flusso |
+| P3 | L'app dice «Richiesta inviata» anche se il flusso poi fallisce: il flusso non risponde all'app | Andrea Asselle | aperto: si vede solo dalla cronologia del flusso; lo risolve lui se il flusso fallisce |
 <!-- solo team -->
 | P4 | Le modifiche all'app fatte dall'esterno non accendono «Salva» in Studio e Ctrl+S non scrive: la modifica del 28/11 sera si era persa | Andrea Asselle | trovato e risolto il 29/11 (vedi chiedi-approvazione.md) |
 <!-- fine solo team -->
@@ -95,7 +95,11 @@ Durante la prova un clic su «Disdici» è andato per sbaglio sulla riga di `C20
 
 Il 30/11/2026, dalle 21:00 circa a mezzanotte, con tre persone a distanza in una chat di gruppo, sull'app, sull'API vera di Azure e sui flussi di `ARCADE-dev`. Le prove degli errori dalla scheda Test del connector. Il passo 13 è un controllo sulla copia esportata in Git il 29/11, non sui flussi su Power Automate; le prove di questa sera, che hanno fatto partire i flussi veri, hanno mandato i messaggi solo alla casella del team. Le prove del 28 e 29/11 sono citate dove servono.
 
-Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-C09`, `ESP002`, «da firmare», non creato da me: è nato nel database condiviso durante la prova, e il team ha dato il via libera a toglierlo): in una transazione da Cloud Shell, con le tre `DELETE` che hanno dato 4, 14 e 5 righe come i conteggi. Dopo la cancellazione, nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001` (di Alessio). Nessuna riga di `prelazione` o di `aggancio_contratto_2024` puntava ai contratti tolti.
+Alla fine è stato tolto tutto quello che la prova aveva creato: nel 2026 restano i due contratti dimostrativi.
+
+<!-- solo team -->
+Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-C09`, `ESP002`, «da firmare», non creato da me: è nato nel database condiviso durante la prova, e il team ha dato il via libera a toglierlo): in una transazione da Cloud Shell, con le tre `DELETE` che hanno dato 4, 14 e 5 righe come i conteggi. Dopo la cancellazione, nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001` (di Andrea Comin, prova «dopo»). Nessuna riga di `prelazione` o di `aggancio_contratto_2024` puntava ai contratti tolti.
+<!-- fine solo team -->
 
 ## Cosa ho deciso
 
@@ -103,14 +107,21 @@ Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-
 - La campagna di rinnovo si fa **prima** di «Rinnova»: dopo, l'espositore ha già un contratto 2027 e non è più invitato.
 - Chi osserva è Albert Buche Spinu e non usa l'app: per aprirla gli servirebbero la chiave dell'API, che si passa in privato, una connessione propria al connector (che è di Andrea Comin) e forse una licenza. Segue la prova in chat e controlla il report Power BI prima e dopo; i flussi li controlla chi vende.
 - La disdetta si prova su un contratto nuovo (B), mai sui due dimostrativi.
-- **I due indirizzi finti restano nei flussi: è un'eccezione voluta** (risposta di Firas, 30/11). «Nei flussi non ci sono indirizzi scritti dentro» riguarda i destinatari dei messaggi, che ora arrivano dal listino. `demo.commerciale@esempio.test` e `demo.approvatore@esempio.test` sono finti, stanno solo nella riga `X-Utente-Email` e li chiede la stessa task (nota del 26/11). Non si spostano in una variabile d'ambiente: cambierebbe quattro flussi a pochi giorni dalla demo senza un motivo. Gli utenti demo corrispondenti devono restare attivi nel database, quindi niente `npm run demo -- --togli`. Nell'ambiente nuovo vanno creati o cambiati: è già in M9 - T2.
+- **I due indirizzi finti restano nei flussi: è un'eccezione voluta** (risposta di Firas, 30/11). «Nei flussi non ci sono indirizzi scritti dentro» riguarda i destinatari dei messaggi, che ora arrivano dal listino. `demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team --> e `demo.approvatore`<!-- solo team -->`@esempio.test`<!-- fine solo team --> sono finti, stanno solo nella riga `X-Utente-Email` e li chiede la stessa task (nota del 26/11). Non si spostano in una variabile d'ambiente: cambierebbe quattro flussi a pochi giorni dalla demo senza un motivo. Gli utenti demo corrispondenti devono restare attivi nel database, quindi niente `npm run demo -- --togli`. Nell'ambiente nuovo vanno creati o cambiati: è già in M9 - T2.
+<!-- solo team -->
 - I contratti e i preventivi di prova si tolgono **uno per uno** con la sequenza di [contratto.md](../M4/contratto.md), mai con `npm run demo -- --togli` e mai ripristinando il database: toglierebbero utenti ed espositori di prova che servono alle altre prove e alla demo.
+<!-- fine solo team -->
 - Il testo «sul vostro stand» dell'invito, al singolare con più stand, e la mancanza dello sconto e degli extra nel preventivo di rinnovo restano com'erano: non sono errori.
 
 ## Cosa resta aperto
 
+1. **I problemi P3 e P5–P9** sono aperti e hanno ognuno chi li risolve.
+2. **Invito di rinnovo a Demo Due:** superato il 2/12: la campagna è stata rilanciata dopo la pulizia e ha mandato un invito a ciascuno dei due espositori dimostrativi (`prova-dopo.md`).
+
+<!-- solo team -->
 1. **Il direttore commerciale per la demo:** oggi è Alessio Bonina (decisione del 30/11 per la prova); per la demo va scelto con il team (deve essere un utente dell'organizzazione).
-2. **Gli indirizzi finti nei flussi** (`demo.commerciale@esempio.test` e `demo.approvatore@esempio.test`) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
+2. **Gli indirizzi finti nei flussi** (`demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team --> e `demo.approvatore`<!-- solo team -->`@esempio.test`<!-- fine solo team -->) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
 3. **I problemi P5, P6, P7, P8 e P9** hanno ognuno chi li risolve.
 4. **Invito di rinnovo a Demo Due:** in prova la campagna doveva mandare un solo invito, a Demo Uno (`ESP9001`), perché Demo Due (`ESP9002`) ha già un contratto 2027 (`C2027-0001`). Alessio, che legge la casella, deve confermare che non ne è arrivato uno anche per Demo Due: nello schermo c'è solo quello di Demo Uno.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
+<!-- fine solo team -->
