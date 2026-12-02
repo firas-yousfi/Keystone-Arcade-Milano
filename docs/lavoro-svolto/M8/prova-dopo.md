@@ -1,6 +1,6 @@
 # M8-T8 · Prova «dopo»
 
-Data aggiornamento: 28 novembre 2026
+Data aggiornamento: 2 dicembre 2026
 Operatori: Alessio Bonina (BID), Andrea Comin (BAD)
 Branch: `m8-t8-prova-dopo`
 
@@ -144,17 +144,22 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 | KPI rinnovi | 70/88 (79,5%), 18 persi per 131.210 € e 40 nuovi per 195.684 € circa | Valori verificati sulla vista SQL `kpi.rinnovi` e nel report a video dopo «Aggiorna» da Azure con `ruolo_analisi` (nessun errore, valori invariati) | Superato |
 | Preventivo rinnovo | Creazione di un preventivo 2027 | Creato `C2027-0001` per Demo Due S.r.l., stand P1-Z92 | Superato |
 | Coerenza importi | Anteprima coerente con i valori API | Imponibile 3.344,00 €, IVA 735,68 €, totale 4.079,68 €, coincidenti con l'API | Superato |
-| Listino 2027 | Esportare CSV, modificare temporaneamente un prezzo, caricare il file e verificare il rinnovo; ripristinare il prezzo originale | Listino in sola lettura per il ruolo Commerciale; nessuna funzione CSV visibile. Nessun prezzo modificato | Bloccato |
+| Listino 2027 | Esportare CSV, modificare temporaneamente un prezzo, caricare il file e verificare il rinnovo; ripristinare il prezzo originale | Il 2/12, con `demo.amministrazione` dalla pagina Gestione: scaricato il listino 2027 (uguale al 2026, area P1 a 190,00 €/m²); caricato per il 2027 un file identico con la sola area P1 a 191,00; riscaricato il 2027 e visto 191,00. Creato il preventivo di rinnovo di Demo Due (P1-Z92, 16 m²): area 3.056,00 €, maggiorazione angolo 305,60 €, imponibile 3.361,60 €, IVA 739,55 €, totale 4.101,15 €, uguali al calcolo atteso (con 190,00 sarebbero 3.344,00 €). Ripristinato il listino originale e controllato dall'API che P1 sia di nuovo 190,00. Preventivo di prova `C2027-0001` tolto dal database (0 contratti 2027) | Superato |
 | Rifiuto prelazione | Rifiutare un altro espositore sullo stesso stand fino al 31/03/2027 | Provata da Alessio il 28/11 sull'API: `POST /api/preventivi` per il 2027 con l'espositore `ESP9002` sullo stand `P1-Z91` (firmato nel 2026 da `ESP9001`) risponde 409 «Stand in prelazione fino al 31/03/2027: può riconfermarlo solo l'espositore dell'edizione precedente.». Nessun preventivo creato. Dall'app, dalla planimetria, il 2027 non era selezionabile | Superato |
-| Campagna rinnovo | Invio esclusivamente ai due indirizzi del team | Flusso attivo, ma nessuna azione email o destinatario visibile nel designer ispezionato. Flusso non eseguito | Non verificato |
+| Campagna rinnovo | Invio esclusivamente ai due indirizzi del team | Non ancora rilanciata dopo la pulizia di M8 - T6 (comunicata da Andrea Asselle). Pronto: gli indirizzi dei due espositori di prova e i destinatari interni sono del team, `C2027-0001` è tolto e non ci sono contratti 2027. Il flusso lo lancia il suo proprietario: da fare. Il 30/11 Andrea Asselle aveva già visto un invito a Demo Uno e nessuno a Demo Due (che aveva `C2027-0001`); la casella di Demo Due non ha ricevuto niente | Non verificato |
+| Isolamento espositori | Ogni espositore vede solo il suo stand | Il 2/12 `demo.espositore1` vede solo P1-Z91 (1.102 visite) e `demo.espositore2` solo P1-Z92 (729 visite); aggiungere `codice_stand` all'indirizzo non cambia il risultato; `/api/stand` rifiutata con «Il tuo ruolo non può fare questa operazione.»; un utente sconosciuto riceve l'errore generico «Email o password sbagliate.» | Superato |
+| Ruolo non consentito | Un espositore non vede presenze e contratti | Con la sessione di `demo.espositore1`, `/api/presenze?giorno=2025-12-20` e `/api/contratti` rispondono 403 «Il tuo ruolo non può fare questa operazione.» | Superato |
+| Senza sessione | Nessun dato senza accesso | Da disconnesso, `/api/espositori/me/visite` risponde «Non autenticato: manca la chiave o l'utente.». La pagina `portale.html` da disconnesso non è stata riprovata | Superato (solo API) |
+| Utente di analisi | `ruolo_analisi` non legge i dati grezzi | Da Cloud Shell, `SELECT` su `commerciale.contratto` e `pulito.visita` danno «permission denied for schema» per entrambi | Superato |
+| Minori | Nessun dato personale o fascia d'età verso espositore e analisi | Per `ruolo_analisi` le uniche colonne con nomi come email, nome, cognome, nascita, età, fascia o telefono sono `nome_padiglione` in `kpi.stand_senza_dati` (non è una persona); ho controllato i nomi delle colonne, non i contenuti. La risposta di `/api/espositori/me/visite` ha solo dati dello stand (codice, padiglione, mq, posizione, edizione), totali e conteggi per giorno e ora. Non verificato: cosa vede lo staff | Superato (espositore e analisi) |
 
 ## 4. Problemi e attività ancora aperte
 
 1. **Portale:** fatto il 28/11, i numeri a video sono uguali a quelli dell'API.
 2. **Power BI:** fatto il 28/11, il report a video dopo «Aggiorna» mostra 70/88, 18 persi e 40 nuovi.
-3. **Listino:** concordare con un amministratore o con il responsabile commerciale una sessione con permessi adeguati per esportare, modificare temporaneamente e ripristinare il listino 2027.
+3. **Listino:** provato il 2/12 (vedi la tabella). Ripristinato e controllato; il preventivo di prova è stato tolto.
 4. **Prelazione:** provata il 28/11 sull'API (vedi la tabella). Resta da provare lo stesso rifiuto dall'app, se la planimetria permetterà di scegliere il 2027.
-5. **Campagna:** verificare con il proprietario del flusso la presenza dell'azione di invio e dei soli due destinatari interni autorizzati. Eseguire il test esclusivamente verso gli indirizzi del team.
+5. **Campagna:** da rilanciare dal proprietario del flusso ora che la pulizia di M8 - T6 è fatta: attesi due inviti ai due indirizzi del team, nessuno all'anagrafica; poi controllare la posta (anche lo spam), spegnere solleciti e allerte e aggiornare questa tabella.
 6. **Script demo:** lo script non imposta la password agli utenti già esistenti a causa di `ON CONFLICT DO NOTHING`. Per `demo.commerciale` e `demo.approvatore` è stato necessario intervenire manualmente sui campi vuoti. Una possibile correzione è aggiornare la password soltanto quando è vuota; non è stata eseguita e richiede una decisione separata.
 7. **Contratti di prova 2026:** non è nota l'origine dei contratti `C2026-0002`, `C2026-0003`, `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006`. Questi incidono sui conteggi 2026. Secondo il report M6-T4, i contratti di prova di M4-T4 e M5 devono essere rimossi entro l'1/12. Non sono stati modificati.
 8. **Test API automatizzati:** `bash api/arcade/prova.sh` non è stato eseguito nell'ambiente di Alessio per assenza di Java e Maven; vale anche per la V019.
