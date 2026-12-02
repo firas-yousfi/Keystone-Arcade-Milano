@@ -245,7 +245,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
 - [x] **M8 - T11** Dati di prova per la demo · Alessio (BID) · 2 h · entro 30/11 · fatto il 20/11
   - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio per le tre prove della demo.
-- [x] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12 · fatto il 2/12 (con M8 - T4 e M8 - T9 ancora aperte, motivate nel riepilogo)
+- [ ] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12 · bozza pronta il 2/12: si chiude quando Andrea Comin ha unito M8 - T4 e M8 - T9
   - Cosa fare: Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, il documento Word per il cliente.
 - [ ] **M8 - T13** Presentazione e istruzioni per il SAL · Firas (BID) · 6 h · entro 3/12
   - Cosa fare: Preparare la presentazione del SAL del 4/12: al massimo 7 slide, lo speech e le istruzioni per avviare la demo, in 12–15 minuti in tutto.
