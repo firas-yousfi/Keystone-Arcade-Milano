@@ -1,4 +1,4 @@
-# ARCADE Milano · Stato del progetto
+﻿# ARCADE Milano · Stato del progetto
 
 Aggiornato al 26 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
@@ -231,7 +231,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa si può ancora fare.
 - [ ] **M8 - T4** Riconciliazione dei numeri · Andrea Comin (BAD) · 5 h · entro 30/11 · esportazione soluzione e relazione documentale preparate il 29/11; confronto live Power BI/cruscotto/portale ancora da confermare
   - Cosa fare: Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale, e scrivere la tabella del confronto.
-- [ ] **M8 - T5** Prova di isolamento e minori · Babacar (BAD) · 4 h · entro 30/11
+- [x] **M8 - T5** Prova di isolamento e minori · Babacar (BAD) · 4 h · entro 30/11 · fatto il 30/11
   - Cosa fare: Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei minori non escono: tentativi di vedere quello che non si deve, che devono tutti fallire.
 - [x] **M8 - T6** Prova «prima» · Andrea Asselle (BAD) · 4 h · entro 2/12 · fatto il 30/11
   - Cosa fare: Provare la fase «prima» da capo a fondo con più persone: preventivo, approvazione, contratto, acconto, sollecito e rinnovo.
@@ -241,7 +241,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
 - [ ] **M8 - T9** README finale · Andrea Comin (BAD) · 4 h · entro 3/12
   - Cosa fare: Scrivere il README finale del repository: architettura, scelte, strada A, nota onesta sulle licenze e limiti noti.
-- [ ] **M8 - T10** Copione della demo · Babacar (BAD) · 4 h · entro 3/12
+- [x] **M8 - T10** Copione della demo · Babacar (BAD) · 4 h · entro 3/12 · fatto il 2/12
   - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
 - [x] **M8 - T11** Dati di prova per la demo · Alessio (BID) · 2 h · entro 30/11 · fatto il 20/11
   - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio per le tre prove della demo.
@@ -258,3 +258,4 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nell'installazione di M9 - T2, con gli stessi numeri di prima.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
+
