@@ -15,7 +15,14 @@ La nuova versione descrive:
 - scelte architetturali e relativi documenti;
 - situazione della pubblicazione e continuità dell'ambiente;
 - requisiti di licenza, costi e limiti noti.
+## Come l'ho provato
 
+- Ho confrontato le istruzioni di avvio dell'API con lo script `api/arcade/avvia.sh`.
+- Ho verificato le istruzioni del simulatore consultando `caricamento/simulatore/LEGGIMI.md`.
+- Ho controllato i percorsi dei file SQL citati nella documentazione.
+- Ho eseguito `git diff --check`, che non ha restituito errori.
+
+Non è stato eseguito un test completo di avvio dell'applicazione: questa verifica riguarda la documentazione e la coerenza delle istruzioni.
 ## Pubblicazione
 
 - Branch: `m8-t9-readme-finale`

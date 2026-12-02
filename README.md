@@ -49,10 +49,21 @@ flowchart TD
 
 ### Percorsi dei dati
 
-- **Prima:** il personale commerciale gestisce le operazioni nell'applicazione; le richieste passano dal connettore all'API e vengono registrate nel database.
-- **Durante:** i dati di biglietteria, ingressi e visite vengono acquisiti tramite gli adattatori e l'API; le interfacce permettono di consultare le informazioni operative.
-- **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand, attraverso l'applicazione e le pagine web.
-- **Dopo:** le viste del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
+I dati acquisiti dal sistema attraversano un processo di elaborazione e controllo prima di essere utilizzati dalle funzionalità applicative e dagli indicatori.
+
+1. **Dati grezzi:** le informazioni provenienti dalle diverse fonti vengono acquisite e conservate nello schema `grezzo`, mantenendo il riferimento alla fonte di origine.
+2. **Regole di validazione:** gli adattatori e le procedure di caricamento applicano controlli di formato, coerenza e qualità sui dati ricevuti.
+3. **Dati puliti:** i record che superano i controlli vengono registrati nello schema `pulito`, utilizzato dall'API, dalle interfacce e dalle viste SQL.
+4. **Quarantena:** i record che non superano le verifiche vengono isolati nello schema `quarantena`, conservando le informazioni necessarie per identificarne la provenienza e la causa dello scarto.
+
+I contatori di qualità consentono di monitorare i risultati delle elaborazioni e di individuare eventuali anomalie. La separazione tra dati grezzi, dati puliti e quarantena permette di evitare che record non validi vengano utilizzati nelle funzionalità applicative e negli indicatori.
+
+I percorsi applicativi principali sono:
+
+- **Prima:** il personale commerciale gestisce le operazioni tramite Power Apps; le richieste passano dal connettore personalizzato all'API e vengono registrate nel database.
+- **Durante:** i dati di biglietteria, ingressi e visite vengono acquisiti tramite gli adattatori e l'API; le interfacce web permettono di consultare le informazioni operative.
+- **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand attraverso l'applicazione e le pagine web.
+- **Dopo:** le viste SQL del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
 
 ## Tecnologie utilizzate
 
@@ -101,7 +112,7 @@ Istruzioni: `db/LEGGIMI.md`.
 
 ### 2. API
 
-Requisiti: Java 25 Temurin e ambiente Bash.
+Requisiti: Docker Desktop avviato, ambiente Bash e file `db/.env` configurato. Java 25 Temurin viene eseguito nel container Docker: non serve installarlo sul computer.
 
 Dalla cartella `api/arcade/`:
 
@@ -225,6 +236,7 @@ Per la riconciliazione dei numeri e i controlli effettuati si rimanda a:
 
 - `docs/lavoro-svolto/M8/riconciliazione-numeri.md`
 - `db/LEGGIMI.md`
+- `db/prove/riconciliazione.sql`
 
 Un valore visualizzato in un report non deve essere considerato automaticamente corretto: occorre verificare la definizione dell'indicatore e la corrispondente fonte dati.
 
@@ -252,7 +264,19 @@ L'API è pubblicata su Azure nella regione Norway East. Il database e l'API sono
 
 L'ambiente Power Platform Developer condiviso è destinato allo sviluppo e alle prove: è prevista la sospensione dal 15 dicembre 2026 e la successiva eliminazione dal 15 gennaio 2027.
 
-La decisione del 26 novembre prevede l'esportazione della soluzione e la sua eventuale importazione in una sandbox ITS già esistente, subordinatamente alla conferma di disponibilità, capacità e licenze. Questa possibilità non deve essere considerata già garantita.
+La decisione del team BAD del 26 novembre 2026 è l'opzione B: esportare la soluzione Power Platform e importarla in una sandbox ITS già esistente, per l'edizione del 18–20 dicembre.
+
+La disponibilità di una sandbox con capacità e licenze adeguate non è ancora confermata. Prima di procedere occorre verificarla con l'amministratore del tenant. La sandbox, se disponibile, sarà utilizzata anche come ambiente pulito per installare e provare il pacchetto di consegna.
+
+Il pacchetto previsto per l'11 dicembre comprende:
+
+- soluzione Power Platform esportata;
+- API;
+- database con le relative migrazioni;
+- adattatori;
+- istruzioni per installazione e utilizzo.
+
+Se Factory Studios vorrà continuare a utilizzare il sistema dopo la consegna, potrà essere valutato il trasferimento della soluzione nel tenant del cliente. La decisione e la gestione successive alla consegna spettano a Factory Studios.
 
 Dopo la consegna, la gestione e il pagamento delle risorse Azure dovranno essere definiti da Factory Studios. Un eventuale trasferimento delle risorse nel tenant del cliente dovrà essere valutato separatamente.
 
@@ -285,8 +309,9 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 - Il caricamento del listino è gestito dall'ufficio commerciale; la gestione degli utenti è riservata agli amministratori tramite la pagina di gestione.
 - I crediti aperti relativi a edizioni passate senza invio di solleciti rappresentano una scelta concordata con il cliente, non un malfunzionamento.
 - Il titolare del trattamento dei dati dei visitatori è Factory Studios.
-
+- Il passaporto visitatore con QR code è una proposta progettuale e non è stato implementato; il relativo inquadramento legale è ancora da chiarire.
 Questi limiti devono essere considerati nella valutazione di un eventuale passaggio all'utilizzo operativo.
+
 
 ## Documentazione
 
