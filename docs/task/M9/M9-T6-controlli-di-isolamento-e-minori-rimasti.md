@@ -19,7 +19,7 @@ Fare i controlli di isolamento degli espositori e di tutela dei minori che la pr
 ## Contesto
 
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`). In `docs/lavoro-svolto/M8/prova-dopo.md` («Stato» e riga «Minori») i punti qui sotto risultano **non verificati** e non sono considerati superati.
-- **Cosa vede lo staff** (`/api/presenze`, cruscotto) si controlla prima del SAL, per chiudere M8 - T5: qui restano quattro controlli.
+- **Cosa vede lo staff** (`/api/presenze`, cruscotto) l'ha già controllato Alessio il 2/12 (riga «Minori» di `prova-dopo.md`): qui restano quattro controlli.
 - **1. Sessione chiusa.** Dopo il login e l'uscita (`POST /web/logout`), una chiamata che richiede il login risponde `401`.
 - **2. Contenuto delle risposte.** Le risposte che vede un espositore (`GET /api/espositori/me/visite`) e i dati che legge `ruolo_analisi` non contengono nome, email o fascia d'età di singole persone. Si guardano i **valori**, non solo i nomi delle colonne (come in M8 - T8).
 - **3. `portale.html` da disconnesso.** Aperta senza login non mostra dati, solo l'accesso.
