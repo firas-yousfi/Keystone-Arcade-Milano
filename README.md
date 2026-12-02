@@ -49,11 +49,37 @@ flowchart TD
 
 ### Percorsi dei dati
 
-- **Prima:** il personale commerciale gestisce le operazioni nell'applicazione; le richieste passano dal connettore all'API e vengono registrate nel database.
-- **Durante:** i dati di biglietteria, ingressi e visite vengono acquisiti tramite gli adattatori e l'API; le interfacce permettono di consultare le informazioni operative.
-- **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand, attraverso l'applicazione e le pagine web.
-- **Dopo:** le viste del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
+I dati acquisiti dal sistema attraversano un processo di elaborazione e controllo prima di essere utilizzati dalle funzionalità applicative e dagli indicatori.
 
+1. **Dati grezzi:** le informazioni provenienti dalle diverse fonti vengono acquisite e conservate nello schema `grezzo`, mantenendo il riferimento alla fonte di origine.
+2. **Regole di validazione:** gli adattatori e le procedure di caricamento applicano controlli di formato, coerenza e qualità sui dati ricevuti.
+3. **Dati puliti:** i record che superano i controlli vengono registrati nello schema `pulito`, utilizzato dall'API, dalle interfacce e dalle viste SQL.
+4. **Quarantena:** i record che non superano le verifiche vengono isolati nello schema `quarantena`, conservando le informazioni necessarie per identificarne la provenienza e la causa dello scarto.
+
+I contatori di qualità consentono di monitorare i risultati delle elaborazioni e di individuare eventuali anomalie. La separazione tra dati grezzi, dati puliti e quarantena permette di evitare che record non validi vengano utilizzati nelle funzionalità applicative e negli indicatori.
+
+I percorsi applicativi principali sono:
+
+- **Prima:** il personale commerciale gestisce le operazioni tramite Power Apps; le richieste passano dal connettore personalizzato all'API e vengono registrate nel database.
+- **Durante:** i dati di biglietteria, ingressi e visite vengono acquisiti tramite gli adattatori e l'API; le interfacce web permettono di consultare le informazioni operative.
+- **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand attraverso l'applicazione e le pagine web.
+- **Dopo:** le viste SQL del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
+
+## Ruoli e responsabilità
+
+Il lavoro è suddiviso tra il gruppo BAD, responsabile degli aspetti applicativi e gestionali, e il gruppo BID, responsabile dei dati, del database e dei servizi API. I ruoli indicano le responsabilità previste e non costituiscono un'assegnazione nominale ai singoli componenti.
+
+| Gruppo | Ruolo | Responsabilità |
+|---|---|---|
+| BAD | BAD 1 – Power Apps | Gestione del listino, planimetria, preventivi, contratti, pagamenti, rinnovi e anomalie. |
+| BAD | BAD 2 – Integrazione | Ambiente Power Platform, integrazione con le API e gestione del connettore personalizzato. |
+| BAD | BAD 3 – Power BI | Report gestionali, indicatori, verifiche dei dati commerciali e analisi delle edizioni. |
+| BAD | BAD 4 – Power Automate | Flussi per approvazioni, scadenze, solleciti, rinnovi e avvisi. |
+| BID | BID 1 – Data engineer | Adattatori, acquisizione dei dati, regole di qualità, quarantena e report delle anomalie. |
+| BID | BID 2 – Database e KPI | Schema PostgreSQL, viste SQL, catalogo degli indicatori e tutela dei dati. |
+| BID | BID 3 – API e web | API REST, autenticazione, specifica OpenAPI, dashboard e portale web. |
+
+La collaborazione tra i gruppi riguarda in particolare il modello dei dati, la definizione degli indicatori, il contratto API, la qualità dei dati e le verifiche finali.
 ## Tecnologie utilizzate
 
 | Componente | Tecnologia |
@@ -101,7 +127,7 @@ Istruzioni: `db/LEGGIMI.md`.
 
 ### 2. API
 
-Requisiti: Java 25 Temurin e ambiente Bash.
+Requisiti: Docker Desktop avviato, ambiente Bash e file `db/.env` configurato. Java 25 Temurin viene eseguito nel container Docker: non serve installarlo sul computer.
 
 Dalla cartella `api/arcade/`:
 
@@ -137,9 +163,23 @@ Con database e API avviati, è possibile eseguire il simulatore:
 npm run simulatore -- --giorno=2025-12-20 --velocita=5 --da=13:00 --a=13:30
 ```
 
-Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
+Il simulatore richiede che nel database siano già stati caricati i dati dei tornelli e delle visite del 2025. Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
 
 Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
+
+Configurazione dell'ambiente:
+
+| Variabile | Funzione |
+|---|---|
+| `ARCADE_API_URL` | Indirizzo dell'API; se assente viene utilizzato `http://localhost:8080`. |
+| `ARCADE_CHIAVE_VARCHI` | Chiave richiesta per inviare gli ingressi all'API. |
+| `DB_HOST` | Indirizzo del server PostgreSQL. |
+| `DB_NOME` | Nome del database. |
+| `DB_AMMINISTRATORE` | Utente amministratore del database. |
+| `DB_PASSWORD_AMMINISTRATORE` | Password dell'amministratore del database. |
+| `DB_SSL` | Abilita la connessione SSL; su Azure impostare `true`. |
+
+Le chiavi e le password devono essere configurate nell'ambiente e non inserite nei file del repository.
 
 ### 4. Utenti e dati dimostrativi
 
@@ -163,7 +203,7 @@ Per rimuovere i dati di prova:
 npm run demo -- --togli
 ```
 
-Lo script richiede un database di sviluppo con le migrazioni previste e una password dimostrativa configurata nell'ambiente. Non utilizzare password reali.
+Lo script richiede un database di sviluppo con le migrazioni previste. La password dimostrativa può essere impostata tramite `ARCADE_PASSWORD_UTENTE`; se manca, viene generata automaticamente e mostrata una sola volta. Non utilizzare password reali.
 
 Istruzioni: `caricamento/demo/LEGGIMI.md`.
 
@@ -217,14 +257,21 @@ L'aggiornamento dipende dalla disponibilità del database e delle relative crede
 
 ## Verifica dei dati
 
-La verifica dei risultati deve confrontare le informazioni mostrate dalle interfacce con quelle restituite dalle viste SQL del database.
+La verifica dei risultati confronta le informazioni mostrate dalle interfacce con quelle restituite dalle viste SQL del database, utilizzando la stessa edizione, lo stesso perimetro e le stesse definizioni.
 
-Gli indicatori devono essere confrontati utilizzando la stessa edizione, lo stesso perimetro e le stesse definizioni.
+Per eseguire la riconciliazione, dalla cartella `db/`, con Docker avviato e il file `.env` configurato, usare Bash:
 
-Per la riconciliazione dei numeri e i controlli effettuati si rimanda a:
+```bash
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/riconciliazione.sql
+```
+
+Eseguire il controllo quando il database non contiene contratti di prova.
+
+Per i risultati e i controlli effettuati si rimanda a:
 
 - `docs/lavoro-svolto/M8/riconciliazione-numeri.md`
 - `db/LEGGIMI.md`
+- `db/prove/riconciliazione.sql`
 
 Un valore visualizzato in un report non deve essere considerato automaticamente corretto: occorre verificare la definizione dell'indicatore e la corrispondente fonte dati.
 
@@ -232,19 +279,21 @@ Un valore visualizzato in un report non deve essere considerato automaticamente 
 
 Le decisioni progettuali sono documentate nella cartella `docs/decisioni/`.
 
-Tra le principali:
+Le principali scelte architetturali e le relative motivazioni sono:
 
-- **API centralizzata:** le interfacce non devono implementare autonomamente la logica di accesso ai dati.
-- **PostgreSQL:** database relazionale unico per la conservazione dei dati applicativi.
-- **Power Platform:** utilizzata per l'applicazione gestionale e i flussi di automazione.
-- **Power BI:** utilizzato per la consultazione degli indicatori e il confronto tra edizioni.
-- **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo devono essere distinti.
+- **API centralizzata:** concentra nella stessa applicazione la logica di accesso ai dati e i controlli sulle operazioni. In questo modo le interfacce condividono le stesse regole applicative.
+- **PostgreSQL:** mantiene i dati applicativi in un unico database relazionale. Le viste SQL forniscono definizioni condivise per gli indicatori e le verifiche.
+- **Power Platform e strada A:** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
+- **Power BI:** legge direttamente le viste SQL per consultare gli indicatori, utilizzando le stesse definizioni dei dati adottate dal sistema.
+- **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo sono distinti. La separazione limita le interferenze delle prove sui dati e sull'ambiente destinato alla consegna.
 
 Riferimenti:
 
 - `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md`
+- `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`
 - `docs/decisioni/2026-11-16-regione-e-pubblicazione-dell-api-vera.md`
 - `docs/decisioni/2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`
+- `docs/decisioni/2026-11-26-congelamento-delle-funzioni.md`
 
 ### Pubblicazione e continuità dell'ambiente
 
@@ -252,7 +301,19 @@ L'API è pubblicata su Azure nella regione Norway East. Il database e l'API sono
 
 L'ambiente Power Platform Developer condiviso è destinato allo sviluppo e alle prove: è prevista la sospensione dal 15 dicembre 2026 e la successiva eliminazione dal 15 gennaio 2027.
 
-La decisione del 26 novembre prevede l'esportazione della soluzione e la sua eventuale importazione in una sandbox ITS già esistente, subordinatamente alla conferma di disponibilità, capacità e licenze. Questa possibilità non deve essere considerata già garantita.
+La decisione del team BAD del 26 novembre 2026 è l'opzione B: esportare la soluzione Power Platform e importarla in una sandbox ITS già esistente, per l'edizione del 18–20 dicembre.
+
+La disponibilità di una sandbox con capacità e licenze adeguate non è ancora confermata. Prima di procedere occorre verificarla con l'amministratore del tenant. La sandbox, se disponibile, sarà utilizzata anche come ambiente pulito per installare e provare il pacchetto di consegna.
+
+Il pacchetto previsto per l'11 dicembre comprende:
+
+- soluzione Power Platform esportata;
+- API;
+- database con le relative migrazioni;
+- adattatori;
+- istruzioni per installazione e utilizzo.
+
+Se Factory Studios vorrà continuare a utilizzare il sistema dopo la consegna, potrà essere valutato il trasferimento della soluzione nel tenant del cliente. La decisione e la gestione successive alla consegna spettano a Factory Studios.
 
 Dopo la consegna, la gestione e il pagamento delle risorse Azure dovranno essere definiti da Factory Studios. Un eventuale trasferimento delle risorse nel tenant del cliente dovrà essere valutato separatamente.
 
@@ -285,8 +346,9 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 - Il caricamento del listino è gestito dall'ufficio commerciale; la gestione degli utenti è riservata agli amministratori tramite la pagina di gestione.
 - I crediti aperti relativi a edizioni passate senza invio di solleciti rappresentano una scelta concordata con il cliente, non un malfunzionamento.
 - Il titolare del trattamento dei dati dei visitatori è Factory Studios.
-
+- Il passaporto visitatore con QR code è una proposta progettuale e non è stato implementato; il relativo inquadramento legale è ancora da chiarire.
 Questi limiti devono essere considerati nella valutazione di un eventuale passaggio all'utilizzo operativo.
+
 
 ## Documentazione
 

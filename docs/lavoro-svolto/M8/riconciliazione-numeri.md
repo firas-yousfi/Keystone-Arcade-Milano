@@ -89,16 +89,41 @@ L'esportazione della soluzione Power Platform è stata completata e ripetuta. Il
 
 ## 8. Limiti e conclusioni
 
-I valori riportati sono quelli già ottenuti e verificati nei precedenti controlli del progetto. In questa sessione non è stata eseguita una nuova interrogazione completa del database né un nuovo aggiornamento di Power BI.
+La riconciliazione SQL è stata eseguita il 2 dicembre 2026 sul database Azure `arcade`, tramite l'utente applicativo `ruolo_api`, dopo la pulizia dei dati di prova.
 
-Le differenze tra visitatori unici, presenze e picco stimato dipendono dalle definizioni degli indicatori e non vanno corrette forzando i numeri a coincidere.
+La query `db/prove/riconciliazione.sql`, di sola lettura, ha restituito 17 righe senza errori.
 
-Non sono state modificate le formule dei KPI, le migrazioni, i dati o i report.
+I risultati principali sono:
 
-I flussi Power Platform che prevedono invii email sono stati soltanto esaminati: non sono stati eseguiti né attivati.
+| KPI | Edizione | Valore SQL |
+|---|---:|---:|
+| Visitatori unici | 2024 | 41.434 |
+| Presenze | 2024 | 45.670 |
+| Saturazione | 2024 | 0,6611 |
+| Ricavo per m² | 2024 | 159,15 € |
+| Visitatori unici | 2025 | 49.441 |
+| Presenze | 2025 | 54.619 |
+| Saturazione | 2025 | 0,7084 |
+| Ricavo per m² | 2025 | 170,79 € |
+| Contatti | 2025 | 1.684 |
+| Costo per contatto | 2025 | 396,28 € |
+| Costo per visita | 2025 | 18,90 € |
+| Visite agli stand | 2025 | 35.301 |
+| Picco presenze stimate | 2025 | 19.243 |
+| Ricavo per m² | 2026 | 174,98 € |
+| Saturazione | 2026 | 0,0366 |
 
-**Esito:** riconciliazione documentale completata sulla base dei valori già verificati e delle definizioni ufficiali. Restano fuori da questa verifica una nuova interrogazione completa del database e un confronto live aggiornato con Power BI.
+Per il 2027 la vista restituisce una saturazione pari a 0.
 
+Il report Power BI `power-bi/arcade-direzione.pbix` è stato aperto e salvato il 2 dicembre. È stato selezionato il comando Aggiorna, ma non è comparsa una conferma esplicita del completamento né un messaggio di errore. Non è quindi possibile attestare il buon esito dell'aggiornamento o la riconciliazione visiva dei valori.
+
+Restano da verificare il confronto aggiornato con Power BI, il cruscotto e il portale espositore. La precedente discrepanza relativa alla pagina Tre edizioni (3 stand, 76 m² e 1,6% rispetto ai valori attesi di 2 stand, 28 m² e 0,6%) non è stata risolta in questa sessione.
+
+Durante le precedenti prove dell'applicazione è stata inoltre osservata una difficoltà di navigazione: tornando dalla schermata di rinnovo, la selezione dello stand risultava vuota. Il comportamento va approfondito.
+
+Non sono state modificate le formule dei KPI, le migrazioni o i dati applicativi. I flussi che prevedono invii email non sono stati eseguiti né attivati.
+
+**Esito:** riconciliazione SQL eseguita con successo; confronto complessivo tra database e interfacce ancora parziale.
 
 ## 9. Tabella di confronto prima della demo
 
@@ -138,70 +163,23 @@ Se un indicatore non è esposto in una delle interfacce, indicare «non disponib
 - Il picco presenze stimate non va confuso con il numero di ingressi in un'ora.
 - Le visite agli stand sono scansioni reali.
 - La query è di sola lettura e va eseguita soltanto dopo il via libera del team.
-### 9.2 Checklist aggiornamento Power BI
 
-Da eseguire dopo la conferma della pulizia dei dati di prova.
+### 9.2 Esito verifica Power BI – 2 dicembre 2026
 
-- [ ] Aprire `power-bi/arcade-direzione.pbix` con Power BI Desktop.
-- [ ] Verificare che il report si apra senza errori.
-- [ ] Se richiesto, verificare la connessione alla fonte dati.
-- [ ] Selezionare **Aggiorna**.
-- [ ] Attendere il completamento dell'aggiornamento.
-- [ ] Verificare che non siano presenti errori di caricamento.
-- [ ] Controllare la pagina **Visitatori e presenze**.
-- [ ] Controllare i KPI relativi alle edizioni 2024 e 2025.
-- [ ] Verificare **Contratti 2026** e **Tre edizioni**.
-- [ ] Confrontare i valori con la query SQL di riconciliazione.
-- [ ] Annotare eventuali differenze nella tabella della sezione 9.
-- [ ] Salvare il report aggiornato.
+Il report `power-bi/arcade-direzione.pbix` è stato aperto con Power BI Desktop. È stato selezionato il comando **Aggiorna** e il file è stato salvato.
 
-**Nota:** i valori attesi già documentati (2 stand, 28 m² e 0,6% per Tre edizioni) sono riferimenti da riconfermare dopo l'aggiornamento, non risultati già verificati.
+Non è comparsa una conferma esplicita del completamento dell'aggiornamento. Non è stato quindi possibile verificare l'assenza di errori nelle query né confermare i valori aggiornati nelle pagine del report.
 
-**Attenzione:** salvare nella pagina **Visitatori e presenze**, non in **Controllo**.
+Resta da verificare la pagina **Visitatori e presenze**, la pagina **Tre edizioni** e la corrispondenza con i risultati SQL.
 
-### 9.3 Checklist cruscotto e portale espositore
+La discrepanza già rilevata il 1 dicembre (3 stand, 76 m² e 1,6% contro i valori attesi di 2 stand, 28 m² e 0,6%) resta aperta.
 
-Da eseguire dopo il via libera del team e la disponibilità delle credenziali.
+### 9.3 Verifiche cruscotto e portale espositore
 
-**Cruscotto ARCADE Back-office**
-- [ ] Accedere con il profilo autorizzato.
-- [ ] Verificare l'edizione selezionata.
-- [ ] Individuare gli indicatori disponibili.
-- [ ] Annotare i valori nella tabella della sezione 9.
-- [ ] Segnare «non disponibile» per gli indicatori non esposti.
-- [ ] Confrontare i risultati con SQL e Power BI.
+Le verifiche di riconciliazione complete tra viste SQL, Power BI, cruscotto e portale espositore non sono state concluse.
 
-**Portale espositore**
-- [ ] Accedere con le credenziali demo fornite da Alessio.
-- [ ] Aprire lo stand P1-A12.
-- [ ] Verificare i dati e gli indicatori effettivamente visibili all'espositore.
-- [ ] Annotare i valori nella tabella della sezione 9.
-- [ ] Segnare «non disponibile» per gli indicatori non esposti.
-- [ ] Confrontare i risultati con SQL, Power BI e cruscotto.
+Durante le prove precedenti dell'applicazione è stato osservato un problema di navigazione nella procedura di rinnovo: tornando alla schermata precedente, la selezione dello stand risultava vuota.
 
-**Regole**
-- Non modificare preventivi, contratti o dati durante la verifica.
-- Non inviare comunicazioni reali agli espositori.
-- Annotare schermate o errori che impediscono il confronto.
-### 9.4 Esito aggiornamento Power BI – 1 dicembre 2026
+Il comportamento è stato documentato come criticità da approfondire. Non sono stati modificati contratti o dati applicativi durante questa verifica.
 
-L'aggiornamento del report è stato eseguito con le credenziali disponibili. Le altre query sono state aggiornate, mentre due query hanno restituito un errore di connessione per timeout:
-
-- `Presenze giornaliere`
-- `Ricavo per mq`
-
-Nella pagina **Tre edizioni**, il grafico 2026 mostra:
-
-| Indicatore | Valore visualizzato |
-|---|---:|
-| Stand venduti | 3 |
-| Stand disponibili | 132 |
-| m² venduti | 76 |
-| m² disponibili | 4.705 |
-| Saturazione | 1,6% |
-
-I valori attesi dopo la pulizia dei dati di prova erano 2 stand, 28 m² e 0,6% di saturazione, riferiti ai contratti dimostrativi `C2026-9001` e `C2026-9002`.
-
-È stata quindi rilevata una discrepanza tra i valori attesi e quelli visualizzati dal report. La causa non è stata verificata e non sono state apportate modifiche ai dati o al report.
-
-La verifica viene lasciata in sospeso: i risultati delle due query in errore e la discrepanza sulla saturazione devono essere approfonditi prima di considerare completato il controllo Power BI.
+Gli indicatori non verificati sulle interfacce non vengono dichiarati coincidenti con i valori SQL.
