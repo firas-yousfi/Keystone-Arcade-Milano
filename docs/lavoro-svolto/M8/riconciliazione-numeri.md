@@ -86,7 +86,12 @@ Gli stand senza visite non devono essere interpretati come aventi costo zero: la
 La prova automatizzata di V019 utilizza una transazione e termina con `ROLLBACK`, verificando che le letture simulate non alterino le viste e che una lettura reale venga conteggiata.
 
 L'esportazione della soluzione Power Platform è stata completata e ripetuta. Il secondo export ha prodotto lo stesso insieme di modifiche del primo. I file JSON esportati sono stati validati e `git diff --check` non ha segnalato errori di spaziatura.
+**Aggiornamento del 2 dicembre 2026 – Power BI e connessione Azure**
 
+- Verificato che il server PostgreSQL Azure fosse attivo.
+- Controllate le impostazioni di accesso alla rete.
+- Aggiunto l'indirizzo IP client alle regole di accesso del database.
+- Rilevati problemi relativi alle credenziali di connessione Power BI.
 ## 8. Limiti e conclusioni
 
 La riconciliazione SQL è stata eseguita il 2 dicembre 2026 sul database Azure `arcade`, tramite l'utente applicativo `ruolo_api`, dopo la pulizia dei dati di prova.
