@@ -65,6 +65,21 @@ I percorsi applicativi principali sono:
 - **Stand:** listino e planimetria supportano la gestione commerciale e operativa degli stand attraverso l'applicazione e le pagine web.
 - **Dopo:** le viste SQL del database alimentano gli indicatori e il report Power BI; l'applicazione supporta anche la gestione dei rinnovi.
 
+## Ruoli e responsabilità
+
+Il lavoro è suddiviso tra il gruppo BAD, responsabile degli aspetti applicativi e gestionali, e il gruppo BID, responsabile dei dati, del database e dei servizi API. I ruoli indicano le responsabilità previste e non costituiscono un'assegnazione nominale ai singoli componenti.
+
+| Gruppo | Ruolo | Responsabilità |
+|---|---|---|
+| BAD | BAD 1 – Power Apps | Gestione del listino, planimetria, preventivi, contratti, pagamenti, rinnovi e anomalie. |
+| BAD | BAD 2 – Integrazione | Ambiente Power Platform, integrazione con le API e gestione del connettore personalizzato. |
+| BAD | BAD 3 – Power BI | Report gestionali, indicatori, verifiche dei dati commerciali e analisi delle edizioni. |
+| BAD | BAD 4 – Power Automate | Flussi per approvazioni, scadenze, solleciti, rinnovi e avvisi. |
+| BID | BID 1 – Data engineer | Adattatori, acquisizione dei dati, regole di qualità, quarantena e report delle anomalie. |
+| BID | BID 2 – Database e KPI | Schema PostgreSQL, viste SQL, catalogo degli indicatori e tutela dei dati. |
+| BID | BID 3 – API e web | API REST, autenticazione, specifica OpenAPI, dashboard e portale web. |
+
+La collaborazione tra i gruppi riguarda in particolare il modello dei dati, la definizione degli indicatori, il contratto API, la qualità dei dati e le verifiche finali.
 ## Tecnologie utilizzate
 
 | Componente | Tecnologia |
@@ -152,6 +167,20 @@ Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo
 
 Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
 
+Configurazione dell'ambiente:
+
+| Variabile | Funzione |
+|---|---|
+| `ARCADE_API_URL` | Indirizzo dell'API; se assente viene utilizzato `http://localhost:8080`. |
+| `ARCADE_CHIAVE_VARCHI` | Chiave richiesta per inviare gli ingressi all'API. |
+| `DB_HOST` | Indirizzo del server PostgreSQL. |
+| `DB_NOME` | Nome del database. |
+| `DB_AMMINISTRATORE` | Utente amministratore del database. |
+| `DB_PASSWORD_AMMINISTRATORE` | Password dell'amministratore del database. |
+| `DB_SSL` | Abilita la connessione SSL; su Azure impostare `true`. |
+
+Le chiavi e le password devono essere configurate nell'ambiente e non inserite nei file del repository.
+
 ### 4. Utenti e dati dimostrativi
 
 Il progetto mette a disposizione uno script per creare e rimuovere i dati inventati per le dimostrazioni.
@@ -174,7 +203,7 @@ Per rimuovere i dati di prova:
 npm run demo -- --togli
 ```
 
-Lo script richiede un database di sviluppo con le migrazioni previste e una password dimostrativa configurata nell'ambiente. Non utilizzare password reali.
+Lo script richiede un database di sviluppo con le migrazioni previste. La password dimostrativa può essere impostata tramite `ARCADE_PASSWORD_UTENTE`; se manca, viene generata automaticamente e mostrata una sola volta. Non utilizzare password reali.
 
 Istruzioni: `caricamento/demo/LEGGIMI.md`.
 
@@ -257,6 +286,7 @@ Riferimenti:
 - `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md`
 - `docs/decisioni/2026-11-16-regione-e-pubblicazione-dell-api-vera.md`
 - `docs/decisioni/2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`
+- `docs/decisioni/2026-11-26-congelamento-delle-funzioni.md`
 
 ### Pubblicazione e continuità dell'ambiente
 
