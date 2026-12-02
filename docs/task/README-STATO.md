@@ -1,4 +1,4 @@
-﻿# ARCADE Milano · Stato del progetto
+# ARCADE Milano · Stato del progetto
 
 Aggiornato al 26 novembre 2026. Autore: Firas Yousfi, team Keystone.
 
@@ -237,7 +237,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare la fase «prima» da capo a fondo con più persone: preventivo, approvazione, contratto, acconto, sollecito e rinnovo.
 - [x] **M8 - T7** Prova «durante» · Vincenzo (BID) · 4 h · entro 2/12 · fatto il 1/12
   - Cosa fare: Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite agli stand e portale.
-- [ ] **M8 - T8** Prova «dopo» · Alessio (BID) · 3 h · entro 2/12
+- [x] **M8 - T8** Prova «dopo» · Alessio (BID) · 3 h · entro 2/12 · fatto il 2/12
   - Cosa fare: Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
 - [ ] **M8 - T9** README finale · Andrea Comin (BAD) · 4 h · entro 3/12
   - Cosa fare: Scrivere il README finale del repository: architettura, scelte, strada A, nota onesta sulle licenze e limiti noti.
