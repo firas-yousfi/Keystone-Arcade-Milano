@@ -18,10 +18,10 @@ Le viste dello schema `kpi` leggono i dati puliti.
 |---|---|
 | Visitatori unici | Persone associate a biglietti con almeno un ingresso accettato, conteggiate una volta nell'edizione |
 | Presenze | Persone conteggiate nei passaggi validi ai varchi |
-| Saturazione | Metri quadrati degli stand venduti divisi per i metri quadrati disponibili |
+| Saturazione | Metri quadrati degli stand venduti (contratto firmato) divisi per i metri quadrati disponibili |
 | Ricavo per m² | Area e maggiorazioni di posizione dopo lo sconto, senza extra e sponsorizzazioni |
 | Picco di presenza | Stima delle persone presenti, con permanenza parametrica di 240 minuti e chiusura alle 19:00 |
-| Costo per contatto | Imponibile dei contratti firmati rapportato alle persone diverse registrate come contatti |
+| Costo per contatto | Imponibile dei contratti firmati rapportato ai contatti (uno per indirizzo e per espositore, `V020`) |
 | Costo per visita | Imponibile rapportato alle scansioni reali |
 
 ## 3. Visitatori e presenze

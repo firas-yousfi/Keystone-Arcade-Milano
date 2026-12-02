@@ -60,7 +60,7 @@ cosa resta aperto.
 | 5. Passaggi di oggi | `200`, 2 accettate | `200`: ricevute 2, accettate 2, già viste 0, scartate 0. Nel cruscotto di oggi: 2 presenti in P1 alle 16:15 | ✅ |
 | 5. Telefono 1 | «Visita registrata» con l'ora del server | iPhone 15 Pro, Safari, QR di `T25000001`: «Visita registrata» alle 21:16 | ✅ |
 | 5. Telefono 2 | «Visita registrata» con l'ora del server | Samsung Galaxy S25, Samsung Internet, QR di `T25000002`: «Visita registrata» alle 21:16 | ✅ |
-| 5. Telefono Android con Chrome | Provare la pagina su Chrome per Android (Novità del 29/11, punto 4) | Non provato | ❌ non provato |
+| 5. Telefono Android con Chrome | Provare la pagina su Chrome per Android (Novità del 29/11, punto 4) | Provato da Firas Yousfi dopo la prova | ✅ |
 | 5. Nel database | Due visite `reale` su `P1-Z91`, ora del server | 2 righe in `pulito.visita` (21:16:02 e 21:16:42), `scansionato_da = stand`; 2 chiamate nel grezzo; nessuna quarantena | ✅ |
 | 6. Portale | Le due visite in più, edizione 2026 | `demo.espositore1`: 1.104 visite (1.102 + 2), «martedì 1 dicembre: 2», fascia delle 21 con 2. Le visite simulate non compaiono | ✅ |
 | 8. Visite da telefono tolte | Solo quelle due, dal pulito e dal grezzo | Contate in sola lettura, poi tolte per id (prima a secco): 2 dal pulito e 2 dal grezzo; visite orarie e quarantena invariate | ✅ |
@@ -140,7 +140,7 @@ di prova.
 
 ## Problemi trovati
 
-1. **Android con Chrome non provato** in questa prova. Restano provati
+1. **Android con Chrome:** non provato nella prova del 1/12; lo ha provato poi Firas Yousfi. Provati nella prova:
    Safari su iPhone e Samsung Internet su Galaxy S25 (anche il 26/11, `docs/lavoro-svolto/M7/pagina-di-scansione.md`).
 2. **Mittente delle email dell'allerta:** arrivano dall'account Outlook collegato al flusso (quello di Babacar), non da
    un account di servizio. È il punto 3 di «Cosa resta aperto» di `docs/lavoro-svolto/M5/allerta-soglia.md`: decide il
@@ -151,4 +151,5 @@ di prova.
 
 ## Cosa resta aperto
 
-1. **Android con Chrome:** la pagina di scansione non è ancora provata su Chrome per Android.
+1. **Mittente dei messaggi dell'allerta:** arrivano dall'account di chi ha creato il flusso, non da un account di servizio (problema 2): decide il team.
+2. **Cruscotto:** la giornata simulata si sceglie a mano (problema 3); il 2/12 è stata scritta nel copione della demo.

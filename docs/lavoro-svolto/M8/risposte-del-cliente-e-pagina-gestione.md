@@ -48,6 +48,8 @@ La pagina non è stata provata in Firefox né sull'ambiente di Azure.
 
 ## Cosa resta aperto
 
+**Aggiornamento del 2/12:** Azure (`V020`, `V021` e API ripubblicata il 27/11), app di vendita (stato «disdetto», IVA e connector 1.3.0) e flussi (destinatari dal listino) sono fatti (27–29/11, `prova-prima.md` e `prova-dopo.md`). Restano i due limiti in fondo; il report è in `riconciliazione-numeri.md`.
+
 - **Azure:** l'API pubblicata il 26/11 non ha queste modifiche (`/gestione.html` risponde 404, controllato la sera del
   26/11): applicare `V020` e `V021` e poi pubblicarla di nuovo (in cima a M8 - T4); creare il primo amministratore con
   la password (`crea-utente.sh` lavora sul database locale: per Azure serve il passo nelle istruzioni di consegna).

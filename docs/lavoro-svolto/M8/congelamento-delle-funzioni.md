@@ -44,6 +44,8 @@ M8 - T6, T7 e T8.
 
 ## Cosa resta aperto
 
+**Aggiornamento del 2/12:** la pubblicazione e il connector 1.3.0 sono fatti (27/11); i flussi e le tre fasi sono provati (M8 - T6, T7 e T8). Restano il confronto dal vivo dei numeri e il README finale (M8 - T4 e T9). Le voci qui sotto sono quelle del 26/11.
+
 - La pubblicazione con le modifiche del 26/11 e il connector 1.3.0 (M8 - T4). Dopo, le funzioni «non ancora online» vanno
   riprovate sull'indirizzo pubblicato.
 - I flussi automatici: finché non sono corretti e provati non si mostrano nella demo.

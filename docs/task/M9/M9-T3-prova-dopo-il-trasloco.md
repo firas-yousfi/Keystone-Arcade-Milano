@@ -12,6 +12,8 @@
 | **Dipende da** | M8 - T6, M9 - T2 |
 | **Sblocca** | nessuna |
 
+> **Scartata il 2/12/2026 (Firas Yousfi): non si fa.** Non c'è nessun trasloco: consegniamo il sistema funzionante l'11/12 e dopo decide Factory Studios. Andrea Comin: nessun ramo e nessun lavoro; la casella resta vuota, il codice non si riusa e le ore non contano nel carico. I valori di controllo e il controllo finale dei numeri passano a M9 - T2 (passo 5). Quello che segue resta solo come storia.
+
 ## Obiettivo
 
 Provare che app, flussi, connector, report e pagine web funzionano nel nuovo ambiente, con gli stessi numeri di prima.

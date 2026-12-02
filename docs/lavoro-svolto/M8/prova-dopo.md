@@ -6,11 +6,11 @@ Branch: `m8-t8-prova-dopo`
 
 ## Stato
 
-**Prova parzialmente completata.**
+**Prova completata il 2 dicembre.**
 
 Sono state eseguite verifiche sui dati Azure, sulle API e sull'applicazione Back-office. Il rinnovo 2027 è stato creato e i relativi importi sono risultati coerenti tra anteprima e API.
 
-Restano da completare alcune verifiche che richiedono permessi o strumenti non disponibili agli operatori durante questa sessione. Gli esiti non verificati non sono considerati superati.
+Restano non verificati, e non sono considerati superati: i valori delle risposte che vedono espositore e analisi (minori; lo staff è stato controllato il 2/12), la pagina `portale.html` da disconnesso, una sessione chiusa dopo il login e il rifiuto di prelazione dall'app (provato dall'API). Il listino 2027, la prelazione e la campagna di rinnovo sono stati provati il 2/12 (tabella al punto 3).
 
 ## 1. Attività svolte da Alessio Bonina il 27/11
 
@@ -63,12 +63,15 @@ La verifica è stata eseguita sulla vista SQL con l'utente amministratore. Il 28
 - Le visite sono state verificate con una richiesta autenticata a `GET /api/espositori/me/visite`.
 - Rinnovi, V018 e KPI sono stati verificati con interrogazioni SQL sulle viste `kpi`, utilizzando l'utente amministratore. Non è stata utilizzata la password di `ruolo_analisi`.
 
+<!-- solo team -->
 ### Decisioni tecniche e utenze demo
 
 - Per le utenze `demo.commerciale` e `demo.approvatore`, già presenti ma senza password, è stata impostata la stessa password degli altri utenti di prova, aggiornando soltanto il campo vuoto.
 - Per l'utente del portale è stato utilizzato lo stesso metodo dei demo, tramite Cloud Shell e connessione cifrata. L'impronta bcrypt è stata calcolata in Node perché `pgcrypto` non è consentita su Azure.
 - L'indirizzo dell'utente portale è del team e non è riportato in questo documento.
 - Le password non sono riportate nel repository e devono essere comunicate privatamente a chi deve usare gli account.
+
+<!-- fine solo team -->
 
 ## 2. Attività svolte da Andrea Comin il 28/11
 
@@ -104,7 +107,7 @@ Nella schermata Rinnovi è stata osservata la regola di prelazione: gli esposito
 
 **Listino**
 
-La schermata mostrava le voci e i relativi prezzi, ma riportava la dicitura Sola lettura per il ruolo utilizzato. Non erano visibili funzioni di esportazione o importazione CSV. Nessun prezzo è stato modificato.
+La schermata mostrava le voci e i relativi prezzi, ma riportava la dicitura Sola lettura per il ruolo utilizzato. L'esportazione e l'importazione del listino in CSV non sono nell'app ma nella pagina Gestione, provata il 2/12 (tabella al punto 3). Nessun prezzo è stato modificato.
 
 **Contratti**
 
@@ -120,11 +123,11 @@ La coda mostrava 111 righe relative alla fonte `tornelli_2024` e alla regola `Q-
 
 **Portale Espositore**
 
-Nella soluzione ARCADE Milano e nell'elenco generale delle app non è stata trovata un'app Portale Espositore accessibile all'operatore. Questo non annulla la verifica API eseguita da Alessio: resta da verificare la visualizzazione dei numeri direttamente nella pagina con un accesso disponibile.
+Nella soluzione ARCADE Milano e nell'elenco generale delle app non è stata trovata un'app Portale Espositore accessibile all'operatore. Questo non annulla la verifica API di Alessio; la visualizzazione a video è stata poi verificata da lui il 28/11 con l'utente del portale (tabella al punto 3).
 
 **Power BI**
 
-In Power BI era disponibile soltanto l'area di lavoro personale. Non sono stati trovati report ARCADE accessibili all'operatore. I valori dei KPI sono già stati verificati da Alessio sulla vista SQL `kpi.rinnovi`, ma manca il controllo del report a video.
+In Power BI era disponibile soltanto l'area di lavoro personale. Non sono stati trovati report ARCADE accessibili all'operatore. I valori dei KPI sono stati verificati da Alessio sulla vista SQL `kpi.rinnovi` e, il 28/11, nel report a video (tabella al punto 3).
 
 **Campagna di rinnovo**
 
@@ -133,7 +136,7 @@ Il flusso risulta attivo, con proprietario Babacar Sy. Nel designer sono stati o
 - una variabile;
 - una condizione sulla conferma.
 
-Nella struttura ispezionata non è stata individuata un'azione di invio email né sono risultati visibili destinatari. Il flusso non è stato avviato.
+Il 28/11, nella struttura ispezionata, l'azione di invio e i destinatari non erano visibili e il flusso non è stato avviato; il 2/12 il proprietario del flusso l'ha avviato e i messaggi sono partiti (tabella al punto 3).
 
 ## 3. Registro complessivo delle prove
 
@@ -151,7 +154,7 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 | Ruolo non consentito | Un espositore non vede presenze e contratti | Con la sessione di `demo.espositore1`, `/api/presenze?giorno=2025-12-20` e `/api/contratti` rispondono 403 «Il tuo ruolo non può fare questa operazione.» | Superato |
 | Senza sessione | Nessun dato senza accesso | Da disconnesso, `/api/espositori/me/visite` risponde «Non autenticato: manca la chiave o l'utente.». La pagina `portale.html` da disconnesso non è stata riprovata | Superato (solo API) |
 | Utente di analisi | `ruolo_analisi` non legge i dati grezzi | Da Cloud Shell, `SELECT` su `commerciale.contratto` e `pulito.visita` danno «permission denied for schema» per entrambi | Superato |
-| Minori | Nessun dato personale o fascia d'età verso espositore e analisi | Per `ruolo_analisi` le uniche colonne con nomi come email, nome, cognome, nascita, età, fascia o telefono sono `nome_padiglione` in `kpi.stand_senza_dati` (non è una persona); ho controllato i nomi delle colonne, non i contenuti. La risposta di `/api/espositori/me/visite` ha solo dati dello stand (codice, padiglione, mq, posizione, edizione), totali e conteggi per giorno e ora. Non verificato: cosa vede lo staff | Superato (espositore e analisi) |
+| Minori | Nessun dato personale o fascia d'età verso espositore e analisi | Per `ruolo_analisi` le uniche colonne con nomi come email, nome, cognome, nascita, età, fascia o telefono sono `nome_padiglione` in `kpi.stand_senza_dati` (non è una persona); ho controllato i nomi delle colonne, non i contenuti. La risposta di `/api/espositori/me/visite` ha solo dati dello stand (codice, padiglione, mq, posizione, edizione), totali e conteggi per giorno e ora. Staff: con `demo.staff`, la risposta di `/api/presenze?giorno=2025-12-20` ha solo dati aggregati (giorno, origine, permanenza, presenti, capienza e percentuale per padiglione, picco e persone per ora): nessun nome, email o fascia d'età di singole persone | Superato |
 
 ## 4. Problemi e attività ancora aperte
 
@@ -160,9 +163,12 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 3. **Listino:** provato il 2/12 (vedi la tabella). Ripristinato e controllato; il preventivo di prova è stato tolto.
 4. **Prelazione:** provata il 28/11 sull'API (vedi la tabella). Resta da provare lo stesso rifiuto dall'app, se la planimetria permetterà di scegliere il 2027.
 5. **Campagna:** provata il 2/12 (vedi la tabella). Un invito è finito in Spam perché il messaggio parte da un account aziendale e Gmail lo giudica contrario alle sue linee guida: con indirizzi veri potrebbe succedere lo stesso. Resta da controllare con i proprietari che solleciti e allerte non mandino messaggi a indirizzi veri.
+<!-- solo team -->
 6. **Script demo:** lo script non imposta la password agli utenti già esistenti a causa di `ON CONFLICT DO NOTHING`. Per `demo.commerciale` e `demo.approvatore` è stato necessario intervenire manualmente sui campi vuoti. Una possibile correzione è aggiornare la password soltanto quando è vuota; non è stata eseguita e richiede una decisione separata.
 7. **Contratti di prova 2026:** non è nota l'origine dei contratti `C2026-0002`, `C2026-0003`, `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006`. Questi incidono sui conteggi 2026. Secondo il report M6-T4, i contratti di prova di M4-T4 e M5 devono essere rimossi entro l'1/12. Non sono stati modificati.
 8. **Test API automatizzati:** `bash api/arcade/prova.sh` non è stato eseguito nell'ambiente di Alessio per assenza di Java e Maven; vale anche per la V019.
+
+<!-- fine solo team -->
 
 ## 5. Decisioni e cautele
 
@@ -170,7 +176,7 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 - Nessun preventivo è stato firmato.
 - Nessun pagamento è stato registrato.
 - Nessun prezzo del listino è stato modificato.
-- Nessuna campagna è stata avviata.
+- Nessuna campagna è stata avviata il 28/11; il 2/12 il proprietario del flusso l'ha rilanciata, con destinatari solo del team (tabella al punto 3).
 - Nessuna comunicazione è stata inviata a contatti di espositori.
 - Le password non sono riportate nel repository.
 - I contratti di prova non sono stati modificati.
@@ -180,6 +186,6 @@ Nella struttura ispezionata non è stata individuata un'azione di invio email n�
 
 Le verifiche Azure di Alessio hanno confermato i dati delle visite e dei KPI sulle API e sulle viste SQL. Andrea ha completato la prova del rinnovo nell'app Back-office, verificando la coerenza degli importi tra anteprima e API.
 
-Il collaudo complessivo resta parziale. Per concluderlo occorre completare le verifiche a video, il test del listino 2027, il caso di prelazione per un altro espositore e il controllo della campagna verso i soli indirizzi interni autorizzati.
+Il 2/12 sono stati provati anche il listino 2027, il rifiuto di prelazione per un altro espositore e la campagna di rinnovo verso i soli indirizzi del team: la prova «dopo» è superata. Restano non verificati i punti elencati nello Stato.
 
-Le attività aperte devono essere concordate con i responsabili degli ambienti e dei flussi prima di considerare conclusa l'intera prova.
+Per la campagna resta da controllare con i proprietari dei flussi che solleciti e allerta non mandino messaggi a indirizzi veri.

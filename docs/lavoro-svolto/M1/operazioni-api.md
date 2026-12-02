@@ -48,7 +48,7 @@ I nomi `operationId` sono quelli che M3 - T4 mette nella specifica OpenAPI 2.0; 
 - **Varchi e simulatore** (chiamata 13): una chiave dei varchi, diversa da quella del connector, nello stesso header `X-Api-Key`. Non è un utente.
 - **Visitatori** (chiamate 14 e 17): nessun login e nessun account. Il visitatore si identifica con il codice del biglietto; il server controlla che il biglietto esista, sia entrato ai tornelli quel giorno e, nella variante del passaporto, che il codice del giorno dello stand sia quello di oggi (M7 - T7 e T11).
 
-**Ruoli.** `amministratore`, `commerciale` (l'utente commerciale), `staff` ed `espositore`. Non ci sono altri ruoli: la matrice ruolo × dato di M1 - T3 (ancora da fare) può cambiare le righe «chi può chiamarla» di questo documento. L'approvatore degli sconti oltre il 5% non è un ruolo: è un parametro del flusso (C7, IN ATTESA) e oggi coincide con un utente `amministratore`.
+**Ruoli.** `amministratore`, `commerciale` (l'utente commerciale), `staff` ed `espositore`. Non ci sono altri ruoli: la matrice ruolo × dato di M1 - T3 (ancora da fare) può cambiare le righe «chi può chiamarla» di questo documento. L'approvatore degli sconti oltre il 10% non è un ruolo: è un parametro del flusso (C7, IN ATTESA) e oggi coincide con un utente `amministratore`.
 
 **Formati.**
 
@@ -62,7 +62,7 @@ I nomi `operationId` sono quelli che M3 - T4 mette nella specifica OpenAPI 2.0; 
 
 **Dati reali e simulati** (decisione del 2/11/2026, `docs/decisioni/2026-11-02-correzioni-dopo-la-seconda-analisi.md`). `POST /api/ingressi`, `POST /api/visite` e `GET /api/presenze` hanno un campo `origine`: `reale` o `simulatore`, predefinito `reale`. Per le presenze è un parametro facoltativo. Le doppie letture si cercano solo dentro la stessa origine. Per le visite chi scansiona è un altro campo, `scansionato_da` (`visitatore` o `stand`).
 
-**Contratti e preventivi.** Un preventivo è un contratto in uno stato: `in approvazione` (sconto oltre il 5% e fino al 20%), `da firmare` (sconto fino al 5%), `firmato`, `acconto pagato`, `saldato`, `annullato`. Lo stato `bozza` esiste solo nell'app: il preventivo si salva in una sola chiamata e nasce già `da firmare` o `in approvazione`. Gli stati sono quelli di `docs/lavoro-svolto/M1/processo-di-vendita.md` (ASSUNZIONE). Gli stati di uno stand sono `libero`, `in preventivo` e `venduto`.
+**Contratti e preventivi.** Un preventivo è un contratto in uno stato: `in approvazione` (sconto oltre il 10% e fino al 20%), `da firmare` (sconto fino al 10%), `firmato`, `acconto pagato`, `saldato`, `annullato`. Lo stato `bozza` esiste solo nell'app: il preventivo si salva in una sola chiamata e nasce già `da firmare` o `in approvazione`. Gli stati sono quelli di `docs/lavoro-svolto/M1/processo-di-vendita.md` (ASSUNZIONE). Gli stati di uno stand sono `libero`, `in preventivo` e `venduto`.
 
 ## 3. Le schede
 
@@ -230,7 +230,7 @@ Esempio: lo stand `P1-A07` (144 m², angolo), arredo base, allaccio da 6 kW, sco
 }
 ```
 
-Lo stand passa a `in preventivo`. Con uno sconto fino al 5% il preventivo nasce `da firmare`; oltre il 5% e fino al 20% nasce `in approvazione` e non si può firmare finché non c'è l'approvazione (chiamata 7). L'imponibile è arrotondato al centesimo.
+Lo stand passa a `in preventivo`. Con uno sconto fino al 10% il preventivo nasce `da firmare`; oltre il 10% e fino al 20% nasce `in approvazione` e non si può firmare finché non c'è l'approvazione (chiamata 7). L'imponibile è arrotondato al centesimo.
 
 - **Errori:** `404` «Stand o espositore non trovato.»; `409` «Stand già venduto nell'edizione 2026.» (anche se ha già un preventivo attivo); `409` «Sponsorizzazione esaurita: SP-STAGE disponibile 1, già venduto 1.»; `422` «Sconto oltre il 20%: non ammesso.»; `422` «Codice voce non valido: …» (anche un `SPAZIO-…` o un `MAGG-…` mandato dal client); `422` «Quantità non valida.»; `422` «Un solo allaccio elettrico per preventivo.»
 
@@ -286,7 +286,7 @@ Lo stand passa a `in preventivo`. Con uno sconto fino al 5% il preventivo nasce 
 ### 7. `POST /api/contratti/{id_contratto}/approvazione`
 
 - **Nome:** `registraEsitoApprovazione` (aggiunta di questo documento).
-- **Scopo:** scrivere l'esito dell'approvazione di un preventivo con sconto oltre il 5%: approvato o rifiutato, con il commento dell'approvatore.
+- **Scopo:** scrivere l'esito dell'approvazione di un preventivo con sconto oltre il 10%: approvato o rifiutato, con il commento dell'approvatore.
 - **Chi la usa:** il flusso di approvazione (M5 - T1), con l'account di servizio.
 - **Ruolo:** amministratore. L'approvatore è un parametro del flusso e non un ruolo (C7, IN ATTESA).
 - **Nel connector:** sì. **Stato:** Confermato.
@@ -661,7 +661,7 @@ Cosa **non** è un'operazione di questo contratto: il login delle pagine web (M7
 
 1. **Il connector passa da 9 a 12 operazioni** (ASSUNZIONE, da confermare al SAL 1). Le tre in più sono le minime che coprono le schermate e i flussi delle task: nessuna è «per comodità».
 2. **Il server aggiunge area e maggiorazione.** Il client manda solo extra e sponsorizzazioni, così non può sbagliare i conti né la superficie.
-3. **Il preventivo è un contratto in uno stato.** Nasce `da firmare` (sconto fino al 5%) oppure `in approvazione` (oltre il 5% e fino al 20%); oltre il 20% non si salva. Lo stato `bozza` esiste solo nell'app.
+3. **Il preventivo è un contratto in uno stato.** Nasce `da firmare` (sconto fino al 10%) oppure `in approvazione` (oltre il 10% e fino al 20%); oltre il 20% non si salva. Lo stato `bozza` esiste solo nell'app.
 4. **I parametri dell'edizione stanno nel listino** (`primo_giorno`, `scadenza_saldo`, `data_limite_vendite`, `scadenza_prelazione`), per non aggiungere una chiamata solo per tre date.
 5. **Le disponibilità delle sponsorizzazioni stanno nel listino** (`venduti`, `disponibili`), con la regola del 2/11: somma delle quantità nei contratti non annullati.
 6. **L'esito dell'approvazione lo scrive l'amministratore** (l'account di servizio del flusso): non aggiungo un ruolo «approvatore» perché M1 - T3 vieta di inventare ruoli. L'approvatore resta un parametro del flusso (C7).

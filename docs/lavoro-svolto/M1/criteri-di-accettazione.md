@@ -1,5 +1,7 @@
 # Criteri di accettazione
 
+**Nota del 2/12/2026:** dal 5/11 la soglia di approvazione è il **10%** (`aggiornamenti-del-5-11.md`): dove questo documento dice 5%, vale 10%.
+
 Documento di M1 - T6, scritto il 2/11/2026. Dice cosa vuol dire «funziona» per le tre fasi della demo (prima, durante, dopo), per i cinque criteri trasversali che il cliente valuta e per ogni operazione dell'API. Il brief completo con i criteri non esiste: li definiamo noi e li dichiariamo al SAL 1 (D2). Le prove di M8 (T5, T6, T7 e T8) e la demo del 4/12 usano questi criteri.
 
 Ogni criterio è una riga `CA-NN` nella forma **dato, quando, allora**, con il modo di provarlo (**Si prova**) in meno di cinque minuti: un comando, una chiamata o una schermata. Il criterio dice un numero o un codice ogni volta che si può: nessun criterio usa un aggettivo al posto di un valore.

@@ -3,7 +3,7 @@
 **Data:** 23/11/2026  
 **Progetto:** ARCADE Milano  
 **Responsabile:** Andrea Comin  
-**Stato:** analisi delle opzioni preparata; decisione finale in attesa del team BAD.
+**Stato:** analisi preparata il 23/11; **scelta fatta il 26/11: opzione B** (sezione 8). Le sezioni da 1 a 6 sono quelle del 23/11.
 
 ## 1. Lavoro svolto
 
@@ -43,7 +43,7 @@ Non è stata presa una decisione al posto del team.
 
 La sospensione dell'ambiente Developer Power Platform non comporta automaticamente la sospensione delle risorse Azure. Rimane da verificare la continuità dell'abbonamento, del credito e delle risorse per l'edizione del 18–20 dicembre e per il periodo successivo.
 
-## 5. Cosa resta da fare
+## 5. Cosa resta da fare (situazione del 23/11)
 
 - Il team BAD deve scegliere e datare l'opzione definitiva.
 - L'amministratore deve verificare la disponibilità di un ambiente di destinazione.
@@ -51,7 +51,7 @@ La sospensione dell'ambiente Developer Power Platform non comporta automaticamen
 - Dopo la scelta, bisogna completare l'eventuale importazione e verificare app, flussi e connessioni.
 - Deve essere confermata la continuità delle risorse Azure.
 
-**Esito:** analisi e raccomandazione preparate. Decisione finale ancora aperta, da concordare con il team BAD.
+**Esito del 23/11:** analisi e raccomandazione preparate. La decisione è stata presa il 26/11 (sezione 8).
 
 ## 6. Fonti
 
@@ -76,3 +76,4 @@ Fatte da Firas Yousfi con l'assistente AI, dopo il controllo delle task (`docs/d
 **Come è stato controllato.** La scelta è stata comunicata da Andrea Comin e riportata da Firas Yousfi; nessun ambiente è stato verificato o provato.
 
 **Cosa resta aperto.** Verificare prima del 7/12 che la sandbox ci sia, chi la amministra, che abbia capacità e licenze, e che la soluzione si importi con i connettori premium (M9 - T2). Se Factory Studios vorrà continuare a usare il sistema, si valuterà il trasferimento nel suo tenant.
+**Aggiornamento del 2/12.** Il pacchetto non si prova in un altro ambiente e la sandbox ITS non la verifichiamo noi: consegniamo il sistema funzionante l'11/12 e dopo verifica e decide Factory Studios (M9 - T2 ridotta, M9 - T3 scartata; `docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 6).
