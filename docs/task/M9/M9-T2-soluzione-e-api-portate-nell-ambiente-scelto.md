@@ -9,7 +9,7 @@
 | **Ore** | 6 |
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
-| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5 |
+| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12 |
 | **Sblocca** | M9 - T4 |
 
 ## Obiettivo

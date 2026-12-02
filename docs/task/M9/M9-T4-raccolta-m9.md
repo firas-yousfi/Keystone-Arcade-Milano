@@ -9,7 +9,7 @@
 | **Ore** | 1 |
 | **Entro** | giovedì 10/12 |
 | **Ramo** | `m9-t4-raccolta-m9` |
-| **Dipende da** | M9 - T1, M9 - T2, M9 - T5, M9 - T6, M0 - T4 |
+| **Dipende da** | M9 - T1, M9 - T2, M9 - T5, M9 - T6, M9 - T7, M9 - T8, M9 - T9, M9 - T10, M9 - T11, M9 - T12, M9 - T13, M9 - T14, M0 - T4 |
 | **Sblocca** | la macrotask successiva |
 
 ## Obiettivo
@@ -21,7 +21,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - A fine di ogni macrotask il team scrive un file per aggiornare tutti (decisioni, §2 n. 6; analisi §4.1 n. 16). Per il cliente quel file è un Word.
 - Il Word unisce i file `.md` di `docs/lavoro-svolto/M9/`: per primo `riepilogo-M9.md` (una pagina scritta qui), poi gli altri in ordine alfabetico. Le istruzioni delle task stanno in `docs/task/` e non vanno al cliente. Lo script è quello di M0 - T4.
 - Le scelte motivate stanno già in `docs/decisioni/`: nel riepilogo si richiamano con il nome del file, non si ricopiano.
-- Risultati attesi di M9: `decisione-dove-vive-la-soluzione-dopo-il-15-12.md`, `trasloco.md`, `correzioni-app-e-flusso.md` e `controlli-isolamento-e-minori.md`.
+- Risultati attesi di M9: `decisione-dove-vive-la-soluzione-dopo-il-15-12.md`, `trasloco.md`, `correzioni-app-e-flusso.md`, `controlli-isolamento-e-minori.md`, `pulizia-dopo-le-prove.md`, `selezione-stand-rinnovo.md`, `solleciti-in-ritardo.md`, `risposte-del-cliente-del-4-12.md`, `report-aggiornato.md`, `confronto-dei-numeri.md`, `readme-aggiornato.md` e `esito-sal2.md`.
 - **Novità del 23/11.** La consegna del progetto è venerdì 11/12: la raccolta passa dal 15/12 a giovedì 10/12, dopo M9 - T3 (9/12) e un giorno prima della consegna (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).
 - **Novità del 23/11 sera (Firas).** Il riepilogo dice che dopo la consegna dell'11/12 il sistema lo valuta Factory Studios, cosa contiene il pacchetto di consegna (M9 - T2) e che API e database stanno nell'abbonamento Azure for Students di Albert.
 

@@ -229,7 +229,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere in quattro righe lo stato del progetto della settimana, da mandare al cliente venerdì 27/11.
 - [x] **M8 - T3** Congelamento delle funzioni · Firas (BID) · 1 h · entro 27/11 · fatto il 26/11
   - Cosa fare: Congelare le funzioni venerdì 27/11: scrivere cosa c'è, cosa non c'è e cosa si può ancora fare.
-- [ ] **M8 - T4** Riconciliazione dei numeri · Andrea Comin (BAD) · 5 h · entro 30/11 · esportazione soluzione e relazione documentale preparate il 29/11; confronto live Power BI/cruscotto/portale ancora da confermare
+- [x] **M8 - T4** Riconciliazione dei numeri · Andrea Comin (BAD) · 5 h · entro 30/11 · fatto il 2/12 (esportazione e relazione documentale del 29/11, riconciliazione SQL del 2/12 con le PR 269 e 270; la tabella del confronto con Power BI, cruscotto e portale passa a M9 - T12)
   - Cosa fare: Provare che gli stessi indicatori hanno lo stesso valore nella vista SQL, in Power BI, nel cruscotto e nel portale, e scrivere la tabella del confronto.
 - [x] **M8 - T5** Prova di isolamento e minori · Babacar (BAD) · 4 h · entro 30/11 · fatto il 30/11
   - Cosa fare: Provare che gli espositori non vedono i dati dei concorrenti e che i dati dei minori non escono: tentativi di vedere quello che non si deve, che devono tutti fallire.
@@ -239,13 +239,13 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare la fase «durante»: simulatore, cruscotto, allerta di soglia, visite agli stand e portale.
 - [x] **M8 - T8** Prova «dopo» · Alessio (BID) · 3 h · entro 2/12 · fatto il 2/12
   - Cosa fare: Provare la fase «dopo»: riepilogo all'espositore, confronto fra edizioni e rinnovo.
-- [ ] **M8 - T9** README finale · Andrea Comin (BAD) · 4 h · entro 3/12
+- [x] **M8 - T9** README finale · Andrea Comin (BAD) · 4 h · entro 3/12 · fatto il 2/12 (README e `readme-finale.md` con la PR 269; il report aggiornato dopo la pulizia passa a M9 - T11, il paragrafo sulla sandbox e la lettura di una persona esterna a M9 - T13)
   - Cosa fare: Scrivere il README finale del repository: architettura, scelte, strada A, nota onesta sulle licenze e limiti noti.
 - [x] **M8 - T10** Copione della demo · Babacar (BAD) · 4 h · entro 3/12 · fatto il 2/12
   - Cosa fare: Scrivere il copione della demo del 4/12: tre fasi in 15 minuti, chi parla, cosa si clicca, quali numeri compaiono, e un piano B senza rete.
 - [x] **M8 - T11** Dati di prova per la demo · Alessio (BID) · 2 h · entro 30/11 · fatto il 20/11
   - Cosa fare: Preparare con uno script ripetibile gli utenti e i ruoli di prova (commerciale, approvatore, staff, due espositori; l'osservatore guarda il report Power BI e non ha un utente) e i dati d'esempio per le tre prove della demo.
-- [ ] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12 · bozza pronta il 2/12: si chiude quando Andrea Comin ha unito M8 - T4 e M8 - T9
+- [x] **M8 - T12** Raccolta M8 · Firas (BID) · 1 h · entro 4/12 · fatto il 2/12 (con M8 - T4 e M8 - T9 chiuse e il loro resto in M9 - T11, T12 e T13, come scritto nel riepilogo)
   - Cosa fare: Scrivere il riepilogo di M8 e produrre `docs/lavoro-svolto/M8/README-M8.docx`, il documento Word per il cliente.
 - [ ] **M8 - T13** Presentazione e istruzioni per il SAL · Firas (BID) · 6 h · entro 3/12
   - Cosa fare: Preparare la presentazione del SAL del 4/12: al massimo 7 slide, lo speech e le istruzioni per avviare la demo, in 12–15 minuti in tutto.
@@ -265,3 +265,19 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 9/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
 
+- [ ] **M9 - T7** Prova «approva» e pulizia dei contratti di prova · Andrea Asselle (BAD) · 2 h · entro 3/12
+  - Cosa fare: Dopo le prove del 3/12 provare l'approvazione con chi approverà alla demo e togliere i contratti di prova dal database: restano solo i dimostrativi e Power BI torna a 2 stand. A pulizia fatta scrive lei ad Andrea Comin (M9 - T11) e a Babacar (M9 - T9).
+- [ ] **M9 - T8** La selezione dello stand non si perde tornando dal rinnovo · Andrea Asselle (BAD) · 2 h · entro 7/12
+  - Cosa fare: Riprodurre la selezione dello stand che torna vuota dopo la schermata di rinnovo e correggerla, oppure scriverla fra i limiti noti; poi avvisare Andrea Comin per l'esportazione.
+- [ ] **M9 - T9** Il secondo messaggio dei solleciti arriva in ritardo · Babacar (BAD) · 2 h · entro 7/12
+  - Cosa fare: Dopo il SAL e il messaggio di Andrea Asselle, trovare perché in due prove su tre il secondo messaggio di «Scadenze e solleciti» è arrivato circa quindici minuti dopo il primo (P7 di `prova-prima.md`), oppure scrivere le misure e il limite noto.
+- [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **si fa solo se Albert gli scrive perché la risposta del cliente cambia qualcosa**
+  - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12.
+- [ ] **M9 - T11** Report Power BI aggiornato dopo la pulizia · Andrea Comin (BAD) · 1 h · entro 3/12, la sera
+  - Cosa fare: Dopo il messaggio di Andrea Asselle (database pulito), aggiornare il report Power BI e salvarlo sulla pagina del confronto 2024–2025, così la demo del 4/12 lo apre già aggiornato (resto di M8 - T9).
+- [ ] **M9 - T12** Tabella del confronto dei numeri · Andrea Comin (BAD) · 3 h · entro 7/12
+  - Cosa fare: Compilare la tabella del confronto fra vista SQL, Power BI, cruscotto e portale, con la causa di ogni differenza (resto di M8 - T4); il controllo finale di M9 - T2 riusa i suoi valori.
+- [ ] **M9 - T13** README allineato alle scelte del 2/12 e letto da una persona esterna · Andrea Comin (BAD) · 2 h · entro 9/12
+  - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
+- [ ] **M9 - T14** Esito del SAL 2 · Albert (BAD) · 1 h · entro 7/12
+  - Cosa fare: Scrivere cosa ha risposto il cliente il 4/12, in particolare alle due richieste della slide 7 (codici dei biglietti 2026, date e listino 2027), e scrivere a Vincenzo solo se la risposta cambia qualcosa.
