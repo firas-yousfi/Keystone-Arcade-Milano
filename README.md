@@ -163,7 +163,7 @@ Con database e API avviati, è possibile eseguire il simulatore:
 npm run simulatore -- --giorno=2025-12-20 --velocita=5 --da=13:00 --a=13:30
 ```
 
-Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
+Il simulatore richiede che nel database siano già stati caricati i dati dei tornelli e delle visite del 2025. Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
 
 Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
 
@@ -257,11 +257,17 @@ L'aggiornamento dipende dalla disponibilità del database e delle relative crede
 
 ## Verifica dei dati
 
-La verifica dei risultati deve confrontare le informazioni mostrate dalle interfacce con quelle restituite dalle viste SQL del database.
+La verifica dei risultati confronta le informazioni mostrate dalle interfacce con quelle restituite dalle viste SQL del database, utilizzando la stessa edizione, lo stesso perimetro e le stesse definizioni.
 
-Gli indicatori devono essere confrontati utilizzando la stessa edizione, lo stesso perimetro e le stesse definizioni.
+Per eseguire la riconciliazione, dalla cartella `db/`, con Docker avviato e il file `.env` configurato, usare Bash:
 
-Per la riconciliazione dei numeri e i controlli effettuati si rimanda a:
+```bash
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/riconciliazione.sql
+```
+
+Eseguire il controllo quando il database non contiene contratti di prova.
+
+Per i risultati e i controlli effettuati si rimanda a:
 
 - `docs/lavoro-svolto/M8/riconciliazione-numeri.md`
 - `db/LEGGIMI.md`
@@ -273,17 +279,18 @@ Un valore visualizzato in un report non deve essere considerato automaticamente 
 
 Le decisioni progettuali sono documentate nella cartella `docs/decisioni/`.
 
-Tra le principali:
+Le principali scelte architetturali e le relative motivazioni sono:
 
-- **API centralizzata:** le interfacce non devono implementare autonomamente la logica di accesso ai dati.
-- **PostgreSQL:** database relazionale unico per la conservazione dei dati applicativi.
-- **Power Platform:** utilizzata per l'applicazione gestionale e i flussi di automazione.
-- **Power BI:** utilizzato per la consultazione degli indicatori e il confronto tra edizioni.
-- **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo devono essere distinti.
+- **API centralizzata:** concentra nella stessa applicazione la logica di accesso ai dati e i controlli sulle operazioni. In questo modo le interfacce condividono le stesse regole applicative.
+- **PostgreSQL:** mantiene i dati applicativi in un unico database relazionale. Le viste SQL forniscono definizioni condivise per gli indicatori e le verifiche.
+- **Power Platform e strada A:** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
+- **Power BI:** legge direttamente le viste SQL per consultare gli indicatori, utilizzando le stesse definizioni dei dati adottate dal sistema.
+- **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo sono distinti. La separazione limita le interferenze delle prove sui dati e sull'ambiente destinato alla consegna.
 
 Riferimenti:
 
 - `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md`
+- `docs/decisioni/2026-11-06-congelamento-contratto-api-v1.md`
 - `docs/decisioni/2026-11-16-regione-e-pubblicazione-dell-api-vera.md`
 - `docs/decisioni/2026-11-23-dove-vive-la-soluzione-dopo-il-15-12.md`
 - `docs/decisioni/2026-11-26-congelamento-delle-funzioni.md`
