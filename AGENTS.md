@@ -20,7 +20,7 @@ visite agli stand). Il lavoro è diviso in macrotask `M0`–`M9`; ognuna ha le s
 | Decisioni già prese e quelle future | `docs/decisioni/` |
 | Piano approvato con ore e scadenze | `docs/piano/` |
 | Dati consegnati dal cliente | `dati/originali/` |
-| Mockup e materiali di ogni SAL | Una cartella per SAL: `SAL 1/` (6/11) e `SAL 2/` (13/11). In `SAL 1/`: `keystone-arcade-milano.html` (il mockup mostrato al cliente, pagina interattiva, da qui si prende la grafica: un solo file con le foto del team e il logo dentro, che si apre anche su un altro computer), `testo-presentazione-sal1.docx` (cosa dice ogni persona), `domande-al-cliente-sal1.md` e `risposte-del-cliente-sal1.md`. Il PowerPoint e i file delle foto e del logo (`LOGO/`, `TEAM/`) non sono nel repository: restano solo sul computer di Firas, in `_fuori-repository/` |
+| Mockup e materiali di ogni SAL | Una cartella per SAL: `SAL 1/` (6/11) e `SAL 2/` (4/12). In `SAL 1/`: `keystone-arcade-milano.html` (il mockup mostrato al cliente, pagina interattiva, da qui si prende la grafica: un solo file con le foto del team e il logo dentro, che si apre anche su un altro computer), `testo-presentazione-sal1.docx` (cosa dice ogni persona), `domande-al-cliente-sal1.md` e `risposte-del-cliente-sal1.md`. Il PowerPoint di SAL 1 e i file delle foto e del logo (`LOGO/`, `TEAM/`) non sono nel repository: restano solo sul computer di Firas, in `_fuori-repository/`. **SAL 2 (4/12), scelta di Firas del 2/12:** nel repository c'è anche il PowerPoint, e in `SAL 2/` ci sono tre file: `presentazione-sal2.pptx` (le sette slide, con le foto del team dentro; ritoccato a mano in PowerPoint, quindi non si rigenera sopra), `speech-sal2.docx` (cosa dice ogni persona) e `istruzioni-demo-sal2.docx` (come avviare la demo, con il piano B). I testi sono in `docs/lavoro-svolto/M8/` (`speech-sal.md`, `istruzioni-pc-demo.md`) |
 | Schema del database, migrazioni, prove SQL | `db/` |
 | Script di caricamento dei dati e simulatore | `caricamento/` |
 | API Spring Boot e pagine web; specifica OpenAPI; API finta | `api/arcade/`, `api/specifica/`, `api/finta/` |
@@ -135,8 +135,8 @@ quello che l'assistente AI ha scritto. Se non lo sai spiegare, non è finito.
 | Data | Cosa |
 |---|---|
 | Venerdì 6/11 | SAL 1: analisi, processo, schema dati e contratto API (poi si congelano) |
-| Venerdì 13/11 | SAL 2: due edizioni caricate e un contratto 2026 venduto |
+| Venerdì 13/11 | Data prevista per il SAL 2 (ora è il 4/12): due edizioni caricate e un contratto 2026 venduto |
 | Venerdì 20/11 e 27/11 | Stato scritto al cliente |
 | Venerdì 27/11 | Congelamento delle funzioni: da qui solo correzioni |
-| Venerdì 4/12 | Presentazione finale con demo sulle tre fasi |
+| Venerdì 4/12 | SAL 2: presentazione finale con demo sulle tre fasi |
 | Venerdì 11/12 | Consegna del progetto |
