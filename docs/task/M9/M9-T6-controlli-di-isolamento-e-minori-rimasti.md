@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 2 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t6-controlli-di-isolamento-e-minori-rimasti` |
 | **Dipende da** | M8 - T5, M8 - T8, M9 - T2, M9 - T5, M9 - T8 |
 | **Sblocca** | M9 - T4 |
@@ -79,5 +79,5 @@ Non lavora sui dati del cliente: utenti e dati di prova.
 - **Ramo:** `m9-t6-controlli-di-isolamento-e-minori-rimasti`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Anche con la sessione chiusa e dalla pagina disconnessa gli espositori non vedono i dati di nessuno`
 - **Pull request:** titolo `M9 - T6 Controlli di isolamento e minori rimasti`. Nel testo scrivi la tabella dei controlli e ogni segnalazione fatta al team.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T6** …` e aggiungi in fondo alla riga `· fatto il 9/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T6** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

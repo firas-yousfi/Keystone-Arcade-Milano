@@ -1,6 +1,6 @@
 # La presentazione finale dell'11/12, l'ordine delle task di M9 e i buchi rimasti
 
-Preparata da Firas Yousfi con l'assistente AI il 3/12/2026 (sera), dopo `git fetch origin --prune` (`origin/main` = `bd14e37`). Lo stato è quello di `origin/main`, non quello dei messaggi. Le ore delle sei task nuove sono una stima dell'assistente AI, da confermare; persone, ore e date delle task che c'erano già non cambiano.
+Preparata da Firas Yousfi con l'assistente AI il 3/12/2026 (sera), dopo `git fetch origin --prune` (`origin/main` = `bd14e37`). Lo stato è quello di `origin/main`, non quello dei messaggi. Le ore delle sei task nuove sono una stima dell'assistente AI, da confermare; persone e ore delle task che c'erano già non cambiano; le date sì (Firas, 3/12 sera: quattro task al giorno dal 5/12, sezione 3).
 
 ## 1. Cosa ha deciso Firas (3/12)
 
@@ -14,25 +14,27 @@ Preparata da Firas Yousfi con l'assistente AI il 3/12/2026 (sera), dopo `git fet
 
 | Task | Chi | Ore | Entro | Parte da | Cosa |
 |---|---|---|---|---|---|
-| M9 - T15 Pagina d'ingresso dell'API | Vincenzo | 1 | 7/12 | dopo il SAL | `index.html` con i link; ripubblicare l'API su Azure solo col sì di Firas |
-| M9 - T16 Scaletta e contenuti della presentazione finale | Alessio | 3 | 7/12 | 4/12, dopo il SAL | le sette parti con la fonte di ogni fatto, almeno cinque errori veri; durata da confermare |
-| M9 - T17 Mockup finale | Firas | 6 | 8/12 | T16, T12, T14 | `Presentazione finale/mockup-finale.html`, un solo file con foto e logo |
-| M9 - T18 Speech della presentazione finale | Vincenzo | 3 | 9/12 | T16, T17, relatori scelti da Firas | una sezione per relatore, con i tempi misurati |
-| M9 - T19 Istruzioni per avviare e far vedere la demo finale | Alessio | 3 | 9/12 | T2, T5, T8, T9, T16 | avvio in ordine, cosa aprire in ogni parte, dati dopo il 4/12, password nuove, piano B |
-| M9 - T20 Prova generale della presentazione finale | Firas | 3 | 10/12 | T2, T17, T18, T19 | una prova intera con i relatori e il cronometro, Word per i relatori, piano B e video |
+| M9 - T15 Pagina d'ingresso dell'API | Vincenzo | 1 | 6/12 | dopo il SAL | `index.html` con i link; ripubblicare l'API su Azure solo col sì di Firas |
+| M9 - T16 Scaletta e contenuti della presentazione finale | Alessio | 3 | 6/12 | 4/12, dopo il SAL | le sette parti con la fonte di ogni fatto, almeno cinque errori veri; durata da confermare |
+| M9 - T17 Mockup finale | Firas | 6 | 7/12 | T16, T12, T14 | `Presentazione finale/mockup-finale.html`, un solo file con foto e logo |
+| M9 - T18 Speech della presentazione finale | Vincenzo | 3 | 8/12 | T16, T17, relatori scelti da Firas | una sezione per relatore, con i tempi misurati |
+| M9 - T19 Istruzioni per avviare e far vedere la demo finale | Alessio | 3 | 8/12 | T2, T5, T8, T9, T16 | avvio in ordine, cosa aprire in ogni parte, dati dopo il 4/12, password nuove, piano B |
+| M9 - T20 Prova generale della presentazione finale | Firas | 3 | 8/12 | T2, T17, T18, T19 | una prova intera con i relatori e il cronometro, Word per i relatori, piano B e video |
 
 Carico del BID in M9 dopo le task nuove: Firas 6 + 3 + 1 (T4), Vincenzo 1 + 3 (+ 2 se parte T10), Alessio 3 + 3 + 2 (T6). Le cartelle e i nomi dei file nuovi sono scritti nelle task: `Presentazione finale/` alla radice, i testi in `docs/lavoro-svolto/M9/`. I file interni della presentazione (scaletta, mockup, speech, istruzioni, prova generale) e `pulizia-dopo-le-prove.md` sono in `NON_PER_IL_CLIENTE` di `scripts/raccolta/raccolta.mjs`: non vanno nel Word di M9.
 
-## 3. L'ordine di lavoro
+## 3. L'ordine di lavoro e le date
 
-Le righe di M9 in `README-STATO.md` sono in questo ordine (i codici non cambiano):
+Firas (3/12 sera): **quattro task al giorno, le prime scadono sabato 5/12**. Le date di tutte le task aperte di M9 cambiano di conseguenza (prima erano fra il 7/12 e il 10/12); persone e ore no. Le righe di M9 in `README-STATO.md` sono in questo ordine, e i codici non cambiano:
 
 1. **Fatte il 3/12:** T1, T7, T11.
-2. **Dal 4/12 al 7/12**, in questo ordine: T14 (Albert, esito del SAL), T5 poi T8 (Andrea Asselle), T9 (Babacar), T12 (Andrea Comin), T15 (Vincenzo), T16 (Alessio).
-3. **8/12:** T2 (Andrea Comin: dopo T5, T8, T9, T12 e T15) e T17 (Firas).
-4. **9/12:** T6 (Alessio, dopo T2: le password cambiano lì), T10 (Vincenzo, solo se Albert gli scrive), T13 (Andrea Comin, dopo T2, T10 e T14), T18 (Vincenzo), T19 (Alessio).
-5. **10/12:** T20 (Firas, prova generale), T4 (Firas, raccolta M9).
-6. **11/12:** consegna e presentazione finale. M9 - T3 è scartata e sta in fondo.
+2. **Sabato 5/12:** T14 (Albert), T5 poi T8 (Andrea Asselle), T9 (Babacar).
+3. **Domenica 6/12:** T12 (Andrea Comin), T15 (Vincenzo), T16 (Alessio), poi T2 (Andrea Comin: dopo T5, T8, T9, T12 e T15).
+4. **Lunedì 7/12:** T17 (Firas), T6 (Alessio, dopo T2), T10 (Vincenzo, solo se Albert gli scrive), poi T13 (Andrea Comin, dopo T2, T10 e T14).
+5. **Martedì 8/12:** T18 (Vincenzo, con i relatori scelti da Firas), T19 (Alessio), poi T20 (Firas, prova generale) e T4 (Firas, raccolta M9).
+6. **Mercoledì 9/12 e giovedì 10/12:** nessuna task, margine per correggere dopo la prova generale. **Venerdì 11/12:** consegna e presentazione finale. M9 - T3 è scartata e sta in fondo.
+
+Le giornate più cariche sono domenica 6/12 (Andrea Comin: T12 e T2, 9 ore, e T2 viene dopo T12 e T15 lo stesso giorno) e martedì 8/12 (T18 e T19, poi T20, poi T4: ognuna aspetta le precedenti). La domenica si lavora (Firas, 3/12 sera).
 
 ## 4. Come si sono cercati i buchi, e cosa non si può garantire
 
@@ -72,15 +74,17 @@ Sono già scritti nei documenti indicati; nessuna task li chiude e nessuno li pr
 - I Word di M4–M7 sono controllati dal file, non aperti in Word.
 - I totali in € dei contratti 2026 non si possono confrontare: restano due contratti dimostrativi. M9 - T12 rilegge ricavo per m² e costo per contatto.
 
-## 7. Da fare prima del SAL del 4/12 (nessuna task)
+## 7. Prima del SAL del 4/12 (nessuna task): esito del 3/12 sera
 
-Sono controlli del 4/12 mattina, che nessuna task dice di fare:
+Erano controlli che nessuna task diceva di fare. Detto da Firas la sera del 3/12, dopo la PR 279:
 
-- `npm run demo -- --stato` (dalla cartella `caricamento/`) **non è stato lanciato** (`pulizia-dopo-le-prove.md`): da chi ha Node; sola lettura.
-- L'«approva» con **Andrea Comin non è mai stato provato**: c'è solo il rifiuto del 2/12. Si prova con Andrea Asselle e si toglie il contratto creato.
-- **Le prove con il cronometro non sono scritte nel repository** (`copione-demo.md`, sezione 5: i tempi sono «da registrare») e **i tre video del piano B di livello 2 non risultano registrati**: se esistono, vanno scritti.
-- Il copione lascia da decidere se la pagina `gestione.html` si mostra dal vivo al minuto 4:00 della parte di Babacar.
+- **La demo è stata provata** dai colleghi il pomeriggio del 3/12: funzionava tutto e i tempi andavano bene. I tempi non sono scritti nel repository (`copione-demo.md`, sezione 5: «da registrare»): quelli della presentazione finale li scrive M9 - T20.
+- **L'«approva» è stato provato** da Firas con Andrea Asselle il 3/12.
+- **Il copione va bene com'è**: la pagina `gestione.html` resta «opzionale su richiesta di Firas» (scheda 6).
+- `npm run demo -- --stato` (dalla cartella `caricamento/`) **non è stato lanciato** (`pulizia-dopo-le-prove.md`); la demo funzionava lo stesso. Resta fra i controlli di M9 - T19 (passo 3), in sola lettura.
+- I tre video del piano B di livello 2 non risultano registrati: se esistono vanno scritti, altrimenti li registra M9 - T20.
 - La slide 3 dice che vista, Power BI, cruscotto e portale coincidono: la tabella completa è M9 - T12, del 7/12.
+- **Se una task viene scartata chi la farebbe avvisa Firas**: M9 - T14 (Albert) quando il cliente non cambia niente, M9 - T10 (Vincenzo) se il 7/12 alle 9:00 non è arrivato nessun messaggio. La scartata la segna Firas in `README-STATO.md`.
 
 ## 8. Non verificato
 

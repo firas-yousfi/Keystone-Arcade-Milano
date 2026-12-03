@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t19-istruzioni-per-avviare-e-far-vedere-la-demo-finale` |
 | **Dipende da** | M9 - T2, M9 - T5, M9 - T8, M9 - T9, M9 - T16 |
 | **Sblocca** | M9 - T20, M9 - T4 |
@@ -25,7 +25,8 @@ Scrivere come si avvia la demo dell'11/12 e come la si fa vedere durante la pres
   - I dati creati dalla demo del 4/12 devono essere tolti. Controlla con `npm run demo -- --stato` (dalla cartella `caricamento/`, sola lettura) che il database abbia solo i contratti dimostrativi e che Power BI mostri 2 stand, 28 m² e 0,6%. Se non è così, chiedi ad Andrea Asselle di fare la pulizia (sezione «Dopo la demo» di `istruzioni-pc-demo.md`): su Azure ci vuole il sì di Firas. **Mai `npm run demo -- --togli` senza il suo sì.**
   - L'approvatore alla demo e il suo telefono: confermali con Firas (al SAL 2 approvava Andrea Comin).
   - La rete del luogo della presentazione finale non è nota: le istruzioni dicono, in quest'ordine, la rete della sede, l'hotspot, il piano B; l'indirizzo dell'hotspot nel firewall di Azure si apre **solo con il sì di Firas**.
-- **`gestione.html` dal vivo.** Il copione lascia aperta la scelta di mostrare la pagina Gestione dal vivo (`copione-demo.md`, in fondo). Decidila con Firas; se la mostri, provala sul browser della demo (non risulta provata in Firefox: `docs/lavoro-svolto/M8/risposte-del-cliente-e-pagina-gestione.md`).
+- Il 3/12 pomeriggio i colleghi hanno provato la demo del SAL 2: funzionava tutto e i tempi andavano bene (Firas); i tempi non sono scritti nel repository, quelli della presentazione finale li scrive M9 - T20.
+- **`gestione.html` dal vivo.** Per il SAL 2 il copione va bene com'è (Firas, 3/12): la pagina Gestione è «opzionale su richiesta di Firas» (`copione-demo.md`, scheda 6). Per l'11/12 chiedi a Firas se la mostrate; se sì, provala sul browser della demo (non risulta provata in Firefox: `docs/lavoro-svolto/M8/risposte-del-cliente-e-pagina-gestione.md`).
 - Le parti da far vedere sono quelle della scaletta (M9 - T16); i relatori li sceglie Firas e l'ordine segue lo speech (M9 - T18).
 - Niente password, chiavi, indirizzi email o dati personali nelle istruzioni. I comandi sono quelli già provati, mai inventati. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 

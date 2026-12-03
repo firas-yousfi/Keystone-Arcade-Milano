@@ -7,7 +7,7 @@
 | **Chi** | Andrea Asselle |
 | **Squadra** | BAD |
 | **Ore** | 3 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | sabato 5/12 |
 | **Ramo** | `m9-t5-correzioni-all-app-e-al-flusso-dopo-il-sal` |
 | **Dipende da** | M8 - T6 |
 | **Sblocca** | M9 - T2, M9 - T6, M9 - T8, M9 - T19, M9 - T4 |
@@ -80,5 +80,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t5-correzioni-all-app-e-al-flusso-dopo-il-sal`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `L'app mostra chi ha approvato e non manda due richieste, e l'avviso di soglia è scritto giusto`
 - **Pull request:** titolo `M9 - T5 Correzioni all'app e al flusso dopo il SAL`. Nel testo scrivi cosa hai corretto e come l'hai provato.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T5** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T5** …` e aggiungi in fondo alla riga `· fatto il 5/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

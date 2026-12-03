@@ -7,7 +7,7 @@
 | **Chi** | Babacar Sy |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | sabato 5/12 |
 | **Ramo** | `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo` |
 | **Dipende da** | M5 - T2, M9 - T7 |
 | **Sblocca** | M9 - T2, M9 - T19, M9 - T4 |
@@ -74,5 +74,5 @@ Non lavora sui dati del cliente: usa scadenze di prova da togliere.
 - **Ramo:** `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Si sa perché il secondo messaggio dei solleciti arriva con quindici minuti di ritardo`
 - **Pull request:** titolo `M9 - T9 Il secondo messaggio dei solleciti arriva in ritardo`. Nel testo scrivi la tabella delle misure e la causa.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T9** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T9** …` e aggiungi in fondo alla riga `· fatto il 5/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

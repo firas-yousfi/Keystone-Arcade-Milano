@@ -7,7 +7,7 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 1 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | domenica 6/12 |
 | **Ramo** | `m9-t15-pagina-d-ingresso-dell-api` |
 | **Dipende da** | M7 - T9 |
 | **Sblocca** | M9 - T2, M9 - T10, M9 - T4 |
@@ -49,7 +49,7 @@ Chi apre l'indirizzo base dell'API oggi legge «Risorsa non trovata.». Deve tro
 4. Avvia l'API in locale come dice il `LEGGIMI.md`, apri `/` e clicca ogni link: ognuno porta alla sua pagina. Apri anche `/api/non-esiste`: 404 in JSON, come prima.
 5. Lancia i test dell'API (comando nel `LEGGIMI.md`): passano tutti, compreso il nuovo.
 6. Scrivi `docs/lavoro-svolto/M9/pagina-di-ingresso.md`. Commit, push e pull request.
-7. Scrivi a Firas: la pagina è unita; **ripubblicare l'API su Azure lo decide lui** (prima dell'esportazione di M9 - T2 dell'8/12, se vuole che il pacchetto la contenga).
+7. Scrivi a Firas: la pagina è unita; **ripubblicare l'API su Azure lo decide lui** (prima dell'esportazione di M9 - T2 (domenica 6/12), se vuole che il pacchetto la contenga).
 
 ## Fatto quando
 
