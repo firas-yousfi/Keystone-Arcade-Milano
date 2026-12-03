@@ -265,7 +265,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 9/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
 
-- [ ] **M9 - T7** Prova «approva» e pulizia dei contratti di prova · Andrea Asselle (BAD) · 2 h · entro 3/12
+- [x] **M9 - T7** Prova «approva» e pulizia dei contratti di prova · Andrea Asselle (BAD) · 2 h · entro 3/12 · fatto il 3/12
   - Cosa fare: Dopo le prove del 3/12 provare l'approvazione con chi approverà alla demo e togliere i contratti di prova dal database: restano solo i dimostrativi e Power BI torna a 2 stand. A pulizia fatta scrive lei ad Andrea Comin (M9 - T11) e a Babacar (M9 - T9).
 - [ ] **M9 - T8** La selezione dello stand non si perde tornando dal rinnovo · Andrea Asselle (BAD) · 2 h · entro 7/12
   - Cosa fare: Riprodurre la selezione dello stand che torna vuota dopo la schermata di rinnovo e correggerla, oppure scriverla fra i limiti noti; poi avvisare Andrea Comin per l'esportazione.
