@@ -1,6 +1,6 @@
 # M8 - Preparazione alle prove del 3/12 e alla demo del 4/12
 
-Autore: Andrea Asselle · Squadra: BAD · Data: 2/12/2026. **Bozza: si completa dopo le prove del 3/12** (la pulizia dei dati e l'esito della prova di approvazione).
+Autore: Andrea Asselle · Squadra: BAD · Data: 2/12/2026, completato il 3/12/2026 con la pulizia dei dati e la prova di approvazione (M9 - T7: `docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md`).
 
 Il documento dice cosa è stato fatto per il messaggio di Firas del 2/12, come è stato provato, cosa è stato deciso e cosa resta aperto. Il messaggio aveva quattro punti: l'approvatore della demo, l'allerta col simulatore e la pulizia, il blocco di app e flussi fino al SAL, i messaggi che finiscono in Spam.
 
@@ -21,8 +21,9 @@ Il documento dice cosa è stato fatto per il messaggio di Firas del 2/12, come �
 | Risposta di Andrea Comin | Ha rifiutato dalla pagina di Power Automate dove si scrive il commento. Dopo «Conferma» è comparso «L'approvazione non è più attiva», a flusso già concluso: compatibile con una risposta già registrata. Non l'ho trovato scritto nella documentazione Microsoft. |
 | Esito sul contratto | `C2026-9005` risulta «annullato», con la nota dell'app «Preventivo rifiutato dal direttore commerciale: non si può firmare». |
 | Stato dei flussi alle 17:00 circa | «Allerta soglia padiglione» spenta, con `giornoDiProva` vuota, `sogliaDiProva` a 0 e `origineDiProva` vuota. «Scadenze e solleciti» spenta. «Approvazione sconti» accesa. «Campagna di rinnovo» accesa, ma parte solo a mano. |
+| Prova «approva» del 3/12 (M9 - T7) | Firas ha approvato la richiesta sul contratto `C2026-9007` (stand `P2-B07`), tra le 10:19 e le 10:21. Il contratto risultava «da firmare» nel database prima della pulizia. |
 
-**Non provato:** il percorso «approva» con un utente vero (provato solo il rifiuto); il commento della risposta salvato nell'API; il confronto fra i flussi veri e la copia in Git (il 2/12 sera l'accesso di Azure era scaduto); se i prossimi messaggi arrivano in Posta in arrivo.
+**Non provato** (il percorso «approva» è stato provato il 3/12: vedi l'ultima riga della tabella): il commento della risposta salvato nell'API; il confronto fra i flussi veri e la copia in Git (il 2/12 sera l'accesso di Azure era scaduto); se i prossimi messaggi arrivano in Posta in arrivo.
 
 ## Cosa ho deciso
 
@@ -43,12 +44,12 @@ Prima della demo il database deve avere solo `C2026-9001` e `C2026-9002` nel 202
 
 Si tolgono con la sequenza di `docs/lavoro-svolto/M4/contratto.md` («Cosa resta aperto», punto 2): prima `commerciale.pagamento`, poi `commerciale.riga_contratto`, poi `commerciale.contratto`, in una transazione, contando le righe prima. **Mai** `C2026-9001`, `C2026-9002` e `C2027-0001`, e mai `npm run demo -- --togli`.
 
-**Esito della pulizia: da scrivere dopo le prove del 3/12.**
+**Esito della pulizia (3/12/2026).** Nel database di Azure ho tolto `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006` della tabella e `C2026-9007` (stand `P2-B07`, «da firmare»), nato il 3/12 con la prova «approva». Prima ho contato le righe: 2 pagamenti, 11 righe di contratto e 5 contratti. Le tre `DELETE`, in una transazione e nell'ordine di `contratto.md`, ne hanno tolte 2, 11 e 5, poi ho fatto `COMMIT`. Dopo, nel 2026 restano solo `C2026-9001` e `C2026-9002`, e nel 2027 non c'è nessun contratto (come dice `istruzioni-demo.md`). Il dettaglio è in `docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md`.
 
 ## Cosa resta aperto
 
-1. **Approvazione:** provare «approva» con l'utente che approverà alla demo e controllare che il contratto passi a «da firmare». Il 4/12, a T − 25 minuti, cambiare `direttore_commerciale` in Gestione.
+1. **Approvazione:** provata il 3/12 con Firas (M9 - T7). Il 4/12, a T − 25 minuti, controllare in Gestione che `direttore_commerciale` sia Firas.
 2. **Allerta del 4/12:** accenderla a T − 50 minuti e spegnerla a fine demo, con variabili e tre righe di stato rimesse a posto.
-3. **Pulizia dei dati** entro la sera del 3/12, poi controllo con `npm run demo -- --stato`.
+3. **Pulizia dei dati:** fatta il 3/12. Resta il controllo con `npm run demo -- --stato`, non ancora lanciato: lo fa chi ha Node.js e `db/.env`, prima del SAL.
 4. **Spam:** controllare Posta in arrivo e Spam alla prima allerta. Il mittente vero dei messaggi (P6) resta aperto.
 5. **Dopo il SAL, in M9 - T5:** P3, P5, P8 e il messaggio dell'allerta.
