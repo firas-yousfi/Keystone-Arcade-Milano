@@ -7,7 +7,7 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t18-speech-della-presentazione-finale` |
 | **Dipende da** | M9 - T16, M9 - T17 |
 | **Sblocca** | M9 - T20, M9 - T4 |

@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | domenica 6/12 |
 | **Ramo** | `m9-t16-scaletta-e-contenuti-della-presentazione-finale` |
 | **Dipende da** | M8 - T12 |
 | **Sblocca** | M9 - T17, M9 - T18, M9 - T19, M9 - T4 |

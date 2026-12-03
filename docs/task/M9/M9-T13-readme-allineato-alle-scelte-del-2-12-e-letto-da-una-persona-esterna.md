@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t13-readme-allineato-alle-scelte-del-2-12-e-letto-da-una-persona-esterna` |
 | **Dipende da** | M9 - T2, M9 - T10, M9 - T14 |
 | **Sblocca** | M9 - T4 |
@@ -81,5 +81,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t13-readme-allineato-alle-scelte-del-2-12-e-letto-da-una-persona-esterna`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il README dice cosa succede dopo l'11/12 e rimanda alle istruzioni di consegna, ed è stato letto da chi non conosce il progetto`
 - **Pull request:** titolo `M9 - T13 README allineato alle scelte del 2/12`. Nel testo scrivi chi l'ha letto, dove si è bloccato e cosa hai cambiato.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T13** …` e aggiungi in fondo alla riga `· fatto il 9/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T13** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

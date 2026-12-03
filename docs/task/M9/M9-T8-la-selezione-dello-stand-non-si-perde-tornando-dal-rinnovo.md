@@ -7,7 +7,7 @@
 | **Chi** | Andrea Asselle |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | sabato 5/12 |
 | **Ramo** | `m9-t8-la-selezione-dello-stand-non-si-perde-tornando-dal-rinnovo` |
 | **Dipende da** | M4 - T5, M9 - T5 |
 | **Sblocca** | M9 - T2, M9 - T6, M9 - T19, M9 - T4 |
@@ -72,5 +72,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t8-la-selezione-dello-stand-non-si-perde-tornando-dal-rinnovo`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Tornando dal rinnovo l'app tiene lo stand scelto`
 - **Pull request:** titolo `M9 - T8 La selezione dello stand non si perde tornando dal rinnovo`. Nel testo scrivi i passi per vedere il difetto e come hai provato la correzione.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T8** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T8** …` e aggiungi in fondo alla riga `· fatto il 5/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

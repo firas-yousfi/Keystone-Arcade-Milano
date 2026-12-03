@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 6 |
-| **Entro** | martedì 8/12 |
+| **Entro** | domenica 6/12 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
 | **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12, M9 - T15 |
 | **Sblocca** | M9 - T6, M9 - T10, M9 - T13, M9 - T19, M9 - T20, M9 - T4 |
@@ -89,5 +89,5 @@ Non porta dati: legge i numeri dalle viste e dai report. Nessuna anomalia da ges
 - **Ramo:** `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il pacchetto di consegna dice come rifare tutto da zero e i numeri del sistema consegnato tornano`
 - **Pull request:** titolo `M9 - T2 Soluzione e API portate nell'ambiente scelto`. Nel testo scrivi cosa c'è nel pacchetto e l'esito del controllo finale.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 8/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T2** …` e aggiungi in fondo alla riga `· fatto il 6/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).
