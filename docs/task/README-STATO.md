@@ -1,4 +1,4 @@
-# ARCADE Milano · Stato del progetto
+﻿# ARCADE Milano · Stato del progetto
 
 Aggiornato al 2 dicembre 2026. Autore: Firas Yousfi, team Keystone.
 
@@ -273,7 +273,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Dopo il SAL e il messaggio di Andrea Asselle, trovare perché in due prove su tre il secondo messaggio di «Scadenze e solleciti» è arrivato circa quindici minuti dopo il primo (P7 di `prova-prima.md`), oppure scrivere le misure e il limite noto.
 - [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **si fa solo se Albert gli scrive perché la risposta del cliente cambia qualcosa**
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12.
-- [ ] **M9 - T11** Report Power BI aggiornato dopo la pulizia · Andrea Comin (BAD) · 1 h · entro 3/12, la sera
+- [x] **M9 - T11** Report Power BI aggiornato dopo la pulizia · Andrea Comin (BAD) · 1 h · entro 3/12, la sera · fatto il 3/12
   - Cosa fare: Dopo il messaggio di Andrea Asselle (database pulito), aggiornare il report Power BI e salvarlo sulla pagina del confronto 2024–2025, così la demo del 4/12 lo apre già aggiornato (resto di M8 - T9).
 - [ ] **M9 - T12** Tabella del confronto dei numeri · Andrea Comin (BAD) · 3 h · entro 7/12
   - Cosa fare: Compilare la tabella del confronto fra vista SQL, Power BI, cruscotto e portale, con la causa di ogni differenza (resto di M8 - T4); il controllo finale di M9 - T2 riusa i suoi valori.
@@ -281,3 +281,4 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
 - [ ] **M9 - T14** Esito del SAL 2 · Albert (BAD) · 1 h · entro 7/12
   - Cosa fare: Scrivere cosa ha risposto il cliente il 4/12, in particolare alle due richieste della slide 7 (codici dei biglietti 2026, date e listino 2027), e scrivere a Vincenzo solo se la risposta cambia qualcosa.
+
