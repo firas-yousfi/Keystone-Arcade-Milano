@@ -133,12 +133,12 @@ Parli circa 3 minuti e 20: la slide 4 e la demo «Prima». Prima di te parlano A
 
 ### La demo · Prima (2:35)
 
-*Scheda 2, l'app. Planimetria. Firas ha l'app Approvazioni aperta sul telefono: è lui il direttore commerciale.*
+*Scheda 2, l'app. Planimetria. Andrea Comin ha l'app Approvazioni aperta sul telefono: è lui il direttore commerciale.*
 
 1. (0:20) «Siamo nell'app del back-office. Scelgo lo stand **P1-A07**: 144 metri quadri, angolo, libero.»
 2. (0:30) *Nuovo preventivo: arredo base, allaccio 6 kW, sconto 10%.* «Il listino fa 34.116 euro, con il 10 per cento l'imponibile è **30.704 euro e 40**. Il preventivo nasce *da firmare*: fino al 10 per cento non serve approvazione.»
 3. (0:25) *Secondo preventivo sullo stand P1-A09, sconto 15%, pulsante Chiedi approvazione, **una volta sola**.* «Con il 15 per cento l'imponibile è **28.998 euro e 60** e il preventivo va *in approvazione*.»
-4. (0:25) «Il direttore commerciale, qui Firas, riceve la richiesta.» *Firas approva dal telefono, con il commento «approvo».* «Il preventivo passa a *da firmare*.»
+4. (0:25) «Il direttore commerciale, qui Andrea Comin, riceve la richiesta.» *Andrea Comin approva dal telefono, con il commento «approvo».* «Il preventivo passa a *da firmare*.»
 5. (0:30) *Contratto del primo preventivo: firma con il mouse.* «Firmo: contratto *firmato*, lo stand risulta *venduto* e l'acconto ha la sua scadenza.»
 6. (0:25) *Scheda Anomalie.* «E se un dato non torna? Qui la coda: ogni riga scartata ha il suo motivo e l'ufficio la corregge o la esclude.»
 
@@ -150,5 +150,5 @@ Parli circa 3 minuti e 20: la slide 4 e la demo «Prima». Prima di te parlano A
 
 - **Fatto.** Lo speech è scritto per tre persone, con i tempi, sulle slide di `presentazione-sal.md` e sul copione di M8 - T10 accorciato da 15 a circa 7 minuti di demo. Il Word (`speech-sal.docx`) ha una sezione per persona: le sue slide, lo stacco «Passo la parola a…», poi la sua parte della demo.
 - **Provato.** Non ancora: nessuna prova a voce con il cronometro. I tempi sono stimati sulle parole (circa 140 al minuto). Le prove di M8 - T10, con slide e demo insieme, dicono se si sta nei 15 minuti.
-- **Deciso.** I relatori sono Andrea Comin, Albert Buche Spinu e Babacar Sy (Firas, 2/12 sera): ognuno prende una fase della demo e le slide della sua parte. La parte «Prima» era di Andrea Asselle e Firas l'ha passata a Babacar. Firas non parla: approva lo sconto dal telefono e decide il piano B. Il passaporto e gli sconti si citano solo come proposte. La domanda su ambiente e licenze dopo il 15/12 è tolta: dopo l'11/12 ci pensa il cliente.
+- **Deciso.** I relatori sono Andrea Comin, Albert Buche Spinu e Babacar Sy (Firas, 2/12 sera): ognuno prende una fase della demo e le slide della sua parte. La parte «Prima» era di Andrea Asselle e Firas l'ha passata a Babacar. Firas non parla e decide il piano B; lo sconto lo approva Andrea Comin dal telefono (cambiato il 3/12: prima era Firas). Il passaporto e gli sconti si citano solo come proposte. La domanda su ambiente e licenze dopo il 15/12 è tolta: dopo l'11/12 ci pensa il cliente.
 - **Aperto.** Albert, Andrea Comin e Babacar non hanno provato la demo: le prove servono soprattutto a loro. Babacar deve avere l'app aperta con il suo account e vederla prima con Andrea Asselle. La prova con il cronometro; i numeri della slide 3 vanno riletti quando Andrea Comin chiude il confronto dei numeri (M8 - T4).

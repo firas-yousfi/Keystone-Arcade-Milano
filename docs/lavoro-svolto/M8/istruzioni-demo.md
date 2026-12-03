@@ -3,7 +3,7 @@
 Autore: Firas Yousfi, con l'assistente AI. Data: 2/12/2026. File interno: non va nel Word. Nessuna password o chiave: le password dei
 utenti `demo.*` le dà Alessio in privato, i valori delle variabili stanno in un file fuori dal repository.
 
-La demo dura circa 7 minuti e la fanno **tre persone**: Babacar (Prima), Andrea Comin (Durante) e Albert Buche Spinu (Dopo). Firas non parla: approva lo sconto dal telefono e decide il piano B.
+La demo dura circa 7 minuti e la fanno **tre persone**: Babacar (Prima), Andrea Comin (Durante) e Albert Buche Spinu (Dopo). Firas non parla e decide il piano B; lo sconto lo approva Andrea Comin dal telefono (cambiato il 3/12: prima era Firas).
 Chi parla, minuto per minuto, è in `speech-sal.md`; le istruzioni per chi porta il PC, con dentro il piano B senza rete di Vincenzo (`piano-b-senza-rete.md`), sono in `istruzioni-pc-demo.md`. In questo file c'è cosa preparare, in che ordine, e cosa fare se qualcosa non risponde.
 `T` è l'ora in cui comincia il SAL.
 
@@ -11,10 +11,10 @@ Chi parla, minuto per minuto, è in `speech-sal.md`; le istruzioni per chi porta
 
 | Persona | Cosa fa |
 |---|---|
-| Firas Yousfi | Non parla. **Approva** lo sconto dal telefono. Decide se passare al piano B. Dà il sì per aprire un IP nel firewall di Azure. Guida i tempi e la logistica del giorno |
+| Firas Yousfi | Non parla. Decide se passare al piano B. Dà il sì per aprire un IP nel firewall di Azure. Guida i tempi e la logistica del giorno |
 | Babacar Sy | Presenta la slide 4 e la fase «Prima» (la parte era di Andrea Asselle, passata a lui il 2/12). Usa l'app del back-office: deve poterla aprire con il suo account |
 | Andrea Asselle | Non parla. Scrive in Gestione l'utente che approva. Accende e spegne l'allerta e fa la pulizia dei contratti di prova. Mostra a Babacar l'app prima delle prove |
-| Andrea Comin | Presenta le slide 1, 2, 5 e 6, il saluto e la fase «Durante» (cruscotto, avvisi, scansione). Prepara il telefono per la scansione |
+| Andrea Comin | Presenta le slide 1, 2, 5 e 6, il saluto e la fase «Durante» (cruscotto, avvisi, scansione). Prepara il telefono per la scansione. **Approva** lo sconto dalla fase «Prima», dall'app Approvazioni con il suo utente: in Gestione è lui il direttore commerciale |
 | Albert Buche Spinu | Presenta la slide 3, la fase «Dopo» (portale, Power BI, rinnovi) e la slide 7 |
 | Vincenzo Angellotti | Fa partire e azzera il simulatore (può farlo anche da casa: non serve nella sala). Prepara il piano B in locale |
 | Alessio Bonina | Dà le password degli utenti `demo.*` in privato |
@@ -37,7 +37,7 @@ Chi parla, minuto per minuto, è in `speech-sal.md`; le istruzioni per chi porta
 | T − 50 min | **Simulatore.** Da `caricamento/`: `node --env-file=<file variabili> simulatore/simula.mjs --giorno=2025-12-20 --velocita=5 --da=09:30 --a=14:00 --non-locale`. Dura 54 minuti | Vincenzo |
 | T − 50 min | **Allerta.** `origineDiProva` = `simulatore`, `giornoDiProva` = `2025-12-20`, `sogliaDiProva` = `0,8` e flusso acceso. Gli avvisi arrivano ai 3 padiglioni circa 30 minuti dopo (a T − 21, T − 19 e T − 14) | Andrea Asselle |
 | T − 25 min | Due passaggi di oggi per la scansione: `POST /api/ingressi` con la chiave dei varchi, `S-PROVA-1` / `T25000001` e `S-PROVA-2` / `T25000002`, varco `P1-Nord`, esito `OK`, `origine = simulatore` (come in M8 - T7, passo 3) | Vincenzo |
-| T − 25 min | **Approvatore.** In Gestione, `direttore_commerciale` è l'utente di chi approva (Firas). Sul suo telefono c'è l'app Approvazioni e la casella aperta | Andrea Asselle, Firas |
+| T − 25 min | **Approvatore.** In Gestione, `direttore_commerciale` è l'utente di chi approva (Andrea Comin, messo il 3/12: si controlla soltanto che ci sia ancora). Sul suo telefono c'è l'app Approvazioni e la casella aperta | Andrea Asselle, Andrea Comin |
 | T − 20 min | Login in tutte le schede. Cruscotto: giorno 20/12/2025 e «Simulati», oppure l'indirizzo con `?giorno=2025-12-20&origine=simulatore` | Andrea Comin |
 | T − 15 min | Telefono per la scansione: pagina `scansione.html?stand=P1-Z91`, fotocamera consentita; il QR di `T25000001` su un secondo schermo o stampato | Andrea Comin |
 | T − 10 min | Prova secca di 1 minuto: cruscotto con 19.243, portale con 1.102 visite, Power BI aperto **senza premere «Aggiorna»** | Firas |
@@ -67,7 +67,7 @@ Il PC lo guida chi parla: ci si scambia il posto fra una fase e l'altra. Staff e
 | 5 | Power BI Desktop: pagina del confronto 2024–2025, **senza «Aggiorna»** | |
 | 6 | Casella con i 3 avvisi dell'allerta (può stare sul telefono) | |
 | Telefono 1 | `scansione.html?stand=P1-Z91` | |
-| Telefono 2 (Firas) | Approvazioni e casella | l'utente di chi approva |
+| Telefono 2 (Andrea Comin) | Approvazioni e casella | l'utente di chi approva |
 
 ## 6. Piano B: senza rete o con Azure che non risponde
 
@@ -106,5 +106,5 @@ Il file `power-bi/arcade-direzione.pbix` si apre **già aggiornato**, sulla pagi
 
 - **Fatto.** Scritte le istruzioni dai documenti di M8 (copione, prove «prima», «durante», «dopo», dati di prova) e dal codice (opzioni del simulatore, `ARCADE_COOKIE_SICURO`, pagine web). La sezione 6 (piano B) è stata riscritta il 2/12 sera sul documento di Vincenzo, che sostituisce la prima versione (`avvia.sh`, porta 8080).
 - **Provato.** Non ancora: nessuna persona che non le ha scritte le ha seguite. I comandi del simulatore e di `demo.mjs` sono quelli dei documenti di M8 - T7 e M8 - T11, non rilanciati.
-- **Deciso.** I relatori sono Andrea Comin, Albert Buche Spinu e Babacar Sy (Firas, 2/12 sera): ognuno prende una fase. La parte «Prima» era di Andrea Asselle ed è passata a Babacar. Il simulatore parte a T − 50 minuti (da copione). L'approvazione la dà Firas. Power BI non si aggiorna davanti al pubblico.
+- **Deciso.** I relatori sono Andrea Comin, Albert Buche Spinu e Babacar Sy (Firas, 2/12 sera): ognuno prende una fase. La parte «Prima» era di Andrea Asselle ed è passata a Babacar. Il simulatore parte a T − 50 minuti (da copione). L'approvazione la dà Andrea Comin (cambiato il 3/12: il 2/12 era Firas). Power BI non si aggiorna davanti al pubblico.
 - **Aperto.** Prove del 3/12 con i tempi; chi prepara il piano B sul PC della demo (la procedura è di Vincenzo); il sì di Firas per l'IP dell'hotspot; il risultato di T4 e T9 (Power BI aggiornato); Albert, Andrea Comin e Babacar non hanno mai provato la demo: le prove servono soprattutto a loro; Babacar deve prima provare che l'app si apra con il suo account.

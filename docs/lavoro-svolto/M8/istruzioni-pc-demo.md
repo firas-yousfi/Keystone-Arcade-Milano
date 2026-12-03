@@ -45,7 +45,7 @@ Staff ed espositore si collegano allo **stesso indirizzo**: nello stesso browser
 | 5 | Power BI Desktop: confronto 2024–2025, già aggiornato | Programma | |
 | Telefono 1 | Scansione dello stand `P1-Z91` | Browser del telefono | |
 | Telefono 2 | La casella con i 3 avvisi dell'allerta | | |
-| Telefono di Firas | Approvazioni: approva lo sconto | | l'utente dell'organizzazione di Firas |
+| Telefono di Andrea Comin | Approvazioni: approva lo sconto | | l'utente dell'organizzazione di Andrea Comin |
 
 ## 4. Durante la presentazione: cosa fai e cosa apri
 
@@ -54,7 +54,7 @@ Il PC lo guida chi parla: ci si scambia il posto fra una parte e l'altra. Per pa
 | Parte e chi parla | Cosa apri | Cosa fai tu |
 |---|---|---|
 | **Slide 1–5**: Andrea Comin, Albert, Babacar, di nuovo Andrea Comin | PowerPoint, in presentazione | Niente: le slide avanzano con la tastiera. Alla slide 5 tieni pronta la scheda 2 |
-| **Demo «Prima»**: Babacar | **Scheda 2**: l'app, Planimetria; poi la scheda Anomalie, dentro l'app | Il mouse serve per la firma. Firas approva dal suo telefono: la richiesta la manda Babacar **una volta sola** |
+| **Demo «Prima»**: Babacar | **Scheda 2**: l'app, Planimetria; poi la scheda Anomalie, dentro l'app | Il mouse serve per la firma. Andrea Comin approva dal suo telefono: la richiesta la manda Babacar **una volta sola** |
 | **Demo «Durante»**: Andrea Comin | **Scheda 3**: il cruscotto, 20/12/2025 e «Simulati»; **telefono 2** con i 3 avvisi; **telefono 1** sulla scansione di `P1-Z91` | Un solo passaggio: la scansione del QR di `T25000001`. Il picco è 19.243 alle 13:30 |
 | **Demo «Dopo»**: Albert | **Scheda 4**: il portale, `demo.espositore1`, con 1.103 visite; **scheda 5**: Power BI sul confronto 2024–2025, poi la pagina dei rinnovi | Nel portale si aggiunge `?codice_stand=P1-Z92` all'indirizzo. In Power BI **non premere «Aggiorna»**. Alla fine Albert dice «Torniamo alle slide» |
 | **Slide 6 e 7, saluto e domande**: Andrea Comin, Albert, Andrea Comin | **Scheda 1**: PowerPoint, di nuovo in presentazione | Niente. Le schede restano aperte per le domande |
@@ -157,7 +157,7 @@ Senza `?giorno=…` il cruscotto apre la giornata di oggi con i dati reali e mos
 
 | Parte | Cosa fai con il piano B |
 |---|---|
-| **Prima** (Babacar) | Power Apps non c'è: parla sopra il **video 1**. Firas non ha niente da approvare |
+| **Prima** (Babacar) | Power Apps non c'è: parla sopra il **video 1**. Andrea Comin non ha niente da approvare |
 | **Durante** (Andrea Comin) | Il cruscotto è quello simulato: 19.243 presenti alle 13:30 (P1 13.406, P2 3.893, P3 1.944), banda rossa «Soglia del 90% superata: P1 al 95,8% · P2 al 92,7%», 7.544 persone entrate dalle 10:00. Gli avvisi per email non arrivano: si mostrano le immagini della prova. La scansione si fa **dal PC**: apri `scansione.html?stand=P1-Z91`, scrivi `T25000001` in «Oppure digita il codice del biglietto» e premi «Registra la visita». Esce il riquadro verde «Visita registrata», con l'ora del server. Il telefono 1 non serve |
 | **Dopo** (Albert) | Il portale di `demo.espositore1` mostra lo stand `P1-Z91` con 1.103 visite dopo la visita a mano. Il controllo con `?codice_stand=P1-Z92` dovrebbe rispondere come su Azure, perché l'API è la stessa, ma con il piano B non è stato provato. Power BI Desktop solo con i dati già salvati: se non si apre, **video 3** |
 
