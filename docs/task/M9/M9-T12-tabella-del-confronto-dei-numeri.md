@@ -10,7 +10,7 @@
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t12-tabella-del-confronto-dei-numeri` |
 | **Dipende da** | M9 - T7, M9 - T11 |
-| **Sblocca** | M9 - T2, M9 - T4 |
+| **Sblocca** | M9 - T2, M9 - T17, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Compilare la tabella del confronto fra la vista SQL, Power BI, il cruscotto e il
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Il 7/12, per prima cosa, scrivi a Vincenzo: «Ciao Vincenzo, mi serve il simulatore acceso e azzerato sul 20/12/2025 per rileggere nel cruscotto le presenze delle 13:30 (M9 - T12) e, l'8/12, per il controllo finale di M9 - T2. Me lo scrivi quando è pronto?». Se non è pronto, scrivi «non riletto». Dove `riconciliazione-numeri.md` (§8 e §9.3) dice ancora «da verificare», scrivi il rimando alla tabella nuova. I numeri di questa tabella sono quelli del mockup finale (M9 - T17).
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). In `docs/lavoro-svolto/M8/riconciliazione-numeri.md` la riconciliazione dalle viste SQL c'è (17 valori, 2/12), ma la tabella del §9 è tutta «da verificare» e il documento dice «confronto ancora parziale».
 - I «Fatto quando» di M8 - T4 ancora da provare: visitatori unici, presenze, saturazione e ricavo per m² uguali in vista e Power BI; presenze del cruscotto alle 13:30 del 20/12/2025 uguali a quelle della vista; `P1-A12` con 1.005 visite nel portale e nella vista; costo per contatto 2025 396,28 € in vista e Power BI; ogni differenza diversa da zero con la causa scritta.
 - Si fa dopo la pulizia (M9 - T7) e dopo l'aggiornamento del report (M9 - T11). Sul 2026 dichiara i due contratti dimostrativi. La differenza di «Tre edizioni» (3 stand, 76 m², 1,6%) deve essere sparita: se c'è ancora, scrivi la causa.

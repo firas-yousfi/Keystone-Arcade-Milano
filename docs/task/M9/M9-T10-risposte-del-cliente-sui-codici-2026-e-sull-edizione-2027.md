@@ -9,8 +9,8 @@
 | **Ore** | 2 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t10-risposte-del-cliente-sui-codici-2026-e-sull-edizione-2027` |
-| **Dipende da** | M7 - T9, M9 - T14 |
-| **Sblocca** | M9 - T4 |
+| **Dipende da** | M7 - T9, M9 - T2, M9 - T14, M9 - T15 |
+| **Sblocca** | M9 - T13, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande de
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Si fa dopo M9 - T2 (che cambia chiavi e password) e dopo M9 - T15 (anche quella ripubblica l'API: se possibile si ripubblica una volta sola, col sì di Firas). Se cambi il codice dopo che M9 - T2 ha consegnato, scrivi ad Andrea Comin: `trasloco.md` va riletto. Il README dice se date e listino 2027 sono provvisori o confermati: lo scrive M9 - T13 dopo di te.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). Le due domande sono nella presentazione (`docs/lavoro-svolto/M8/presentazione-sal.md`, slide 7); le risposte arrivano dopo il SAL e le scrive Albert (M9 - T14); questa task le applica.
 - **Codici 2026.** La pagina di scansione presume `T` e cifre (nel 2024 e nel 2025 sono `T` e 8 cifre: `docs/lavoro-svolto/M7/pagina-di-scansione.md`, «Cosa resta aperto» 1). Se la forma cambia si corregge una riga, `FORMA_BIGLIETTO` in `js/scansione.js`, e si ripubblica l'API.
 - **Edizione 2027.** Date e prezzi sono provvisori (`docs/lavoro-svolto/M8/edizione-2027.md`). Il listino lo carica l'ufficio commerciale dalla pagina Gestione: non è lavoro del team. Resta da aggiornare la riga dell'edizione e mettere `date_confermate` a vero.

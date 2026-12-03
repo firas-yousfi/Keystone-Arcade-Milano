@@ -9,8 +9,8 @@
 | **Ore** | 6 |
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
-| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12 |
-| **Sblocca** | M9 - T4 |
+| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12, M9 - T15 |
+| **Sblocca** | M9 - T6, M9 - T10, M9 - T13, M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Preparare il pacchetto di consegna dell'11/12: ultima esportazione della soluzio
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9 e cose rimaste senza compito, `docs/decisioni/2026-12-03-presentazione-finale-e-ordine-di-m9.md`).** (1) La task viene dopo M9 - T5, T8, T9, T12 e T15 (la pagina d'ingresso dell'API, che va nel pacchetto) e prima di M9 - T6, T10, T13, T19 e T20. (2) Il cambio delle chiavi (passo 5) tocca anche i flussi «Scadenze e solleciti» e «Campagna di rinnovo»: avvisa **Babacar** insieme ad Andrea Asselle, Vincenzo e chi aggiorna Power BI. (3) Due note di M9 - T3 (scartata) servono ancora: l'utente del portale dell'espositore di `P1-A12` serve alle 1.005 visite e lo script dei dati demo non lo crea (come si è fatto il 27/11 è in `docs/lavoro-svolto/M8/dati-di-prova.md`): ha una sua password, da cambiare come quelle di `demo.*`; e la visita dalla pagina di scansione conta solo se quel biglietto ha un passaggio accettato di oggi (passo 5 di M8 - T7). Se il flusso dell'allerta non legge il simulatore, provalo con il giorno e la soglia di prova (`docs/lavoro-svolto/M5/allerta-soglia.md`). (4) Per le presenze alle 13:30 serve il simulatore acceso: Vincenzo lo accende dopo il messaggio di M9 - T12. (5) Chiedi ad Albert quanto credito di Azure for Students resta per il 18–20/12 e scrivilo in `trasloco.md`, con chi paga dopo la consegna. (6) Le regole del firewall di Azure aperte per il 3–4/12 (il tuo indirizzo, quelli dell'hotspot) si tolgono solo col sì di Firas: elencale in `trasloco.md`. (7) Se M9 - T10 cambia il codice dopo la tua consegna, ti scrive e rileggi `trasloco.md`. Le ore non cambiano: se non bastano, dillo a Firas.
 - L'ambiente Developer non gestito è sospeso dal 15/12: il trasloco va fatto dopo la presentazione del 4/12 e prima della consegna dell'11/12, quindi prima del 15/12 (analisi §10.1).
 - **Novità del 23/11 (decisione di Firas, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** La consegna del progetto è venerdì 11/12. Per questo la task passa dall'11/12 a martedì 8/12 (M9 - T3 a mercoledì 9/12, M9 - T4 a giovedì 10/12): il trasloco comincia dopo la demo, lunedì 7/12, e M9 - T3 e M9 - T4 stanno prima della consegna con un giorno di margine; la sospensione resta il 15/12.
 - **Novità del 23/11 sera (Firas).** Dopo il 15/12 sarà Factory Studios a valutare come usare il sistema; noi lo consegniamo l'11/12 e basta. La task diventa il **pacchetto di consegna** e la sua installazione nell'ambiente pulito scelto in M9 - T1: (1) esporta la soluzione dal repository (`power-platform/ARCADE`, con `pac`); (2) l'API: pacchetto e sorgenti (`api/arcade/`), con l'elenco delle variabili da impostare (`ARCADE_CHIAVE_API`, `ARCADE_CHIAVE_VARCHI`, il database) senza i valori; (3) il database: migrazioni, adattatori e script dei dati demo; (4) le istruzioni, in italiano, per rifare tutto da zero, che il README finale (M8 - T9) richiama; (5) installa tutto nell'ambiente pulito **seguendo solo le istruzioni**: dove non bastano, le correggi. Titolo, file di risultato (`trasloco.md`), ore e data non cambiano. API e database stanno nell'abbonamento Azure for Students di Albert: chi li paga e li gestisce dopo la consegna lo decide Factory Studios, e le istruzioni lo dicono.
@@ -65,6 +66,8 @@ Preparare il pacchetto di consegna dell'11/12: ultima esportazione della soluzio
 - Nel sistema consegnato il preventivo di controllo dà imponibile 30.704,40 € e Power BI, cruscotto e portale mostrano i valori di controllo.
 - Il documento dice che dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili e che dopo l'11/12 decide Factory Studios.
 - Le password di `ruolo_analisi` e `arcade_admin` e le chiavi dell'API e dei varchi sono cambiate (nessun valore scritto) e app, flussi, simulatore e Power BI funzionano con i valori nuovi.
+- L'utente del portale di `P1-A12` ha una password nuova e le 1.005 visite si rileggono.
+- In `trasloco.md` ci sono le regole del firewall di Azure ancora aperte e il credito residuo di Azure for Students per il 18–20/12.
 - Il file `docs/lavoro-svolto/M9/trasloco.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 

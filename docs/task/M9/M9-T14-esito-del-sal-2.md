@@ -10,7 +10,7 @@
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t14-esito-del-sal-2` |
 | **Dipende da** | M8 - T13 |
-| **Sblocca** | M9 - T10, M9 - T4 |
+| **Sblocca** | M9 - T10, M9 - T13, M9 - T17, M9 - T4 |
 
 ## Obiettivo
 
@@ -34,6 +34,7 @@ Scrivere cosa ha risposto il cliente al SAL del 4/12, in particolare alle due ri
 ## Cosa produrre
 
 - `docs/lavoro-svolto/M9/esito-sal2.md`: tabella `Domanda o tema | Cosa ha risposto il cliente | Cosa cambia | Chi lo fa`, le decisioni che ne vengono e cosa resta aperto.
+- `docs/lavoro-svolto/M8/domande-al-cliente.md` aggiornato: le due domande della slide 7 con la risposta (o «non risposto»); oggi il file dice «Non restano domande senza risposta».
 
 ## Passi
 

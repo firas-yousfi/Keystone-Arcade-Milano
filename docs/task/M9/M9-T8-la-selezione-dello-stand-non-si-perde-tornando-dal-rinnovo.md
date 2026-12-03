@@ -9,8 +9,8 @@
 | **Ore** | 2 |
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t8-la-selezione-dello-stand-non-si-perde-tornando-dal-rinnovo` |
-| **Dipende da** | M4 - T5 |
-| **Sblocca** | M9 - T2, M9 - T4 |
+| **Dipende da** | M4 - T5, M9 - T5 |
+| **Sblocca** | M9 - T2, M9 - T6, M9 - T19, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Riprodurre il difetto osservato durante M8 - T4: tornando dalla schermata di rin
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Si fa dopo M9 - T5 (stessa persona) e prima di M9 - T2. Quando hai finito aggiorna anche le righe di `docs/lavoro-svolto/M8/riconciliazione-numeri.md` (§8 e §9.3) che descrivono il difetto.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). Il difetto è scritto solo in `docs/lavoro-svolto/M8/riconciliazione-numeri.md` (§8 e §9.3) come «difficoltà di navigazione… da approfondire», senza i passi per rifarlo, e nessuna task lo prende: M9 - T5 copre P3, P5 e P8.
 - La schermata è `RinnoviScreen` (`power-platform/ARCADE/CanvasApps-sorgenti/Src/RinnoviScreen.pa.yaml`, M4 - T5).
 - **Non si toccano app e flussi prima del SAL del 4/12.** Falla dopo M9 - T5 e pubblica una volta sola: l'esportazione di M9 - T2 (Andrea Comin) viene dopo tutte e due.

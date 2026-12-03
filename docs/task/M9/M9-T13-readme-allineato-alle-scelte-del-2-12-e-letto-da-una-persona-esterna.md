@@ -9,7 +9,7 @@
 | **Ore** | 2 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t13-readme-allineato-alle-scelte-del-2-12-e-letto-da-una-persona-esterna` |
-| **Dipende da** | M9 - T2 |
+| **Dipende da** | M9 - T2, M9 - T10, M9 - T14 |
 | **Sblocca** | M9 - T4 |
 
 ## Obiettivo
@@ -18,6 +18,7 @@ Fare in modo che il README dica quello che vale dopo le scelte del 2/12 e rimand
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Si fa dopo M9 - T10 e M9 - T14: il README dice se date e listino 2027 sono confermati o provvisori, come risulta da `esito-sal2.md` e `risposte-del-cliente-del-4-12.md` (oggi non lo dice). Se M9 - T10 non serve, vale `esito-sal2.md`.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). Il README unito il 2/12 (PR 269) è stato controllato contro il codice (comandi, percorsi, versioni, variabili), ma:
   - nel paragrafo «Pubblicazione e continuità dell'ambiente» dice che la sandbox ITS «sarà utilizzata anche come ambiente pulito per installare e provare il pacchetto», e fra i limiti noti che la sua disponibilità «deve essere confermata». Il 2/12 Firas ha deciso il contrario (nota del 2/12 in M9 - T2): non si cerca la sandbox e non si installa niente in un altro ambiente; consegniamo il sistema funzionante l'11/12 e dopo decide Factory Studios; dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili;
   - non rimanda a `docs/lavoro-svolto/M9/trasloco.md` (M9 - T2), come chiedeva M8 - T9;

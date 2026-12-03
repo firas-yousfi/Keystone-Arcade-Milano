@@ -10,7 +10,7 @@
 | **Entro** | venerdì 13/11 |
 | **Ramo** | `m9-t1-decisione-dove-vive-la-soluzione-dopo-il-15-12` |
 | **Dipende da** | M1 - T10, M3 - T1, M3 - T3 |
-| **Sblocca** | M8 - T9, M9 - T2 |
+| **Sblocca** | M8 - T9, M9 - T2, M9 - T4 |
 
 ## Da fare per prima (nota del 21/11)
 

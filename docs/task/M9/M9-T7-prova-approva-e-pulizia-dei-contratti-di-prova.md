@@ -10,7 +10,7 @@
 | **Entro** | giovedì 3/12 |
 | **Ramo** | `m9-t7-prova-approva-e-pulizia-dei-contratti-di-prova` |
 | **Dipende da** | M8 - T6 |
-| **Sblocca** | M9 - T9, M9 - T11, M9 - T4 |
+| **Sblocca** | M9 - T9, M9 - T11, M9 - T12, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Dopo le prove del 3/12, provare l'approvazione con chi approverà alla demo e to
 
 ## Contesto
 
+- **Correzione del 3/12 (a task fatta).** Nel database del 2027 non c'è nessun contratto: `C2027-0001` non esiste (`docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md`). Dove sotto compare, vale «nel 2027 nessun contratto». Alla demo approva Andrea Comin, non Firas (PR 277).
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). `docs/lavoro-svolto/M8/preparazione-prove-demo.md` è una **bozza**: dice che la prova di approvazione e la pulizia si scrivono dopo le prove del 3/12, ma nessuna task le chiedeva.
 - Prima della demo il database deve avere solo `C2026-9001` e `C2026-9002` nel 2026 (`istruzioni-demo.md`, sezione 2, punto 2). Il 2/12 ci sono anche `C2026-9003`, `C2026-9004`, `C2026-9005` e `C2026-9006` (tabella di `preparazione-prove-demo.md`), più quelli che nascono nelle prove del 3/12.
 - Il report, dopo «Aggiorna», conta i contratti firmati: con uno di prova firmato la pagina «Tre edizioni» dà 3 stand, 76 m² e 1,6% invece di 2, 28 e 0,6% (`riconciliazione-numeri.md`, §8, e P9 di `prova-prima.md`).
@@ -43,7 +44,7 @@ Dopo le prove del 3/12, provare l'approvazione con chi approverà alla demo e to
 2. **Prova «approva»** (dopo le prove del 3/12): un preventivo con sconto del 15%, «Chiedi approvazione» una volta sola, e la risposta «approva» di chi approverà alla demo, cioè Firas: per la prova scrivi il suo indirizzo come direttore commerciale in Gestione e avvisalo quando parte la richiesta. Il contratto deve passare a «da firmare». Scrivi data ed esito.
 3. Elenca i contratti da togliere (quelli della tabella, quelli nati il 3/12 e quello del punto 2) e conta le righe in `commerciale.pagamento`, `commerciale.riga_contratto` e `commerciale.contratto`.
 4. Cancella in una transazione, nell'ordine di `contratto.md` (pagamenti, righe, contratti); fai `COMMIT` solo se i conteggi delle `DELETE` coincidono con quelli del passo 3, altrimenti `ROLLBACK` e scrivilo a Firas.
-5. Controlla in sola lettura: nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001`; `npm run demo -- --stato` non segnala altro.
+5. Controlla in sola lettura: nel 2026 restano `C2026-9001` e `C2026-9002`, nel 2027 nessun contratto; `npm run demo -- --stato` non segnala altro.
 6. Il database è pulito: manda i due messaggi qui sotto (ad Andrea Comin e a Babacar) e scrivi a Firas che hai finito. Non serve che Firas giri i messaggi: li mandi tu.
 7. Scrivi `docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md` (con la data dei due messaggi) e chiudi la bozza di M8. Commit, push e pull request.
 
@@ -51,7 +52,7 @@ Dopo le prove del 3/12, provare l'approvazione con chi approverà alla demo e to
 
 **Ad Andrea Comin** (3/12, a pulizia fatta):
 
-> Ciao Andrea, il database di Azure è pulito: nel 2026 restano solo `C2026-9001` e `C2026-9002`, nel 2027 `C2027-0001`. Tocca a te M9 - T11: aggiorna Power BI e salva il file sul confronto 2024–2025, prima del SAL di domani.
+> Ciao Andrea, il database di Azure è pulito: nel 2026 restano solo `C2026-9001` e `C2026-9002`, nel 2027 nessun contratto. Tocca a te M9 - T11: aggiorna Power BI e salva il file sul confronto 2024–2025, prima del SAL di domani.
 
 **A Babacar** (lo stesso giorno):
 
@@ -61,7 +62,7 @@ Dopo le prove del 3/12, provare l'approvazione con chi approverà alla demo e to
 
 - La prova «approva» è scritta con data ed esito: il contratto è passato a «da firmare».
 - I conteggi delle `DELETE` coincidono con quelli di prima (scritti nel documento).
-- Nel 2026 restano solo `C2026-9001` e `C2026-9002`; nel 2027 `C2027-0001`.
+- Nel 2026 restano solo `C2026-9001` e `C2026-9002`; nel 2027 nessun contratto.
 - Andrea Comin e Babacar hanno ricevuto il loro messaggio (data scritta nel documento) e Firas sa che hai finito.
 - Il file `docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m9-t7-prova-approva-e-pulizia-dei-contratti-di-prova` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
@@ -70,7 +71,7 @@ Dopo le prove del 3/12, provare l'approvazione con chi approverà alla demo e to
 
 ## Cosa NON fare
 
-- Non toccare `C2026-9001`, `C2026-9002` e `C2027-0001`.
+- Non toccare `C2026-9001` e `C2026-9002`.
 - Non lanciare `npm run demo -- --togli`.
 - Non toccare app e flussi prima del SAL: la prova «approva» li usa, non li cambia.
 - Non cancellare altri contratti oltre a quelli elencati e non mandare messaggi a indirizzi veri: solo alla casella del team.

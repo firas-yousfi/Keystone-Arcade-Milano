@@ -10,7 +10,7 @@
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t5-correzioni-all-app-e-al-flusso-dopo-il-sal` |
 | **Dipende da** | M8 - T6 |
-| **Sblocca** | M9 - T2, M9 - T4 |
+| **Sblocca** | M9 - T2, M9 - T6, M9 - T8, M9 - T19, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Dopo la demo del 4/12, correggere i punti rimasti aperti dalla prova «prima» e
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Si fa subito dopo il SAL, prima di M9 - T8 (stessa persona) e di M9 - T2. Scrivi l'esito di P3, P5 e P8 anche nella riga corrispondente di `docs/lavoro-svolto/M8/prova-prima.md` (oggi dice «aperti») e allinea le righe «invito a Demo Due» e «direttore per la demo», superate: alla demo approva Andrea Comin (deciso il 3/12).
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`). Sono tre punti che non servono alla demo: **non si toccano app e flussi prima del 4/12**, perché una modifica a poche ore dalla demo è un rischio.
 - **P5.** L'app non mostra chi ha approvato né il suo commento. L'API li dà (`approvato_da`, `commento_approvazione`). È l'ultimo punto del punto 4 di «Cosa resta aperto» di `docs/lavoro-svolto/M4/contratto.md`.
 - **P8.** In Contratti il pulsante «Chiedi approvazione» resta acceso dopo l'invio: premendolo di nuovo parte una seconda richiesta per lo stesso contratto. Da confermare (`docs/lavoro-svolto/M8/prova-prima.md`).

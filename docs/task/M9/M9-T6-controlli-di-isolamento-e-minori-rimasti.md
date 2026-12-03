@@ -9,7 +9,7 @@
 | **Ore** | 2 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t6-controlli-di-isolamento-e-minori-rimasti` |
-| **Dipende da** | M8 - T5, M8 - T8 |
+| **Dipende da** | M8 - T5, M8 - T8, M9 - T2, M9 - T5, M9 - T8 |
 | **Sblocca** | M9 - T4 |
 
 ## Obiettivo
@@ -18,6 +18,7 @@ Fare i controlli di isolamento degli espositori e di tutela dei minori che la pr
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Si fa dopo M9 - T2, T5 e T8: i passi 2 e 3 usano `demo.espositore1` e `ruolo_analisi`, di cui M9 - T2 cambia le password, e il passo 5 usa l'app corretta da T5 e T8. Chiedi le password nuove a Firas, in privato.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`). In `docs/lavoro-svolto/M8/prova-dopo.md` («Stato» e riga «Minori») i punti qui sotto risultano **non verificati** e non sono considerati superati.
 - **Cosa vede lo staff** (`/api/presenze`, cruscotto) l'ha già controllato Alessio il 2/12 (riga «Minori» di `prova-dopo.md`): qui restano quattro controlli.
 - **1. Sessione chiusa.** Dopo il login e l'uscita (`POST /web/logout`), una chiamata che richiede il login risponde `401`.
