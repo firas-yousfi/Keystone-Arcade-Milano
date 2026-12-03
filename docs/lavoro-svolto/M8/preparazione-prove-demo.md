@@ -6,7 +6,7 @@ Il documento dice cosa è stato fatto per il messaggio di Firas del 2/12, come �
 
 ## Cosa ho fatto
 
-- **Approvatore (punto 1).** In Gestione, scheda «Indirizzi», il «Direttore commerciale» era Alessio Bonina: l'ho sostituito con Andrea Comin, utente dell'organizzazione (con un indirizzo esterno la richiesta non nasce, `docs/lavoro-svolto/M4/chiedi-approvazione.md`). Per la demo `istruzioni-demo.md` (sezione 3, riga T − 25) prevede che approvi Firas: il campo si cambia quella mattina.
+- **Approvatore (punto 1).** In Gestione, scheda «Indirizzi», il «Direttore commerciale» era Alessio Bonina: l'ho sostituito con Andrea Comin, utente dell'organizzazione (con un indirizzo esterno la richiesta non nasce, `docs/lavoro-svolto/M4/chiedi-approvazione.md`). Per la demo `istruzioni-demo.md` (sezione 3, riga T − 25) prevedeva che approvasse Firas; il 3/12 si è deciso che alla demo approva Andrea Comin, quindi il campo resta Andrea Comin.
 - **Prova della richiesta.** Dall'app ho creato un preventivo con sconto del 15% sullo stand `P1-C07` (contratto `C2026-9005`, «in approvazione») e ho premuto «Chiedi approvazione» **una volta sola**. Ho poi creato un secondo preventivo sullo stand `P1-A14` (contratto `C2026-9006`, «da firmare»).
 - **Spam (punto 4).** «Ufficio commerciale» e «Amministrazione» in Gestione hanno la stessa casella Gmail del team. Dentro c'erano messaggi dei flussi finiti in Spam: li ho segnati tutti «non spam».
 - **Allerta (punto 2).** Ho letto in sola lettura lo stato dei flussi in `ARCADE-dev`. Non ho acceso né modificato niente.
@@ -48,7 +48,7 @@ Si tolgono con la sequenza di `docs/lavoro-svolto/M4/contratto.md` («Cosa resta
 
 ## Cosa resta aperto
 
-1. **Approvazione:** provata il 3/12 con Firas (M9 - T7). Il 4/12, a T − 25 minuti, controllare in Gestione che `direttore_commerciale` sia Firas.
+1. **Approvazione:** provata il 3/12 con Firas (M9 - T7), con il suo indirizzo come direttore commerciale. Alla demo approva Andrea Comin: dopo la prova ho rimesso il suo indirizzo in Gestione. Il 4/12, a T − 25 minuti, controllare soltanto che `direttore_commerciale` sia ancora Andrea Comin. Con lui è stato provato il rifiuto (2/12) ma non l'«approva».
 2. **Allerta del 4/12:** accenderla a T − 50 minuti e spegnerla a fine demo, con variabili e tre righe di stato rimesse a posto.
 3. **Pulizia dei dati:** fatta il 3/12. Resta il controllo con `npm run demo -- --stato`, non ancora lanciato: lo fa chi ha Node.js e `db/.env`, prima del SAL.
 4. **Spam:** controllare Posta in arrivo e Spam alla prima allerta. Il mittente vero dei messaggi (P6) resta aperto.

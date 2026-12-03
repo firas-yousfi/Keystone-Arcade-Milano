@@ -43,5 +43,5 @@ Dopo il `COMMIT` la `SELECT` sui contratti del 2026 e del 2027 ha dato due righe
 
 1. **`npm run demo -- --stato` non è stato lanciato.** Il passo 5 della task lo chiede, ma non avevo Node.js e la macchina virtuale non era raggiungibile. Va lanciato prima del SAL da chi ha l'ambiente (conta anche gli eventi del simulatore e le righe di stato dell'allerta, che la `SELECT` non guarda).
 2. **Power BI.** Dopo «Aggiorna» il report deve tornare a 2 stand: lo controlla Andrea Comin in M9 - T11.
-3. **Direttore commerciale.** Per la prova ha approvato Firas. Il 4/12, a T − 25 minuti, in Gestione `direttore_commerciale` deve essere Firas (`preparazione-prove-demo.md`, «Cosa resta aperto», punto 1).
+3. **Direttore commerciale.** Per la prova ha approvato Firas, con il suo indirizzo scritto in Gestione. Alla demo approva Andrea Comin, non Firas come scrivevano la task e `istruzioni-demo.md`: dopo la prova ho rimesso il suo indirizzo come `direttore_commerciale`. Il 4/12, a T − 25 minuti, si controlla soltanto che ci sia ancora. Con Andrea Comin l'«approva» non è stato provato (solo il rifiuto, il 2/12).
 4. **Altre prove prima del SAL.** Ogni contratto creato da ora in poi nel 2026 va tolto di nuovo con la stessa sequenza.
