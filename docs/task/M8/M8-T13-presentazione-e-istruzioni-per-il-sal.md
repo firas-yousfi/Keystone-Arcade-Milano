@@ -10,7 +10,7 @@
 | **Entro** | giovedì 3/12 |
 | **Ramo** | `m8-t13-presentazione-e-istruzioni-per-il-sal` |
 | **Dipende da** | M8 - T6, M8 - T7, M8 - T8, M8 - T10 |
-| **Sblocca** | nessuna |
+| **Sblocca** | M9 - T14 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Preparare la presentazione del SAL di venerdì 4/12: al massimo 7 slide, lo spee
 
 ## Contesto
 
+- **Nota del 3/12 (Firas).** Alla demo lo sconto lo approva **Andrea Comin**, non Firas, e i relatori sono Andrea Comin, Albert e Babacar (`istruzioni-pc-demo.md`, `speech-sal.md`). I tre file di `SAL 2/` vanno bene così e la task è spuntata «fatto il 3/12». I tempi delle prove con il cronometro non sono scritti nel repository (`copione-demo.md`, sezione 5): la prova generale della presentazione finale è M9 - T20.
 - La commessa chiede una presentazione finale con demo dal vivo sulle tre fasi (prima, durante, dopo). Il cliente valuta un prodotto che dovrà usare: sistema end-to-end, numeri che tornano, anomalie gestite, isolamento degli espositori, minori tutelati, qualità del codice e collaborazione tra i team (commessa p. 4).
 - Il copione di M8 - T10 dura 15 minuti di sola demo: qui va accorciato. Riparto di partenza: circa 4 minuti di slide e 8–10 di demo; se i 12–15 minuti comprendono le domande, la demo scende a circa 8. Il copione resta la base: numeri, passaggi e risposte previste si prendono da lì (corretti il 2/12, `docs/decisioni/2026-12-02-raccolta-m8.md`).
 - **Rete.** Il simulatore e Power BI Desktop si collegano direttamente al database di Azure, che accetta i servizi Azure e tre indirizzi della scuola (verificati il 18/11: 10 collegamenti su 10, `docs/decisioni/2026-11-18-database-azure-e-v007.md`). Per il 4/12 non è verificato. Le istruzioni dicono, in quest'ordine: la rete della sede; se non risponde, l'hotspot del telefono; l'IP dell'hotspot va aperto prima nel firewall di Azure (lo fa chi ha accesso, **solo con il sì di Firas**: Azure non si tocca); se nemmeno così, il piano B.

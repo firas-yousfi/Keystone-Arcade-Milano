@@ -43,8 +43,8 @@ function esci(messaggio, codice = 1) {
 // ---------- Lettura dei file ----------
 
 // Controlli interni sul lavoro fra colleghi: stanno con il lavoro svolto, ma non vanno al cliente.
-// Dal 2/12/2026 anche il copione della demo e i file di M8 - T13 (slide, speech, istruzioni): sono la preparazione del team; così anche `preparazione-prove-demo.md` (la preparazione delle prove).
-const NON_PER_IL_CLIENTE = new Set(['controllo-flusso-approvazione-sconti.md', 'controllo-m5-t1-t2.md', 'copione-demo.md', 'presentazione-sal.md', 'speech-sal.md', 'istruzioni-demo.md', 'istruzioni-pc-demo.md', 'piano-b-senza-rete.md', 'preparazione-prove-demo.md']);
+// Dal 2/12/2026 anche il copione della demo e i file di M8 - T13 (slide, speech, istruzioni): sono la preparazione del team; così anche `preparazione-prove-demo.md` e `pulizia-dopo-le-prove.md` (la preparazione delle prove) e, dal 3/12/2026, i file interni della presentazione finale (scaletta, mockup, speech, istruzioni, prova generale).
+const NON_PER_IL_CLIENTE = new Set(['controllo-flusso-approvazione-sconti.md', 'controllo-m5-t1-t2.md', 'copione-demo.md', 'presentazione-sal.md', 'speech-sal.md', 'istruzioni-demo.md', 'istruzioni-pc-demo.md', 'piano-b-senza-rete.md', 'preparazione-prove-demo.md', 'pulizia-dopo-le-prove.md', 'scaletta-presentazione-finale.md', 'mockup-finale.md', 'speech-presentazione-finale.md', 'istruzioni-demo-finale.md', 'prova-generale-finale.md']);
 
 function leggiMacrotask(macrotask) {
   const cartella = path.join(RADICE, 'docs', 'lavoro-svolto', macrotask);

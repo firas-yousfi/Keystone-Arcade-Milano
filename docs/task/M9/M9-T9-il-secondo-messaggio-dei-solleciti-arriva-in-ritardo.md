@@ -10,7 +10,7 @@
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo` |
 | **Dipende da** | M5 - T2, M9 - T7 |
-| **Sblocca** | M9 - T2, M9 - T4 |
+| **Sblocca** | M9 - T2, M9 - T19, M9 - T4 |
 
 ## Obiettivo
 
@@ -18,6 +18,7 @@ Capire perché in due prove su tre il secondo messaggio del flusso «Scadenze e 
 
 ## Contesto
 
+- **Nota del 3/12 (ordine di M9).** Il messaggio di Andrea Asselle (M9 - T7) è già arrivato il 3/12 (`docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md`): puoi cominciare dopo il SAL. Scrivi l'esito di P7 anche nella riga corrispondente di `docs/lavoro-svolto/M8/prova-prima.md`. Si fa prima di M9 - T2 e di M9 - T19.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). È il problema **P7** di `docs/lavoro-svolto/M8/prova-prima.md`: «causa non nota», assegnato a Babacar, aperto e senza una task. Nella terza esecuzione i due messaggi sono arrivati insieme.
 - **La task parte da un messaggio di Andrea Asselle**, che te lo scrive a fine M9 - T7 (database pulito): finché non ti arriva, non fare niente. Il suo testo dice le stesse cose di questa task.
 - Il flusso è spento fuori dalle prove e si accende solo per provarlo (`docs/lavoro-svolto/M5/scadenze-e-solleciti.md`). Con l'interruttore `inProva` acceso i messaggi restano alla casella del team.
