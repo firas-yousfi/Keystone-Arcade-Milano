@@ -30,6 +30,7 @@ Scrivere cosa ha risposto il cliente al SAL del 4/12, in particolare alle due ri
 |---|---|
 | Le domande | `docs/lavoro-svolto/M8/presentazione-sal.md` (slide 7) |
 | Un esito già scritto | `docs/lavoro-svolto/M1/esito-del-sal-1.md` e `docs/decisioni/2026-11-08-esito-sal1.md` |
+| Le tre domande mandate al cliente dopo il SAL | `SAL 2/domande-al-cliente-sal2.md` (scrivi l'esito sulle stesse tre domande: codici dei biglietti 2026, date 2027, listino 2027) |
 
 ## Cosa produrre
 
