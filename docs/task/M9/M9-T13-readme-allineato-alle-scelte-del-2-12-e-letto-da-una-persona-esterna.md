@@ -24,6 +24,7 @@ Fare in modo che il README dica quello che vale dopo le scelte del 2/12 e rimand
   - non rimanda a `docs/lavoro-svolto/M9/trasloco.md` (M9 - T2), come chiedeva M8 - T9;
   - nessuna persona che non conosce il progetto lo ha letto (passo 7 di M8 - T9).
 - Si fa dopo M9 - T2, perché `trasloco.md` deve esistere per essere richiamato.
+- **Uscite (SAL 2).** Il 4/12 il cliente ha detto che il QR è letto all'entrata e all'uscita (`esito-sal2.md`, M9 - T14). Il README dice già che le quattro ore sono una stima dichiarata. Se Firas non ha deciso di costruire le uscite, aggiungi ai limiti noti una riga: il cliente ha detto che le uscite si leggono, i dati non ci sono arrivati, e con le uscite la presenza sarebbe una misura (ingressi meno uscite: `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`, opzione B). Non scrivere che il sistema le usa.
 - Nel README non ci sono password, chiavi, indirizzi interni, nomi di persone esterne al team né nomi di strumenti di assistenza.
 - Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 

@@ -1,14 +1,14 @@
 # ARCADE Milano · Domande al cliente dopo il SAL 2
 
-Documento del 4/12/2026 preparato dal team Keystone per Factory Studios dopo il SAL 2 del 4/12/2026: sono le richieste della slide «Cosa ci serve da voi», scritte come tre domande. Le risposte del cliente, con lo stesso numero, si scrivono in `docs/lavoro-svolto/M9/esito-sal2.md`.
+Documento del 4/12/2026 preparato dal team Keystone per Factory Studios dopo il SAL 2 del 4/12/2026: sono le richieste della slide «Cosa ci serve da voi», scritte come tre domande, più una quarta sulle uscite, nata da quello che ci avete detto durante l'incontro. Le risposte del cliente, con lo stesso numero, si scrivono in `docs/lavoro-svolto/M9/esito-sal2.md`.
 
 ## Premessa
 
 Gentili referenti di Factory Studios,
 
-grazie per l'incontro. Vi chiediamo di confermare tre valori che oggi nel sistema sono provvisori. Per ognuno trovate cosa sappiamo oggi, cosa useremo se non ci rispondete, perché ci serve e quando: in molti casi può bastare una semplice conferma, anche di poche parole.
+grazie per l'incontro. Vi chiediamo di confermare tre valori che oggi nel sistema sono provvisori e di chiarirci un punto sulle uscite. Per ognuno trovate cosa sappiamo oggi, cosa useremo se non ci rispondete, perché ci serve e quando: in molti casi può bastare una semplice conferma, anche di poche parole.
 
-Le risposte del 26/11/2026 restano valide: qui chiediamo solo di confermare o correggere i valori che allora erano provvisori. Nel documento non compaiono dati personali.
+Le risposte del 26/11/2026 restano valide: per le prime tre domande chiediamo solo di confermare o correggere i valori che allora erano provvisori. Nel documento non compaiono dati personali.
 
 ## Domanda 1 · Formato dei codici dei biglietti 2026
 
@@ -67,25 +67,47 @@ Restano i prezzi del 2026, segnati come provvisori.
 
 I preventivi di rinnovo con prezzi veri dipendono dal listino 2027. Non blocca la consegna: se il listino arriva dopo l'11/12/2026, il vostro ufficio lo carica quando è pronto. Ci serve sapere ora se è pronto o per quando lo sarà.
 
+## Domanda 4 · Uscite dei visitatori
+
+**Cosa sappiamo oggi**
+
+Durante il SAL 2 ci avete detto che il QR del biglietto viene letto all'entrata e all'uscita dalla fiera. Finora ci avevate risposto che le uscite non esistono (5/11/2026 e 26/11/2026, punto 12), e abbiamo trattato i varchi come soli ingressi. Per questo le persone presenti nei padiglioni sono una stima, con una permanenza media di 4 ore regolabile, che voi avete accettato. I file dei varchi del 2024 e del 2025 hanno codice, varco ed esito, senza un'indicazione di entrata o di uscita.
+
+**Domanda**
+
+- a) Le uscite sono lette dagli stessi varchi? Lo sono anche nei file del 2024 e del 2025 che ci avete consegnato, e in quel caso come si distingue un'entrata da un'uscita?
+- b) Per l'edizione 2026 i dati delle uscite ci arriveranno? Con quale formato e come si distingue un'entrata da un'uscita?
+
+**Se non rispondete**
+
+Non cambiamo niente: ogni lettura valida continua a contare come un ingresso e le persone presenti restano una stima con permanenza di 4 ore, indicata come stima accanto al numero.
+
+**Perché serve e quando**
+
+Una lettura di uscita contata come ingresso gonfierebbe presenze e picco. Con i dati delle uscite le persone presenti sarebbero invece una misura (ingressi meno uscite) e non più una stima. Non cambiamo il sistema senza la vostra risposta e una decisione del team: ci serve entro sabato 5/12/2026 per dirvi cosa è possibile prima della consegna dell'11/12/2026.
+
 ## Testo dell'email
 
 **Oggetto**
 
-ARCADE Milano · Tre domande dopo il SAL 2
+ARCADE Milano · Quattro domande dopo il SAL 2 (sostituisce l'email precedente)
 
 **Corpo**
 
 Gentili referenti di Factory Studios,
 
-grazie per l'incontro di oggi.
+l'email che vi abbiamo mandato prima era sbagliata: vi chiediamo di non tenerne conto e di fare riferimento a questa.
 
-Vi chiediamo di rispondere il prima possibile, e comunque entro sabato 5 dicembre, a queste tre domande; bastano poche parole per ciascuna:
+Grazie per l'incontro di oggi.
+
+Vi chiediamo di rispondere il prima possibile, e comunque entro sabato 5 dicembre, a queste quattro domande; bastano poche parole per ciascuna:
 
 1. Codici dei biglietti 2026: hanno la stessa forma del 2024 e del 2025, cioè una T seguita da otto cifre? In caso contrario, quale forma hanno?
 2. Date dell'edizione 2027: sono venerdì 17, sabato 18 e domenica 19 dicembre 2027? In caso contrario, quali sono le date ufficiali?
 3. Listino 2027: è pronto o per quando lo sarà? I prezzi restano quelli del 2026?
+4. Uscite: oggi ci avete detto che il QR del biglietto viene letto all'entrata e all'uscita. Le uscite sono lette dagli stessi varchi, anche nei file del 2024 e del 2025? Per il 2026 ci arriveranno i dati delle uscite, e come si distingue un'entrata da un'uscita?
 
-Se non riceviamo risposta, restano validi i valori provvisori di oggi: codici con una T seguita da cifre, date del 17–19 dicembre 2027 e prezzi del 2026.
+Se non riceviamo risposta, restano validi i valori provvisori di oggi: codici con una T seguita da cifre, date del 17–19 dicembre 2027 e prezzi del 2026. Per le uscite non cambiamo niente: ogni lettura valida continua a contare come un ingresso e le persone presenti restano una stima.
 
 Il materiale della presentazione si trova nella cartella condivisa: [link della cartella condivisa]
 
