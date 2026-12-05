@@ -26,6 +26,7 @@ Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, i
 - **Novità del 23/11 sera (Firas).** Il riepilogo dice che dopo la consegna dell'11/12 il sistema lo valuta Factory Studios, cosa contiene il pacchetto di consegna (M9 - T2) e che API e database stanno nell'abbonamento Azure for Students di Albert.
 
 - **Novità del 2/12.** M9 - T3 è scartata e M9 - T2 non installa in un altro ambiente: il riepilogo dice che il sistema si consegna funzionante l'11/12, che dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili e che dopo decide Factory Studios; M9 - T3 si scrive «non fatta: scartata il 2/12».
+- **Novità del 4/12 (SAL 2).** Il cliente ha avuto quattro domande (`SAL 2/domande-al-cliente-sal2.md`: codici dei biglietti 2026, date 2027, listino 2027, uscite). Il riepilogo dice cosa ha risposto (rimando a `esito-sal2.md`, non si ricopia), cosa è ancora provvisorio (date, listino, codici) e cosa Firas ha deciso per le uscite; se le uscite non si costruiscono, stanno fra i limiti noti e le proposte per il 2027.
 
 ## Input
 

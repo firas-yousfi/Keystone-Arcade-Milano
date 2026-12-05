@@ -22,6 +22,7 @@ Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande de
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). Le due domande sono nella presentazione (`docs/lavoro-svolto/M8/presentazione-sal.md`, slide 7); le risposte arrivano dopo il SAL e le scrive Albert (M9 - T14); questa task le applica.
 - **Codici 2026.** La pagina di scansione presume `T` e cifre (nel 2024 e nel 2025 sono `T` e 8 cifre: `docs/lavoro-svolto/M7/pagina-di-scansione.md`, «Cosa resta aperto» 1). Se la forma cambia si corregge una riga, `FORMA_BIGLIETTO` in `js/scansione.js`, e si ripubblica l'API.
 - **Edizione 2027.** Date e prezzi sono provvisori (`docs/lavoro-svolto/M8/edizione-2027.md`). Il listino lo carica l'ufficio commerciale dalla pagina Gestione: non è lavoro del team. Resta da aggiornare la riga dell'edizione e mettere `date_confermate` a vero.
+- **Le domande al cliente sono quattro** (`SAL 2/domande-al-cliente-sal2.md`). Questa task applica la **1** (codici) e la **2** (date 2027). La **3** (listino 2027) non è lavoro del team: lo carica l'ufficio commerciale dalla pagina Gestione, e finché non lo fa i prezzi restano provvisori. La **4** (uscite) la decide Firas: se la risposta chiede di cambiare API, simulatore o viste, non si fa qui.
 - **Azure non si tocca senza il sì di Firas**: ripubblicare l'API e aggiornare la riga dell'edizione sono due modifiche di Azure. Prima di farle scrivigli cosa cambia.
 - Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 
@@ -29,7 +30,7 @@ Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande de
 
 | Cosa | Dove |
 |---|---|
-| Le domande | `docs/lavoro-svolto/M8/presentazione-sal.md` (slide 7) |
+| Le domande | `docs/lavoro-svolto/M8/presentazione-sal.md` (slide 7) e `SAL 2/domande-al-cliente-sal2.md` (domande 1 e 2) |
 | Pagina di scansione | `api/arcade/src/main/resources/static/js/scansione.js` e `docs/lavoro-svolto/M7/pagina-di-scansione.md` |
 | Edizione 2027 | `docs/lavoro-svolto/M8/edizione-2027.md` |
 
@@ -52,6 +53,7 @@ Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande de
 - La risposta del cliente è richiamata dall'esito di Albert (`esito-sal2.md`), con la data.
 - Se la forma dei codici cambia, la pagina accetta i nuovi e rifiuta quelli sbagliati (provato); altrimenti è scritto «nessuna modifica».
 - Se le date 2027 sono confermate, la riga dell'edizione le ha e `date_confermate` è vero; altrimenti è scritto che restano provvisorie e lo dice il README.
+- Nel file è scritto cosa ha risposto il cliente sul listino 2027 e sulle uscite (anche «non risposto»), con rimando a `esito-sal2.md`: il listino resta provvisorio finché l'ufficio non lo carica.
 - Il file `docs/lavoro-svolto/M9/risposte-del-cliente-del-4-12.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m9-t10-risposte-del-cliente-sui-codici-2026-e-sull-edizione-2027` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
@@ -62,6 +64,7 @@ Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande de
 - Non cambiare la forma dei codici senza una risposta scritta del cliente.
 - Non caricare il listino 2027: lo carica l'ufficio commerciale.
 - Non ripubblicare l'API né toccare il database di Azure senza il sì di Firas.
+- Non costruire niente per le uscite (API, simulatore, viste): le decide Firas.
 - Non lasciare visite di prova nei dati.
 
 ## Dati

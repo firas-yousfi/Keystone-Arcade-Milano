@@ -24,6 +24,7 @@ Scrivere lo speech della presentazione finale dell'11/12: cosa dice ogni relator
 - La durata totale è quella confermata da Firas in M9 - T16. Ogni persona dice solo cose che sa spiegare: chi consegna sa spiegare ogni riga (`AGENTS.md`).
 - Il passaporto, gli sconti progressivi e la pagina pubblica sull'affollamento sono proposte per il 2027, non funzioni.
 - Le risposte alle domande probabili partono da `docs/lavoro-svolto/M8/copione-demo.md` (sezione 4) e si aggiornano con le correzioni di M9 (cambio di password e chiavi, ambiente dopo il 15/12, README).
+- **Domanda probabile nuova:** «se all'uscita si legge il QR, perché stimate le presenze?». La risposta viene da `esito-sal2.md` (M9 - T14) e dalla scaletta (M9 - T16): le uscite non ci sono arrivate, quindi la presenza resta una stima; con le uscite sarebbe una misura. Se Firas decide di costruirle, la risposta cambia.
 - Niente nomi o email di persone del cliente, password, dati dei minori. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 
 ## Input
