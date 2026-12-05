@@ -34,6 +34,13 @@ Autore: Vincenzo Angellotti (BID) · fatto il 5/12/2026 · ramo `m9-t15-pagina-d
 | `grep -c azurewebsites index.html` | 0 |
 | `grep -c http index.html` (indirizzi interi) | 0 |
 | Chiavi o password in `index.html` | nessuna: c'è solo la parola «password» nella frase «si entra con email e password» |
+| `bash prova.sh package`, dopo aver portato `main` (con la PR #301) nel ramo | 379 test, 0 falliti, BUILD SUCCESS; il pacchetto `target/arcade-0.0.1-SNAPSHOT.jar` contiene `static/index.html`, `static/gestione.html` e `regole-tornelli/03-regole.sql` |
+| Jar locale e jar pubblicato su Azure: dimensione e SHA-256 | coincidono: 28.590.210 byte, SHA-256 `FCC93392B76EE77AA76DA52900A2C942848E1E641FA9A6076F90BEA6D72C06CB` |
+| Su Azure, dopo la pubblicazione: `/` | 200, pagina «ARCADE Milano» con i quattro link |
+| Su Azure: clic su «Accedi» | apre `accedi.html` |
+| Su Azure: clic su «Gestione», «Portale degli espositori», «Cruscotto dello staff» senza accesso | ognuno carica la sua pagina e rimanda ad `accedi.html`, come prima |
+| Su Azure: `/api/non-esiste` senza chiave | 401 in JSON, come prima (il 404 con la chiave è provato dai test) |
+| Su Azure: accesso con l'utente di prova `demo.staff` | entra come «Demo Staff» e si apre il cruscotto dello staff: con il giorno di oggi mostra «Nessun dato per il giorno richiesto.», come previsto; con il 20/12/2025 mostra i dati |
 
 **Rimetti il difetto.** Ho tolto per prova il link a `portale.html` da `index.html`: `bash prova.sh -Dtest=AccessoTest`
 dà 1 test fallito su 15, proprio il nuovo, perché manca `href="portale.html"`. Ho rimesso il link (file identico alla
@@ -43,6 +50,11 @@ copia fatta prima, `cmp` senza differenze) e il test è tornato verde.
 
 - **La ripubblicazione su Azure.** Firas ha deciso il 5/12 che la ripubblicazione su Azure la fa Vincenzo, dopo
   l'unione in `main` e prima dell'esportazione di M9 - T2 (domenica 6/12).
+- **La pubblicazione su Azure.** Vincenzo non ha l'accesso ad Azure: l'API l'ha pubblicata Andrea Asselle il
+  5/12/2026, con il deploy iniziato alle 16:40 e finito alle 16:42, esito `RuntimeSuccessful` (1 istanza riuscita,
+  0 fallite). Il jar pubblicato è quello costruito su questo ramo con `bash prova.sh package`, prima dell'unione in
+  `main`: dimensione e SHA-256 coincidono con il jar locale. Dopo la pubblicazione Vincenzo ha fatto i controlli
+  online scritti in «Come l'ho provato».
 - **Il test controlla `/` e `/index.html` separatamente.** MockMvc non segue l'inoltro che Spring Boot fa da `/` a
   `index.html`: su `/` si controlla il 200 e che porti a `index.html`, i link si leggono da `/index.html`. Nell'API
   avviata davvero `/` mostra la pagina (provato con `curl` e dal browser).
@@ -53,16 +65,16 @@ copia fatta prima, `cmp` senza differenze) e il test è tornato verde.
 
 ## Cosa resta aperto
 
-1. **Ripubblicare l'API su Azure** (la fa Vincenzo, come deciso da Firas il 5/12): dopo l'unione di questa pull
-   request in `main` e prima dell'esportazione di M9 - T2 di domenica 6/12. Se parte anche M9 - T10 (che tocca
-   `js/scansione.js`), si ripubblica una volta sola.
-2. **Due test di vendita falliscono per la data.** Nello scenario di prova (`src/test/resources/scenario.sql`)
-   l'edizione 2026 ha `data_limite_vendite = '2026-12-03'`: dal 4/12 la firma di un contratto «oggi» risponde 409
-   «Vendite chiuse: la data limite è passata.». Falliscono così `ApprovazioneTest.approvato_unPreventivoAl15PassaDaInApprovazioneADaFirmare_eSiPuoFirmare`
-   e `Contratto120Test.unContrattoFirmato_nonHaPiuValidoFinoAl`. Non è un file di questa task: lo segnalo al team.
-3. **Il 404 di `/api/non-esiste` a mano.** Nel database locale non c'è nessun utente: con la chiave e un'email
+1. **I due test di vendita rossi per la data: corretti con la PR #301.** Nello scenario di prova
+   (`src/test/resources/scenario.sql`) l'edizione 2026 ha `data_limite_vendite = '2026-12-03'`: dal 4/12 la firma di
+   un contratto «oggi» rispondeva 409 «Vendite chiuse: la data limite è passata.» e fallivano
+   `ApprovazioneTest.approvato_unPreventivoAl15PassaDaInApprovazioneADaFirmare_eSiPuoFirmare` e
+   `Contratto120Test.unContrattoFirmato_nonHaPiuValidoFinoAl`. Con la PR #301 (decisione di Firas del 5/12) i due
+   test firmano con `{"data_firma":"2026-11-12"}`, come `FirmaTest`; la data limite resta il 3/12. Dopo aver portato
+   `main` in questo ramo, `bash prova.sh package` dà 379 test, 0 falliti, e costruisce il pacchetto. Non resta aperto.
+2. **Il 404 di `/api/non-esiste` a mano.** Nel database locale non c'è nessun utente: con la chiave e un'email
    inventata la risposta è 403, e per arrivare al 404 servirebbe creare un utente (`crea-utente.sh`), cioè toccare il
    database. Il 404 con «Risorsa non trovata.» è provato dai due test.
-4. **La finestra privata.** L'assistente AI che ha fatto la prova nel browser non apre una finestra privata vera: ho
+3. **La finestra privata.** L'assistente AI che ha fatto la prova nel browser non apre una finestra privata vera: ho
    usato una scheda senza sessione su `localhost:8080` (`/web/sessione` risponde 401). Prima di unire, Vincenzo
    ripete la prova a mano da una finestra privata.
