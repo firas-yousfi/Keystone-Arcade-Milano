@@ -262,7 +262,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere cosa ha risposto il cliente il 4/12, in particolare alle due richieste della slide 7 (codici dei biglietti 2026, date e listino 2027), e scrivere a Vincenzo solo se la risposta cambia qualcosa. Scrivere anche cosa ha detto il cliente sulle uscite (il QR letto all'entrata e all'uscita) e avvisare Firas.
 - [x] **M9 - T5** Correzioni all'app e al flusso dopo il SAL · Andrea Asselle (BAD) · 3 h · entro 5/12 · fatto il 5/12
   - Cosa fare: Dopo la demo, far mostrare all'app chi ha approvato, evitare la seconda richiesta di approvazione e scrivere giusto il messaggio dell'allerta; poi avvisare Andrea Comin per l'esportazione.
-- [ ] **M9 - T8** La selezione dello stand non si perde tornando dal rinnovo · Andrea Asselle (BAD) · 2 h · entro 5/12
+- [x] **M9 - T8** La selezione dello stand non si perde tornando dal rinnovo · Andrea Asselle (BAD) · 2 h · entro 5/12 · fatto il 5/12
   - Cosa fare: Riprodurre la selezione dello stand che torna vuota dopo la schermata di rinnovo e correggerla, oppure scriverla fra i limiti noti; poi avvisare Andrea Comin per l'esportazione.
 - [ ] **M9 - T9** Il secondo messaggio dei solleciti arriva in ritardo · Babacar (BAD) · 2 h · entro 5/12
   - Cosa fare: Dopo il SAL e il messaggio di Andrea Asselle, trovare perché in due prove su tre il secondo messaggio di «Scadenze e solleciti» è arrivato circa quindici minuti dopo il primo (P7 di `prova-prima.md`), oppure scrivere le misure e il limite noto.

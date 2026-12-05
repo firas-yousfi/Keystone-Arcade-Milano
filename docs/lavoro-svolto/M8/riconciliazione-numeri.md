@@ -126,7 +126,7 @@ Il report Power BI `power-bi/arcade-direzione.pbix` è stato aperto e salvato il
 
 Restano da verificare il confronto aggiornato con Power BI, il cruscotto e il portale espositore. La precedente discrepanza relativa alla pagina Tre edizioni (3 stand, 76 m² e 1,6% rispetto ai valori attesi di 2 stand, 28 m² e 0,6%) non è stata risolta in questa sessione.
 
-Durante le precedenti prove dell'applicazione è stata inoltre osservata una difficoltà di navigazione: tornando dalla schermata di rinnovo, la selezione dello stand risultava vuota. Il comportamento va approfondito.
+Durante le precedenti prove dell'applicazione è stata inoltre osservata una difficoltà di navigazione: tornando dalla schermata di rinnovo, la selezione dello stand risultava vuota. **Riprodotta e corretta il 5/12 (M9 - T8):** la Planimetria azzerava la scelta a ogni apertura; ora la scelta resta. I passi, la causa e le prove sono in `docs/lavoro-svolto/M9/selezione-stand-rinnovo.md`.
 
 Non sono state modificate le formule dei KPI, le migrazioni o i dati applicativi. I flussi che prevedono invii email non sono stati eseguiti né attivati.
 
@@ -187,6 +187,6 @@ Le verifiche di riconciliazione complete tra viste SQL, Power BI, cruscotto e po
 
 Durante le prove precedenti dell'applicazione è stato osservato un problema di navigazione nella procedura di rinnovo: tornando alla schermata precedente, la selezione dello stand risultava vuota.
 
-Il comportamento è stato documentato come criticità da approfondire. Non sono stati modificati contratti o dati applicativi durante questa verifica.
+Il comportamento era stato documentato come criticità da approfondire; il 5/12 è stato riprodotto e corretto (M9 - T8, `docs/lavoro-svolto/M9/selezione-stand-rinnovo.md`). Non sono stati modificati contratti o dati applicativi durante questa verifica.
 
 Gli indicatori non verificati sulle interfacce non vengono dichiarati coincidenti con i valori SQL.
