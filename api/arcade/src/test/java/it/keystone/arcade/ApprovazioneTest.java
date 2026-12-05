@@ -25,7 +25,7 @@ class ApprovazioneTest extends ProvaVendita {
 		assertThat(c.path("imponibile_eur").decimalValue()).isEqualByComparingTo("28998.60");
 		assertThat(statoNelDatabase(id)).isEqualTo("da firmare");
 
-		JsonNode firmato = albero(firma(id, COMMERCIALE, null, 200));
+		JsonNode firmato = albero(firma(id, COMMERCIALE, "{\"data_firma\":\"2026-11-12\"}", 200));
 		assertThat(firmato.path("stato").asString()).isEqualTo("firmato");
 	}
 
