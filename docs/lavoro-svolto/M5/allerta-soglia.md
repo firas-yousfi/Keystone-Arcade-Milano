@@ -57,7 +57,7 @@ Il flusso ha tre variabili solo per le prove: `giornoDiProva` (vuota = oggi), `s
 
 Oggetto: «[ARCADE] Allerta soglia: padiglione *P1*»
 
-> Il padiglione *P1* ha superato la soglia di affollamento del *90*%. Presenze stimate: *13.406* su una capienza di *14.000* (*95,8*%). Giorno: *20/12/2025*. Le presenze sono una stima: ogni ingresso valido conta come una persona per la permanenza media. Ufficio commerciale ARCADE Milano
+> Il padiglione *P1* ha superato la soglia di affollamento (*90*%). Presenze stimate: *13.406* su una capienza di *14.000* (*95,8*%). Giorno: *20/12/2025*. Le presenze sono una stima: ogni ingresso valido conta come una persona per la permanenza media. Ufficio commerciale ARCADE Milano
 
 ## Azioni, licenze e limiti
 
@@ -92,6 +92,8 @@ Prove del 28/11 in `ARCADE-dev`, lanciando il flusso a mano. Il giorno e la sogl
 L'ultima riga è il caso normale, con il giorno non impostato<!-- solo team -->: **la prima versione dava errore** e il flusso risultava «non riuscito»<!-- fine solo team -->. Ora il 404 è gestito. Dopo questa modifica ho ripetuto le prove del 20/12 (3 avvisi, poi nessuna ripetizione) e del 19/12 (riarmo) con il flusso finale, e ho rimesso le variabili di prova a vuoto e a 0.
 
 Con la soglia normale (0,90) il 20/12/2025 sono sopra soglia P1 e P2, ma non P3 (84,5%): è il risultato dell'esecuzione del 28/11 alle 19:53.
+
+**Prova del 5/12/2026, dopo aver cambiato la frase** («soglia di affollamento (80%)» al posto di «del 80%», M9 - T5): giorno 20/12/2025, soglia 0,80, con P1 e P2 già «avvisati» e P3 no. È partito **un solo avviso**, per P3, alla casella del team, con la frase giusta (letto nell'esecuzione e nella casella). Poi ho rimesso a vuoto le variabili di prova, spento il flusso e riportato le tre righe di stato a «non avvisato».
 
 Nelle prove il flusso, acceso, ha eseguito anche alcuni controlli da solo ogni 5 minuti (la ricorrenza parte subito dopo l'accensione): con le stesse impostazioni, il risultato non cambia perché lo stato è salvato.
 
