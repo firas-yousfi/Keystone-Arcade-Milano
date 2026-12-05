@@ -102,6 +102,25 @@ class AccessoTest extends ProvaBase {
 	}
 
 	@Test
+	void indirizzoBase_mostraLaPaginaDIngresso_eL_apiSconosciutaResta404() throws Exception {
+		// Senza chiave né sessione, come da una finestra privata. MockMvc non segue l'inoltro da «/» a index.html:
+		// si controlla che «/» porti lì, e i link si leggono da /index.html.
+		MvcResult base = mvc.perform(get("/")).andReturn();
+		assertThat(base.getResponse().getStatus()).isEqualTo(200);
+		assertThat(base.getResponse().getForwardedUrl()).isEqualTo("index.html");
+
+		MvcResult pagina = mvc.perform(get("/index.html")).andReturn();
+		assertThat(pagina.getResponse().getStatus()).isEqualTo(200);
+		assertThat(pagina.getResponse().getContentAsString(StandardCharsets.UTF_8)).contains("href=\"accedi.html\"",
+				"href=\"gestione.html\"", "href=\"portale.html\"", "href=\"cruscotto.html\"");
+
+		MvcResult api = chiamaLibera(get("/api/non-esiste"));
+		assertThat(api.getResponse().getStatus()).isEqualTo(404);
+		assertThat(albero(api.getResponse().getContentAsString(StandardCharsets.UTF_8)).path("errore").asString())
+				.isEqualTo("Risorsa non trovata.");
+	}
+
+	@Test
 	void metodoNonAmmesso_405_conIlCorpoDellaSpecifica() throws Exception {
 		MvcResult esito = chiamaLibera(post("/api/io"));
 		assertThat(esito.getResponse().getStatus()).isEqualTo(405);
