@@ -266,7 +266,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Riprodurre la selezione dello stand che torna vuota dopo la schermata di rinnovo e correggerla, oppure scriverla fra i limiti noti; poi avvisare Andrea Comin per l'esportazione.
 - [ ] **M9 - T9** Il secondo messaggio dei solleciti arriva in ritardo · Babacar (BAD) · 2 h · entro 5/12
   - Cosa fare: Dopo il SAL e il messaggio di Andrea Asselle, trovare perché in due prove su tre il secondo messaggio di «Scadenze e solleciti» è arrivato circa quindici minuti dopo il primo (P7 di `prova-prima.md`), oppure scrivere le misure e il limite noto.
-- [ ] **M9 - T12** Tabella del confronto dei numeri · Andrea Comin (BAD) · 3 h · entro 6/12
+- [x] **M9 - T12** Tabella del confronto dei numeri · Andrea Comin (BAD) · 3 h · entro 6/12 · fatto il 5/12
   - Cosa fare: Compilare la tabella del confronto fra vista SQL, Power BI, cruscotto e portale, con la causa di ogni differenza (resto di M8 - T4); il controllo finale di M9 - T2 riusa i suoi valori.
 - [ ] **M9 - T15** Pagina d'ingresso dell'API · Vincenzo (BID) · 1 h · entro 6/12
   - Cosa fare: Far mostrare all'indirizzo base dell'API una pagina con i link ad accedi, Gestione, portale e cruscotto al posto di «Risorsa non trovata»; ripubblicare l'API solo col sì di Firas.
