@@ -175,3 +175,19 @@ Questo documento è una base di lavoro per M9-T2. La consegna non è completata 
 ## Dipendenza da chiarire nell'esportazione Power Platform
 
 Nell'esportazione della soluzione, `Solution.xml` segnala la dipendenza mancante `key_Keystone.PlanimetriaV3` per la Canvas App ARCADE Back-office. Nel repository è presente il controllo `key_Keystone.PlanimetriaV1`, ma non risulta la cartella della versione V3. La dipendenza va chiarita con il team prima di considerare l'esportazione ricostruibile e pronta per un utilizzo operativo. Non sostituire V3 con V1.
+
+## Stato della consegna - 6 dicembre 2026
+
+L'esportazione della soluzione Power Platform è stata eseguita il 6/12 e i file aggiornati sono inclusi nel repository. La documentazione del pacchetto e le istruzioni di ricostruzione sono state preparate. Il README rimanda a questo documento.
+
+Il connector 1.3.0 è stato provato sull'API reale: 7 operazioni GET su 7 hanno restituito risposte corrette. Le 5 operazioni di scrittura non sono state eseguite per evitare modifiche ai dati reali.
+
+**Verifiche residue non eseguite e demandate alla successiva presa in carico:**
+- seconda esportazione consecutiva e prova della modifica minima;
+- chiarimento della dipendenza mancante `key_Keystone.PlanimetriaV3`;
+- preventivo di controllo P1-A07 e confronto finale dei valori nei sistemi;
+- rilettura delle 1.005 visite di P1-A12;
+- rotazione delle password e delle chiavi e verifica dei servizi con i nuovi valori;
+- raccolta del credito Azure residuo, delle regole firewall e della responsabilità futura di hosting.
+
+Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate apertamente e restano a carico della successiva presa in carico del progetto.
