@@ -171,3 +171,7 @@ Le attività che dipendono da altri membri del team o da autorizzazioni non devo
 ## 10. Stato della consegna
 
 Questo documento è una base di lavoro per M9-T2. La consegna non è completata finché le verifiche elencate nella sezione 8 non sono state eseguite, documentate e coordinate con i responsabili.
+
+## Dipendenza da chiarire nell'esportazione Power Platform
+
+Nell'esportazione della soluzione, `Solution.xml` segnala la dipendenza mancante `key_Keystone.PlanimetriaV3` per la Canvas App ARCADE Back-office. Nel repository è presente il controllo `key_Keystone.PlanimetriaV1`, ma non risulta la cartella della versione V3. La dipendenza va chiarita con il team prima di considerare l'esportazione ricostruibile e pronta per un utilizzo operativo. Non sostituire V3 con V1.
