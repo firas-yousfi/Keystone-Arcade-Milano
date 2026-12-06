@@ -73,8 +73,7 @@
             "variables": [
               {
                 "name": "giornoDiProva",
-                "type": "string",
-                "value": ""
+                "type": "string"
               }
             ]
           }
@@ -124,8 +123,8 @@
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
-              "edizione": 2026,
-              "X-Utente-Email": "demo.commerciale@esempio.test"
+              "X-Utente-Email": "demo.commerciale@esempio.test",
+              "edizione": 2026
             },
             "host": {
               "apiId": "",
@@ -143,8 +142,8 @@
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
-              "edizione": 2026,
-              "X-Utente-Email": "demo.commerciale@esempio.test"
+              "X-Utente-Email": "demo.commerciale@esempio.test",
+              "edizione": 2026
             },
             "host": {
               "apiId": "",
@@ -178,7 +177,6 @@
           "foreach": "@body('Contratti_da_trattare')",
           "actions": {
             "Rate_promemoria": {
-              "runAfter": {},
               "type": "Query",
               "inputs": {
                 "from": "@items('Per_ogni_contratto')?['pagamenti']",
@@ -188,7 +186,6 @@
             "Promemoria": {
               "actions": {
                 "Righe_promemoria": {
-                  "runAfter": {},
                   "type": "Select",
                   "inputs": {
                     "from": "@body('Rate_promemoria')",
@@ -198,14 +195,13 @@
                 "Invia_promemoria": {
                   "actions": {
                     "Messaggio_promemoria": {
-                      "runAfter": {},
                       "type": "OpenApiConnection",
                       "inputs": {
                         "parameters": {
                           "emailMessage/To": "@if(variables('inProva'),body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'],items('Per_ogni_contratto')?['espositore']?['email_referente'])",
-                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
                           "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Promemoria di pagamento, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
                           "emailMessage/Body": "<p>Gentile @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']},</p><p>vi ricordiamo che per il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) fra 7 giorni scade il termine di pagamento per:</p><ul><li>@{join(body('Righe_promemoria'),'</li><li>')}</li></ul><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
                           "emailMessage/Importance": "Normal"
                         },
                         "host": {
@@ -264,7 +260,6 @@
             "Sollecito": {
               "actions": {
                 "Righe_sollecito": {
-                  "runAfter": {},
                   "type": "Select",
                   "inputs": {
                     "from": "@body('Rate_sollecito')",
@@ -274,14 +269,13 @@
                 "Invia_sollecito": {
                   "actions": {
                     "Messaggio_sollecito": {
-                      "runAfter": {},
                       "type": "OpenApiConnection",
                       "inputs": {
                         "parameters": {
                           "emailMessage/To": "@if(variables('inProva'),body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'],items('Per_ogni_contratto')?['espositore']?['email_referente'])",
-                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
                           "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Sollecito di pagamento, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
                           "emailMessage/Body": "<p>Gentile @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']},</p><p>per il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) ieri è scaduto il termine di pagamento per:</p><ul><li>@{join(body('Righe_sollecito'),'</li><li>')}</li></ul><p>Se il pagamento è già stato fatto, vi chiediamo di ignorare questo messaggio.</p><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Cc": "@if(variables('inProva'),'',body('Legge_il_listino')?['destinatari']?['ufficio_commerciale'])",
                           "emailMessage/Importance": "Normal"
                         },
                         "host": {
@@ -340,7 +334,6 @@
             "Passaggio_all_amministrazione": {
               "actions": {
                 "Righe_passaggio": {
-                  "runAfter": {},
                   "type": "Select",
                   "inputs": {
                     "from": "@body('Rate_passaggio')",
@@ -350,14 +343,13 @@
                 "Invia_passaggio": {
                   "actions": {
                     "Messaggio_passaggio": {
-                      "runAfter": {},
                       "type": "OpenApiConnection",
                       "inputs": {
                         "parameters": {
                           "emailMessage/To": "@body('Legge_il_listino')?['destinatari']?['amministrazione']",
-                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
                           "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'[ARCADE 2026] Pratica da seguire: pagamento scaduto da 16 giorni, contratto ',items('Per_ogni_contratto')?['id_contratto'])",
                           "emailMessage/Body": "<p>Il contratto @{items('Per_ogni_contratto')?['id_contratto']} (stand @{items('Per_ogni_contratto')?['codice_stand']}) dell'espositore @{items('Per_ogni_contratto')?['espositore']?['ragione_sociale']} ha pagamenti scaduti da 16 giorni e non incassati:</p><ul><li>@{join(body('Righe_passaggio'),'</li><li>')}</li></ul><p>Il promemoria e il sollecito sono già stati mandati. La pratica passa all'amministrazione.</p><p>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
                           "emailMessage/Importance": "Normal"
                         },
                         "host": {
@@ -412,7 +404,6 @@
         "Se_mancano_indirizzi": {
           "actions": {
             "Termina_indirizzi_mancanti": {
-              "runAfter": {},
               "type": "Terminate",
               "inputs": {
                 "runStatus": "Failed",

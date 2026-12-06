@@ -359,6 +359,7 @@ La documentazione del progetto è organizzata nelle seguenti cartelle:
 | `docs/decisioni/` | Decisioni architetturali e organizzative |
 | `docs/task/` | Task e stato di avanzamento |
 | `docs/lavoro-svolto/` | Attività completate e verifiche |
+| `docs/lavoro-svolto/M9/trasloco.md` | Contenuto della consegna e istruzioni per ricostruire ARCADE Milano |
 | `db/` | Database e migrazioni |
 | `api/` | API, specifiche e pagine web |
 | `caricamento/` | Adattatori, importazioni e simulatori |

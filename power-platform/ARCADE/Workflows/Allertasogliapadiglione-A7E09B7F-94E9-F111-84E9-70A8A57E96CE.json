@@ -34,13 +34,13 @@
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$connections": {
-          "defaultValue": {},
-          "type": "Object"
-        },
         "$authentication": {
           "defaultValue": {},
           "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
         },
         "Soglia allerta padiglione (key_Sogliaallertapadiglione)": {
           "defaultValue": 0.9,
@@ -76,15 +76,15 @@
           },
           "type": "OpenApiConnection",
           "inputs": {
-            "host": {
-              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-              "operationId": "leggiPresenze",
-              "apiId": ""
-            },
             "parameters": {
+              "X-Utente-Email": "demo.approvatore@esempio.test",
               "giorno": "@outputs('Giorno')",
-              "origine": "@if(empty(variables('origineDiProva')),'reale',variables('origineDiProva'))",
-              "X-Utente-Email": "demo.approvatore@esempio.test"
+              "origine": "@if(empty(variables('origineDiProva')),'reale',variables('origineDiProva'))"
+            },
+            "host": {
+              "apiId": "",
+              "operationId": "leggiPresenze",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
             }
           }
         },
@@ -99,15 +99,15 @@
           },
           "type": "OpenApiConnection",
           "inputs": {
-            "host": {
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "ListRecords",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-            },
             "parameters": {
               "entityName": "key_statoallertapadigliones",
               "$select": "key_padiglione,key_allertato,key_statoallertapadiglioneid",
               "$top": 10
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
             }
           }
         },
@@ -115,7 +115,6 @@
           "foreach": "@outputs('Legge_le_presenze')?['body/per_padiglione']",
           "actions": {
             "Capienza_padiglione": {
-              "runAfter": {},
               "metadata": {
                 "operationMetadataId": "621313de-91d5-4a96-b397-0da69e59237c"
               },
@@ -140,22 +139,21 @@
             "Condizione": {
               "actions": {
                 "Invia_un_messaggio_di_posta_elettronica_(v2)": {
-                  "runAfter": {},
                   "metadata": {
                     "operationMetadataId": "2cc2ade0-b002-4ce5-8930-8035f14c6b02"
                   },
                   "type": "OpenApiConnection",
                   "inputs": {
-                    "host": {
-                      "connectionName": "shared_office365",
-                      "operationId": "SendEmailV2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
-                    },
                     "parameters": {
                       "emailMessage/To": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
                       "emailMessage/Subject": "@concat('[ARCADE] Allerta soglia: padiglione ',items('Applica_a_ogni')?['padiglione'])",
-                      "emailMessage/Body": "<p>Il padiglione @{items('Applica_a_ogni')?['padiglione']} ha superato la soglia di affollamento del @{formatNumber(mul(float(outputs('Soglia')),100),'0.##','it-IT')}%.</p><p>Presenze stimate: @{formatNumber(items('Applica_a_ogni')?['presenti'],'N0','it-IT')} su una capienza di @{formatNumber(outputs('Capienza_padiglione'),'N0','it-IT')} (@{formatNumber(mul(div(float(items('Applica_a_ogni')?['presenti']),outputs('Capienza_padiglione')),100),'N1','it-IT')}%).</p><p>Giorno: @{formatDateTime(outputs('Giorno'),'dd/MM/yyyy')}. Le presenze sono una stima: ogni ingresso valido conta come una persona per la permanenza media.</p><p>Ufficio commerciale ARCADE Milano</p>",
+                      "emailMessage/Body": "<p>Il padiglione @{items('Applica_a_ogni')?['padiglione']} ha superato la soglia di affollamento (@{formatNumber(mul(float(outputs('Soglia')),100),'0.##','it-IT')}%).</p><p>Presenze stimate: @{formatNumber(items('Applica_a_ogni')?['presenti'],'N0','it-IT')} su una capienza di @{formatNumber(outputs('Capienza_padiglione'),'N0','it-IT')} (@{formatNumber(mul(div(float(items('Applica_a_ogni')?['presenti']),outputs('Capienza_padiglione')),100),'N1','it-IT')}%).</p><p>Giorno: @{formatDateTime(outputs('Giorno'),'dd/MM/yyyy')}. Le presenze sono una stima: ogni ingresso valido conta come una persona per la permanenza media.</p><p>Ufficio commerciale ARCADE Milano</p>",
                       "emailMessage/Importance": "Normal"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                      "operationId": "SendEmailV2",
+                      "connectionName": "shared_office365"
                     }
                   }
                 },
@@ -170,15 +168,15 @@
                   },
                   "type": "OpenApiConnection",
                   "inputs": {
-                    "host": {
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "UpdateOnlyRecord",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                    },
                     "parameters": {
                       "entityName": "key_statoallertapadigliones",
                       "recordId": "@first(body('Filtra_matrice'))?['key_statoallertapadiglioneid']",
                       "item/key_allertato": true
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "connectionName": "shared_commondataserviceforapps"
                     }
                   }
                 }
@@ -193,26 +191,27 @@
                   "Condizione_1": {
                     "actions": {
                       "Aggiorna_una_riga_1": {
-                        "runAfter": {},
                         "metadata": {
                           "operationMetadataId": "0238f08c-c894-4712-b1f9-08e097ffe3b4"
                         },
                         "type": "OpenApiConnection",
                         "inputs": {
-                          "host": {
-                            "connectionName": "shared_commondataserviceforapps",
-                            "operationId": "UpdateOnlyRecord",
-                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
-                          },
                           "parameters": {
                             "entityName": "key_statoallertapadigliones",
                             "recordId": "@first(body('Filtra_matrice'))?['key_statoallertapadiglioneid']",
                             "item/key_allertato": false
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord",
+                            "connectionName": "shared_commondataserviceforapps"
                           }
                         }
                       }
                     },
-                    "runAfter": {},
+                    "else": {
+                      "actions": {}
+                    },
                     "expression": {
                       "and": [
                         {
@@ -285,14 +284,14 @@
           },
           "type": "OpenApiConnection",
           "inputs": {
-            "host": {
-              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-              "operationId": "leggiListino",
-              "apiId": ""
-            },
             "parameters": {
-              "edizione": 2026,
-              "X-Utente-Email": "demo.commerciale@esempio.test"
+              "X-Utente-Email": "demo.commerciale@esempio.test",
+              "edizione": 2026
+            },
+            "host": {
+              "apiId": "",
+              "operationId": "leggiListino",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
             }
           }
         },
@@ -338,7 +337,6 @@
         "Se_nessun_dato": {
           "actions": {
             "Termina_nessun_dato": {
-              "runAfter": {},
               "type": "Terminate",
               "inputs": {
                 "runStatus": "Succeeded"
@@ -353,7 +351,6 @@
           "else": {
             "actions": {
               "Termina_errore_presenze": {
-                "runAfter": {},
                 "type": "Terminate",
                 "inputs": {
                   "runStatus": "Failed",
@@ -392,7 +389,7 @@
         }
       }
     },
-    "templateName": ""
+    "templateName": null
   },
   "schemaVersion": "1.0.0.0"
 }

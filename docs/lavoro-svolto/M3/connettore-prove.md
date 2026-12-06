@@ -117,3 +117,25 @@ Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dov
 - La chiusura di M3-T11 resta subordinata al completamento delle prove e degli aggiornamenti previsti.
 
 *Nota: in questo documento non vengono riportate chiavi API, password o altri valori segreti.*
+
+## Verifica connettore 1.3.0 - 6 dicembre 2026
+
+Test eseguiti sull'API reale con identità demo amministratore.
+
+**7 operazioni GET riuscite:**
+- `chiSonoIo`
+- `leggiListino`
+- `elencoStand`
+- `elencoEspositori`
+- `elencoContratti`
+- `elencoAnomalie`
+- `leggiPresenze` (origine `reale`, giorno `2024-12-20`)
+
+**5 operazioni di scrittura non eseguite**, per evitare modifiche ai dati reali:
+- `creaPreventivo`
+- `registraEsitoApprovazione`
+- `firmaContratto`
+- `registraPagamento`
+- `aggiornaAnomalia`
+
+La verifica funzionale del connettore è quindi parziale: 7 operazioni su 12 riuscite.
