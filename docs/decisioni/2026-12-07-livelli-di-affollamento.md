@@ -1,8 +1,8 @@
 # Livelli di affollamento: una sola definizione per pagina pubblica, app e cruscotto
 
 Preparata da Vincenzo Angellotti il 7/12/2026 (M9 - T21, issue #308), partendo da `origin/main`.
-Stato: `[DA DECIDERE]`. **Decide il team**: questo documento porta la definizione, le opzioni e una raccomandazione.
-La scelta si scrive nella sezione 5.
+Stato: `[DECISO]` dal team il 7/12/2026: opzione B, con la definizione della sezione 3. La scelta è scritta nella
+sezione 5.
 
 ## 1. Perché serve
 
@@ -80,10 +80,10 @@ M9 - T22 e la formula di M9 - T26.
 
 ## 5. Scelta del team
 
-*Da compilare dopo la decisione.*
-
-- **Data:**
-- **Presenti:**
-- **Opzione scelta:**
-- **Definizione dei livelli (sezione 3):** confermata / cambiata così:
-- **Note:**
+- **Data:** 7/12/2026
+- **Presenti:** Vincenzo Angellotti; team Keystone, messaggio nel gruppo del 7/12
+- **Opzione scelta:** B. Il livello sta solo nella nuova `GET /api/affollamento` (M9 - T22), fuori da connector e
+  specifica; l'app (M9 - T26) usa `soglia_superata` più il 70% scritto in questa decisione; il cruscotto resta com'è.
+- **Definizione dei livelli (sezione 3):** confermata, con i suoi confini (padiglione senza capienza «livello non
+  disponibile», arrotondamento come oggi, soglia al 70% o sotto come comportamento voluto).
+- **Note:** A (il campo `livello` anche in `GET /api/presenze`) resta come evoluzione dopo la consegna.
