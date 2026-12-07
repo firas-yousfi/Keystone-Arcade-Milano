@@ -64,7 +64,7 @@ contate nella scheda di rete, server spento simulato rifiutando le chiamate a `/
   (`soglia_superata`);
 - simulate del 20/12/2025 alle 11:00: P1 11.000 (`affollato`), P2 500 (`regolare`), P3 2.200 (`soglia_superata`).
 
-Per l'anteprima ho creato con `crea-utente.sh` lo staff di prova `staff.t24@esempio.test` e gli ho cambiato la password
+Per l'anteprima ho creato con `crea-utente.sh` lo staff di prova `staff.t24` (dominio `esempio.test`) e gli ho cambiato la password
 temporanea. Le password erano generate a caso in un file, mai scritte a schermo. Alla fine ho cancellato le 19.200
 letture (`DELETE … WHERE fonte = 'api' AND id_evento LIKE 'T24-%'`), l'utente e il file. Il database locale è tornato
 com'era: 102.746 letture reali, nessuna di fonte `api`, nessun utente. Per il caso della fiera chiusa ho spostato per

@@ -7,10 +7,10 @@
 | **Chi** | Andrea Asselle |
 | **Squadra** | BAD |
 | **Ore** | 4 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | martedì 8/12, ore 20:00 |
 | **Ramo** | `m9-t26-home-e-affollamento-nell-app` |
 | **Dipende da** | M9 - T21 |
-| **Sblocca** | M9 - T19, M9 - T20, M9 - T4 |
+| **Sblocca** | M9 - T19, M9 - T20, M9 - T2 (l'ultima esportazione), M9 - T4 |
 
 ## Obiettivo
 
@@ -29,7 +29,7 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 - **Sul telefono.** La schermata «Affollamento» deve leggersi anche dall'app Power Apps sul telefono. L'app è disegnata per 1366 × 768 (M4 - T1): se il suo layout non lo permette, scrivilo come **limite noto** nello storico, **senza rifare l'app**.
 - **Aggiornamento:** con un controllo Timer, **al massimo una volta al minuto** (60 secondi o più), e solo mentre la schermata è aperta: ogni chiamata passa dal connector.
 - **Esportazione.** La soluzione non la esporti tu: come in M9 - T5 e M9 - T8, salvi e pubblichi l'app nell'ambiente e avvisi Andrea Comin, che fa l'unica esportazione in Git (M9 - T2, come in M3 - T11: `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`) e aggiorna il pacchetto di consegna.
-- **Quando.** Ti basta M9 - T21 (già unita): puoi cominciare subito, così l'esportazione di Andrea Comin e le istruzioni della demo (M9 - T19) hanno l'app finita prima di mercoledì.
+- **Quando (nota dell'8/12).** Ti basta M9 - T21 (già unita): comincia subito e chiudila entro martedì 8/12 sera. Mercoledì mattina pubblichi l'API (M9 - T25), Andrea Comin fa l'ultima esportazione (M9 - T2) e Alessio scrive le istruzioni della demo (M9 - T19): tutti e tre hanno bisogno dell'app finita. Gli indirizzi email non si scrivono nello storico, nemmeno finti.
 
 ## Input
 

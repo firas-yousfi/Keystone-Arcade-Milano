@@ -27,6 +27,7 @@ Scrivere lo speech della presentazione finale dell'11/12: cosa dice ogni relator
 - Le risposte alle domande probabili partono da `docs/lavoro-svolto/M8/copione-demo.md` (sezione 4) e si aggiornano con le correzioni di M9 (cambio di password e chiavi, ambiente dopo il 15/12, README).
 - **Domanda probabile nuova:** «se all'uscita si legge il QR, perché stimate le presenze?». La risposta viene da `esito-sal2.md` (M9 - T14) e dalla scaletta (M9 - T16): le uscite non ci sono arrivate, quindi la presenza resta una stima; con le uscite sarebbe una misura. Se Firas decide di costruirle, la risposta cambia.
 - Niente nomi o email di persone del cliente, password, dati dei minori. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
+- **Nota dell'8/12.** Parti dalla scaletta aggiornata di M9 - T16 (martedì entro le 10:00), con la durata confermata e i relatori scelti da Firas: se alle 10:00 di martedì mancano, scrivigli. Martedì non sai ancora se M9 - T25 sarà online il 9/12 entro le 11:00: scrivi le due versioni della parte sulla pagina pubblica («funzione online» e «pronta, non ancora online») e mercoledì, dopo M9 - T25, tieni quella vera. Martedì hai anche M9 - T27: falla prima, mentre aspetti la scaletta.
 
 ## Input
 

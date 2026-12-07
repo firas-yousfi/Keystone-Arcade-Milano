@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 (ASSUNZIONE dell'assistente AI, confermata da Firas il 7/12) |
-| **Entro** | mercoledì 9/12, ore 12 |
+| **Entro** | martedì 8/12, ore 20:00 (ultimo margine: mercoledì 9/12, ore 9:00) |
 | **Ramo** | `m9-t29-rifinitura-delle-pagine-interne` |
 | **Dipende da** | M9 - T28 |
 | **Sblocca** | M9 - T25 |
@@ -19,6 +19,7 @@ Rifinire l'aspetto delle cinque pagine interne (accesso, Gestione, portale, crus
 ## Contesto
 
 - Issue #326.
+- **Nota dell'8/12.** Anticipata da mercoledì ore 12 a martedì sera: M9 - T25 costruisce il pacchetto mercoledì e deve partire entro le 11:00, e il jar deve contenere questa rifinitura. Se alle 9:00 di mercoledì la pull request non è unita, scrivi a Firas: la rifinitura resta fuori dal pacchetto e si decide cosa tenere.
 - **Cosa ha fatto M9 - T28** (storico in `docs/lavoro-svolto/M9/tema-f-pagine-interne.md`):
   - un file nuovo, `api/arcade/src/main/resources/static/css/tema-f.css`, caricato da ogni pagina interna **per ultimo**, dopo `arcade.css` e dopo `cruscotto.css`, `gestione.css`, `scansione.css`;
   - ridefinisce le variabili di quei file con i colori di F (`--bg`, `--surface`, `--soft`, `--line`, `--ink`, `--muted`, `--accent`, `--crit`, `--p1`…`--p3`, `--ok`, `--warn`, `--su-stato`), così le regole di `arcade.css` restano le stesse;
@@ -56,7 +57,7 @@ Rifinire l'aspetto delle cinque pagine interne (accesso, Gestione, portale, crus
 
 - Le modifiche a `api/arcade/src/main/resources/static/css/tema-f.css`, nella sezione giusta; se serve, a `cruscotto.css`, `gestione.css`, `scansione.css`.
 - Un colore nuovo si scrive **solo** come variabile nella sezione «Variabili» di `tema-f.css`. Se è un colore di testo o di fondo, aggiungi la sua coppia in `coppie` di `contrasto-tema-f.mjs` (con il minimo e dove si vede).
-- `docs/lavoro-svolto/M9/rifinitura-pagine-interne.md`: cosa hai cambiato in ogni pagina e perché, come l'hai provato, cosa resta aperto. Con le schermate prima/dopo in `docs/lavoro-svolto/M9/immagini/`, con nomi come `rifinitura-prima-cruscotto-360.png` e `rifinitura-dopo-cruscotto-360.png`.
+- `docs/lavoro-svolto/M9/rifinitura-pagine-interne.md`: cosa hai cambiato in ogni pagina e perché, come l'hai provato, cosa resta aperto. Con le schermate prima/dopo in `docs/lavoro-svolto/M9/immagini/`, con nomi come `rifinitura-prima-cruscotto-360.png` e `rifinitura-dopo-cruscotto-360.png`. Nello storico gli utenti di prova si scrivono senza dominio (`admin.t29`, non l'indirizzo): niente indirizzi email, nemmeno finti, perché il file va nel Word per il cliente.
 
 ## Passi
 

@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | martedì 8/12, ore 10:00 |
 | **Ramo** | `m9-t16-scaletta-e-contenuti-della-presentazione-finale` |
 | **Dipende da** | M8 - T12 |
 | **Sblocca** | M9 - T17, M9 - T18, M9 - T19, M9 - T4 |
@@ -18,6 +18,7 @@ Decidere cosa si racconta nella presentazione finale dell'11/12 e raccogliere, p
 
 ## Contesto
 
+- **Nota dell'8/12: la scaletta del 5/12 va aggiornata.** Il file `scaletta-presentazione-finale.md` è già sul ramo di questa task (commit del 5/12, senza pull request): i numeri vanno bene, ma non sa di quello che è successo dopo. (1) La parte 7 dice che la pagina pubblica sull'affollamento è «solo una proposta» e la parte 6 non ha né la pagina pubblica né la Home dell'app: dal 7/12 sono funzioni (M9 - T21…T28) se M9 - T25 è online il 9/12 (`docs/decisioni/2026-12-07-mockup-finale-con-la-grafica-del-sito.md`); martedì non lo sai ancora, quindi scrivi i due casi («online» e «pronta, non ancora online»). (2) La parte 4 non ha le decisioni del 7/12: livelli di affollamento, grafica (variante F) e tema F per le pagine interne. (3) Sulle uscite `esito-sal2.md` c'è dal 7/12: il cliente non ha risposto per iscritto, a voce ha detto che il QR si legge all'entrata e all'uscita, e Firas ha deciso di non cambiare il sistema: togli «da confermare con Albert». (4) La durata proposta (20 minuti, demo 5) la conferma Firas. (5) Se citi il numero dei test, rileggilo: 401 il 7/12. **Scadenza martedì 8/12 ore 10:00**, perché M9 - T17 (Firas) e M9 - T18 (Vincenzo) partono da qui: aggiorna il file, apri la pull request e avvisa Firas.
 - La presentazione finale è venerdì 11/12, con la consegna del progetto (Firas, 3/12). Viene dopo il SAL 2 del 4/12, che ha avuto sette slide e una demo di circa 13 minuti (`docs/lavoro-svolto/M8/presentazione-sal.md`). Le task di M9 si cominciano dal 4/12, subito dopo il SAL: questa può partire il 4/12 pomeriggio.
 - **Cosa deve raccontare (Firas, 3/12):** chi siamo (tutto il team), cosa abbiamo fatto, le tecnologie usate, le decisioni e gli errori e come li abbiamo risolti; poi si fa vedere come funziona l'applicazione (la demo, M9 - T19).
 - La fanno i BID perché hanno meno ore. I relatori sono tre o quattro persone e li sceglie Firas più avanti: per questo la scaletta è per parti, non per persona.

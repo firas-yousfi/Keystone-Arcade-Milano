@@ -270,9 +270,9 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Compilare la tabella del confronto fra vista SQL, Power BI, cruscotto e portale, con la causa di ogni differenza (resto di M8 - T4); il controllo finale di M9 - T2 riusa i suoi valori.
 - [x] **M9 - T15** Pagina d'ingresso dell'API · Vincenzo (BID) · 1 h · entro 6/12 · fatto il 5/12
   - Cosa fare: Far mostrare all'indirizzo base dell'API una pagina con i link ad accedi, Gestione, portale e cruscotto al posto di «Risorsa non trovata»; ripubblicare l'API solo col sì di Firas.
-- [ ] **M9 - T16** Scaletta e contenuti della presentazione finale · Alessio (BID) · 3 h · entro 7/12
+- [ ] **M9 - T16** Scaletta e contenuti della presentazione finale · Alessio (BID) · 3 h · entro 8/12 · ore 10:00, aggiornata alle decisioni del 7/12
   - Cosa fare: Scrivere cosa si racconta l'11/12 (chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione), con la fonte di ogni fatto e la durata da confermare.
-- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 6/12 · consegna documentale pubblicata il 6/12; verifiche residue dichiarate in trasloco.md
+- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 9/12 · sera: la rotazione di password e chiavi (passo 5) entro 8/12 ore 12:00; consegna documentale pubblicata il 6/12, verifiche residue in trasloco.md
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
 - [ ] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 8/12
   - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL ma con la grafica della pagina pubblica (variante F), in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
@@ -281,7 +281,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **scartata il 7/12: non si fa** (il cliente non ha risposto: restano i codici `T` e cifre e le date provvisorie, `esito-sal2.md`)
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12. Il listino 2027 e le uscite non sono di questa task.
 - [ ] **M9 - T13** README allineato alle scelte del 2/12 e letto da una persona esterna · Andrea Comin (BAD) · 2 h · entro 8/12
-  - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
+  - Cosa fare: Il README non parla più della sandbox ITS e rimanda a `trasloco.md` (fatto con M9 - T2); restano: scrivere che date e listino 2027 sono provvisori e il limite delle uscite, e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
 - [x] **M9 - T21** Decisione: livelli di affollamento · Vincenzo (BID) prepara, decide il team · 1 h · entro 7/12 · fatto il 7/12
   - Cosa fare: Preparare per il team una sola definizione dei livelli regolare, affollato e soglia superata per pagina pubblica, app e cruscotto, con le opzioni (livello in `GET /api/presenze`, solo nella chiamata pubblica, 70% nel database) e la raccomandazione; poi decide il team.
 - [ ] **M9 - T18** Speech della presentazione finale · Vincenzo (BID) · 3 h · entro 8/12 · **decide Firas: i relatori (tre o quattro)**
@@ -294,17 +294,17 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Aggiungere `GET /api/affollamento`, pubblica e senza numeri, con il livello di ogni padiglione: senza accesso solo i dati reali di oggi, con lo staff anche giorno e origine; fuori dal connector e dalla specifica.
 - [x] **M9 - T23** Prove di grafica della pagina pubblica · Vincenzo (BID) · 3 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Preparare in `mockup/sito/` le varianti statiche della pagina pubblica, disegnate prima per il telefono, con dati d'esempio nella forma di M9 - T22; il team ha scelto la variante F, confermata da Firas il 7/12 (`docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`).
-- [ ] **M9 - T27** Rifinitura del frontend della pagina pubblica · Alessio (BID) · 3 h · entro 8/12
-  - Cosa fare: Rifinire la variante F in `mockup/sito/` (soprattutto il CSS) da 320 a 1440 px, senza testi tagliati né errori visivi e con le regole di accessibilità (WCAG 2.2 AA), così M9 - T24 la porta nella pagina vera già pulita.
+- [ ] **M9 - T27** Rifinitura del frontend della pagina pubblica · Vincenzo (BID) · 3 h · entro 8/12
+  - Cosa fare: Rifinire la home pubblica vera (`css/affollamento.css` e, se serve, `index.html` e `js/affollamento.js`) da 320 a 1440 px, senza testi tagliati né errori visivi e con le regole di accessibilità (WCAG 2.2 AA); solo l'aspetto. M9 - T24 era già unita (nota dell'8/12 nella task).
 - [x] **M9 - T24** Pagina pubblica dell'affollamento · Vincenzo (BID) · 4 h · entro 9/12 · fatto il 7/12
   - Cosa fare: Far diventare `index.html` la home pubblica con la variante F rifinita in M9 - T27: la mappa dei tre padiglioni e il loro livello aggiornata ogni minuto, l'avviso dei dati simulati e l'area riservata con i quattro link; `arcade.css` non si tocca; piano B il 9/12: la grafica del SAL 1.
 - [x] **M9 - T28** Tema F per le pagine interne · Vincenzo (BID) · 4 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Dare alle cinque pagine interne (accesso, Gestione, portale, cruscotto, scansione) la grafica scura della variante F con un solo file, `css/tema-f.css`, caricato per ultimo e che ridefinisce le variabili di `arcade.css`; tutto funziona come prima, cambia solo l'aspetto; contrasto del testo almeno 4,5:1 misurato con uno script.
-- [ ] **M9 - T29** Rifinitura delle pagine interne · Alessio (BID) · 3 h · entro 9/12 ore 12
+- [ ] **M9 - T29** Rifinitura delle pagine interne · Alessio (BID) · 3 h · entro 8/12 · ore 20:00 (margine fino a mercoledì 9/12 ore 9:00)
   - Cosa fare: Rifinire `css/tema-f.css` (e se serve i CSS delle pagine) perché le cinque pagine interne siano belle e leggibili da 320 a 1440 px, coerenti con la home pubblica; solo l'aspetto, nessuna funzione cambia; contrasto, focus e bersagli controllati.
-- [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12
+- [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12 · ore 11:00
   - Cosa fare: Costruire il pacchetto con tutti i test verdi, farlo pubblicare su Azure da chi ha l'accesso col sì di Firas, provare online (anche da un telefono vero) che senza accesso si vede solo il reale di oggi e avvisare Alessio e Andrea Comin.
-- [ ] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 9/12
+- [ ] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 8/12 · ore 20:00
   - Cosa fare: Nell'app, una Home con i pulsanti per ruolo e una schermata «Affollamento» con gli stessi livelli della pagina pubblica, aggiornata al massimo una volta al minuto; poi avvisare Andrea Comin per l'esportazione.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.

@@ -7,9 +7,9 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 6 |
-| **Entro** | domenica 6/12 |
+| **Entro** | mercoledì 9/12 (sera). La rotazione di password e chiavi (passo 5) entro martedì 8/12, ore 12:00 |
 | **Ramo** | `m9-t2-soluzione-e-api-portate-nell-ambiente-scelto` |
-| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12, M9 - T15 |
+| **Dipende da** | M2 - T3, M3 - T9, M3 - T11, M9 - T1, M9 - T5, M9 - T8, M9 - T9, M9 - T12, M9 - T15, M9 - T25 e M9 - T26 (solo per l'ultima esportazione e il jar nuovo) |
 | **Sblocca** | M9 - T6, M9 - T10, M9 - T13, M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo
@@ -18,6 +18,7 @@ Preparare il pacchetto di consegna dell'11/12: ultima esportazione della soluzio
 
 ## Contesto
 
+- **Nota dell'8/12 (`docs/decisioni/2026-12-07-ordine-di-m9-dall-8-al-10-12.md`): la task si fa in due tempi.** (1) **Martedì 8/12 entro le 12:00, il passo 5**: la rotazione di password e chiavi, perché M9 - T6, T19, T20 e T25 usano i valori nuovi; il cambio delle impostazioni su Azure solo col sì di Firas, e avvisi Andrea Asselle, Vincenzo, Babacar e chi aggiorna Power BI. (2) **Mercoledì 9/12 sera, il resto**: l'ultima esportazione si fa dopo che Andrea Asselle ha chiuso M9 - T26 (martedì sera) e dopo la pubblicazione di M9 - T25 (mercoledì entro le 11:00), così il pacchetto ha l'app finale e il jar nuovo; il preventivo di controllo di `P1-A07` si prova dopo la pulizia dei contratti di prova (`trasloco.md`, sezione 8), che si fa con Andrea Asselle e col sì di Firas: finché uno di loro occupa `P1-A07` il controllo da 30.704,40 € fallisce. La data di mercoledì sera la conferma Firas.
 - **Nota del 3/12 (ordine di M9 e cose rimaste senza compito, `docs/decisioni/2026-12-03-presentazione-finale-e-ordine-di-m9.md`).** (1) La task viene dopo M9 - T5, T8, T9, T12 e T15 (la pagina d'ingresso dell'API, che va nel pacchetto) e prima di M9 - T6, T10, T13, T19 e T20. (2) Il cambio delle chiavi (passo 5) tocca anche i flussi «Scadenze e solleciti» e «Campagna di rinnovo»: avvisa **Babacar** insieme ad Andrea Asselle, Vincenzo e chi aggiorna Power BI. (3) Due note di M9 - T3 (scartata) servono ancora: l'utente del portale dell'espositore di `P1-A12` serve alle 1.005 visite e lo script dei dati demo non lo crea (come si è fatto il 27/11 è in `docs/lavoro-svolto/M8/dati-di-prova.md`): ha una sua password, da cambiare come quelle di `demo.*`; e la visita dalla pagina di scansione conta solo se quel biglietto ha un passaggio accettato di oggi (passo 5 di M8 - T7). Se il flusso dell'allerta non legge il simulatore, provalo con il giorno e la soglia di prova (`docs/lavoro-svolto/M5/allerta-soglia.md`). (4) Per le presenze alle 13:30 serve il simulatore acceso: Vincenzo lo accende dopo il messaggio di M9 - T12. (5) Chiedi ad Albert quanto credito di Azure for Students resta per il 18–20/12 e scrivilo in `trasloco.md`, con chi paga dopo la consegna. (6) Le regole del firewall di Azure aperte per il 3–4/12 (il tuo indirizzo, quelli dell'hotspot) si tolgono solo col sì di Firas: elencale in `trasloco.md`. (7) Se M9 - T10 cambia il codice dopo la tua consegna, ti scrive e rileggi `trasloco.md`. Le ore non cambiano: se non bastano, dillo a Firas.
 - L'ambiente Developer non gestito è sospeso dal 15/12: il trasloco va fatto dopo la presentazione del 4/12 e prima della consegna dell'11/12, quindi prima del 15/12 (analisi §10.1).
 - **Novità del 23/11 (decisione di Firas, `docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`).** La consegna del progetto è venerdì 11/12. Per questo la task passa dall'11/12 a martedì 8/12 (M9 - T3 a mercoledì 9/12, M9 - T4 a giovedì 10/12): il trasloco comincia dopo la demo, lunedì 7/12, e M9 - T3 e M9 - T4 stanno prima della consegna con un giorno di margine; la sospensione resta il 15/12.
