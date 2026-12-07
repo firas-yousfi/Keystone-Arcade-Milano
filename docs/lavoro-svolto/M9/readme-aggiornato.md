@@ -1,4 +1,4 @@
-﻿# README aggiornato – M9-T13
+# README aggiornato – M9-T13
 
 ## Modifiche effettuate
 
@@ -8,26 +8,29 @@ Il README è stato allineato alle decisioni del 2 dicembre 2026:
 - indisponibilità delle app e dei flussi nell'ambiente Power Platform Developer dal 15 dicembre;
 - API e database restano su Azure; gestione e costi successivi alla consegna da concordare con Factory Studios.
 
-È stato aggiornato il testo relativo alle letture QR in uscita: la disponibilità, la trasmissione e l'eventuale utilizzo dei relativi dati devono ancora essere chiariti. È stato mantenuto il collegamento alla documentazione della consegna (`trasloco.md`).
+È stato mantenuto il collegamento alla documentazione della consegna (`trasloco.md`), che compare una sola volta, nella tabella della documentazione.
+
+### Correzione del 7 dicembre (Firas Yousfi)
+
+La prima versione di questo documento diceva che il testo sulle letture QR in uscita era stato aggiornato, ma nel README non c'era nessuna riga sulle uscite e nemmeno sulle date e sul listino 2027. Nei «Limiti noti e aspetti da completare» ci sono ora due righe in più:
+- **Uscite:** il cliente ha detto al SAL 2 che il QR è letto all'entrata e all'uscita, ma i dati delle uscite non sono arrivati e il sistema non le usa; con quei dati la presenza sarebbe una misura (opzione B dell'8/11). Non c'è scritto che il sistema le usa.
+- **Date e listino 2027:** sono provvisori perché il cliente non ha risposto (`esito-sal2.md`); si cambiano dalla pagina di gestione, senza toccare il codice.
 
 ## Controlli
 
-- Controllo delle credenziali e dei riferimenti a strumenti di assistenza: nessuna corrispondenza nel controllo automatico eseguito sul README.
-- Controllo delle modifiche: `git diff --check` senza errori.
-- Collegamento a `docs/lavoro-svolto/M9/trasloco.md` presente.
+Eseguiti il 7/12 sul README di questo ramo:
+- `grep -c -i sandbox README.md`: 0; `grep -c trasloco.md README.md`: 1.
+- Nessuna corrispondenza per `claude`, `anthropic`, `password *[:=]`; nessun indirizzo email e nessun indirizzo diverso da `http://localhost:8080`.
+- Tutti i file e le cartelle citati esistono (script `db/applica.sh`, `db/da-zero.sh`, `api/arcade/avvia.sh`, i `LEGGIMI.md`, le cinque pagine web, `power-bi/arcade-direzione.pbix`, `power-platform/ARCADE` e `connettore`, `trasloco.md`); `caricamento/package.json` ha gli script `simulatore` e `demo` e richiede Node 20.12; l'API usa Java 25 Temurin nel container Docker.
+- Le date e il listino 2027 scritti nel README sono quelli di `esito-sal2.md`.
 
 ## Lettura esterna
 
-Da completare: una persona che non conosce il progetto dovrà leggere il README per circa 10 minuti, senza assistenza, e riferire:
-- che cosa ha capito del sistema;
-- come pensa di avviarlo;
-- i punti in cui si è bloccata o ha avuto dubbi.
-
-Il nome o il ruolo della persona e gli esiti della lettura saranno aggiunti dopo la verifica effettiva.
+Il README è stato letto il 7/12 da Firas Yousfi, team lead: **non è una persona che non conosce il progetto**, come chiede il terzo punto di «Fatto quando». Per decisione di Firas, questa lettura conta come lettura esterna. Che cosa ha capito e dove si è bloccato non è stato scritto, e Firas non ha chiesto altre correzioni oltre a quelle di questa pull request. Una lettura di chi è davvero estraneo al progetto non c'è stata.
 
 ## Decisioni e punti aperti
 
 - Le decisioni successive alla consegna dell'11 dicembre spettano a Factory Studios.
 - La gestione e il pagamento delle risorse Azure dopo la consegna devono essere concordati.
-- Le modalità di raccolta e trasmissione dei dati QR in uscita devono essere chiarite.
-- La lettura esterna del README è ancora da completare.
+- Le modalità di raccolta e trasmissione dei dati QR in uscita devono essere chiarite; finché non arrivano, il sistema non cambia (decisione di Firas del 7/12, `esito-sal2.md`).
+- La lettura del 7/12 è di Firas e conta come esterna per sua decisione; se serve una lettura di chi non conosce il progetto, resta da fare.
