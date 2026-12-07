@@ -50,7 +50,7 @@ Autore: Vincenzo Angellotti (BID) · fatto il 7/12/2026 · ramo `m9-t28-tema-f-p
 Tutto in locale: API con `bash avvia.sh`, database `arcade` in Docker. Niente Azure.
 
 **Gli utenti di prova:**
-- `admin.t28@esempio.test` (amministratore), `staff.t28@esempio.test` (staff) ed `espositore.t28@esempio.test` (espositore `ESP010`, che ha visite nel 2025), creati con `crea-utente.sh`;
+- `admin.t28` (amministratore), `staff.t28` (staff) ed `espositore.t28` (espositore `ESP010`, che ha visite nel 2025), con indirizzi di prova del dominio `esempio.test`, creati con `crea-utente.sh`;
 - le password sono generate a caso in un file della cartella temporanea, mai mostrate, e cancellate alla fine con gli utenti.
 
 **Cosa c'era nel database:**

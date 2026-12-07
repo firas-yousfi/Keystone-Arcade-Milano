@@ -7,9 +7,9 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 1 |
-| **Entro** | mercoledì 9/12 |
+| **Entro** | mercoledì 9/12, ore 11:00 |
 | **Ramo** | `m9-t25-pubblicazione-e-prova-online-della-pagina-pubblica` |
-| **Dipende da** | M9 - T22, M9 - T24, M9 - T28, M9 - T29 |
+| **Dipende da** | M9 - T22, M9 - T24, M9 - T27, M9 - T28, M9 - T29 |
 | **Sblocca** | M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo
@@ -21,10 +21,10 @@ Portare online, su Azure, l'API con la chiamata pubblica dell'affollamento (M9 -
 - Issue #312. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 - Le task del sito pubblico e dell'app (M9 - T21…T26) sono state decise con Firas il 7/12.
 - **Chi pubblica.** Vincenzo non ha l'accesso ad Azure. Pubblica chi ce l'ha, Andrea Asselle, come per M9 - T15 (`docs/lavoro-svolto/M9/pagina-di-ingresso.md`, «Cosa ho deciso»); **lo conferma Firas**, insieme al momento: non durante una prova generale o una demo.
-- **Il pacchetto** si costruisce da `main`, dopo l'unione di M9 - T22 e M9 - T24, con `bash prova.sh package` (da `api/arcade/`): tutti i test verdi e il jar in `target/arcade-0.0.1-SNAPSHOT.jar`, con `static/index.html`, `static/js/affollamento.js` e `regole-tornelli/03-regole.sql` dentro. Il jar pubblicato deve essere proprio quello: dimensione e SHA-256 del jar locale e di quello su Azure coincidono.
+- **Il pacchetto** si costruisce da `main`, dopo l'unione di M9 - T22, M9 - T24, M9 - T27 e M9 - T29, con `bash prova.sh package` (da `api/arcade/`): tutti i test verdi e il jar in `target/arcade-0.0.1-SNAPSHOT.jar`, con `static/index.html`, `static/js/affollamento.js` e `regole-tornelli/03-regole.sql` dentro. Il jar pubblicato deve essere proprio quello: dimensione e SHA-256 del jar locale e di quello su Azure coincidono.
 - **Il pacchetto di consegna di M9 - T2** (Andrea Comin) contiene il jar di prima: dopo questa pubblicazione va aggiornato con il jar nuovo.
 - **Le istruzioni della demo finale** (M9 - T19, Alessio) devono sapere che `/` ora è la home pubblica con l'affollamento.
-- **Quando.** Mercoledì 9/12 entro le 11:00, dopo la rotazione di password e chiavi (M9 - T2, passo 5): la password di `demo.staff` sarà quella nuova. Dopo le 12:00 di mercoledì Azure non si cambia più fino all'11/12: la prova generale (M9 - T20) e la presentazione si fanno sullo stato pubblicato qui. Se alle 11:00 non è online, lo dici a Firas: la prova generale passa a giovedì mattina.
+- **Quando.** Mercoledì 9/12 entro le 11:00, dopo l'unione di M9 - T27 e M9 - T29 (martedì 8/12 sera: se alle 9:00 di mercoledì non sono unite, scrivi a Firas), dopo la chiusura di M9 - T26 (Andrea Asselle, che pubblica, mercoledì mattina deve essere libera) e dopo la rotazione di password e chiavi (M9 - T2, passo 5): la password di `demo.staff` sarà quella nuova. Dopo le 12:00 di mercoledì Azure non si cambia più fino all'11/12: la prova generale (M9 - T20) e la presentazione si fanno sullo stato pubblicato qui. Se alle 11:00 non è online, lo dici a Firas: la prova generale passa a giovedì mattina.
 - Le credenziali degli utenti demo (`demo.staff`) le ha il team: non si scrivono nel repository, nelle schermate o nello storico.
 
 ## Input
@@ -45,7 +45,7 @@ Portare online, su Azure, l'API con la chiamata pubblica dell'affollamento (M9 -
 
 ## Passi
 
-1. Controlla che M9 - T22 e M9 - T24 siano unite in `main`. Chiedi a Firas il sì e il momento della pubblicazione.
+1. Controlla che M9 - T22, M9 - T24, M9 - T27, M9 - T28 e M9 - T29 siano unite in `main`. Chiedi a Firas il sì e il momento della pubblicazione.
 2. Crea il ramo `m9-t25-pubblicazione-e-prova-online-della-pagina-pubblica` da `origin/main` e spingilo.
 3. Da `api/arcade/`: `bash prova.sh package`. Tutti i test devono essere verdi. Calcola lo SHA-256 del jar (`sha256sum target/arcade-0.0.1-SNAPSHOT.jar`) e controlla che dentro ci siano `static/index.html`, `static/js/affollamento.js` e `regole-tornelli/03-regole.sql` (`unzip -l`).
 4. Passa il jar ad Andrea Asselle, che lo pubblica su Azure. Dopo la pubblicazione confrontate dimensione e SHA-256 del jar su Azure con quelli locali.

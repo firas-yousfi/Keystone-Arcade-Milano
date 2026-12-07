@@ -9,7 +9,7 @@
 | **Ore** | 4 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t24-pagina-pubblica-dell-affollamento` |
-| **Dipende da** | M9 - T22, M9 - T23, M9 - T27 |
+| **Dipende da** | M9 - T22, M9 - T23 (M9 - T27 non è più una dipendenza: nota dell'8/12) |
 | **Sblocca** | M9 - T25, M9 - T4 |
 
 ## Obiettivo
@@ -18,6 +18,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 
 ## Contesto
 
+- **Nota dell'8/12.** Fatta il 7/12 prima di M9 - T27: è partita da `mockup/sito/variante-f.*` così com'è (`docs/lavoro-svolto/M9/pagina-pubblica.md`). La rifinitura di M9 - T27 si fa ora direttamente sulla pagina vera (`css/affollamento.css`) e non è più una dipendenza di questa task.
 - Issue #311. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 - Le task del sito pubblico e dell'app (M9 - T21…T26) sono state decise con Firas il 7/12.
 - **I dati** vengono da `GET /api/affollamento` (M9 - T22): giorno, ora dei dati, origine e un livello per padiglione, senza numeri. Senza accesso l'API dà sempre i dati reali di oggi; con la sessione dello staff accetta `giorno` e `origine` (anteprima con il simulatore).
