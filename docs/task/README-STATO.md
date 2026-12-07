@@ -282,7 +282,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12. Il listino 2027 e le uscite non sono di questa task.
 - [ ] **M9 - T13** README allineato alle scelte del 2/12 e letto da una persona esterna · Andrea Comin (BAD) · 2 h · entro 8/12
   - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
-- [ ] **M9 - T21** Decisione: livelli di affollamento · Vincenzo (BID) prepara, decide il team · 1 h · entro 7/12
+- [x] **M9 - T21** Decisione: livelli di affollamento · Vincenzo (BID) prepara, decide il team · 1 h · entro 7/12 · fatto il 7/12
   - Cosa fare: Preparare per il team una sola definizione dei livelli regolare, affollato e soglia superata per pagina pubblica, app e cruscotto, con le opzioni (livello in `GET /api/presenze`, solo nella chiamata pubblica, 70% nel database) e la raccomandazione; poi decide il team.
 - [ ] **M9 - T18** Speech della presentazione finale · Vincenzo (BID) · 3 h · entro 8/12 · **decide Firas: i relatori (tre o quattro)**
   - Cosa fare: Scrivere lo speech dell'11/12 per i relatori scelti da Firas, parte per parte, con i tempi misurati e le risposte alle domande probabili.
