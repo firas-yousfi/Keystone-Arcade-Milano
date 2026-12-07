@@ -124,6 +124,11 @@ class ConfigurazioneSicurezza {
 						.requestMatchers("/api/listino", "/api/stand", "/api/espositori", "/api/preventivi",
 								"/api/contratti", "/api/contratti/**", "/api/anomalie", "/api/anomalie/**")
 						.access(ancoraInServizio(utenti, "amministratore", "commerciale"))
+						// La pagina pubblica dell'affollamento (M9 - T22): pubblica perché la apre chi va in fiera. Dà solo
+						// il livello di ogni padiglione, mai persone, capienze, percentuali, soglia o picco; senza il ruolo
+						// di amministratore o staff sempre i dati reali di oggi (lo decide ControllerAffollamento). Vale
+						// solo per la GET: /api/presenze e /api/presenze/andamento restano chiuse qui sotto.
+						.requestMatchers(HttpMethod.GET, "/api/affollamento").permitAll()
 						.requestMatchers("/api/presenze", "/api/presenze/**").hasAnyRole("amministratore", "staff")
 						// La pagina Gestione (26/11): solo con la sessione del login web, mai con la chiave del connector. Il
 						// commerciale carica il listino, il resto è dell'amministratore.

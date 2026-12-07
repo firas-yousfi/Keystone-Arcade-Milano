@@ -1,0 +1,203 @@
+/* La pagina pubblica dell'affollamento (index.html, M9 - T24): la variante F di M9 - T23, scelta dal team e confermata da
+   Firas il 7/12 (docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md). Viene da mockup/sito/variante-f.css senza
+   le regole della barra delle prove e dei link del piede. Solo tema scuro, «vetro liquido» sopra tre macchie di colore
+   sfocate. Pensata prima per il telefono (360–400 px), poi una colonna più larga da 600 px e due colonne da 900 px.
+   Regole: WCAG 2.2 AA (contrasto del testo almeno 4,5:1, focus visibile, animazioni ferme con prefers-reduced-motion e
+   con il pulsante, niente scorrimento orizzontale a 320 px). Non usa arcade.css, che resta alle pagine interne: i colori
+   sono qui sotto. */
+:root {
+  color-scheme: dark;
+  --fondo: #0D0720;
+  --testo: #F6F0FF;
+  --testo-tenue: #D8CCF0;
+  --marchio: #FF2E93;
+  --link: #FF7DBE;
+  --link-sopra: #FFB3D9;
+  --macchia-magenta: #FF2E93;
+  --macchia-viola: #6D3BFF;
+  --macchia-azzurro: #18C8FF;
+  --regolare: #34E0A1;
+  --affollato: #FFC83D;
+  --pieno: #FF6A4D;
+  --non-disponibile: #B8AED0;
+  --vetro: rgba(30, 18, 60, 0.6);
+  --vetro-coprente: rgba(30, 18, 60, 0.94);
+  --vetro-bordo: rgba(255, 255, 255, 0.3);
+  --vetro-riflesso: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --consiglio: linear-gradient(135deg, rgba(194, 24, 110, 0.92), rgba(91, 43, 214, 0.9));
+  --avviso: #FFC83D;
+  --su-avviso: #0D0720;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Il lato della mappa: entra a 320 px (il quadrato ruotato occupa circa 1,45 volte il lato). */
+  --lato: min(190px, calc((100vw - 64px) / 1.45));
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--fondo); }
+body { margin: 0; min-height: 100dvh; background: var(--fondo); color: var(--testo);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+h1, h2 { margin: 0; line-height: 1.1; }
+p { margin: 0; }
+a { color: var(--link); }
+a:hover { color: var(--link-sopra); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+/* Il collegamento per saltare al contenuto: fuori schermo finché non ha il focus. */
+.salta { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 14px; border-radius: 10px;
+  background: #FFFFFF; color: var(--fondo); font-weight: 800; min-height: 44px; } /* 44 px anche qui (M9 - T24) */
+.salta:focus { top: 12px; color: var(--fondo); }
+
+/* Le tre macchie dietro tutto: fisse, così non allungano la pagina e non la fanno scorrere di lato. */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.macchia { position: absolute; border-radius: 50%; animation: macchia 9s ease-in-out infinite; }
+.macchia.m1 { width: 320px; height: 320px; left: -90px; top: 80px; background: var(--macchia-magenta);
+  filter: blur(70px); opacity: .5; }
+.macchia.m2 { width: 300px; height: 300px; right: -110px; top: 42%; background: var(--macchia-viola);
+  filter: blur(70px); opacity: .55; animation-delay: -4s; }
+.macchia.m3 { width: 260px; height: 260px; left: 10%; bottom: -60px; background: var(--macchia-azzurro);
+  filter: blur(80px); opacity: .3; animation-delay: -2s; }
+@keyframes macchia { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -25px) scale(1.15); } }
+@keyframes respiro { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@keyframes vivo { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* Ferma tutte le animazioni: con il pulsante (.fermo) o con la preferenza del sistema, salvo che chi guarda le abbia
+   riattivate con il pulsante (.muovi). */
+.fermo *, .fermo *::before, .fermo *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.muovi) *, html:not(.muovi) *::before, html:not(.muovi) *::after {
+    animation: none !important; transition: none !important; }
+}
+
+/* Il vetro delle schede. Dove backdrop-filter non c'è, lo sfondo è quasi pieno, così il testo resta leggibile. */
+.vetro { background: var(--vetro); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--vetro-bordo); box-shadow: var(--vetro-riflesso); border-radius: 24px; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vetro { background: var(--vetro-coprente); }
+}
+
+/* La pagina */
+.pagina { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; }
+.testata { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+.logo { font: 800 17px var(--mono); letter-spacing: 2px; }
+.logo span { color: var(--marchio); }
+.riservata { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  color: var(--testo); text-decoration: none; font-size: 14px; font-weight: 700; }
+.riservata:hover { color: var(--testo); border-color: var(--marchio); }
+
+main:focus { outline: none; }
+main { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+.stato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.vivo { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--mono); letter-spacing: .5px; }
+.vivo::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--regolare);
+  box-shadow: 0 0 10px var(--regolare); animation: vivo 1.4s ease-in-out infinite; }
+.vivo.attesa::before { background: var(--non-disponibile); box-shadow: none; animation: none; }
+.animazioni { min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--vetro);
+  border: 1px solid var(--vetro-bordo); color: var(--testo); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.avviso { padding: 12px 14px; border-radius: 14px; background: var(--avviso); color: var(--su-avviso);
+  font-size: 16px; font-weight: 800; }
+h1 { font-size: 30px; font-weight: 800; line-height: 1.05; }
+
+/* Le schede: in colonna sul telefono, in due colonne dal computer (sotto). */
+.schede { display: grid; gap: 16px; grid-template-areas: "dove" "pad" "leg"; }
+.dove-andare { grid-area: dove; }
+.padiglioni { grid-area: pad; }
+.legenda { grid-area: leg; }
+.schede > * { min-width: 0; }
+
+/* Dove andare ora: il padiglione meno affollato, scritto in bianco sul gradiente, con un riflesso in alto. */
+.dove-andare { position: relative; overflow: hidden; padding: 20px; background: var(--consiglio);
+  border-color: rgba(255, 255, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 40px rgba(13, 7, 32, 0.5); color: #FFFFFF; }
+.dove-andare::before { content: ""; position: absolute; left: -30px; top: -60px; width: 220px; height: 120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.35), transparent); transform: rotate(-12deg); pointer-events: none; }
+.dove-andare > * { position: relative; }
+.dove-andare { display: flex; flex-direction: column; gap: 6px; }
+.etichetta-mono { font: 800 13px var(--mono); letter-spacing: 2px; }
+.dove-nome { font-size: 32px; font-weight: 800; line-height: 1.05; }
+.dove-sotto { font-size: 15px; font-weight: 600; }
+
+.senza-dati { grid-area: dove; padding: 20px; display: flex; flex-direction: column; gap: 6px; background: rgba(30, 18, 60, 0.85); }
+.senza-dati h2 { font-size: 20px; font-weight: 800; }
+
+/* I padiglioni: la mappa in prospettiva (solo per gli occhi), i tre pulsanti e il dettaglio. */
+.padiglioni { padding: 12px; display: flex; flex-direction: column; gap: 12px;
+  background: linear-gradient(160deg, rgba(40, 26, 80, 0.72), rgba(20, 12, 45, 0.72)); }
+.padiglioni h2, .legenda h2 { font-size: 18px; font-weight: 800; }
+.mappa { height: calc(var(--lato) + 20px); perspective: 900px; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; }
+/* Il piano: 1em vale un 190° del lato, così le ombre a strati (in em) crescono con la mappa. */
+.piano { position: relative; width: var(--lato); height: var(--lato); font-size: calc(var(--lato) / 190);
+  transform: rotateX(58deg) rotateZ(-38deg); transform-style: preserve-3d; border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px; background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 10% 10%; }
+.blocco { --ombra: color-mix(in srgb, var(--liv) 53%, transparent); position: absolute; border-radius: 6px; cursor: pointer; background: var(--liv); transition: transform .3s ease; }
+.blocco[data-pad=P1] { left: 5.3%; top: 5.3%; width: 51.6%; height: 89.4%; }
+.blocco[data-pad=P2] { left: 62.1%; top: 5.3%; width: 32.6%; height: 40%; }
+.blocco[data-pad=P3] { left: 62.1%; top: 54.7%; width: 32.6%; height: 40%; }
+.blocco.scelto { transform: translate(-8em, -8em); outline: 3px solid #FFFFFF; }
+.blocco[data-livello=soglia_superata] { animation: respiro 1.6s ease-in-out infinite; }
+.blocco[data-livello=non_disponibile] { background: rgba(184, 174, 208, 0.25); outline: 2px dashed var(--non-disponibile); }
+.blocco[data-livello=non_disponibile].scelto { outline: 3px solid #FFFFFF; }
+
+[data-livello=regolare] { --liv: var(--regolare); }
+[data-livello=affollato] { --liv: var(--affollato); }
+[data-livello=soglia_superata] { --liv: var(--pieno); }
+[data-livello=non_disponibile] { --liv: var(--non-disponibile); }
+
+.scegli { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.scegli button { min-height: 60px; padding: 6px 2px; border-radius: 16px; font: inherit; color: var(--testo); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+  background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.scegli button[aria-pressed=true] { background: rgba(255, 46, 147, 0.28); border-color: var(--marchio); }
+.scegli .codice { font-size: 20px; font-weight: 800; }
+.scegli .breve { font-size: 16px; font-weight: 800; line-height: 1.15; color: var(--liv); }
+
+.dettaglio { border-radius: 16px; padding: 14px; background: rgba(13, 7, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex; flex-direction: column; gap: 4px; }
+.dettaglio-livello { font-size: 16px; font-weight: 800; color: var(--liv); }
+.dettaglio-nome { font-size: 18px; font-weight: 800; }
+
+/* La legenda in parole. */
+.legenda { padding: 14px 16px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; background: rgba(20, 12, 45, 0.7); }
+.legenda ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.legenda b { color: var(--liv); }
+.legenda p { font-size: 14px; color: var(--testo-tenue); }
+
+/* L'area riservata: i quattro link della pagina d'ingresso (M9 - T15), in colonna sul telefono e in riga da 900 px. */
+.area-riservata { display: flex; flex-direction: column; gap: 12px; }
+.area-riservata h2 { font-size: 18px; font-weight: 800; }
+.area-riservata ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.area-riservata a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; height: 100%;
+  padding: 12px 16px; border-radius: 18px; color: var(--testo); text-decoration: none; }
+.area-riservata a b { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.area-riservata a:hover { border-color: var(--marchio); }
+.area-riservata a:hover b { color: var(--link-sopra); }
+.area-riservata span { font-size: 14px; color: var(--testo-tenue); }
+
+/* Il piede: lo sfondo va da un bordo all'altro, il testo sta nella stessa larghezza della pagina. */
+body { display: flex; flex-direction: column; }
+.piede { margin-top: auto; padding: 20px 16px 28px; border-top: 1px solid rgba(255, 255, 255, 0.15); background: rgba(13, 7, 32, 0.85);
+  font-size: 14px; }
+.piede-in { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.piede p { color: var(--testo-tenue); }
+
+/* Da 600 px: ancora una colonna, con la mappa più grande. */
+@media (min-width: 600px) {
+  :root { --lato: 260px; }
+  main, .testata { padding-left: 24px; padding-right: 24px; }
+  .padiglioni { padding: 16px; }
+  .scegli { gap: 8px; }
+  .piede { padding-left: 24px; padding-right: 24px; }
+}
+
+/* Da 900 px: due colonne, a sinistra «Dove andare ora» e la legenda, a destra i padiglioni con la mappa grande. */
+@media (min-width: 900px) {
+  :root { --lato: 320px; }
+  h1 { font-size: 36px; }
+  .schede { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "dove pad" "leg pad"; align-items: start; }
+  .schede[data-stato=senza] { grid-template-areas: "dove leg"; grid-template-rows: auto; }
+  .area-riservata ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .piede-in { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 32px; }
+}

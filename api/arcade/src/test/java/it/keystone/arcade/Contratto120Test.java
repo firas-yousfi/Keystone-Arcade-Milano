@@ -87,7 +87,7 @@ class Contratto120Test extends ProvaVendita {
 	@Test
 	void unContrattoFirmato_nonHaPiuValidoFinoAl() throws Exception {
 		String id = preventivoDiControllo("0.10").path("id_contratto").asString();
-		firma(id, COMMERCIALE, null, 200);
+		firma(id, COMMERCIALE, "{\"data_firma\":\"2026-11-12\"}", 200);
 		assertThat(contratto(id).has("valido_fino_al")).isFalse();
 		assertThat(contratto("C2025-0001").has("valido_fino_al")).as("un contratto storico").isFalse();
 	}

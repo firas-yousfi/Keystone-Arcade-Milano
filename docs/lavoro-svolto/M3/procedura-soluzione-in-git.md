@@ -395,3 +395,7 @@ Al termine delle operazioni di esportazione, estrazione e test:
 - Il file intermedio `.msapr` generato durante l'estrazione è stato eliminato e non è presente tra i file da versionare.
 
 La procedura di esportazione e di estrazione è stata eseguita. Il test controllato ha confermato il trasferimento della modifica testuale nel sorgente YAML; la validazione completa della ripetibilità resta da concludere dopo la revisione delle ulteriori differenze Canvas.
+
+### Verifica di ripetibilità del 7 dicembre 2026
+
+Il 7 dicembre 2026 sono state eseguite due esportazioni ed estrazioni consecutive della soluzione `ARCADE` dall'ambiente `ARCADE-dev` tramite `pac solution export` e `pac solution unpack` (PAC CLI `2.16.1`). Il confronto tra le due esportazioni consecutive ha confermato che tutti i sorgenti applicativi della soluzione (`Solution.xml`, flussi, entità, controllo PCF e pacchetto binario `.msapp`) restano identici, mentre variano esclusivamente i riferimenti dinamici generati dall'esportazione (`workflowName` in `<ConnectionReferences>` di `key_arcadebackoffice_310e8.meta.xml` e istanza in `key_arcade-20milano_policytemplateinstances.json`). Resta aperta la ripetizione del test controllato di modifica minima in Power Apps Studio.

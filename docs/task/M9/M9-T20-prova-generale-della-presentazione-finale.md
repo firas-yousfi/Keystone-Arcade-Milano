@@ -7,9 +7,9 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | martedì 8/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t20-prova-generale-della-presentazione-finale` |
-| **Dipende da** | M9 - T2, M9 - T17, M9 - T18, M9 - T19 |
+| **Dipende da** | M9 - T2 (solo il passo 5, la rotazione di password e chiavi), M9 - T17, M9 - T18, M9 - T19, M9 - T25, M9 - T26 |
 | **Sblocca** | M9 - T4 |
 
 ## Obiettivo
@@ -18,8 +18,11 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 
 ## Contesto
 
+- **Nota dell'8/12.** Mercoledì la catena è: M9 - T25 (online entro le 11:00), poi M9 - T19 (Alessio, fino a circa le 14:00), poi questa task (dalle 15:00). Se uno dei tre slitta, la prova generale passa a giovedì 10/12 mattina e M9 - T4 al pomeriggio.
 - Questa task è il passo 6 di M8 - T13 (la prova con il cronometro) per la presentazione finale. Per il SAL 2 la sezione «Prove con il cronometro» di `copione-demo.md` non ha tempi scritti: qui si scrivono.
 - Si fa dopo il cambio di password e chiavi di M9 - T2: la prova usa i valori nuovi. Le password si danno ai relatori in privato.
+- La prova mostra anche la pagina pubblica online (anteprima con lo staff e il simulatore) e la Home e «Affollamento» dell'app, come scritto in `istruzioni-demo-finale.md` (M9 - T19).
+- Se M9 - T25 non è online entro mercoledì 9/12 alle 11:00, la prova generale passa a giovedì 10/12 mattina e M9 - T4 al pomeriggio. Dopo le 12:00 di mercoledì Azure non si cambia più fino all'11/12.
 - I relatori sono tre o quattro (li ha scelti Firas). Chi porta il PC e chi approva alla demo devono esserci.
 - **Word per i relatori.** Gli strumenti per produrli sono in `_fuori-repository/presentazione-sal/` (sul computer di Firas): leggono `speech-sal.md` e `istruzioni-pc-demo.md`. Vanno adattati per leggere `speech-presentazione-finale.md` e `istruzioni-demo-finale.md`; i Word vanno in `Presentazione finale/` (`speech-finale.docx`, `istruzioni-demo-finale.docx`). Il PowerPoint non c'è: il mockup finale è la pagina HTML.
 - La prova si fa **prima** di scrivere «fatto»: se i tempi superano la durata, si accorcia lo speech o la demo, non si corre.
@@ -43,7 +46,7 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 ## Passi
 
 1. Crea il ramo `m9-t20-prova-generale-della-presentazione-finale` da `origin/main` e spingilo.
-2. Metti d'accordo con i relatori un'ora per la prova (martedì 8/12 al più tardi: il 9 e il 10/12 restano per correggere).
+2. Metti d'accordo con i relatori un'ora per la prova (mercoledì 9/12 al più tardi: il 10/12 resta per correggere).
 3. Accendi tutto seguendo `istruzioni-demo-finale.md`, a partire dalla rete della sede. Metti il mockup a schermo intero.
 4. Fai la presentazione intera, con il cronometro: parti dello speech, passaggio alla demo, demo. Scrivi i tempi per parte.
 5. Se supera la durata, accorcia; se un numero della demo non coincide con quello scritto, scrivi la causa e non cambiarlo. Rifai le parti corrette.

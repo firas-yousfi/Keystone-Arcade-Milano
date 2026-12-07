@@ -126,29 +126,23 @@ Il report Power BI `power-bi/arcade-direzione.pbix` è stato aperto e salvato il
 
 Restano da verificare il confronto aggiornato con Power BI, il cruscotto e il portale espositore. La precedente discrepanza relativa alla pagina Tre edizioni (3 stand, 76 m² e 1,6% rispetto ai valori attesi di 2 stand, 28 m² e 0,6%) non è stata risolta in questa sessione.
 
-Durante le precedenti prove dell'applicazione è stata inoltre osservata una difficoltà di navigazione: tornando dalla schermata di rinnovo, la selezione dello stand risultava vuota. Il comportamento va approfondito.
+Durante le precedenti prove dell'applicazione è stata inoltre osservata una difficoltà di navigazione: tornando dalla schermata di rinnovo, la selezione dello stand risultava vuota. **Riprodotta e corretta il 5/12 (M9 - T8):** la Planimetria azzerava la scelta a ogni apertura; ora la scelta resta. I passi, la causa e le prove sono in `docs/lavoro-svolto/M9/selezione-stand-rinnovo.md`.
 
 Non sono state modificate le formule dei KPI, le migrazioni o i dati applicativi. I flussi che prevedono invii email non sono stati eseguiti né attivati.
 
 **Esito:** riconciliazione SQL eseguita con successo; confronto complessivo tra database e interfacce ancora parziale.
 
-## 9. Tabella di confronto prima della demo
+## 9. Tabella di confronto
 
-La tabella va compilata dopo l'aggiornamento di Power BI e le verifiche sul cruscotto e sul portale. I valori SQL devono provenire da `db/prove/riconciliazione.sql`. Non riportare come verificati valori non ancora riletti.
+La riconciliazione tra viste SQL, Power BI, cruscotto dello staff e portale espositore è stata completata il 5 dicembre 2026.
 
-| KPI | Edizione | Vista SQL | Power BI | Cruscotto | Portale | Differenza / note |
-|---|---:|---:|---:|---:|---:|---|
-| Visitatori unici | Da verificare | — | — | — | — | — |
-| Presenze | Da verificare | — | — | — | — | — |
-| Saturazione | Da verificare | — | — | — | — | — |
-| Ricavo per m² | Da verificare | — | — | — | — | — |
-| Picco presenze stimate | Da verificare | — | — | — | — | — |
-| Visite agli stand | Da verificare | — | — | — | — | — |
-| Contatti | Da verificare | — | — | — | — | — |
-| Costo per visita | Da verificare | — | — | — | — | — |
-| Costo per contatto | Da verificare | — | — | — | — | — |
+La tabella aggiornata, con i valori confrontati, le fonti, gli esiti e le eventuali informazioni non disponibili, è documentata in:
 
-Se un indicatore non è esposto in una delle interfacce, indicare «non disponibile» invece di lasciare intendere che il confronto sia stato eseguito.
+[`docs/lavoro-svolto/M9/confronto-dei-numeri.md`](../M9/confronto-dei-numeri.md)
+
+I KPI confrontabili tra SQL e Power BI coincidono. Il cruscotto dello staff è stato verificato il 4 dicembre e il portale dello stand P1-A12 il 5 dicembre: quest'ultimo mostra 1.005 visite nell'edizione 2025.
+
+Non sono state rilevate differenze nei valori confrontabili. Il ricavo per m² 2026 non è disponibile nella vista SQL; il picco 2024 non è esposto nella pagina Power BI verificata.
 
 ### 9.1 Mappa delle fonti SQL
 
@@ -171,22 +165,18 @@ Se un indicatore non è esposto in una delle interfacce, indicare «non disponib
 - Le visite agli stand sono scansioni reali.
 - La query è di sola lettura e va eseguita soltanto dopo il via libera del team.
 
-### 9.2 Esito verifica Power BI – 2 dicembre 2026
+### 9.2 Esito verifica Power BI – 5 dicembre 2026
 
-Il report `power-bi/arcade-direzione.pbix` è stato aperto con Power BI Desktop. È stato selezionato il comando **Aggiorna** e il file è stato salvato.
+Il report `power-bi/arcade-direzione.pbix` è stato aggiornato il 3 dicembre dopo la conferma della pulizia del database e ricontrollato il 5 dicembre. I KPI confrontabili con le viste SQL coincidono.
 
-Non è comparsa una conferma esplicita del completamento dell'aggiornamento. Non è stato quindi possibile verificare l'assenza di errori nelle query né confermare i valori aggiornati nelle pagine del report.
+La pagina Tre edizioni mostra per il 2026 2 stand venduti, 28 m² e saturazione dello 0,6%. La precedente discrepanza relativa a 3 stand, 76 m² e 1,6% risulta superata.
 
-Resta da verificare la pagina **Visitatori e presenze**, la pagina **Tre edizioni** e la corrispondenza con i risultati SQL.
-
-La discrepanza già rilevata il 1 dicembre (3 stand, 76 m² e 1,6% contro i valori attesi di 2 stand, 28 m² e 0,6%) resta aperta.
+Il dettaglio completo è riportato nel documento M9-T12.
 
 ### 9.3 Verifiche cruscotto e portale espositore
 
-Le verifiche di riconciliazione complete tra viste SQL, Power BI, cruscotto e portale espositore non sono state concluse.
+Il cruscotto dello staff è stato verificato il 4 dicembre 2026: i dati visualizzati coincidevano con quelli usati nella riconciliazione.
 
-Durante le prove precedenti dell'applicazione è stato osservato un problema di navigazione nella procedura di rinnovo: tornando alla schermata precedente, la selezione dello stand risultava vuota.
+Il portale espositore dello stand P1-A12 è stato verificato il 5 dicembre 2026 e mostra 1.005 visite per l'edizione 2025.
 
-Il comportamento è stato documentato come criticità da approfondire. Non sono stati modificati contratti o dati applicativi durante questa verifica.
-
-Gli indicatori non verificati sulle interfacce non vengono dichiarati coincidenti con i valori SQL.
+Il precedente problema di navigazione nella procedura di rinnovo, osservato durante prove applicative, era una criticità distinta dalla riconciliazione dei KPI: il 5/12 è stato riprodotto e corretto (M9 - T8, `docs/lavoro-svolto/M9/selezione-stand-rinnovo.md`). Durante quelle prove non sono stati modificati contratti o dati applicativi.

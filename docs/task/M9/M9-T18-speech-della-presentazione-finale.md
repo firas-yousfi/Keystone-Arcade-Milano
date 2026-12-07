@@ -9,7 +9,7 @@
 | **Ore** | 3 |
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t18-speech-della-presentazione-finale` |
-| **Dipende da** | M9 - T16, M9 - T17 |
+| **Dipende da** | M9 - T16 |
 | **Sblocca** | M9 - T20, M9 - T4 |
 
 ## Obiettivo
@@ -19,20 +19,22 @@ Scrivere lo speech della presentazione finale dell'11/12: cosa dice ogni relator
 ## Contesto
 
 - **I relatori li sceglie Firas** (tre o quattro persone, da decidere dopo il SAL): la task parte quando Firas te li dice. Se non l'ha ancora fatto, scrivigli; non scegliere tu.
-- Lo speech segue le parti della scaletta (`scaletta-presentazione-finale.md`, M9 - T16) e le pagine del mockup (`Presentazione finale/mockup-finale.html`, M9 - T17): chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione, per il 2027. Poi parla chi fa la demo (M9 - T19).
+- Lo speech segue le parti della scaletta (`scaletta-presentazione-finale.md`, M9 - T16): chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione, per il 2027. Il mockup (`Presentazione finale/mockup-finale.html`, M9 - T17) le mostra nello stesso ordine: **non lo aspetti**; se è già unito, controlla che l'ordine coincida. Poi parla chi fa la demo (M9 - T19).
 - Il modello è `docs/lavoro-svolto/M8/speech-sal.md`: una sezione per persona, con le sue parti, lo stacco «Passo la parola a…» e i tempi. Il Word per i relatori lo produce Firas in M9 - T20.
 - La durata totale è quella confermata da Firas in M9 - T16. Ogni persona dice solo cose che sa spiegare: chi consegna sa spiegare ogni riga (`AGENTS.md`).
-- Il passaporto, gli sconti progressivi e la pagina pubblica sull'affollamento sono proposte per il 2027, non funzioni.
+- Il passaporto e gli sconti progressivi sono proposte per il 2027, non funzioni. La pagina pubblica sull'affollamento e la Home dell'app sono funzioni solo se M9 - T25 è online (vedi M9 - T16).
+- **Domanda probabile nuova:** «perché la pagina pubblica dice "nessun dato"?». Perché le letture vere arrivano dai tornelli e la fiera è il 18–20/12; con lo staff e il simulatore si vede come sarà. Scrivi la risposta nello speech.
 - Le risposte alle domande probabili partono da `docs/lavoro-svolto/M8/copione-demo.md` (sezione 4) e si aggiornano con le correzioni di M9 (cambio di password e chiavi, ambiente dopo il 15/12, README).
 - **Domanda probabile nuova:** «se all'uscita si legge il QR, perché stimate le presenze?». La risposta viene da `esito-sal2.md` (M9 - T14) e dalla scaletta (M9 - T16): le uscite non ci sono arrivate, quindi la presenza resta una stima; con le uscite sarebbe una misura. Se Firas decide di costruirle, la risposta cambia.
 - Niente nomi o email di persone del cliente, password, dati dei minori. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
+- **Nota dell'8/12.** Parti dalla scaletta aggiornata di M9 - T16 (martedì entro le 10:00), con la durata confermata e i relatori scelti da Firas: se alle 10:00 di martedì mancano, scrivigli. Martedì non sai ancora se M9 - T25 sarà online il 9/12 entro le 11:00: scrivi le due versioni della parte sulla pagina pubblica («funzione online» e «pronta, non ancora online») e mercoledì, dopo M9 - T25, tieni quella vera. Martedì hai anche M9 - T27: falla prima, mentre aspetti la scaletta.
 
 ## Input
 
 | Cosa | Dove |
 |---|---|
 | Parti, contenuti, durata | `docs/lavoro-svolto/M9/scaletta-presentazione-finale.md` (M9 - T16) |
-| Pagine e ordine | `Presentazione finale/mockup-finale.html` (M9 - T17) |
+| Ordine delle parti | la scaletta; il mockup `Presentazione finale/mockup-finale.html` (M9 - T17), se è già unito |
 | Modello | `docs/lavoro-svolto/M8/speech-sal.md` |
 | Domande probabili | `docs/lavoro-svolto/M8/copione-demo.md` (sezione 4) |
 | Esito del SAL 2 | `docs/lavoro-svolto/M9/esito-sal2.md` (M9 - T14) |
@@ -72,7 +74,7 @@ grep -c -i -E 'claude|password *[:=]' docs/lavoro-svolto/M9/speech-presentazione
 - Non scegliere i relatori da solo.
 - Non scrivere parole che il relatore non saprebbe spiegare.
 - Non cambiare i numeri delle prove.
-- Non dire che passaporto, sconti progressivi o affollamento in tempo reale ci sono.
+- Non dire che passaporto e sconti progressivi ci sono. La pagina pubblica e l'affollamento nell'app si dicono funzioni solo se M9 - T25 è online, e si dice che fino al 18/12 senza accesso la pagina dice «nessun dato».
 
 ## Dati
 

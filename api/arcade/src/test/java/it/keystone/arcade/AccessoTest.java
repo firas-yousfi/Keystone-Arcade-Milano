@@ -102,6 +102,58 @@ class AccessoTest extends ProvaBase {
 	}
 
 	@Test
+	void indirizzoBase_mostraLaPaginaDIngresso_eL_apiSconosciutaResta404() throws Exception {
+		// Senza chiave né sessione, come da una finestra privata. MockMvc non segue l'inoltro da «/» a index.html:
+		// si controlla che «/» porti lì, e i link si leggono da /index.html.
+		MvcResult base = mvc.perform(get("/")).andReturn();
+		assertThat(base.getResponse().getStatus()).isEqualTo(200);
+		assertThat(base.getResponse().getForwardedUrl()).isEqualTo("index.html");
+
+		MvcResult pagina = mvc.perform(get("/index.html")).andReturn();
+		assertThat(pagina.getResponse().getStatus()).isEqualTo(200);
+		assertThat(pagina.getResponse().getContentAsString(StandardCharsets.UTF_8)).contains("href=\"accedi.html\"",
+				"href=\"gestione.html\"", "href=\"portale.html\"", "href=\"cruscotto.html\"");
+
+		MvcResult api = chiamaLibera(get("/api/non-esiste"));
+		assertThat(api.getResponse().getStatus()).isEqualTo(404);
+		assertThat(albero(api.getResponse().getContentAsString(StandardCharsets.UTF_8)).path("errore").asString())
+				.isEqualTo("Risorsa non trovata.");
+	}
+
+	@Test
+	void laPaginaDIngressoELaHomePubblicaDellAffollamento_senzaArcadeCss() throws Exception {
+		// M9 - T24: la variante F, con il suo CSS e il suo script; arcade.css resta alle pagine interne.
+		String pagina = mvc.perform(get("/index.html")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8);
+		assertThat(pagina).contains("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+				"href=\"css/affollamento.css\"", "<script type=\"module\" src=\"js/affollamento.js\">",
+				"Anteprima con dati simulati, non è la situazione reale")
+				.doesNotContain("arcade.css", "href=\"#\"");
+		for (String risorsa : new String[] { "/css/affollamento.css", "/js/affollamento.js" }) {
+			assertThat(mvc.perform(get(risorsa)).andReturn().getResponse().getStatus()).as(risorsa).isEqualTo(200);
+		}
+	}
+
+	@Test
+	void loScriptDellaHomeNonMandaMaiAllAccesso() throws Exception {
+		// La home è pubblica: nessuna risposta dell'API, nemmeno un 401, porta su accedi.html.
+		String script = mvc.perform(get("/js/affollamento.js")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8);
+		assertThat(script).contains("/api/affollamento").doesNotContain("accedi.html", "PAGINA_DI_ACCESSO",
+				"location.replace", "location.href", "location.assign");
+	}
+
+	@Test
+	void laHomeSenzaAccessoNonScriveCookie() throws Exception {
+		// Il piede dice «Questa pagina non usa cookie»: né la pagina né i suoi file ne scrivono a chi non ha l'accesso.
+		for (String percorso : new String[] { "/", "/index.html", "/css/affollamento.css", "/js/affollamento.js",
+				"/js/api.js" }) {
+			MvcResult esito = mvc.perform(get(percorso)).andReturn();
+			assertThat(esito.getResponse().getHeaders("Set-Cookie")).as(percorso).isEmpty();
+		}
+	}
+
+	@Test
 	void metodoNonAmmesso_405_conIlCorpoDellaSpecifica() throws Exception {
 		MvcResult esito = chiamaLibera(post("/api/io"));
 		assertThat(esito.getResponse().getStatus()).isEqualTo(405);

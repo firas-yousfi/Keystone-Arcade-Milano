@@ -88,16 +88,43 @@ class ServizioPresenze {
 	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
 	public Presenze leggi(String giornoTesto, String origineTesto) {
 		Giornata g = giornata(giornoTesto, origineTesto);
-		Map<String, Integer> presenti = g.stime().stream().filter(s -> s.istante().equals(g.daMostrare()))
-				.collect(Collectors.toMap(Stima::padiglione, Stima::presenze));
-		BigDecimal soglia = presenze.soglia(g.stime().getFirst().edizione());
-		List<PerPadiglione> perPadiglione = presenze.padiglioni().stream()
-				.map(p -> perPadiglione(p, presenti.getOrDefault(p.codice(), 0), soglia)).toList();
+		BigDecimal soglia = soglia(g);
+		List<PerPadiglione> perPadiglione = padiglioniAllIstanteMostrato(g, soglia);
 		PiccoPersoneOra oraDiPunta = presenze.oraDiPunta(g.giorno(), g.origine())
 				.map(o -> new PiccoPersoneOra(oraDiMilano(o.inizio()), o.persone())).orElse(null);
 
 		return new Presenze(g.giorno().toString(), g.origine(), ore(presenze.permanenzaMinuti()), perPadiglione,
 				capienzeProvvisorie, soglia, new Picco(oraDiMilano(g.picco()), g.totali().get(g.picco())), oraDiPunta);
+	}
+
+	/**
+	 * Il livello di affollamento di ogni padiglione (M9 - T22), dagli stessi dati e dallo stesso istante di
+	 * {@link #leggi}: nessuna query nuova. Senza {@code giorno} vale oggi, a Milano, secondo l'orologio del database.
+	 */
+	@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+	public Affollamento affollamento(String giornoTesto, String origineTesto) {
+		String giorno = giornoTesto == null || giornoTesto.isBlank() ? presenze.adesso().giorno().toString()
+				: giornoTesto;
+		Giornata g = giornata(giorno, origineTesto);
+		Map<String, String> nomi = presenze.nomiPadiglioni().stream()
+				.collect(Collectors.toMap(NomePadiglione::padiglione, NomePadiglione::nome));
+		List<Affollamento.Livello> livelli = padiglioniAllIstanteMostrato(g, soglia(g)).stream()
+				.map(p -> new Affollamento.Livello(p.padiglione(), nomi.get(p.padiglione()), LivelloAffollamento.di(p)))
+				.toList();
+		return new Affollamento(g.giorno().toString(), oraDiMilano(g.daMostrare()), g.origine(), livelli);
+	}
+
+	/** La soglia di avviso dell'edizione a cui appartiene il giorno. */
+	private BigDecimal soglia(Giornata g) {
+		return presenze.soglia(g.stime().getFirst().edizione());
+	}
+
+	/** Tutti i padiglioni, con le presenze all'istante da mostrare e il confronto con capienza e soglia. */
+	private List<PerPadiglione> padiglioniAllIstanteMostrato(Giornata g, BigDecimal soglia) {
+		Map<String, Integer> presenti = g.stime().stream().filter(s -> s.istante().equals(g.daMostrare()))
+				.collect(Collectors.toMap(Stima::padiglione, Stima::presenze));
+		return presenze.padiglioni().stream()
+				.map(p -> perPadiglione(p, presenti.getOrDefault(p.codice(), 0), soglia)).toList();
 	}
 
 	/** La curva della giornata (M7 - T6). In corso o simulata, si ferma all'istante mostrato. */

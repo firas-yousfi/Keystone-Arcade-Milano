@@ -7,9 +7,9 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t13-readme-allineato-alle-scelte-del-2-12-e-letto-da-una-persona-esterna` |
-| **Dipende da** | M9 - T2, M9 - T10, M9 - T14 |
+| **Dipende da** | M9 - T2 (solo `trasloco.md`, già unito il 7/12), M9 - T10 (scartata il 7/12), M9 - T14 (fatta il 7/12) |
 | **Sblocca** | M9 - T4 |
 
 ## Obiettivo
@@ -18,6 +18,7 @@ Fare in modo che il README dica quello che vale dopo le scelte del 2/12 e rimand
 
 ## Contesto
 
+- **Nota dell'8/12.** Il README di `main` è già a posto sull'ambiente: non parla più della sandbox ITS (`grep -c -i 'sandbox ITS' README.md` dà 0), dice che il sistema si consegna l'11/12 e poi decide Factory Studios, che dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili e che API e database restano su Azure; `trasloco.md` è unito (PR #329) e il README lo richiama una volta. I passi 2 e 3 sono quindi già fatti. **Restano:** (a) scrivere che date e listino 2027 sono provvisori (`esito-sal2.md`); (b) la riga sulle uscite fra i limiti noti; (c) la lettura di una persona che non conosce il progetto e `readme-aggiornato.md`. La task resta a martedì 8/12 e non aspetta la fine di M9 - T2 (mercoledì sera): se M9 - T2 cambia `trasloco.md` dopo, controlla solo che il README non dica cose superate.
 - **Nota del 3/12 (ordine di M9).** Si fa dopo M9 - T10 e M9 - T14: il README dice se date e listino 2027 sono confermati o provvisori, come risulta da `esito-sal2.md` e `risposte-del-cliente-del-4-12.md` (oggi non lo dice). Se M9 - T10 non serve, vale `esito-sal2.md`.
 - La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). Il README unito il 2/12 (PR 269) è stato controllato contro il codice (comandi, percorsi, versioni, variabili), ma:
   - nel paragrafo «Pubblicazione e continuità dell'ambiente» dice che la sandbox ITS «sarà utilizzata anche come ambiente pulito per installare e provare il pacchetto», e fra i limiti noti che la sua disponibilità «deve essere confermata». Il 2/12 Firas ha deciso il contrario (nota del 2/12 in M9 - T2): non si cerca la sandbox e non si installa niente in un altro ambiente; consegniamo il sistema funzionante l'11/12 e dopo decide Factory Studios; dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili;

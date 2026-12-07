@@ -1,6 +1,6 @@
 # ARCADE Milano
 
-ARCADE Milano è una piattaforma realizzata dal team Keystone per supportare la gestione commerciale degli stand e il monitoraggio dei visitatori di un evento organizzato da Factory Studios.
+ARCADE Milano è una piattaforma realizzata dal team Keystone per supportare la gestione commerciale degli stand e il monitoraggio dei visitatori di un evento organizzato da Factory Studios, che è il cliente.
 
 Il sistema copre tre momenti:
 
@@ -80,6 +80,7 @@ Il lavoro è suddiviso tra il gruppo BAD, responsabile degli aspetti applicativi
 | BID | BID 3 – API e web | API REST, autenticazione, specifica OpenAPI, dashboard e portale web. |
 
 La collaborazione tra i gruppi riguarda in particolare il modello dei dati, la definizione degli indicatori, il contratto API, la qualità dei dati e le verifiche finali.
+
 ## Tecnologie utilizzate
 
 | Componente | Tecnologia |
@@ -283,7 +284,7 @@ Le principali scelte architetturali e le relative motivazioni sono:
 
 - **API centralizzata:** concentra nella stessa applicazione la logica di accesso ai dati e i controlli sulle operazioni. In questo modo le interfacce condividono le stesse regole applicative.
 - **PostgreSQL:** mantiene i dati applicativi in un unico database relazionale. Le viste SQL forniscono definizioni condivise per gli indicatori e le verifiche.
-- **Power Platform e strada A:** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
+- **Power Platform e «strada A» (tutto passa dall'API):** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
 - **Power BI:** legge direttamente le viste SQL per consultare gli indicatori, utilizzando le stesse definizioni dei dati adottate dal sistema.
 - **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo sono distinti. La separazione limita le interferenze delle prove sui dati e sull'ambiente destinato alla consegna.
 
@@ -297,25 +298,20 @@ Riferimenti:
 
 ### Pubblicazione e continuità dell'ambiente
 
-L'API è pubblicata su Azure nella regione Norway East. Il database e l'API sono ospitati nell'ambiente Azure associato alla sottoscrizione Azure for Students utilizzata durante lo sviluppo.
+L'API e il database sono ospitati su Azure nella regione Norway East, nella sottoscrizione Azure for Students utilizzata durante lo sviluppo.
 
-L'ambiente Power Platform Developer condiviso è destinato allo sviluppo e alle prove: è prevista la sospensione dal 15 dicembre 2026 e la successiva eliminazione dal 15 gennaio 2027.
+Il sistema viene consegnato a Factory Studios l'11 dicembre 2026. Dopo la consegna, sarà Factory Studios a decidere se e come proseguirne l'utilizzo. Non è prevista l'installazione in un altro ambiente del team.
 
-La decisione del team BAD del 26 novembre 2026 è l'opzione B: esportare la soluzione Power Platform e importarla in una sandbox ITS già esistente, per l'edizione del 18–20 dicembre.
+L'ambiente Power Platform Developer condiviso è utilizzato per lo sviluppo e le prove. Dal 15 dicembre 2026 le app e i flussi ospitati in tale ambiente non saranno più raggiungibili; la sua successiva eliminazione è prevista dal 15 gennaio 2027.
 
-La disponibilità di una sandbox con capacità e licenze adeguate non è ancora confermata. Prima di procedere occorre verificarla con l'amministratore del tenant. La sandbox, se disponibile, sarà utilizzata anche come ambiente pulito per installare e provare il pacchetto di consegna.
+L'API e il database restano su Azure. La gestione e il pagamento delle risorse dopo la consegna dovranno essere concordati con Factory Studios; eventuali trasferimenti nel tenant del cliente saranno valutati separatamente.
 
-Il pacchetto previsto per l'11 dicembre comprende:
-
+Il pacchetto di consegna comprende:
 - soluzione Power Platform esportata;
 - API;
 - database con le relative migrazioni;
 - adattatori;
-- istruzioni per installazione e utilizzo.
-
-Se Factory Studios vorrà continuare a utilizzare il sistema dopo la consegna, potrà essere valutato il trasferimento della soluzione nel tenant del cliente. La decisione e la gestione successive alla consegna spettano a Factory Studios.
-
-Dopo la consegna, la gestione e il pagamento delle risorse Azure dovranno essere definiti da Factory Studios. Un eventuale trasferimento delle risorse nel tenant del cliente dovrà essere valutato separatamente.
+- istruzioni per ricostruire e utilizzare il sistema.
 
 ## Licenze e costi
 
@@ -334,7 +330,6 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 ## Limiti noti e aspetti da completare
 
 - L'ambiente Power Platform Developer utilizzato per lo sviluppo non è un ambiente di produzione permanente.
-- La disponibilità della sandbox ITS per ospitare la soluzione deve essere confermata.
 - La continuità dell'hosting Azure dopo la consegna deve essere concordata con Factory Studios.
 - La chiave condivisa utilizzata per l'integrazione del connettore è meno sicura di un sistema basato su credenziali personali.
 - La permanenza media dei visitatori pari a quattro ore è una stima dichiarata e non una misurazione individuale certificata.
@@ -347,6 +342,7 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 - I crediti aperti relativi a edizioni passate senza invio di solleciti rappresentano una scelta concordata con il cliente, non un malfunzionamento.
 - Il titolare del trattamento dei dati dei visitatori è Factory Studios.
 - Il passaporto visitatore con QR code è una proposta progettuale e non è stato implementato; il relativo inquadramento legale è ancora da chiarire.
+
 Questi limiti devono essere considerati nella valutazione di un eventuale passaggio all'utilizzo operativo.
 
 
@@ -359,6 +355,7 @@ La documentazione del progetto è organizzata nelle seguenti cartelle:
 | `docs/decisioni/` | Decisioni architetturali e organizzative |
 | `docs/task/` | Task e stato di avanzamento |
 | `docs/lavoro-svolto/` | Attività completate e verifiche |
+| `docs/lavoro-svolto/M9/trasloco.md` | Contenuto della consegna e istruzioni per ricostruire ARCADE Milano |
 | `db/` | Database e migrazioni |
 | `api/` | API, specifiche e pagine web |
 | `caricamento/` | Adattatori, importazioni e simulatori |

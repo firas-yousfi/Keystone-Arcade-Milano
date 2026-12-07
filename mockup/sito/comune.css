@@ -1,0 +1,54 @@
+/* Le parti uguali delle tre varianti della pagina pubblica (M9 - T23), sopra css/arcade.css. Solo prove: la pagina vera
+   è M9 - T24. Pensate prima per il telefono (360–400 px), poi allargate. I colori dei livelli e dei padiglioni sono
+   quelli del cruscotto (cruscotto.css), qui ripetuti perché arcade.css non li ha. */
+:root { --ok: #2E8B4E; --warn: #B87D05; --p1: #0D7B85; --p2: #B03E86; --p3: #5A4FCF; --su-stato: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root { --ok: #4DB873; --warn: #E2AA33; --p1: #3DB2BC; --p2: #D873AF; --p3: #9B8EF2; --su-stato: #0E141A; }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { font-size: 16px; overflow-wrap: break-word; }
+main { gap: 20px; }
+h1 { font-size: clamp(22px, 6vw, 30px); }
+
+/* La barra delle prove: non fa parte della pagina, si riconosce dal bordo tratteggiato. */
+.prove { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left))); padding: 8px max(16px, env(safe-area-inset-left));
+  background: var(--soft); border-bottom: 2px dashed var(--accent); font-size: 14px; }
+.prove-in { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.prove-scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex: 1 1 auto; }
+.prove strong { color: var(--accent-strong); }
+.prove select { min-height: 44px; flex: 1 1 180px; max-width: 320px; }
+.prove label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.prove input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+
+/* L'avviso dei dati simulati: si vede subito e non si confonde con un livello. */
+.simulato { max-width: none; background: var(--ink); color: var(--surface); border-left: 8px solid var(--accent);
+  border-radius: 8px; padding: 12px 16px; font: 700 17px/1.35 var(--f-body); }
+#con-dati:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+.quando { color: var(--muted); font-size: 15px; }
+.quando::first-letter { text-transform: uppercase; }
+
+/* Il colore di ogni livello: --liv lo usano le varianti per bordi e sfondi. */
+[data-livello=regolare] { --liv: var(--ok); }
+[data-livello=affollato] { --liv: var(--warn); }
+[data-livello=soglia_superata] { --liv: var(--crit); }
+[data-livello=non_disponibile] { --liv: var(--muted); }
+
+/* L'etichetta: testo in --ink per il contrasto, il colore sta nel bordo e nel segno; la soglia è piena. */
+.etichetta { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px 4px 6px;
+  border: 2px solid var(--liv); border-radius: 999px; background: var(--surface); color: var(--ink);
+  font: 700 17px/1.3 var(--f-body); }
+.etichetta .segno { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--liv); color: var(--su-stato); font-size: 14px; line-height: 1; }
+.etichetta[data-livello=soglia_superata] { background: var(--crit); color: var(--su-stato); }
+.etichetta[data-livello=soglia_superata] .segno { background: var(--su-stato); color: var(--crit); }
+.etichetta[data-livello=non_disponibile] { border-style: dashed; font-weight: 600; color: var(--muted); }
+
+/* L'area riservata: i quattro link della pagina d'ingresso (M9 - T15), grandi da toccare. */
+.riservata h2 { font-size: 18px; }
+.riservata ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.riservata a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-decoration: none; }
+.riservata a b { text-decoration: underline; text-underline-offset: 3px; }
+.riservata a span { font-size: 14px; color: var(--muted); }
+@media (min-width: 700px) { .riservata ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

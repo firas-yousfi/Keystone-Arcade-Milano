@@ -117,3 +117,29 @@ Dalla scheda **Test** del connettore (connessione con la chiave vera), salvo dov
 - La chiusura di M3-T11 resta subordinata al completamento delle prove e degli aggiornamenti previsti.
 
 *Nota: in questo documento non vengono riportate chiavi API, password o altri valori segreti.*
+
+## Verifica connettore 1.3.0 - 6 dicembre 2026
+
+Test eseguiti sull'API reale con identità demo amministratore.
+
+**7 operazioni GET riuscite:**
+- `chiSonoIo`
+- `leggiListino`
+- `elencoStand`
+- `elencoEspositori`
+- `elencoContratti`
+- `elencoAnomalie`
+- `leggiPresenze` (origine `reale`, giorno `2024-12-20`)
+
+**5 operazioni di scrittura non eseguite**, per evitare modifiche ai dati reali:
+- `creaPreventivo`
+- `registraEsitoApprovazione`
+- `firmaContratto`
+- `registraPagamento`
+- `aggiornaAnomalia`
+
+Le cinque scritture sono state eseguite il 7/12: vedi sotto.
+
+Verifica del 7/12/2026 (ambiente ARCADE-dev, identità demo di amministratore), come dichiarata da Babacar Sy: la verifica funzionale del connettore è completa, 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
+
+**Da ripetere.** La sera del 7/12 la lettura del database (solo lettura) ha confermato la riga 1 della quarantena a `da_gestire`, con `gestita_da`, `gestita_il` e `nota` vuoti, e nessun pagamento dal 2026 in poi. Ha però trovato tre contratti 2026 di prova ancora presenti, oltre ai due dimostrativi: la pulizia dichiarata non è completa. Non sono scritti la data di firma usata né il contratto su cui la firma ha funzionato, e dal 3/12 la data limite delle vendite 2026 impedisce la firma senza una data passata. La prova delle cinque scritture e del preventivo di controllo si ripete dopo la pulizia dei contratti (M9 - T2, `docs/lavoro-svolto/M9/trasloco.md`).

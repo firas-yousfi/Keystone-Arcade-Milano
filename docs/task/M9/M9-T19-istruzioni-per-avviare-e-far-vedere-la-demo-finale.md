@@ -7,9 +7,9 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | martedì 8/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t19-istruzioni-per-avviare-e-far-vedere-la-demo-finale` |
-| **Dipende da** | M9 - T2, M9 - T5, M9 - T8, M9 - T9, M9 - T16 |
+| **Dipende da** | M9 - T2 (solo il passo 5, la rotazione di password e chiavi), M9 - T5, M9 - T8, M9 - T9, M9 - T16, M9 - T25 (solo per la parte sulla pagina pubblica), M9 - T26 |
 | **Sblocca** | M9 - T20, M9 - T4 |
 
 ## Obiettivo
@@ -19,9 +19,11 @@ Scrivere come si avvia la demo dell'11/12 e come la si fa vedere durante la pres
 ## Contesto
 
 - La demo dell'11/12 è la parte «come funziona l'applicazione» della presentazione finale (Firas, 3/12). Si parte dalle istruzioni già usate al SAL 2: `docs/lavoro-svolto/M8/istruzioni-pc-demo.md` (avvio in ordine, schede del browser, durante la presentazione, piano B) e `istruzioni-demo.md`; il copione è `copione-demo.md`.
+- **Cosa c'è di nuovo dopo il 4/12 (M9 - T21…T27).** (1) `/` è la home pubblica con l'affollamento: senza accesso, fino al 18/12, dice «Oggi non ci sono ancora dati sull'affollamento» (la fiera è il 18–20/12 e non ci sono letture vere); i livelli si vedono entrando come `demo.staff` e aprendo `/?origine=simulatore&giorno=2025-12-20`, e il simulatore deve aver già girato sul database online. (2) Nell'app c'è la Home con i pulsanti per ruolo e la schermata «Affollamento» (M9 - T26), solo per amministratore e staff. Scrivi dove si aprono, cosa si vede e il valore atteso. La parte sulla pagina pubblica la scrivi quando M9 - T25 è online (mercoledì entro le 11:00): prima fai le parti che non ne dipendono (stato dei dati, firma, avvio, piano B).
 - **Cosa cambia rispetto al 4/12, da verificare e scrivere:**
   - M9 - T2 cambia password e chiavi: il piano B (`piano-b-senza-rete.md`, file `piano-b.env` passato in privato), il simulatore, la connessione di Power BI e gli account della demo vanno riprovati con i valori nuovi. Le password nuove non si scrivono nelle istruzioni: si chiedono a Firas in privato.
   - M9 - T5, T8 e T9 correggono l'app e il flusso: se un passo del copione cambia (chi ha approvato, la selezione dello stand dopo il rinnovo, il secondo messaggio dei solleciti), cambia anche qui.
+  - **La firma del contratto e la data limite delle vendite (5/12).** L'app firma senza passare nessuna data (`firmaContratto` con l'id del contratto e l'email) e l'API usa la data di oggi del server: se l'edizione ha una data limite delle vendite e oggi è dopo, risponde 409 «Vendite chiuse» (`ServizioContratti.java`). Per il 2026 la data limite è il 3/12/2026 (risposta del cliente C8, 5/11): la imposta il caricamento (`caricamento/commerciale/carica.mjs`) e la usano gli scenari dei test. Il 4/12, al SAL 2, la firma nella demo ha funzionato (Firas, 5/12): **non è scritto come** (un contratto 2027? la data cambiata dalla pagina Gestione?) e nessuno ha riletto il valore sul database vero (Vincenzo, 5/12, ha solo letto i test). Non dare niente per scontato: controlla in sola lettura la data limite del 2026 (pagina Gestione, riga «Fine delle vendite») e quale contratto è stato firmato il 4/12. Se il 2026 è chiuso, la demo dell'11/12 firma un contratto 2027: edizione e listino 2027 ci sono e la data limite 2027 è il 2/12/2027, ma fino al 31/3/2027 c'è la prelazione, quindi si firma il rinnovo per chi ha firmato lo stand nel 2026 (M9 - T6, passo 5, prova che a un altro espositore è bloccato). **Non cambiare la data limite del 2026 per far funzionare la demo**: è la regola del cliente e sta su Azure; si cambia solo col sì di Firas.
   - I dati creati dalla demo del 4/12 devono essere tolti. Controlla con `npm run demo -- --stato` (dalla cartella `caricamento/`, sola lettura) che il database abbia solo i contratti dimostrativi e che Power BI mostri 2 stand, 28 m² e 0,6%. Se non è così, chiedi ad Andrea Asselle di fare la pulizia (sezione «Dopo la demo» di `istruzioni-pc-demo.md`): su Azure ci vuole il sì di Firas. **Mai `npm run demo -- --togli` senza il suo sì.**
   - L'approvatore alla demo e il suo telefono: confermali con Firas (al SAL 2 approvava Andrea Comin).
   - La rete del luogo della presentazione finale non è nota: le istruzioni dicono, in quest'ordine, la rete della sede, l'hotspot, il piano B; l'indirizzo dell'hotspot nel firewall di Azure si apre **solo con il sì di Firas**.
@@ -49,14 +51,16 @@ Scrivere come si avvia la demo dell'11/12 e come la si fa vedere durante la pres
 1. Crea il ramo `m9-t19-istruzioni-per-avviare-e-far-vedere-la-demo-finale` da `origin/main` e spingilo.
 2. Leggi le istruzioni del SAL 2 e `copione-demo.md`. Scrivi per ogni passo se resta uguale o cambia, e perché.
 3. Controlla lo stato dei dati con `npm run demo -- --stato` (dalla cartella `caricamento/`, sola lettura) e scrivi cosa trovi. Se i dati del 4/12 ci sono ancora, scrivi a Firas e ad Andrea Asselle.
-4. Dopo il cambio di password e chiavi di M9 - T2, riprova l'avvio in ordine e il piano B con i valori nuovi (chiedili a Firas). Scrivi cosa hai riprovato e cosa no.
-5. Scrivi `istruzioni-demo-finale.md`. Fai seguire una volta le istruzioni a una persona che non le ha scritte, senza aiuto: scrivi dove si è bloccata e correggi.
-6. Commit, push e pull request. Scrivi a Firas che sono pronte: la prova generale è M9 - T20.
+4. La firma dell'11/12: leggi la data limite delle vendite del 2026 (sola lettura) e cosa è stato firmato il 4/12. Scrivi in `istruzioni-demo-finale.md` quale contratto si firma l'11/12 (un 2026 se è ancora aperto, altrimenti il rinnovo 2027 del titolare) e provalo dall'app fino alla firma. Il contratto di prova si toglie con Andrea Asselle, col sì di Firas. Se il flusso del copione cambia, scrivi a Firas e a Vincenzo (M9 - T18, lo speech).
+5. Dopo il cambio di password e chiavi di M9 - T2, riprova l'avvio in ordine e il piano B con i valori nuovi (chiedili a Firas). Scrivi cosa hai riprovato e cosa no.
+6. Scrivi `istruzioni-demo-finale.md`. Fai seguire una volta le istruzioni a una persona che non le ha scritte, senza aiuto: scrivi dove si è bloccata e correggi.
+7. Commit, push e pull request. Scrivi a Firas che sono pronte: la prova generale è M9 - T20.
 
 ## Fatto quando
 
 - Ogni passo del SAL 2 è confermato o cambiato, con il motivo.
 - Lo stato dei dati dopo il 4/12 è scritto (con la data e l'esito di `--stato`).
+- È scritto quale contratto si firma l'11/12, con la data limite delle vendite del 2026 letta (e la data in cui l'hai letta); la firma è stata provata dall'app e il contratto di prova è tolto.
 - Avvio e piano B sono stati riprovati con le password e le chiavi nuove, oppure è scritto cosa non è stato riprovato.
 - Una persona che non ha scritto le istruzioni le ha seguite fino alla demo senza chiedere (nome e data nella pull request).
 - Nel file non ci sono password, chiavi, indirizzi email o dati personali.
