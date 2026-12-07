@@ -258,7 +258,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Dopo le prove del 3/12 provare l'approvazione con chi approverà alla demo e togliere i contratti di prova dal database: restano solo i dimostrativi e Power BI torna a 2 stand. A pulizia fatta scrive lei ad Andrea Comin (M9 - T11) e a Babacar (M9 - T9).
 - [x] **M9 - T11** Report Power BI aggiornato dopo la pulizia · Andrea Comin (BAD) · 1 h · entro 3/12 · fatto il 3/12 (la sera)
   - Cosa fare: Dopo il messaggio di Andrea Asselle (database pulito), aggiornare il report Power BI e salvarlo sulla pagina del confronto 2024–2025, così la demo del 4/12 lo apre già aggiornato (resto di M8 - T9).
-- [ ] **M9 - T14** Esito del SAL 2 · Albert (BAD) · 1 h · entro 8/12 · ore 12:00
+- [x] **M9 - T14** Esito del SAL 2 · Albert (BAD) · 1 h · entro 8/12 · ore 12:00 · fatto il 7/12 (scritta da Firas: il cliente non ha risposto)
   - Cosa fare: Scrivere cosa ha risposto il cliente il 4/12, in particolare alle due richieste della slide 7 (codici dei biglietti 2026, date e listino 2027), e scrivere a Vincenzo solo se la risposta cambia qualcosa. Scrivere anche cosa ha detto il cliente sulle uscite (il QR letto all'entrata e all'uscita) e avvisare Firas.
 - [x] **M9 - T5** Correzioni all'app e al flusso dopo il SAL · Andrea Asselle (BAD) · 3 h · entro 5/12 · fatto il 5/12
   - Cosa fare: Dopo la demo, far mostrare all'app chi ha approvato, evitare la seconda richiesta di approvazione e scrivere giusto il messaggio dell'allerta; poi avvisare Andrea Comin per l'esportazione.
@@ -278,7 +278,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL ma con la grafica della pagina pubblica (variante F), in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
 - [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 8/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
-- [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **si fa solo se Albert gli scrive perché la risposta del cliente cambia qualcosa**
+- [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **scartata il 7/12: non si fa** (il cliente non ha risposto: restano i codici `T` e cifre e le date provvisorie, `esito-sal2.md`)
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12. Il listino 2027 e le uscite non sono di questa task.
 - [ ] **M9 - T13** README allineato alle scelte del 2/12 e letto da una persona esterna · Andrea Comin (BAD) · 2 h · entro 8/12
   - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
