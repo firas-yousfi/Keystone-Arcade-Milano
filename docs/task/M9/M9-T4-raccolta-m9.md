@@ -9,7 +9,7 @@
 | **Ore** | 1 |
 | **Entro** | giovedì 10/12 |
 | **Ramo** | `m9-t4-raccolta-m9` |
-| **Dipende da** | M9 - T1, M9 - T2, M9 - T5, M9 - T6, M9 - T7, M9 - T8, M9 - T9, M9 - T10, M9 - T11, M9 - T12, M9 - T13, M9 - T14, M9 - T15, M9 - T16, M9 - T17, M9 - T18, M9 - T19, M9 - T20, M9 - T21, M9 - T22, M9 - T24, M9 - T25, M9 - T26, M0 - T4 |
+| **Dipende da** | M9 - T1, M9 - T2, M9 - T5, M9 - T6, M9 - T7, M9 - T8, M9 - T9, M9 - T10, M9 - T11, M9 - T12, M9 - T13, M9 - T14, M9 - T15, M9 - T16, M9 - T17, M9 - T18, M9 - T19, M9 - T20, M9 - T21, M9 - T22, M9 - T23, M9 - T24, M9 - T25, M9 - T26, M9 - T27, M0 - T4 |
 | **Sblocca** | nessuna (M9 è l'ultima macrotask) |
 
 ## Obiettivo
