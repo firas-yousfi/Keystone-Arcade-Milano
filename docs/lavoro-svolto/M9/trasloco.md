@@ -1,8 +1,8 @@
 # Consegna e ricostruzione di ARCADE Milano
 
 **Task:** M9-T2
-**Data:** 6 dicembre 2026
-**Stato:** documentazione preliminare; verifiche finali ancora da completare.
+**Data:** 6 dicembre 2026, aggiornato il 7 dicembre 2026
+**Stato:** consegna non completata; restano le verifiche della sezione 8 e i passi da zero (sezione 10).
 
 ## 1. Scopo e decisione sul trasferimento
 
@@ -36,7 +36,7 @@ Per ricostruire l'ambiente di sviluppo sono necessari:
 - Node.js per gli eventuali componenti che lo richiedono;
 - Power BI Desktop per aprire e aggiornare il report.
 
-La procedura Power Platform documentata usa .NET SDK 10.0.404 e Power Apps CLI 2.15.1.
+La procedura Power Platform documentata usa .NET SDK 10.0.404 e Power Apps CLI 2.15.1; le esportazioni di prova del 7/12 sono state fatte con la 2.16.1.
 
 Le versioni effettivamente installate e disponibili nell'ambiente di consegna devono essere verificate prima della ricostruzione.
 
@@ -108,6 +108,8 @@ In base alle decisioni condivise il 2 dicembre:
 
 Prima della consegna devono essere documentati il credito Azure eventualmente residuo e le regole di accesso attualmente presenti. Non vengono modificati firewall, risorse o configurazioni Azure senza autorizzazione esplicita.
 
+**Al 7/12/2026.** Il credito residuo di Azure for Students è di circa 70 € (comunicato da Albert dal portale Azure); che basti fino al 20/12 non è verificato. Le regole del firewall del server PostgreSQL (solo i nomi, senza indirizzi) sono cinque: `ip-albert`, `ip-andrea`, `ip-vincenzo`, `ip-scuola-3` e `ClientIPAddress_2026-12-2_17-35-42` (aperta il 2/12); è attiva anche l'opzione che consente l'accesso dai servizi di Azure, che serve all'API e ai flussi e non si tocca. Le regole si tolgono solo col sì di Firas e non prima dell'11/12: per la presentazione può servire un indirizzo in più.
+
 ## 6. Credenziali e variabili
 
 Le credenziali non devono essere inserite nel repository, nei documenti di consegna o nei commit.
@@ -148,13 +150,13 @@ Prima di dichiarare completata la consegna devono essere completati e documentat
 - [x] Ultimo export della soluzione Power Platform verificato con PAC CLI (`ARCADE-dev`).
 - [x] Prova di ripetibilità dell'export con due esportazioni consecutive (nessuna differenza nei sorgenti applicativi; variano solo i riferimenti dinamici generati dall'export).
 - [ ] Ripetizione del test di modifica minima in Power Apps Studio e ripristino.
-- [x] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni e aggiornamento di `docs/lavoro-svolto/M3/connettore-prove.md`.
-- [x] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €.
+- [ ] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni: dichiarato riuscito il 7/12 (Babacar Sy) ma da ripetere dopo la pulizia dei contratti di prova, perché data di firma e contratti usati non sono scritti (`docs/lavoro-svolto/M3/connettore-prove.md`).
+- [ ] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €. Da ripetere con lo stand libero: oggi un contratto non annullato lo occupa.
 - [ ] Verifica dei valori di controllo su Power BI, cruscotto e portale.
-- [x] Rimozione del contratto di prova dopo il controllo.
+- [ ] Rimozione dei contratti di prova: la sera del 7/12 ne restano tre oltre ai due dimostrativi; si tolgono con la sequenza di `docs/lavoro-svolto/M4/contratto.md`, col sì di Firas. Dopo devono restare solo i due dimostrativi.
 - [ ] Rotazione coordinata delle credenziali e verifica dei componenti dipendenti.
 - [ ] Verifica della rilettura delle 1.005 visite dell'utente P1-A12.
-- [x] Documentazione del credito Azure residuo (~70 € su Azure for Students); resta da allegare l'elenco verificato delle regole firewall PostgreSQL dal portale Azure (senza IP personali).
+- [x] Credito Azure residuo (circa 70 €, sezione 5) ed elenco dei nomi delle regole del firewall (sezione 5), senza indirizzi.
 - [ ] Conferma delle responsabilità future di hosting e gestione Azure.
 
 Le attività che dipendono da altri membri del team o da autorizzazioni non devono essere segnate come completate senza conferma.
@@ -169,26 +171,27 @@ Le attività che dipendono da altri membri del team o da autorizzazioni non devo
 - `docs/lavoro-svolto/M9/confronto-dei-numeri.md`
 - `docs/lavoro-svolto/M9/report-aggiornato.md`
 
-## 10. Stato della consegna
+## 10. Stato della consegna e limiti noti
 
-Questo documento è una base di lavoro per M9-T2. La consegna non è completata finché le verifiche elencate nella sezione 8 non sono state eseguite, documentate e coordinate con i responsabili.
+La consegna non è completata finché le verifiche della sezione 8 non sono state eseguite, documentate e coordinate con i responsabili. Mancano anche i passi per rifare tutto da zero che la sezione 4 non scrive ancora: come si crea il primo amministratore con la password, gli indirizzi veri dei destinatari dalla pagina Gestione, i flussi «Allerta» e «Scadenze» spenti, l'interruttore `inProva`, gli utenti `demo.*` usati dai flussi, le connessioni da rifare e chi paga e gestisce Azure dopo la consegna.
+
+**Limiti noti**
+
+- La soluzione non si ricostruisce in un ambiente pulito senza il componente `key_Keystone.PlanimetriaV3` (vedi la sezione sulla dipendenza): oggi sta solo nell'ambiente `ARCADE-dev`.
+- Nessuna installazione in un altro ambiente è stata provata (scelta del 2/12): le istruzioni di questo documento non sono eseguite da zero e l'importazione con i connettori premium non è mai provata.
+- Per il 2026 la data limite delle vendite è il 3/12/2026 (risposta del cliente C8): dopo quella data l'API risponde «Vendite chiuse» alla firma di un contratto 2026 con una data di firma successiva (anche quella di oggi, se la data non è indicata). Il 2027 ha la data limite al 2/12/2027, con date dell'edizione provvisorie.
+- Dal 15/12 app e flussi dell'ambiente Developer non sono più raggiungibili e dopo l'11/12 decide Factory Studios.
 
 ## Dipendenza da chiarire nell'esportazione Power Platform
 
 Nell'esportazione della soluzione, `Solution.xml` dichiara `key_Keystone.PlanimetriaV1` tra i `RootComponents`, mentre la sezione `MissingDependencies` segnala che la Canvas App `ARCADE Back-office` (`key_arcadebackoffice_310e8`) dipende dal controllo PCF `key_Keystone.PlanimetriaV3` (`solution="Active"`), già presente nell'ambiente `ARCADE-dev` ma non incluso nel pacchetto esportato. `Solution.xml` non va modificato e `V3` non va sostituita con `V1`: per rendere la soluzione ricostruibile in un ambiente pulito occorre includere il componente `key_Keystone.PlanimetriaV3` nell'ambiente di destinazione.
 
-## Stato della consegna - 6 dicembre 2026
+## Stato della consegna - 7 dicembre 2026
 
-L'esportazione della soluzione Power Platform è stata eseguita il 6/12 e i file aggiornati sono inclusi nel repository. La documentazione del pacchetto e le istruzioni di ricostruzione sono state preparate. Il README rimanda a questo documento.
+L'ultima esportazione della soluzione Power Platform è del 6/12 e sta in `power-platform/ARCADE/`. Il 7/12 sono state ripetute due esportazioni di prova, senza nuovi file nel repository: varia solo qualche riferimento generato dall'esportazione. La documentazione del pacchetto è pronta e il README rimanda a questo documento.
 
-Il connector 1.3.0 è stato provato sull'API reale: 7 operazioni GET su 7 hanno restituito risposte corrette. Le 5 operazioni di scrittura non sono state eseguite per evitare modifiche ai dati reali.
+Il connector 1.3.0 è stato provato il 6/12 sull'API reale con le 7 operazioni di lettura. Il 7/12 sono state dichiarate riuscite anche le 5 di scrittura, ma i dettagli non sono scritti e il database dopo le prove non coincide con la pulizia dichiarata: la prova si ripete dopo la pulizia (sezione 8).
 
-**Verifiche residue non eseguite e demandate alla successiva presa in carico:**
-- seconda esportazione consecutiva e prova della modifica minima;
-- chiarimento della dipendenza mancante `key_Keystone.PlanimetriaV3`;
-- preventivo di controllo P1-A07 e confronto finale dei valori nei sistemi;
-- rilettura delle 1.005 visite di P1-A12;
-- rotazione delle password e delle chiavi e verifica dei servizi con i nuovi valori;
-- raccolta del credito Azure residuo, delle regole firewall e della responsabilità futura di hosting.
+**Ancora da fare:** una nuova esportazione dopo l'ultima modifica dell'app (M9 - T26) con la prova della modifica minima; la pulizia dei contratti di prova e il controllo ripetuto; i valori di controllo in Power BI, cruscotto e portale; la rotazione di password e chiavi; le 1.005 visite di `P1-A12`; i passi da zero della sezione 10; la conferma di chi gestisce e paga Azure dopo la consegna.
 
-Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate apertamente e restano a carico della successiva presa in carico del progetto.
+Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate apertamente e restano a carico di chi chiude M9 - T2.

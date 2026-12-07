@@ -1,4 +1,4 @@
-﻿# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
+# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
 
 Data delle prove: 17/11/2026. Ambiente Power Apps: `ARCADE-dev`. Connettore personalizzato: **ARCADE Milano**, costruito sul contratto OpenAPI 2.0 versione 1.1.0 (`api/specifica/arcade-openapi-2.0.json`), che non è stato modificato.
 
@@ -138,7 +138,8 @@ Test eseguiti sull'API reale con identità demo amministratore.
 - `registraPagamento`
 - `aggiornaAnomalia`
 
-- `registraPagamento`
-- `aggiornaAnomalia`
+Le cinque scritture sono state eseguite il 7/12: vedi sotto.
 
-La verifica funzionale del connettore è completa (07/12/2026, ambiente ARCADE-dev, identità amministratore@esempio.test): 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
+Verifica del 7/12/2026 (ambiente ARCADE-dev, identità demo di amministratore), come dichiarata da Babacar Sy: la verifica funzionale del connettore è completa, 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
+
+**Da ripetere.** La sera del 7/12 la lettura del database (solo lettura) ha confermato la riga 1 della quarantena a `da_gestire`, con `gestita_da`, `gestita_il` e `nota` vuoti, e nessun pagamento dal 2026 in poi. Ha però trovato tre contratti 2026 di prova ancora presenti, oltre ai due dimostrativi: la pulizia dichiarata non è completa. Non sono scritti la data di firma usata né il contratto su cui la firma ha funzionato, e dal 3/12 la data limite delle vendite 2026 impedisce la firma senza una data passata. La prova delle cinque scritture e del preventivo di controllo si ripete dopo la pulizia dei contratti (M9 - T2, `docs/lavoro-svolto/M9/trasloco.md`).
