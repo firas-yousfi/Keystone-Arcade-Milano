@@ -145,15 +145,16 @@ Questi dati sono riferimenti già riconciliati, ma non sostituiscono il controll
 
 Prima di dichiarare completata la consegna devono essere completati e documentati:
 
-- [ ] Ultimo export della soluzione Power Platform.
-- [ ] Prova di ripetibilità dell'export con due esportazioni consecutive senza differenze non spiegate.
+- [x] Ultimo export della soluzione Power Platform verificato con PAC CLI (`ARCADE-dev`).
+- [x] Prova di ripetibilità dell'export con due esportazioni consecutive (nessuna differenza nei sorgenti applicativi; variano solo i riferimenti dinamici generati dall'export).
+- [ ] Ripetizione del test di modifica minima in Power Apps Studio e ripristino.
 - [ ] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni e aggiornamento di `docs/lavoro-svolto/M3/connettore-prove.md`.
 - [ ] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €.
 - [ ] Verifica dei valori di controllo su Power BI, cruscotto e portale.
 - [ ] Rimozione del contratto di prova dopo il controllo.
 - [ ] Rotazione coordinata delle credenziali e verifica dei componenti dipendenti.
 - [ ] Verifica della rilettura delle 1.005 visite dell'utente P1-A12.
-- [ ] Documentazione del credito Azure residuo e delle regole firewall, senza riportare IP personali nel repository.
+- [ ] Documentazione del credito Azure residuo (~70 € su Azure for Students); resta da allegare l'elenco verificato delle regole firewall PostgreSQL dal portale Azure (senza IP personali).
 - [ ] Conferma delle responsabilità future di hosting e gestione Azure.
 
 Le attività che dipendono da altri membri del team o da autorizzazioni non devono essere segnate come completate senza conferma.
@@ -174,7 +175,7 @@ Questo documento è una base di lavoro per M9-T2. La consegna non è completata 
 
 ## Dipendenza da chiarire nell'esportazione Power Platform
 
-Nell'esportazione della soluzione, `Solution.xml` segnala la dipendenza mancante `key_Keystone.PlanimetriaV3` per la Canvas App ARCADE Back-office. Nel repository è presente il controllo `key_Keystone.PlanimetriaV1`, ma non risulta la cartella della versione V3. La dipendenza va chiarita con il team prima di considerare l'esportazione ricostruibile e pronta per un utilizzo operativo. Non sostituire V3 con V1.
+Nell'esportazione della soluzione, `Solution.xml` dichiara `key_Keystone.PlanimetriaV1` tra i `RootComponents`, mentre la sezione `MissingDependencies` segnala che la Canvas App `ARCADE Back-office` (`key_arcadebackoffice_310e8`) dipende dal controllo PCF `key_Keystone.PlanimetriaV3` (`solution="Active"`), già presente nell'ambiente `ARCADE-dev` ma non incluso nel pacchetto esportato. `Solution.xml` non va modificato e `V3` non va sostituita con `V1`: per rendere la soluzione ricostruibile in un ambiente pulito occorre includere il componente `key_Keystone.PlanimetriaV3` nell'ambiente di destinazione.
 
 ## Stato della consegna - 6 dicembre 2026
 

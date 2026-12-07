@@ -1,4 +1,4 @@
-# ARCADE Milano · Stato del progetto
+﻿# ARCADE Milano · Stato del progetto
 
 Aggiornato al 4 dicembre 2026. Autore: Firas Yousfi, team Keystone.
 
@@ -272,7 +272,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Far mostrare all'indirizzo base dell'API una pagina con i link ad accedi, Gestione, portale e cruscotto al posto di «Risorsa non trovata»; ripubblicare l'API solo col sì di Firas.
 - [ ] **M9 - T16** Scaletta e contenuti della presentazione finale · Alessio (BID) · 3 h · entro 6/12
   - Cosa fare: Scrivere cosa si racconta l'11/12 (chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione), con la fonte di ogni fatto e la durata da confermare.
-- [x] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 6/12 · consegna documentale pubblicata il 6/12; verifiche residue dichiarate in trasloco.md
+- [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 6/12 · consegna documentale pubblicata il 6/12; verifiche residue dichiarate in trasloco.md
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
 - [ ] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 7/12
   - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL, in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
