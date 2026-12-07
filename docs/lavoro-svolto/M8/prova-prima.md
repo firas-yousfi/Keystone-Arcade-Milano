@@ -87,7 +87,7 @@ Durante la prova un clic su «Disdici» è andato per sbaglio sulla riga di `C20
 <!-- fine solo team -->
 | P5 | L'app non mostra chi ha approvato né il suo commento (l'API li ha: `approvato_da`, `commento_approvazione`). È l'ultimo punto del punto 4 di «Cosa resta aperto» di `contratto.md` | Andrea Asselle | **corretto il 5/12** (M9 - T5): la nota nel dettaglio di Contratti dice «Approvato da …» o «Rifiutato da …» con il commento, tagliato a 60 caratteri; il commento intero compare passando il mouse. Provato su un contratto approvato e su uno rifiutato |
 | P6 | I messaggi dei flussi partono dall'account Outlook di chi ha creato il flusso (Babacar per «Scadenze e solleciti», Andrea Asselle per «Campagna di rinnovo»). Il primo promemoria è finito in Spam su Gmail («Viola le linee guida sul mittente raccomandate da Google») e Alessio non lo vedeva | il team (account di servizio, già tra le cose aperte di M5) | aperto |
-| P7 | In due esecuzioni su tre di «Scadenze e solleciti» il secondo messaggio è arrivato circa 15 minuti dopo il primo, mentre il flusso finiva in 4 secondi; nella terza sono arrivati insieme. Causa non nota | Babacar | aperto |
+| P7 | In due esecuzioni su tre di «Scadenze e solleciti» il secondo messaggio è arrivato circa 15 minuti dopo il primo, mentre il flusso finiva in 4 secondi; nella terza sono arrivati insieme. Causa non trovata (M9 - T9, 7/12): il ritardo non è nel flusso; resta l'ipotesi di un rinvio temporaneo del server ricevente su messaggi non autenticati (P6), non provata. Misure in `docs/lavoro-svolto/M9/solleciti-in-ritardo.md` | Babacar | **limite noto** (7/12) |
 | P8 | In Contratti il pulsante «Chiedi approvazione» resta acceso dopo l'invio: premendolo di nuovo parte una seconda richiesta per lo stesso contratto | Andrea Asselle | **confermato e corretto il 5/12** (M9 - T5): dopo l'invio il pulsante dice «Richiesta inviata» ed è spento, anche uscendo e rientrando nella schermata, finché non si riapre l'app; con due clic veloci parte una sola richiesta (una sola esecuzione del flusso) |
 | P9 | Report Power BI: con i due contratti dimostrativi firmati, dopo «Aggiorna» contratti ed € erano «senza dati» (2 stand e 28 m² sì). Con un terzo contratto firmato compaiono (3 contratti, 32.704,40 €). La prima lettura, prima di «Aggiorna», mostrava ancora i dati di prima della pulizia del 30/11 | Andrea Comin (M8 - T9) | aperto |
 
@@ -115,13 +115,13 @@ Alla fine ho tolto tutto quello che era stato creato, e anche `C2026-9003` (`P1-
 
 ## Cosa resta aperto
 
-1. **I problemi P6, P7 e P9** sono aperti e hanno ognuno chi li risolve. P5 e P8 sono corretti e P3 è un limite noto (5/12, M9 - T5).
+1. **I problemi P6 e P9** sono aperti e hanno ognuno chi li risolve. P5 e P8 sono corretti; P3 è un limite noto (5/12, M9 - T5) e lo è anche P7 (7/12, M9 - T9).
 2. **Invito di rinnovo a Demo Due:** superato il 2/12: la campagna è stata rilanciata dopo la pulizia e ha mandato un invito a ciascuno dei due espositori dimostrativi (`prova-dopo.md`).
 
 <!-- solo team -->
 1. **Il direttore commerciale per la demo:** superato il 3/12: alla demo approva Andrea Comin, scritto in Gestione (deve restare un utente dell'organizzazione). La scelta per la prova del 30/11 era Alessio Bonina.
 2. **Gli indirizzi finti nei flussi** (`demo.commerciale`<!-- solo team -->`@esempio.test`<!-- fine solo team --> e `demo.approvatore`<!-- solo team -->`@esempio.test`<!-- fine solo team -->) vanno creati o cambiati nell'ambiente nuovo (M9 - T2): vedi «Cosa ho deciso».
-3. **I problemi P6, P7 e P9** hanno ognuno chi li risolve. P5 e P8 sono corretti e P3 è un limite noto (5/12, M9 - T5).
+3. **I problemi P6 e P9** hanno ognuno chi li risolve. P5 e P8 sono corretti; P3 è un limite noto (5/12, M9 - T5) e lo è anche P7 (7/12, M9 - T9).
 4. **Invito di rinnovo a Demo Due:** superato il 2/12 (vedi il punto 2 sopra). Nella prova del 30/11 la campagna doveva mandare un solo invito, a Demo Uno (`ESP9001`), perché Demo Due (`ESP9002`) ha già un contratto 2027 (`C2027-0001`); dopo la pulizia e il rilancio del 2/12 ne è partito uno per ciascuno dei due espositori dimostrativi.
 5. **Dopo ogni prova della demo** (2/12 pomeriggio e 3/12 mattina): togliere i dati creati, riaprire le anomalie gestite per prova, spegnere allerta e solleciti e rimettere le tre righe di stato dell'allerta a «non avvisato».
 <!-- fine solo team -->

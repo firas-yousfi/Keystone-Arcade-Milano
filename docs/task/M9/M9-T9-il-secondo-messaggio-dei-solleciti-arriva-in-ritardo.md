@@ -1,53 +1,78 @@
-﻿# M9 - T9 — Verifica ritardo invio secondo messaggio (`Scadenze e solleciti`)
+# M9 - T9 · Il secondo messaggio dei solleciti arriva in ritardo
 
-- **Autore:** Babacar Sy
-- **Data verifica:** 06/12/2026 (analisi log cronologia Power Automate e intestazioni SMTP dei messaggi `[PROVA]` del 30/11/2026)
-- **Flusso analizzato:** `Scadenze e solleciti` (ambiente `ARCADE-dev`)
-- **Problemi collegati:** **P6** (mittente legato a connessione personale `@edu-its.it` con `SPF SOFTFAIL` / `DMARC FAIL`) e **P7** (ritardo di ~15 minuti sul recapito del secondo messaggio)
+**Prima di iniziare leggi `AGENTS.md`.**
 
----
+| | |
+|---|---|
+| **Chi** | Babacar Sy |
+| **Squadra** | BAD |
+| **Ore** | 2 |
+| **Entro** | sabato 5/12 |
+| **Ramo** | `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo` |
+| **Dipende da** | M5 - T2, M9 - T7 |
+| **Sblocca** | M9 - T2, M9 - T19, M9 - T4 |
 
-## 1. Obiettivo della verifica
+## Obiettivo
 
-Stabilire con certezza se il ritardo di circa 15 minuti osservato sul recapito del secondo messaggio nelle prove di M8 sia causato:
-1. da un blocco o rallentamento interno al ciclo *Per ogni contratto* di **Power Automate**, oppure
-2. dal **server di posta / ricezione (SMTP)** a valle dell'invio da parte del flusso.
+Capire perché in due prove su tre il secondo messaggio del flusso «Scadenze e solleciti» è arrivato circa quindici minuti dopo il primo, anche se il flusso finiva in 4 secondi, e scrivere cosa dire al cliente: una causa, oppure le misure fatte e il limite noto.
 
----
+## Contesto
 
-## 2. Metodologia e dati raccolti
+- **Nota del 3/12 (ordine di M9).** Il messaggio di Andrea Asselle (M9 - T7) è già arrivato il 3/12 (`docs/lavoro-svolto/M9/pulizia-dopo-le-prove.md`): puoi cominciare dopo il SAL. Scrivi l'esito di P7 anche nella riga corrispondente di `docs/lavoro-svolto/M8/prova-prima.md`. Si fa prima di M9 - T2 e di M9 - T19.
+- La task nasce dalla rilettura di M8 del 2/12 (`docs/decisioni/2026-12-02-raccolta-m8.md`, sezione 7). È il problema **P7** di `docs/lavoro-svolto/M8/prova-prima.md`: «causa non nota», assegnato a Babacar, aperto e senza una task. Nella terza esecuzione i due messaggi sono arrivati insieme.
+- **La task parte da un messaggio di Andrea Asselle**, che te lo scrive a fine M9 - T7 (database pulito): finché non ti arriva, non fare niente. Il suo testo dice le stesse cose di questa task.
+- Il flusso è spento fuori dalle prove e si accende solo per provarlo (`docs/lavoro-svolto/M5/scadenze-e-solleciti.md`). Con l'interruttore `inProva` acceso i messaggi restano alla casella del team.
+- **Non si toccano app e flussi prima del SAL del 4/12.** Le prove si fanno dopo. Se per la causa serve cambiare il flusso, avvisa Andrea Comin: l'esportazione di M9 - T2 viene dopo.
+- Un'ipotesi da controllare per prima (non verificata): il ritardo non è del flusso ma dell'invio dall'account personale che ha creato il flusso, la stessa causa di P6 (messaggi in Spam).
+- Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 
-Sono state analizzate **3 esecuzioni** del flusso `Scadenze e solleciti` in modalità prova (`inProva = true`, destinatario di test `keystone.milano111@gmail.com`) relative ai due contratti dimostrativi (`C2026-9004` e `C2026-9005`), confrontando:
-- la durata complessiva dell'esecuzione nella cronologia di Power Automate;
-- le intestazioni tecniche (`Mostra originale` su Gmail: timestamp di creazione su Microsoft Exchange `eurprd04.prod.outlook.com`, timestamp di ricezione `Received:` su Google SMTP e stato di autenticazione `SPF` / `DMARC`).
+## Input
 
-### Tabella riepilogativa delle 3 prove (6 messaggi totali)
+| Cosa | Dove |
+|---|---|
+| Il problema | `docs/lavoro-svolto/M8/prova-prima.md` (P6 e P7) |
+| Il flusso e le sue prove | `docs/lavoro-svolto/M5/scadenze-e-solleciti.md` |
 
-| Prova | Messaggio | Tipo avviso | Contratto | Creato su Exchange (ora IT) | Ricevuto su Gmail (ora IT) | Ritardo di consegna | Stato SPF / DMARC |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Prova 1** (21:46) | Msg 1 | Promemoria di pagamento | `C2026-9005` | 21:46:55 | 21:46:59 | **4 secondi** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
-| **Prova 1** (21:46) | Msg 2 | Promemoria di pagamento | `C2026-9004` | 21:46:51 | 22:01:50 | **899 secondi (~15 min)** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
-| **Prova 2** (22:09) | Msg 1 | Sollecito di pagamento | `C2026-9005` | 22:09:51 | 22:09:55 | **4 secondi** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
-| **Prova 2** (22:09) | Msg 2 | Sollecito di pagamento | `C2026-9004` | 22:09:51 | 22:25:22 | **931 secondi (~15 min 31 s)** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
-| **Prova 3** (22:29) | Msg 1 | Passaggio amministrazione | `C2026-9004` | 22:29:11 | 22:29:14 | **3 secondi** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
-| **Prova 3** (22:29) | Msg 2 | Passaggio amministrazione | `C2026-9005` | 22:29:10 | 22:29:14 | **4 secondi** | `SPF: SOFTFAIL` / `DMARC: FAIL` |
+## Cosa produrre
 
----
+- `docs/lavoro-svolto/M9/solleciti-in-ritardo.md`: tabella `Esecuzione | Ora di invio (cronologia del flusso) | Ora di arrivo (intestazioni del messaggio) | Ritardo`, e cosa hai fatto, come l'hai provato, cosa hai deciso e cosa resta aperto.
 
-## 3. Analisi tecnica dei risultati
+## Passi
 
-1. **Power Automate non introduce alcun ritardo:**
-   - Tutte le esecuzioni nella cronologia completano l'intero flusso in **1–4 secondi** (`Riuscito`).
-   - Dalle intestazioni `Date:` di Exchange risulta che i due messaggi di ciascuna prova vengono presi in carico dal server SMTP nello **stesso secondo** (es. `22:09:51` per entrambi i messaggi nella Prova 2; `22:29:10` e `22:29:11` nella Prova 3).
-2. **Causa reale del ritardo (~15 minuti) sul secondo messaggio (collegamento diretto P6 -> P7):**
-   - Il connettore *Office 365 Outlook* del flusso utilizza l'account personale `babacar.sy@edu-its.it` (**P6**). I messaggi spediti da Exchange verso Gmail risultano sistematicamente non allineati (`SPF: SOFTFAIL`, `DMARC: 'FAIL'`).
-   - Quando due email ravvicinate con lo stesso mittente non autenticato e struttura simile raggiungono lo stesso server destinatario (`keystone.milano111@gmail.com`) nello stesso secondo, il server ricevente applica un **greylisting / throttling temporaneo** sul secondo invio, differendone l'accettazione di circa **15 minuti** (`899 s` nella Prova 1, `931 s` nella Prova 2).
-   - Nella Prova 3, inviata 20 minuti dopo sullo stesso canale ormai già riconosciuto temporaneamente dal ricevente, entrambi i messaggi sono stati consegnati in **3–4 secondi**.
+1. Crea il ramo `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo` da `origin/main` e spingilo.
+2. Con `inProva` acceso, lancia il flusso tre volte a distanza di qualche minuto con le stesse due scadenze di prova, solo verso la casella del team.
+3. Per ogni esecuzione scrivi l'ora in cui il flusso ha spedito ciascun messaggio (cronologia) e l'ora scritta nelle intestazioni del messaggio ricevuto («Date» e «Received»). Così si vede se il ritardo è prima o dopo l'invio.
+4. Se il ritardo c'è sempre dopo l'invio e dipende dal mittente, è P6: scrivilo fra i limiti noti con le misure e dillo al team (l'account di servizio lo sceglie Factory Studios).
+5. Se il ritardo è nel flusso, cerca nelle azioni (attese, ripetizioni, limiti di velocità) e correggi; avvisa Andrea Comin.
+6. Pulizia: spegni il flusso, rimetti `inProva` com'era e togli le scadenze di prova.
+7. Scrivi `docs/lavoro-svolto/M9/solleciti-in-ritardo.md`. Commit, push e pull request.
 
----
+## Fatto quando
 
-## 4. Stato finale e pulizia ambiente
+- Ci sono le misure di almeno tre esecuzioni (invio e arrivo di ogni messaggio).
+- La causa è scritta, oppure è scritto che non è stata trovata e il ritardo è fra i limiti noti.
+- Se hai cambiato il flusso, Andrea Comin è stato avvisato.
+- Il flusso è spento e le scadenze di prova sono tolte.
+- Il file `docs/lavoro-svolto/M9/solleciti-in-ritardo.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
+- Dopo il merge in `main` il ramo `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
-- Parametro `giornoDiProva` ripristinato a valore vuoto (`""`) e salvato nel flusso `Scadenze e solleciti`.
-- Flusso `Scadenze e solleciti` disattivato (`Stato: No`) al termine delle verifiche per evitare esecuzioni pianificate non richieste.
-- **Raccomandazione per la messa in produzione:** sostituire la connessione personale *Office 365 Outlook* con una casella condivisa istituzionale dotata di record SPF/DKIM/DMARC allineati (risoluzione di **P6**), eliminando così alla radice anche i differimenti da *greylisting* (**P7**).
+**Prova a mano:** i passi 2 e 3, sul flusso.
+
+## Cosa NON fare
+
+- Non toccare i flussi prima del SAL del 4/12.
+- Non mandare messaggi a indirizzi veri: solo alla casella del team, con `inProva` acceso.
+- Non cambiare le date dei solleciti (7 giorni prima, il giorno dopo, altri 15 giorni).
+- Non lasciare scadenze di prova nei dati e non lanciare `npm run demo -- --togli`.
+
+## Dati
+
+Non lavora sui dati del cliente: usa scadenze di prova da togliere.
+
+## Consegna
+
+- **Ramo:** `m9-t9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo`, staccato da `origin/main` come in `AGENTS.md`.
+- **Messaggio di commit** (una riga): `Si sa perché il secondo messaggio dei solleciti arriva con quindici minuti di ritardo`
+- **Pull request:** titolo `M9 - T9 Il secondo messaggio dei solleciti arriva in ritardo`. Nel testo scrivi la tabella delle misure e la causa.
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T9** …` e aggiungi in fondo alla riga `· fatto il 5/12` (la data vera).
+- **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).
