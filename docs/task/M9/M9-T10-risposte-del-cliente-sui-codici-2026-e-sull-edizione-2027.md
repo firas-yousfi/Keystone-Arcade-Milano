@@ -12,6 +12,8 @@
 | **Dipende da** | M7 - T9, M9 - T2, M9 - T14, M9 - T15 |
 | **Sblocca** | M9 - T13, M9 - T4 |
 
+> **Scartata il 7/12/2026 (Firas Yousfi): non si fa.** Il cliente non ha risposto alle domande del SAL 2 (`docs/lavoro-svolto/M9/esito-sal2.md`, M9 - T14): restano i codici `T` e cifre e le date provvisorie del 2027, quindi non c'è niente da adeguare. Vincenzo Angellotti: nessun ramo e nessun lavoro; la casella resta vuota, il codice non si riusa e le ore non contano nel carico. Se il cliente risponde dopo e la risposta cambia qualcosa, lo decide Firas. Quello che segue resta solo come storia.
+
 ## Obiettivo
 
 Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande della slide «Cosa ci serve da voi»: la forma dei codici dei biglietti 2026 e le date dell'edizione 2027. **La task parte da un messaggio di Albert** (M9 - T14), che scrive l'esito del SAL e ti avvisa solo se la risposta cambia qualcosa. Se il messaggio non arriva, i codici sono `T` e cifre e le date provvisorie restano: non c'è lavoro da fare e Firas la segna «non serviva». **Se martedì 8/12 alle 12:00 non ti è arrivato niente, scrivi tu a Firas** («Ciao Firas, non mi è arrivato nessun messaggio di Albert per M9 - T10: se al SAL il cliente non ha cambiato niente la task non serve. La scarti tu? Se invece qualcosa è cambiato, lo chiedo ad Albert.») e non fare altro finché non risponde: la scartata la segna lui.

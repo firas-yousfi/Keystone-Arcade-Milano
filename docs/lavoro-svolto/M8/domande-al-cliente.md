@@ -64,7 +64,20 @@ Il cliente ha detto che valuta volentieri queste proposte come lavoro futuro, e 
 - il passaporto del visitatore (QR per stand, un timbro al giorno, sconto sul biglietto 2027, classifica per classe);
 - gli sconti per rinnovo e per più stand.
 
-La disdetta non è più una proposta: il 26/11 il cliente l'ha chiesta ed è fatta (pagina Gestione). Non restano domande senza risposta.
+La disdetta non è più una proposta: il 26/11 il cliente l'ha chiesta ed è fatta (pagina Gestione).
+
+## Le quattro domande dopo il SAL 2 (4/12)
+
+Dopo il SAL 2 abbiamo scritto al cliente quattro domande (`SAL 2/domande-al-cliente-sal2.md`), con il valore che usiamo se non risponde. **Alla data del 7/12 il cliente non ha risposto a nessuna per iscritto** (esito in `docs/lavoro-svolto/M9/esito-sal2.md`, M9 - T14).
+
+| # | Domanda | Risposta del cliente | Cosa usiamo |
+|---|---|---|---|
+| S2-1 | Forma dei codici dei biglietti 2026 | non risposto | una T seguita da cifre (la pagina di scansione accetta da 6 a 12 cifre) |
+| S2-2 | Date ufficiali dell'edizione 2027 | non risposto | 17–19 dicembre 2027, non confermate |
+| S2-3 | Listino 2027: è pronto, i prezzi cambiano? | non risposto | i prezzi del 2026, provvisori; lo carica l'ufficio del cliente da Gestione |
+| S2-4 | Uscite: dove sono lette, per quali edizioni, in che forma ci arrivano i dati | detto a voce al SAL 2: il QR è letto all'entrata e all'uscita; il resto non risposto | nessun cambiamento al sistema finché non arrivano i dati; decide Firas |
+
+Le domande che restano senza risposta sono queste quattro.
 
 ## Come si manda, e dopo
 
