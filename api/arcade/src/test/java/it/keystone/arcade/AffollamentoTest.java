@@ -137,6 +137,8 @@ class AffollamentoTest extends ProvaFiera {
 		}
 		assertThat(corpo(senzaAccesso(AFFOLLAMENTO))).doesNotContain("presenti", "capienza", "percentuale", "soglia_pct",
 				"picco");
+		// M9 - T24: la home pubblica dice di non usare cookie; anche la chiamata non ne scrive a chi non ha l'accesso.
+		assertThat(senzaAccesso(AFFOLLAMENTO).getResponse().getHeaders("Set-Cookie")).isEmpty();
 	}
 
 	@Test
