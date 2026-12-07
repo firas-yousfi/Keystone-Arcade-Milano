@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Affollamento · variante A</title>
+  <link rel="stylesheet" href="../../api/arcade/src/main/resources/static/css/arcade.css">
+  <link rel="stylesheet" href="comune.css">
+  <style>
+    /* Variante A: tre blocchi grandi uno sotto l'altro, colorati per livello, con un consiglio. Sul computer i tre
+       blocchi stanno in fila. */
+    .blocchi { display: grid; gap: 12px; }
+    .blocco { border: 1px solid var(--line); border-left: 10px solid var(--liv); border-radius: 10px; padding: 16px 18px;
+      background: color-mix(in srgb, var(--liv) 14%, var(--surface)); display: flex; flex-direction: column; gap: 10px; }
+    .blocco[data-livello=soglia_superata] { background: color-mix(in srgb, var(--crit) 22%, var(--surface)); }
+    .blocco[data-livello=non_disponibile] { border-left-style: dashed; background: var(--surface); }
+    .blocco h2 { display: flex; flex-direction: column; gap: 2px; font-size: 22px; }
+    .blocco h2 small { font: 600 14px var(--f-body); color: var(--muted); letter-spacing: .04em; }
+    .blocco .etichetta { font-size: 20px; padding: 6px 16px 6px 8px; }
+    .blocco .etichetta .segno { width: 28px; height: 28px; font-size: 16px; }
+    .blocco p { font-size: 16px; }
+    @media (min-width: 760px) { .blocchi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <div class="prove">
+    <div class="prove-in">
+      <strong>Solo per le prove (variante A)</strong>
+      <span id="prove-scelte" class="prove-scelte" hidden>
+        <select id="scenario" aria-label="Scenario dei dati d'esempio"></select>
+        <label><input type="checkbox" id="interruttore-simulato"> Dati simulati</label>
+      </span>
+    </div>
+  </div>
+
+  <header class="barra">
+    <div class="barra-in"><div class="marchio">ARCADE Milano<span>Affollamento dei padiglioni</span></div></div>
+  </header>
+
+  <main>
+    <p id="simulato" class="simulato" role="status" hidden>Anteprima con dati simulati, non è la situazione reale</p>
+
+    <section id="con-dati" aria-labelledby="titolo" hidden>
+      <div class="panel-testa">
+        <h1 id="titolo">Quanta gente c'è adesso</h1>
+        <p id="quando" class="quando"></p>
+      </div>
+      <div id="padiglioni" class="blocchi"></div>
+    </section>
+
+    <div id="nessun-dato" class="nessun-dato" hidden>
+      <b>Nessun dato</b>
+      <p>Oggi non ci sono ancora dati sull'affollamento: compaiono quando la fiera è aperta.</p>
+    </div>
+
+    <section class="panel riservata" aria-labelledby="titolo-riservata">
+      <h2 id="titolo-riservata">Area riservata</h2>
+      <ul>
+        <li><a href="accedi.html"><b>Accedi</b><span>Per tutti: si entra con email e password.</span></a></li>
+        <li><a href="gestione.html"><b>Gestione</b><span>Ufficio vendite e amministrazione.</span></a></li>
+        <li><a href="portale.html"><b>Portale degli espositori</b><span>Le visite al proprio stand.</span></a></li>
+        <li><a href="cruscotto.html"><b>Cruscotto dello staff</b><span>Le presenze in fiera.</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="esempio-affollamento.js"></script>
+  <script src="prove.js"></script>
+  <script>
+    const { avvia, crea, etichetta } = window.PROVE;
+
+    const CONSIGLI = {
+      regolare: 'Si entra senza attese: buon momento per andarci.',
+      affollato: 'C\'è molta gente: se puoi, passa prima da un padiglione regolare.',
+      soglia_superata: 'È quasi pieno: meglio un altro padiglione adesso, e tornare più tardi.',
+      non_disponibile: 'Per questo padiglione il dato non c\'è: vale quello che vedi sul posto.',
+    };
+
+    avvia((dati, contenitore) => {
+      contenitore.replaceChildren(...dati.per_padiglione.map((p) => {
+        const blocco = crea('article', undefined, 'blocco');
+        blocco.dataset.livello = p.livello;
+        const titolo = crea('h2');
+        titolo.append(crea('small', `PADIGLIONE ${p.padiglione.slice(1)}`), document.createTextNode(p.nome));
+        blocco.append(titolo, etichetta(p.livello), crea('p', CONSIGLI[p.livello] ?? CONSIGLI.non_disponibile));
+        return blocco;
+      }));
+    });
+  </script>
+</body>
+</html>

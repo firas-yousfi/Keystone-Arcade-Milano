@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Affollamento · variante C</title>
+  <link rel="stylesheet" href="../../api/arcade/src/main/resources/static/css/arcade.css">
+  <link rel="stylesheet" href="comune.css">
+  <style>
+    /* Variante C: in alto il riquadro «dove andare adesso», sotto una lista compatta con una barra a tre tacche per
+       padiglione. Le tacche dicono il livello (1 regolare, 2 affollato, 3 soglia superata), non un numero di persone. */
+    #padiglioni { display: flex; flex-direction: column; gap: 12px; }
+    .dove { border: 2px solid var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--surface);
+      display: flex; flex-direction: column; gap: 6px; }
+    .dove h2 { font-size: 15px; color: var(--accent-strong); text-transform: uppercase; letter-spacing: .05em; }
+    .dove p { font: 700 19px/1.35 var(--f-body); }
+    .lista { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 10px; }
+    .riga { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome stato" "barra barra";
+      gap: 8px 12px; align-items: center; padding: 14px 16px; }
+    .riga + .riga { border-top: 1px solid var(--line); }
+    .riga .nome { grid-area: nome; font-weight: 600; }
+    .riga .nome b { font-family: var(--f-disp); margin-right: 6px; }
+    .riga .etichetta { grid-area: stato; font-size: 16px; }
+    .tacche { grid-area: barra; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; height: 14px; }
+    .tacche i { border-radius: 3px; background: var(--soft); border: 1px solid var(--line); }
+    .tacche i.piena { background: var(--liv); border-color: var(--liv); }
+    .riga[data-livello=non_disponibile] .tacche i { background: transparent; border-style: dashed; }
+    @media (min-width: 760px) {
+      .riga { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 210px; grid-template-areas: "nome barra stato"; }
+      .riga .etichetta { justify-self: end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prove">
+    <div class="prove-in">
+      <strong>Solo per le prove (variante C)</strong>
+      <span id="prove-scelte" class="prove-scelte" hidden>
+        <select id="scenario" aria-label="Scenario dei dati d'esempio"></select>
+        <label><input type="checkbox" id="interruttore-simulato"> Dati simulati</label>
+      </span>
+    </div>
+  </div>
+
+  <header class="barra">
+    <div class="barra-in"><div class="marchio">ARCADE Milano<span>Affollamento dei padiglioni</span></div></div>
+  </header>
+
+  <main>
+    <p id="simulato" class="simulato" role="status" hidden>Anteprima con dati simulati, non è la situazione reale</p>
+
+    <section id="con-dati" aria-labelledby="titolo" hidden>
+      <div class="panel-testa">
+        <h1 id="titolo">Affollamento adesso</h1>
+        <p id="quando" class="quando"></p>
+      </div>
+      <div id="padiglioni"></div>
+    </section>
+
+    <div id="nessun-dato" class="nessun-dato" hidden>
+      <b>Nessun dato</b>
+      <p>Oggi non ci sono ancora dati sull'affollamento: compaiono quando la fiera è aperta.</p>
+    </div>
+
+    <section class="panel riservata" aria-labelledby="titolo-riservata">
+      <h2 id="titolo-riservata">Area riservata</h2>
+      <ul>
+        <li><a href="accedi.html"><b>Accedi</b><span>Per tutti: si entra con email e password.</span></a></li>
+        <li><a href="gestione.html"><b>Gestione</b><span>Ufficio vendite e amministrazione.</span></a></li>
+        <li><a href="portale.html"><b>Portale degli espositori</b><span>Le visite al proprio stand.</span></a></li>
+        <li><a href="cruscotto.html"><b>Cruscotto dello staff</b><span>Le presenze in fiera.</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="esempio-affollamento.js"></script>
+  <script src="prove.js"></script>
+  <script>
+    const { avvia, crea, etichetta, LIVELLI } = window.PROVE;
+
+    const nomeDi = (p) => `${p.padiglione} · ${p.nome}`;
+
+    // Dove andare: i padiglioni con il livello più basso fra quelli che hanno un livello. Senza nessun livello il
+    // riquadro non c'è.
+    function doveAndare(padiglioni) {
+      const conLivello = padiglioni.filter((p) => p.livello in LIVELLI && p.livello !== 'non_disponibile');
+      if (conLivello.length === 0) return null;
+      const minimo = Math.min(...conLivello.map((p) => LIVELLI[p.livello].ordine));
+      const migliori = conLivello.filter((p) => LIVELLI[p.livello].ordine === minimo).map(nomeDi).join(' e ');
+      if (minimo === LIVELLI.regolare.ordine) return `Adesso c'è meno gente in ${migliori}.`;
+      if (minimo === LIVELLI.affollato.ordine) return `C'è molta gente ovunque: il meno pieno è ${migliori}.`;
+      return 'Tutti i padiglioni hanno superato la soglia: se puoi, aspetta qualche minuto.';
+    }
+
+    function riga(p) {
+      const voce = crea('li', undefined, 'riga');
+      voce.dataset.livello = p.livello;
+      const nome = crea('span', undefined, 'nome');
+      nome.append(crea('b', p.padiglione), document.createTextNode(p.nome));
+      const tacche = crea('span', undefined, 'tacche');
+      tacche.setAttribute('aria-hidden', 'true');
+      const passo = (LIVELLI[p.livello] ?? LIVELLI.non_disponibile).passo;
+      for (let i = 1; i <= 3; i++) tacche.append(crea('i', undefined, i <= passo ? 'piena' : ''));
+      voce.append(nome, tacche, etichetta(p.livello));
+      return voce;
+    }
+
+    avvia((dati, contenitore) => {
+      const parti = [];
+      const consiglio = doveAndare(dati.per_padiglione);
+      if (consiglio) {
+        const dove = crea('section', undefined, 'dove');
+        dove.setAttribute('aria-label', 'Dove andare adesso');
+        dove.append(crea('h2', 'Dove andare adesso'), crea('p', consiglio));
+        parti.push(dove);
+      }
+      const lista = crea('ul', undefined, 'lista');
+      lista.append(...dati.per_padiglione.map(riga));
+      parti.push(lista);
+      contenitore.replaceChildren(...parti);
+    });
+  </script>
+</body>
+</html>
