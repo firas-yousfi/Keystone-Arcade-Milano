@@ -151,9 +151,9 @@ Prima di dichiarare completata la consegna devono essere completati e documentat
 - [x] Prova di ripetibilità dell'export con due esportazioni consecutive (nessuna differenza nei sorgenti applicativi; variano solo i riferimenti dinamici generati dall'export).
 - [ ] Ripetizione del test di modifica minima in Power Apps Studio e ripristino.
 - [ ] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni: dichiarato riuscito il 7/12 (Babacar Sy) ma da ripetere dopo la pulizia dei contratti di prova, perché data di firma e contratti usati non sono scritti (`docs/lavoro-svolto/M3/connettore-prove.md`).
-- [ ] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €. Da ripetere con lo stand libero: oggi un contratto non annullato lo occupa.
-- [ ] Verifica dei valori di controllo su Power BI, cruscotto e portale.
-- [ ] Rimozione dei contratti di prova: la sera del 7/12 ne restano tre oltre ai due dimostrativi; si tolgono con la sequenza di `docs/lavoro-svolto/M4/contratto.md`, col sì di Firas. Dopo devono restare solo i due dimostrativi.
+- [x] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €. Fatta il 7/12 da Andrea Asselle con lo stand libero: preventivo `C2026-9003`, 30.704,40 €, poi tolto (`docs/lavoro-svolto/M9/pulizia-e-prova-di-controllo-7-12.md`).
+- [ ] Verifica dei valori di controllo su Power BI, cruscotto e portale. Il 7/12, dopo la pulizia, Power BI («Contratti 2026», dopo «Aggiorna») mostra 2 stand, 28 m² e 0,6%; restano cruscotto e portale e gli altri valori di controllo.
+- [x] Rimozione dei contratti di prova: la sera del 7/12 erano tre oltre ai due dimostrativi (`C2026-9005`, `C2026-9006`, `C2026-9008`); tolti il 7/12 con la sequenza di `docs/lavoro-svolto/M4/contratto.md`, col sì di Firas (0 pagamenti, 9 righe, 3 contratti). Controllato da admin: restano solo `C2026-9001` e `C2026-9002`.
 - [ ] Rotazione coordinata delle credenziali e verifica dei componenti dipendenti.
 - [ ] Verifica della rilettura delle 1.005 visite dell'utente P1-A12.
 - [x] Credito Azure residuo (circa 70 €, sezione 5) ed elenco dei nomi delle regole del firewall (sezione 5), senza indirizzi.
@@ -190,8 +190,8 @@ Nell'esportazione della soluzione, `Solution.xml` dichiara `key_Keystone.Planime
 
 L'ultima esportazione della soluzione Power Platform è del 6/12 e sta in `power-platform/ARCADE/`. Il 7/12 sono state ripetute due esportazioni di prova, senza nuovi file nel repository: varia solo qualche riferimento generato dall'esportazione. La documentazione del pacchetto è pronta e il README rimanda a questo documento.
 
-Il connector 1.3.0 è stato provato il 6/12 sull'API reale con le 7 operazioni di lettura. Il 7/12 sono state dichiarate riuscite anche le 5 di scrittura, ma i dettagli non sono scritti e il database dopo le prove non coincide con la pulizia dichiarata: la prova si ripete dopo la pulizia (sezione 8).
+Il connector 1.3.0 è stato provato il 6/12 sull'API reale con le 7 operazioni di lettura. Il 7/12 sono state dichiarate riuscite anche le 5 di scrittura, ma i dettagli non sono scritti e il database dopo le prove non coincide con la pulizia dichiarata: la prova si ripete dopo la pulizia (sezione 8), che è stata fatta il 7/12.
 
-**Ancora da fare:** una nuova esportazione dopo l'ultima modifica dell'app (M9 - T26) con la prova della modifica minima; la pulizia dei contratti di prova e il controllo ripetuto; i valori di controllo in Power BI, cruscotto e portale; la rotazione di password e chiavi; le 1.005 visite di `P1-A12`; i passi da zero della sezione 10; la conferma di chi gestisce e paga Azure dopo la consegna.
+**Ancora da fare:** una nuova esportazione dopo l'ultima modifica dell'app (M9 - T26) con la prova della modifica minima; i valori di controllo in cruscotto e portale (Power BI controllato il 7/12 sulla pagina «Contratti 2026»); la prova del connector 1.3.0 da ripetere a database pulito; la rotazione di password e chiavi; le 1.005 visite di `P1-A12`; i passi da zero della sezione 10; la conferma di chi gestisce e paga Azure dopo la consegna.
 
 Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate apertamente e restano a carico di chi chiude M9 - T2.

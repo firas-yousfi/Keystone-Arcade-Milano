@@ -53,4 +53,4 @@ Dopo il salvataggio ho chiuso e riaperto lo studio e riletto l'app: i file sono 
 2. **Altri percorsi non provati.** Ho provato il ritorno dal Rinnovo e il pulsante «Nuovo preventivo» di Preventivi. Il codice è lo stesso per le altre schermate del menu e per i pulsanti «Cambia stand dalla planimetria» e «Scegli dalla planimetria», ma non li ho provati uno per uno.
 3. **Il rinnovo non è stato portato fino a «Crea preventivo».** Ho controllato che si apra e che mostri lo stand e l'edizione giusti. Non ho creato nessun contratto 2027.
 4. **Avviso ad Andrea Comin.** Lo avviso il 5/12, dopo la pubblicazione, perché esporti la soluzione (M9 - T2); aggiorno anche il punto 1 di «Cosa resta aperto» di `correzioni-app-e-flusso.md`.
-5. **`C2026-9005`** (`P1-A07`, sconto 10%, «da firmare») resta nel database: è il caso di controllo della demo del SAL e decide Firas (vedi `correzioni-app-e-flusso.md`).
+5. **`C2026-9005`** (`P1-A07`, sconto 10%, «da firmare») resta nel database: è il caso di controllo della demo del SAL e decide Firas (vedi `correzioni-app-e-flusso.md`). *(Aggiornato il 7/12: tolto col sì di Firas, vedi `pulizia-e-prova-di-controllo-7-12.md`.)*
