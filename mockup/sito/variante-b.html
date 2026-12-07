@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ARCADE Milano · Affollamento · variante B</title>
+  <link rel="stylesheet" href="../../api/arcade/src/main/resources/static/css/arcade.css">
+  <link rel="stylesheet" href="comune.css">
+  <style>
+    /* Variante B: una piantina semplificata, non in scala. P1 è il padiglione grande (14.000 posti nel mockup del
+       SAL 1), P2 e P3 sono piccoli. Sul telefono P1 occupa tutta la larghezza e P2 e P3 stanno affiancati sotto; dai
+       760 px P1 sta a sinistra e P2 e P3 uno sopra l'altro a destra. Ogni zona ha il colore del livello e il livello
+       scritto. */
+    .pianta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(170px, auto) minmax(150px, auto);
+      gap: 8px; padding: 8px; border: 2px solid var(--line); border-radius: 14px; background: var(--soft); }
+    .zona { border: 3px solid var(--liv); border-radius: 10px; padding: 12px;
+      background: color-mix(in srgb, var(--liv) 18%, var(--surface));
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
+    .zona[data-pad=P1] { grid-column: 1 / -1; }
+    .zona[data-livello=soglia_superata] { background: repeating-linear-gradient(135deg,
+      color-mix(in srgb, var(--crit) 26%, var(--surface)) 0 10px, color-mix(in srgb, var(--crit) 14%, var(--surface)) 10px 20px); }
+    .zona[data-livello=non_disponibile] { border-style: dashed; background: var(--surface); }
+    .zona h2 { display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
+    .zona h2 b { font: 800 30px/1 var(--f-disp); }
+    .zona[data-pad=P1] h2 b { font-size: 44px; }
+    .zona .etichetta { font-size: 16px; padding-right: 10px; }
+    .didascalia { color: var(--muted); font-size: 14px; }
+    .legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .legenda .etichetta { font-size: 16px; }
+    @media (min-width: 760px) {
+      .con-pianta { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+      .pianta { grid-template-columns: 3fr 2fr; grid-template-rows: repeat(2, 200px); }
+      .zona[data-pad=P1] { grid-column: auto; grid-row: span 2; }
+      .legenda { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="prove">
+    <div class="prove-in">
+      <strong>Solo per le prove (variante B)</strong>
+      <span id="prove-scelte" class="prove-scelte" hidden>
+        <select id="scenario" aria-label="Scenario dei dati d'esempio"></select>
+        <label><input type="checkbox" id="interruttore-simulato"> Dati simulati</label>
+      </span>
+    </div>
+  </div>
+
+  <header class="barra">
+    <div class="barra-in"><div class="marchio">ARCADE Milano<span>Affollamento dei padiglioni</span></div></div>
+  </header>
+
+  <main>
+    <p id="simulato" class="simulato" role="status" hidden>Anteprima con dati simulati, non è la situazione reale</p>
+
+    <section id="con-dati" aria-labelledby="titolo" hidden>
+      <div class="panel-testa">
+        <h1 id="titolo">Dove c'è gente adesso</h1>
+        <p id="quando" class="quando"></p>
+      </div>
+      <div class="con-pianta">
+        <div>
+          <div id="padiglioni" class="pianta" role="list" aria-label="Piantina dei padiglioni"></div>
+          <p class="didascalia">Piantina semplificata, non in scala.</p>
+        </div>
+        <ul id="legenda" class="legenda" aria-label="Legenda dei livelli"></ul>
+      </div>
+    </section>
+
+    <div id="nessun-dato" class="nessun-dato" hidden>
+      <b>Nessun dato</b>
+      <p>Oggi non ci sono ancora dati sull'affollamento: compaiono quando la fiera è aperta.</p>
+    </div>
+
+    <section class="panel riservata" aria-labelledby="titolo-riservata">
+      <h2 id="titolo-riservata">Area riservata</h2>
+      <ul>
+        <li><a href="accedi.html"><b>Accedi</b><span>Per tutti: si entra con email e password.</span></a></li>
+        <li><a href="gestione.html"><b>Gestione</b><span>Ufficio vendite e amministrazione.</span></a></li>
+        <li><a href="portale.html"><b>Portale degli espositori</b><span>Le visite al proprio stand.</span></a></li>
+        <li><a href="cruscotto.html"><b>Cruscotto dello staff</b><span>Le presenze in fiera.</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="esempio-affollamento.js"></script>
+  <script src="prove.js"></script>
+  <script>
+    const { avvia, crea, etichetta, LIVELLI } = window.PROVE;
+
+    // La legenda non cambia con i dati: i tre livelli, più «non disponibile».
+    document.getElementById('legenda').replaceChildren(...Object.keys(LIVELLI).map((livello) => {
+      const voce = crea('li');
+      voce.append(etichetta(livello));
+      return voce;
+    }));
+
+    avvia((dati, contenitore) => {
+      contenitore.replaceChildren(...dati.per_padiglione.map((p) => {
+        const zona = crea('div', undefined, 'zona');
+        zona.setAttribute('role', 'listitem');
+        zona.dataset.pad = p.padiglione;
+        zona.dataset.livello = p.livello;
+        const titolo = crea('h2');
+        titolo.append(crea('b', p.padiglione), document.createTextNode(p.nome));
+        zona.append(titolo, etichetta(p.livello));
+        return zona;
+      }));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ARCADE Milano · La fiera adesso · variante F</title>
+  <link rel="stylesheet" href="variante-f.css">
+</head>
+<body>
+  <a href="#contenuto" class="salta">Vai al contenuto</a>
+
+  <div class="fondo" aria-hidden="true">
+    <div class="macchia m1"></div>
+    <div class="macchia m2"></div>
+    <div class="macchia m3"></div>
+  </div>
+
+  <div class="prove">
+    <div class="prove-in">
+      <strong>Solo per le prove (variante F)</strong>
+      <select id="scenario" aria-label="Scenario dei dati d'esempio"></select>
+      <label><input type="checkbox" id="interruttore-simulato"> Dati simulati</label>
+    </div>
+  </div>
+
+  <div class="pagina">
+    <header class="testata">
+      <span class="logo">ARCADE<span>·</span>MILANO</span>
+      <a class="riservata vetro" href="accedi.html">Area riservata</a>
+    </header>
+
+    <main id="contenuto" tabindex="-1">
+      <div class="stato">
+        <p id="stato" class="vivo" role="status"></p>
+        <button type="button" id="animazioni" class="animazioni" aria-pressed="false"><span id="icona-animazioni" aria-hidden="true">❚❚</span> Ferma animazioni</button>
+      </div>
+
+      <p id="avviso" class="avviso" role="status" hidden>Anteprima con dati simulati: non è la situazione reale</p>
+
+      <h1>La fiera adesso</h1>
+
+      <div id="schede" class="schede">
+        <section id="dove-andare" class="dove-andare vetro" aria-labelledby="titolo-dove">
+          <h2 id="titolo-dove" class="etichetta-mono">DOVE ANDARE ORA</h2>
+          <p id="dove-nome" class="dove-nome"></p>
+          <p id="dove-sotto" class="dove-sotto"></p>
+          <p id="dove-frase"></p>
+        </section>
+
+        <section id="senza-dati" class="senza-dati vetro" aria-labelledby="titolo-senza" hidden>
+          <h2 id="titolo-senza">Oggi non ci sono ancora dati</h2>
+          <p>La fiera apre il 18 dicembre alle [ORA DI APERTURA]. Da quel momento qui vedi come sono i padiglioni,
+            aggiornati ogni minuto.</p>
+        </section>
+
+        <section id="padiglioni" class="padiglioni vetro" aria-labelledby="titolo-padiglioni">
+          <h2 id="titolo-padiglioni">I padiglioni</h2>
+          <div class="mappa" aria-hidden="true">
+            <div id="piano" class="piano"></div>
+          </div>
+          <div id="scegli" class="scegli" role="group" aria-label="Scegli un padiglione"></div>
+          <div class="dettaglio" aria-live="polite">
+            <p id="dettaglio-livello" class="dettaglio-livello"></p>
+            <p id="dettaglio-nome" class="dettaglio-nome"></p>
+            <p id="dettaglio-testo"></p>
+          </div>
+        </section>
+
+        <section class="legenda vetro" aria-labelledby="titolo-legenda">
+          <h2 id="titolo-legenda">Come leggere i livelli</h2>
+          <ul>
+            <li data-livello="regolare"><b><span aria-hidden="true">● </span>Regolare</b> · si gira bene</li>
+            <li data-livello="affollato"><b><span aria-hidden="true">▲ </span>Affollato</b> · c'è gente, ma si gira</li>
+            <li data-livello="soglia_superata"><b><span aria-hidden="true">! </span>Pieno</b> · meglio passare più tardi</li>
+            <li data-livello="non_disponibile"><b>Livello non disponibile</b> · per quel padiglione il dato non c'è</li>
+          </ul>
+          <p>Mostriamo solo il livello di ogni padiglione: nessun numero e nessun dato degli stand.</p>
+        </section>
+      </div>
+
+      <section class="area-riservata" aria-labelledby="titolo-riservata">
+        <h2 id="titolo-riservata">Area riservata</h2>
+        <ul>
+          <li><a class="vetro" href="accedi.html"><b>Accedi</b>
+            <span>Per tutti: si entra con email e password.</span></a></li>
+          <li><a class="vetro" href="gestione.html"><b>Gestione</b>
+            <span>Ufficio vendite e amministrazione: listino, utenti, contratti e date delle edizioni.</span></a></li>
+          <li><a class="vetro" href="portale.html"><b>Portale degli espositori</b>
+            <span>Espositori: le visite al proprio stand.</span></a></li>
+          <li><a class="vetro" href="cruscotto.html"><b>Cruscotto dello staff</b>
+            <span>Staff: le presenze in fiera.</span></a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="piede">
+    <div class="piede-in">
+      <nav aria-label="Informazioni">
+        <a href="#">Privacy</a>
+        <a href="#">Accessibilità</a>
+        <a href="#">Contatti</a>
+      </nav>
+      <p>Questa pagina non usa cookie e non raccoglie dati personali.</p>
+      <p>ARCADE Milano · organizzato da Factory Studios · P.IVA [P.IVA]</p>
+    </div>
+  </footer>
+
+  <script src="esempio-affollamento.js"></script>
+  <script src="variante-f.js"></script>
+</body>
+</html>
