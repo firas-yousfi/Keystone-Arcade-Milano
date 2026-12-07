@@ -10,7 +10,7 @@
 | **Entro** | lunedì 7/12 |
 | **Ramo** | `m9-t21-decisione-livelli-di-affollamento` |
 | **Dipende da** | nessuna |
-| **Sblocca** | M9 - T22, M9 - T26 |
+| **Sblocca** | M9 - T22, M9 - T26, M9 - T4 |
 
 ## Obiettivo
 

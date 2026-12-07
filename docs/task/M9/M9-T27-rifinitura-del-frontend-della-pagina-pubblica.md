@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t27-rifinitura-del-frontend-della-pagina-pubblica` |
 | **Dipende da** | M9 - T23 |
-| **Sblocca** | M9 - T24 |
+| **Sblocca** | M9 - T24, M9 - T4 |
 
 ## Obiettivo
 

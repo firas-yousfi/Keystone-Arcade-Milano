@@ -9,8 +9,8 @@
 | **Ore** | 1 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t25-pubblicazione-e-prova-online-della-pagina-pubblica` |
-| **Dipende da** | M9 - T24 |
-| **Sblocca** | M9 - T19, M9 - T4 |
+| **Dipende da** | M9 - T22, M9 - T24 |
+| **Sblocca** | M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo
 
@@ -24,6 +24,7 @@ Portare online, su Azure, l'API con la chiamata pubblica dell'affollamento (M9 -
 - **Il pacchetto** si costruisce da `main`, dopo l'unione di M9 - T22 e M9 - T24, con `bash prova.sh package` (da `api/arcade/`): tutti i test verdi e il jar in `target/arcade-0.0.1-SNAPSHOT.jar`, con `static/index.html`, `static/js/affollamento.js` e `regole-tornelli/03-regole.sql` dentro. Il jar pubblicato deve essere proprio quello: dimensione e SHA-256 del jar locale e di quello su Azure coincidono.
 - **Il pacchetto di consegna di M9 - T2** (Andrea Comin) contiene il jar di prima: dopo questa pubblicazione va aggiornato con il jar nuovo.
 - **Le istruzioni della demo finale** (M9 - T19, Alessio) devono sapere che `/` ora è la home pubblica con l'affollamento.
+- **Quando.** Mercoledì 9/12 entro le 11:00, dopo la rotazione di password e chiavi (M9 - T2, passo 5): la password di `demo.staff` sarà quella nuova. Dopo le 12:00 di mercoledì Azure non si cambia più fino all'11/12: la prova generale (M9 - T20) e la presentazione si fanno sullo stato pubblicato qui. Se alle 11:00 non è online, lo dici a Firas: la prova generale passa a giovedì mattina.
 - Le credenziali degli utenti demo (`demo.staff`) le ha il team: non si scrivono nel repository, nelle schermate o nello storico.
 
 ## Input
@@ -49,10 +50,10 @@ Portare online, su Azure, l'API con la chiamata pubblica dell'affollamento (M9 -
 3. Da `api/arcade/`: `bash prova.sh package`. Tutti i test devono essere verdi. Calcola lo SHA-256 del jar (`sha256sum target/arcade-0.0.1-SNAPSHOT.jar`) e controlla che dentro ci siano `static/index.html`, `static/js/affollamento.js` e `regole-tornelli/03-regole.sql` (`unzip -l`).
 4. Passa il jar ad Andrea Asselle, che lo pubblica su Azure. Dopo la pubblicazione confrontate dimensione e SHA-256 del jar su Azure con quelli locali.
 5. Fai i controlli online:
-   - da una finestra privata, `/`: i tre padiglioni con il livello e l'ora dei dati, **solo reale di oggi**;
-   - da una finestra privata, `/?origine=simulatore&giorno=2025-12-20` e `/api/affollamento?origine=simulatore&giorno=2025-12-20`: ancora reale di oggi, senza avviso, senza numeri;
+   - da una finestra privata, `/`: **solo reale di oggi**. Fino al 18/12 non ci sono letture vere (la fiera è il 18–20/12): la pagina dice «Oggi non ci sono ancora dati sull'affollamento» e `/api/affollamento` risponde `404`. È l'esito giusto; se invece compaiono dei livelli, controlla da dove vengono;
+   - da una finestra privata, `/?origine=simulatore&giorno=2025-12-20` e `/api/affollamento?origine=simulatore&giorno=2025-12-20`: gli stessi risultati di sopra (i parametri si ignorano), senza avviso e senza numeri;
    - da una finestra privata, `/api/presenze`: ancora `401`;
-   - entrato come `demo.staff`, `/?origine=simulatore&giorno=2025-12-20`: l'anteprima con il simulatore e l'avviso «Anteprima con dati simulati, non è la situazione reale»;
+   - entrato come `demo.staff`, `/?origine=simulatore&giorno=2025-12-20`: l'anteprima con il simulatore e l'avviso «Anteprima con dati simulati, non è la situazione reale»; il simulatore deve aver già girato sul database online (come per la demo: `docs/lavoro-svolto/M8/istruzioni-pc-demo.md`), altrimenti risponde `404`: se serve accenderlo, chiedi il sì a Firas; la risposta di `/api/affollamento` non ha nessun campo numerico (`presenti`, `capienza`, `percentuale`);
    - i quattro link dell'«Area riservata» portano ad accesso, Gestione, portale e cruscotto;
    - da un **telefono vero** (Android o iPhone), senza accesso, apri `/`: si legge senza zoom, non scorre di lato, il livello e l'ora dei dati si vedono, i link si toccano bene. Scrivi nello storico il telefono, il browser e l'esito.
 6. Scrivi `docs/lavoro-svolto/M9/pagina-pubblica-online.md`. Avvisa Alessio e Andrea Comin. Commit, push e pull request.
@@ -61,8 +62,8 @@ Portare online, su Azure, l'API con la chiamata pubblica dell'affollamento (M9 -
 
 - `bash prova.sh package` ha dato tutti i test verdi, e il numero è scritto nello storico.
 - Il jar su Azure ha la stessa dimensione e lo stesso SHA-256 del jar locale, scritti nello storico.
-- Online, senza accesso, la home e `/api/affollamento` mostrano solo i dati reali di oggi, anche con i parametri nell'indirizzo, e `/api/presenze` risponde `401`.
-- Online, con `demo.staff`, l'anteprima con il simulatore mostra l'avviso.
+- Online, senza accesso, la home e `/api/affollamento` ignorano i parametri dell'indirizzo e mostrano solo i dati reali di oggi (fino al 18/12: «nessun dato» e `404`), e `/api/presenze` risponde `401`.
+- Online, con `demo.staff`, l'anteprima con il simulatore mostra i livelli e l'avviso, e la risposta non ha campi numerici.
 - I quattro link portano alle pagine giuste.
 - La pagina è stata aperta da un telefono vero senza accesso, e l'esito (telefono, browser, cosa si vede) è scritto nello storico.
 - Alessio e Andrea Comin sono avvisati (scritto nello storico con la data).

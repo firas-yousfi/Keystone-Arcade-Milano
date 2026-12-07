@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t23-prove-di-grafica-della-pagina-pubblica` |
 | **Dipende da** | nessuna (usa la forma della risposta di M9 - T22) |
-| **Sblocca** | M9 - T24, M9 - T27 |
+| **Sblocca** | M9 - T17, M9 - T24, M9 - T27, M9 - T4 |
 
 ## Obiettivo
 

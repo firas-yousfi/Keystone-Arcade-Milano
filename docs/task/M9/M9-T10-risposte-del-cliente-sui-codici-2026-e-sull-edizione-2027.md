@@ -76,5 +76,5 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Ramo:** `m9-t10-risposte-del-cliente-sui-codici-2026-e-sull-edizione-2027`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Il sistema usa la forma dei codici dei biglietti 2026 e le date del 2027 che il cliente ha confermato`
 - **Pull request:** titolo `M9 - T10 Risposte del cliente sui codici 2026 e sull'edizione 2027`. Nel testo scrivi la risposta del cliente e cosa è cambiato.
-- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T10** …` e aggiungi in fondo alla riga `· fatto il 7/12` (la data vera).
+- **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T10** …` e aggiungi in fondo alla riga `· fatto il 9/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

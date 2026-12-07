@@ -9,7 +9,7 @@
 | **Ore** | 3 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t19-istruzioni-per-avviare-e-far-vedere-la-demo-finale` |
-| **Dipende da** | M9 - T2, M9 - T5, M9 - T8, M9 - T9, M9 - T16, M9 - T25 |
+| **Dipende da** | M9 - T2 (solo il passo 5, la rotazione di password e chiavi), M9 - T5, M9 - T8, M9 - T9, M9 - T16, M9 - T25 (solo per la parte sulla pagina pubblica), M9 - T26 |
 | **Sblocca** | M9 - T20, M9 - T4 |
 
 ## Obiettivo
@@ -19,6 +19,7 @@ Scrivere come si avvia la demo dell'11/12 e come la si fa vedere durante la pres
 ## Contesto
 
 - La demo dell'11/12 è la parte «come funziona l'applicazione» della presentazione finale (Firas, 3/12). Si parte dalle istruzioni già usate al SAL 2: `docs/lavoro-svolto/M8/istruzioni-pc-demo.md` (avvio in ordine, schede del browser, durante la presentazione, piano B) e `istruzioni-demo.md`; il copione è `copione-demo.md`.
+- **Cosa c'è di nuovo dopo il 4/12 (M9 - T21…T27).** (1) `/` è la home pubblica con l'affollamento: senza accesso, fino al 18/12, dice «Oggi non ci sono ancora dati sull'affollamento» (la fiera è il 18–20/12 e non ci sono letture vere); i livelli si vedono entrando come `demo.staff` e aprendo `/?origine=simulatore&giorno=2025-12-20`, e il simulatore deve aver già girato sul database online. (2) Nell'app c'è la Home con i pulsanti per ruolo e la schermata «Affollamento» (M9 - T26), solo per amministratore e staff. Scrivi dove si aprono, cosa si vede e il valore atteso. La parte sulla pagina pubblica la scrivi quando M9 - T25 è online (mercoledì entro le 11:00): prima fai le parti che non ne dipendono (stato dei dati, firma, avvio, piano B).
 - **Cosa cambia rispetto al 4/12, da verificare e scrivere:**
   - M9 - T2 cambia password e chiavi: il piano B (`piano-b-senza-rete.md`, file `piano-b.env` passato in privato), il simulatore, la connessione di Power BI e gli account della demo vanno riprovati con i valori nuovi. Le password nuove non si scrivono nelle istruzioni: si chiedono a Firas in privato.
   - M9 - T5, T8 e T9 correggono l'app e il flusso: se un passo del copione cambia (chi ha approvato, la selezione dello stand dopo il rinnovo, il secondo messaggio dei solleciti), cambia anche qui.
