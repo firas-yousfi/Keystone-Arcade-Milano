@@ -1,4 +1,4 @@
-# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
+﻿# Connettore ARCADE Milano: prove delle dodici operazioni (M3-T7 e M3-T10)
 
 Data delle prove: 17/11/2026. Ambiente Power Apps: `ARCADE-dev`. Connettore personalizzato: **ARCADE Milano**, costruito sul contratto OpenAPI 2.0 versione 1.1.0 (`api/specifica/arcade-openapi-2.0.json`), che non è stato modificato.
 
@@ -138,4 +138,7 @@ Test eseguiti sull'API reale con identità demo amministratore.
 - `registraPagamento`
 - `aggiornaAnomalia`
 
-La verifica funzionale del connettore è quindi parziale: 7 operazioni su 12 riuscite.
+- `registraPagamento`
+- `aggiornaAnomalia`
+
+La verifica funzionale del connettore è completa (07/12/2026, ambiente ARCADE-dev, identità amministratore@esempio.test): 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
