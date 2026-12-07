@@ -103,3 +103,10 @@ Non lavora sui dati del cliente: nessuna anomalia da gestire.
 - **Pull request:** titolo `M8 - T6 Prova «prima»`. Nel testo scrivi i passi provati, i problemi trovati e chi li risolve.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M8 - T6** …` e aggiungi in fondo alla riga `· fatto il 2/12` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).
+
+### Aggiornamento M9 - T9 (06/12/2026) — Esito verifica ritardo secondo messaggio (`P6` / `P7`)
+
+L'analisi delle intestazioni SMTP originali (`Mostra originale` su Gmail) sulle 3 esecuzioni di prova (6 messaggi totali, dettagliati in `docs/task/M9/M9-T9-il-secondo-messaggio-dei-solleciti-arriva-in-ritardo.md`) ha confermato che:
+- **Power Automate** invia entrambi i messaggi al server Exchange nello stesso secondo (durata esecuzione flusso: 1–4 s).
+- Tutti i messaggi riportano `SPF: SOFTFAIL` e `DMARC: 'FAIL'` perché spediti tramite connessione personale `@edu-its.it` (**P6**).
+- Il ritardo di **~15 minuti** (`899 s` e `931 s`) rilevato sul secondo messaggio nelle prime due prove è dovuto al **greylisting / throttling** applicato dal server di posta destinatario ai messaggi non autenticati ravvicinati (**P7**), e non a un'anomalia del flusso.
