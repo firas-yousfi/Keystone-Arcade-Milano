@@ -282,12 +282,24 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12. Il listino 2027 e le uscite non sono di questa task.
 - [ ] **M9 - T13** README allineato alle scelte del 2/12 e letto da una persona esterna · Andrea Comin (BAD) · 2 h · entro 7/12
   - Cosa fare: Togliere dal README la sandbox ITS come ambiente pulito, scrivere cosa vale dopo l'11/12, rimandare a `trasloco.md` e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
+- [ ] **M9 - T21** Decisione: livelli di affollamento · Vincenzo (BID) prepara, decide il team · 1 h · entro 7/12
+  - Cosa fare: Preparare per il team una sola definizione dei livelli regolare, affollato e soglia superata per pagina pubblica, app e cruscotto, con le opzioni (livello in `GET /api/presenze`, solo nella chiamata pubblica, 70% nel database) e la raccomandazione; poi decide il team.
 - [ ] **M9 - T18** Speech della presentazione finale · Vincenzo (BID) · 3 h · entro 8/12 · **decide Firas: i relatori (tre o quattro)**
   - Cosa fare: Scrivere lo speech dell'11/12 per i relatori scelti da Firas, parte per parte, con i tempi misurati e le risposte alle domande probabili.
 - [ ] **M9 - T19** Istruzioni per avviare e far vedere la demo finale · Alessio (BID) · 3 h · entro 8/12
   - Cosa fare: Scrivere come si avvia la demo dell'11/12 e cosa si apre in ogni parte, con i dati controllati dopo il 4/12, le password nuove e il piano B.
 - [ ] **M9 - T20** Prova generale della presentazione finale · Firas (BID) · 3 h · entro 8/12
   - Cosa fare: Provare una volta la presentazione intera con i relatori e il cronometro, scrivere i tempi, provare il piano B e preparare i Word per i relatori.
+- [ ] **M9 - T22** API pubblica dell'affollamento · Vincenzo (BID) · 3 h · entro 8/12
+  - Cosa fare: Aggiungere `GET /api/affollamento`, pubblica e senza numeri, con il livello di ogni padiglione: senza accesso solo i dati reali di oggi, con lo staff anche giorno e origine; fuori dal connector e dalla specifica.
+- [ ] **M9 - T23** Prove di grafica della pagina pubblica · Vincenzo (BID) · 3 h · entro 8/12
+  - Cosa fare: Preparare in `mockup/sito/` due o tre varianti statiche della pagina pubblica, disegnate prima per il telefono, con dati d'esempio nella forma di M9 - T22; la variante la sceglie il team.
+- [ ] **M9 - T24** Pagina pubblica dell'affollamento · Vincenzo (BID) · 3 h · entro 9/12
+  - Cosa fare: Far diventare `index.html` la home pubblica, con la mappa dei tre padiglioni e il loro livello aggiornata ogni minuto, l'avviso dei dati simulati e, sotto, l'area riservata con i quattro link; deve funzionare bene sul telefono.
+- [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12
+  - Cosa fare: Costruire il pacchetto con tutti i test verdi, farlo pubblicare su Azure da chi ha l'accesso col sì di Firas, provare online (anche da un telefono vero) che senza accesso si vede solo il reale di oggi e avvisare Alessio e Andrea Comin.
+- [ ] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 9/12
+  - Cosa fare: Nell'app, una Home con i pulsanti per ruolo e una schermata «Affollamento» con gli stessi livelli della pagina pubblica, aggiornata al massimo una volta al minuto; poi esportare la soluzione e avvisare Andrea Comin.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 8/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
 - [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12 · **scartata il 2/12: non si fa** (nessun trasloco: il controllo dei numeri è in M9 - T2)
