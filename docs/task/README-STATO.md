@@ -270,7 +270,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Compilare la tabella del confronto fra vista SQL, Power BI, cruscotto e portale, con la causa di ogni differenza (resto di M8 - T4); il controllo finale di M9 - T2 riusa i suoi valori.
 - [x] **M9 - T15** Pagina d'ingresso dell'API · Vincenzo (BID) · 1 h · entro 6/12 · fatto il 5/12
   - Cosa fare: Far mostrare all'indirizzo base dell'API una pagina con i link ad accedi, Gestione, portale e cruscotto al posto di «Risorsa non trovata»; ripubblicare l'API solo col sì di Firas.
-- [ ] **M9 - T16** Scaletta e contenuti della presentazione finale · Alessio (BID) · 3 h · entro 8/12 · ore 10:00, aggiornata alle decisioni del 7/12
+- [x] **M9 - T16** Scaletta e contenuti della presentazione finale · Alessio (BID) · 3 h · entro 8/12 · ore 10:00, aggiornata alle decisioni del 7/12 · fatto il 7/12
   - Cosa fare: Scrivere cosa si racconta l'11/12 (chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione), con la fonte di ogni fatto e la durata da confermare.
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 9/12 · sera: la rotazione di password e chiavi (passo 5) entro 8/12 ore 12:00; consegna documentale pubblicata il 6/12, verifiche residue in trasloco.md
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
