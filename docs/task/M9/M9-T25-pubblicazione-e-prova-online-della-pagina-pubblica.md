@@ -9,7 +9,7 @@
 | **Ore** | 1 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t25-pubblicazione-e-prova-online-della-pagina-pubblica` |
-| **Dipende da** | M9 - T22, M9 - T24 |
+| **Dipende da** | M9 - T22, M9 - T24, M9 - T28, M9 - T29 |
 | **Sblocca** | M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo

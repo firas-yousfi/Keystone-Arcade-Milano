@@ -298,6 +298,10 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Rifinire la variante F in `mockup/sito/` (soprattutto il CSS) da 320 a 1440 px, senza testi tagliati né errori visivi e con le regole di accessibilità (WCAG 2.2 AA), così M9 - T24 la porta nella pagina vera già pulita.
 - [x] **M9 - T24** Pagina pubblica dell'affollamento · Vincenzo (BID) · 4 h · entro 9/12 · fatto il 7/12
   - Cosa fare: Far diventare `index.html` la home pubblica con la variante F rifinita in M9 - T27: la mappa dei tre padiglioni e il loro livello aggiornata ogni minuto, l'avviso dei dati simulati e l'area riservata con i quattro link; `arcade.css` non si tocca; piano B il 9/12: la grafica del SAL 1.
+- [x] **M9 - T28** Tema F per le pagine interne · Vincenzo (BID) · 4 h · entro 8/12 · fatto il 7/12
+  - Cosa fare: Dare alle cinque pagine interne (accesso, Gestione, portale, cruscotto, scansione) la grafica scura della variante F con un solo file, `css/tema-f.css`, caricato per ultimo e che ridefinisce le variabili di `arcade.css`; tutto funziona come prima, cambia solo l'aspetto; contrasto del testo almeno 4,5:1 misurato con uno script.
+- [ ] **M9 - T29** Rifinitura delle pagine interne · Alessio (BID) · 3 h · entro 9/12 ore 12
+  - Cosa fare: Rifinire `css/tema-f.css` (e se serve i CSS delle pagine) perché le cinque pagine interne siano belle e leggibili da 320 a 1440 px, coerenti con la home pubblica; solo l'aspetto, nessuna funzione cambia; contrasto, focus e bersagli controllati.
 - [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12
   - Cosa fare: Costruire il pacchetto con tutti i test verdi, farlo pubblicare su Azure da chi ha l'accesso col sì di Firas, provare online (anche da un telefono vero) che senza accesso si vede solo il reale di oggi e avvisare Alessio e Andrea Comin.
 - [ ] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 9/12
