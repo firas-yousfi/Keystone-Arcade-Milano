@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t23-prove-di-grafica-della-pagina-pubblica` |
 | **Dipende da** | nessuna (usa la forma della risposta di M9 - T22) |
-| **Sblocca** | M9 - T24 |
+| **Sblocca** | M9 - T24, M9 - T27 |
 
 ## Obiettivo
 
@@ -19,6 +19,7 @@ Preparare due o tre varianti statiche della pagina pubblica dell'affollamento, d
 ## Contesto
 
 - Issue #310. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
+- Scartata il 7/12 (PR #315) e ripresa lo stesso giorno da Firas: la pagina pubblica usa la variante F (`docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`).
 - Le task del sito pubblico e dell'app (M9 - T21…T26) sono state decise con Firas il 7/12.
 - La pagina pubblica mostra, senza accesso, il livello di affollamento di ogni padiglione di oggi (regolare, affollato, soglia superata) e l'ora dei dati, **senza numeri**; sotto, l'«Area riservata» con i link della pagina d'ingresso di M9 - T15 (accesso, Gestione, portale, cruscotto).
 - I dati arrivano da `GET /api/affollamento` (M9 - T22) in questa forma: `{"giorno","ora_dati","origine","per_padiglione":[{"padiglione","nome","livello"}]}`. Le varianti non chiamano l'API: leggono un file di dati d'esempio con la stessa forma, così si provano senza aspettare T22.

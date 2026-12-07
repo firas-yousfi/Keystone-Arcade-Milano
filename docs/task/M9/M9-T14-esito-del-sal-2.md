@@ -7,7 +7,7 @@
 | **Chi** | Albert Buche Spinu |
 | **Squadra** | BAD |
 | **Ore** | 1 |
-| **Entro** | sabato 5/12 |
+| **Entro** | martedì 8/12, ore 12:00 |
 | **Ramo** | `m9-t14-esito-del-sal-2` |
 | **Dipende da** | M8 - T13 |
 | **Sblocca** | M9 - T10, M9 - T13, M9 - T17, M9 - T4 |
@@ -51,7 +51,7 @@ Scrivere cosa ha risposto il cliente al SAL del 4/12, in particolare alle due ri
 
 ## Il messaggio per Vincenzo (passo 3)
 
-> Ciao Vincenzo, al SAL del 4/12 il cliente ha risposto alle due domande della slide 7: **codici dei biglietti 2026:** [la risposta, con le sue parole]; **date e listino 2027:** [la risposta]. Tocca a te M9 - T10, entro lunedì 7/12: se cambia la forma dei codici, correggi `FORMA_BIGLIETTO` in `js/scansione.js` e riprova la pagina di scansione; se le date 2027 sono confermate, aggiorna la riga dell'edizione e `date_confermate`. Ripubblicare l'API e toccare il database di Azure solo col sì di Firas. Il testo intero è in `docs/lavoro-svolto/M9/esito-sal2.md`.
+> Ciao Vincenzo, al SAL del 4/12 il cliente ha risposto alle due domande della slide 7: **codici dei biglietti 2026:** [la risposta, con le sue parole]; **date e listino 2027:** [la risposta]. Tocca a te M9 - T10, entro mercoledì 9/12: se cambia la forma dei codici, correggi `FORMA_BIGLIETTO` in `js/scansione.js` e riprova la pagina di scansione; se le date 2027 sono confermate, aggiorna la riga dell'edizione e `date_confermate`. Ripubblicare l'API e toccare il database di Azure solo col sì di Firas. Il testo intero è in `docs/lavoro-svolto/M9/esito-sal2.md`.
 
 ## Fatto quando
 
