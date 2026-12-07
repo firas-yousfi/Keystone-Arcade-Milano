@@ -1,6 +1,6 @@
 # Livelli di affollamento: una sola definizione per pagina pubblica, app e cruscotto
 
-Preparata da Vincenzo Angellotti con l'assistente AI il 7/12/2026 (M9 - T21, issue #308), partendo da `origin/main`.
+Preparata da Vincenzo Angellotti il 7/12/2026 (M9 - T21, issue #308), partendo da `origin/main`.
 Stato: `[DA DECIDERE]`. **Decide il team**: questo documento porta la definizione, le opzioni e una raccomandazione.
 La scelta si scrive nella sezione 5.
 
