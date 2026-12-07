@@ -1,4 +1,4 @@
-﻿# ARCADE Milano · Stato del progetto
+# ARCADE Milano · Stato del progetto
 
 Aggiornato al 7 dicembre 2026. Autore: Firas Yousfi, team Keystone.
 
