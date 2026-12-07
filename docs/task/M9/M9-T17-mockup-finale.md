@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 6 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t17-mockup-finale` |
 | **Dipende da** | M9 - T12, M9 - T14, M9 - T16 |
 | **Sblocca** | M9 - T18, M9 - T20, M9 - T4 |

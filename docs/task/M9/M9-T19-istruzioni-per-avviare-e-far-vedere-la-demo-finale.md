@@ -7,9 +7,9 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | martedì 8/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t19-istruzioni-per-avviare-e-far-vedere-la-demo-finale` |
-| **Dipende da** | M9 - T2, M9 - T5, M9 - T8, M9 - T9, M9 - T16 |
+| **Dipende da** | M9 - T2, M9 - T5, M9 - T8, M9 - T9, M9 - T16, M9 - T25 |
 | **Sblocca** | M9 - T20, M9 - T4 |
 
 ## Obiettivo
