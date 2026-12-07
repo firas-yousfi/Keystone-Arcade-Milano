@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t24-pagina-pubblica-dell-affollamento` |
 | **Dipende da** | M9 - T22, M9 - T23, M9 - T27 |
-| **Sblocca** | M9 - T25 |
+| **Sblocca** | M9 - T25, M9 - T4 |
 
 ## Obiettivo
 
@@ -27,6 +27,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 - **Il 401 non porta all'accesso.** `chiama` di `js/api.js` è pensata per le pagine con l'accesso: controlla cosa fa con un `401` prima di usarla. La home è pubblica e non deve mai mandare chi la apre su `accedi.html`; se l'API risponde con un errore, la pagina lo dice e resta lì.
 - **La pagina d'ingresso di M9 - T15** ha un test in `AccessoTest.java` (`GET /` risponde 200 e contiene i quattro link): deve passare ancora.
 - **Il telefono prima di tutto.** La pagina deve funzionare bene sul telefono, dove la apre il pubblico della fiera: la variante F è già disegnata prima per il telefono (360–400 px) e poi allargata al computer.
+- **Oggi non ci sono letture vere.** «Reale di oggi» sono solo i passaggi dei tornelli veri e la fiera è il 18–20/12: fino ad allora, senza accesso, `GET /api/affollamento` risponde `404` (M9 - T22 l'ha già visto in locale) e la pagina deve dire «Oggi non ci sono ancora dati sull'affollamento», mai padiglioni a zero. Per provare in locale il caso con i dati, inserisci nel database **locale** (mai Azure) letture reali di oggi, come fa `AffollamentoTest`, e togli lo script alla fine; scrivi nello storico come hai fatto. Con lo staff e il simulatore i livelli si vedono comunque.
 - **Azure.** Questa task non pubblica niente: la pagina va online in M9 - T25.
 
 ## Input
@@ -58,7 +59,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 
 ## Passi
 
-1. Controlla che M9 - T22 e M9 - T27 siano unite. Se manca una delle due, fermati e chiedi (il 9/12 vale il piano B).
+1. Controlla che M9 - T22 sia unita (lo è dal 7/12). Se M9 - T27 non è ancora unita puoi cominciare da `mockup/sito/variante-f.*` così com'è e riprendere il suo CSS appena è unita; se il 9/12 non lo è, vale il piano B (lo decide Firas).
 2. Crea il ramo `m9-t24-pagina-pubblica-dell-affollamento` da `origin/main` e spingilo.
 3. Porta la variante F rifinita in `index.html` e `css/affollamento.css`, togliendo la barra delle prove; `arcade.css` non si tocca.
 4. Scrivi `js/affollamento.js` partendo da `variante-f.js`: chiamata, aggiornamento ogni 60 secondi, avviso del simulatore, messaggio per il `404` e per gli errori, nessun rimando all'accesso.
@@ -68,7 +69,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 
 ## Fatto quando
 
-- Su un'API avviata in locale, `/` aperta da una finestra privata mostra i tre padiglioni con il livello e l'ora dei dati, e i quattro link portano alle pagine giuste.
+- Su un'API avviata in locale, con letture reali di oggi nel database locale (vedi «Contesto»), `/` aperta da una finestra privata mostra i tre padiglioni con il livello e l'ora dei dati, e i quattro link portano alle pagine giuste.
 - Ogni livello si capisce anche senza colori (testo e forma).
 - La pagina si aggiorna da sola ogni 60 secondi, senza ricaricarsi.
 - Con lo staff e `?origine=simulatore&giorno=2025-12-20` compare l'avviso «Anteprima con dati simulati, non è la situazione reale»; senza accesso gli stessi parametri mostrano i dati reali di oggi, senza avviso.
@@ -88,7 +89,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 
 **Comando di prova:** da `api/arcade/`, `bash prova.sh` passa tutto.
 
-**Prova a mano:** apri `/` da una finestra privata e lasciala aperta due minuti: l'ora dei dati cambia senza ricaricare. Poi entra con un utente staff del database locale (se manca, crealo con `crea-utente.sh`, come dice il `LEGGIMI.md`) e apri `/?origine=simulatore&giorno=2025-12-20`: compare l'avviso.
+**Prova a mano:** con le letture di oggi nel database locale, apri `/` da una finestra privata e lasciala aperta due minuti: nella scheda «Rete» degli strumenti del browser la chiamata a `/api/affollamento` parte ogni 60 secondi senza ricaricare la pagina (l'ora dei dati cambia ogni 5 minuti). Senza letture di oggi vedi il messaggio «nessun dato». Poi entra con un utente staff del database locale (se manca, crealo con `crea-utente.sh`, come dice il `LEGGIMI.md`) e apri `/?origine=simulatore&giorno=2025-12-20`: compare l'avviso.
 
 ## Cosa NON fare
 

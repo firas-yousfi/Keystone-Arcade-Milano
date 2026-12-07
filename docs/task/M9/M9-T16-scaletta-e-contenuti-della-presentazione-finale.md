@@ -24,7 +24,8 @@ Decidere cosa si racconta nella presentazione finale dell'11/12 e raccogliere, p
 - La durata non è scritta da nessuna parte. Il SAL 2 era di 12–15 minuti. Scrivi nella scaletta una durata proposta e chiedi a Firas di confermarla prima di passarla a Vincenzo (M9 - T18).
 - **Gli errori sono quelli veri, e si cercano nei documenti, non si ricordano.** Per esempio: le correzioni dopo la revisione (`docs/decisioni/2026-11-23-correzioni-dopo-la-revisione.md`), la riga anomala di 912 scansioni alle 08:00 del 19/12/2025 (`docs/decisioni/2026-11-04-definizioni-dei-kpi.md`), i contratti di prova che facevano divergere «Tre edizioni» (`docs/lavoro-svolto/M8/prova-prima.md`, P9), il costo per contatto da 18,43 € a 18,90 €, i flussi e le prove di M8 (`prova-prima.md`, `prova-durante.md`, `prova-dopo.md`). Per ogni errore: cosa è andato storto, come ce ne siamo accorti, come l'abbiamo risolto, dove sta scritto.
 - Le tecnologie si prendono dal `README.md` (sezione architettura), non a memoria.
-- Il passaporto, gli sconti progressivi e la pagina pubblica con l'affollamento dei padiglioni (proposta di Vincenzo del 3/12) **non sono realizzati**: si possono citare solo come proposte per il 2027, mai come funzioni.
+- Il passaporto e gli sconti progressivi **non sono realizzati**: si citano solo come proposte per il 2027, mai come funzioni.
+- **La pagina pubblica con l'affollamento, la Home e la schermata «Affollamento» dell'app** (M9 - T21…T27, decise il 7/12) si fanno fra il 7 e il 9/12: scrivile come funzioni solo se M9 - T25 è online (controlla `docs/task/README-STATO.md`), altrimenti come «pronta, non ancora online». Scrivi anche che fino al 18/12, senza accesso, la pagina dice «nessun dato» (non ci sono letture vere: la fiera è il 18–20/12) e che i livelli si vedono con lo staff e il simulatore. La decisione sui livelli (`docs/decisioni/2026-12-07-livelli-di-affollamento.md`, opzione B) e quella sulla grafica (`docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`) vanno nella parte 4 (decisioni).
 - **Uscite.** Il 4/12 il cliente ha detto che il QR del biglietto è letto all'entrata e all'uscita (`docs/lavoro-svolto/M9/esito-sal2.md`, M9 - T14: se non c'è ancora, scrivi «detto al SAL 2, da confermare» e chiedi ad Albert). Il sistema non le usa: la presenza è una stima con permanenza di 4 ore. Nella parte 7 scrivilo come limite e proposta per il 2027, mai come funzione: con le uscite la presenza sarebbe una misura (`docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`, opzione B). Se Firas decide di costruirle, la scaletta lo dice.
 - Niente dati personali, nomi o email di persone del cliente, password, chiavi e nomi di strumenti di assistenza (`AGENTS.md`). Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 
@@ -47,7 +48,7 @@ Decidere cosa si racconta nella presentazione finale dell'11/12 e raccogliere, p
   3. **Le tecnologie usate**, ognuna con a cosa serve.
   4. **Le decisioni** più importanti, con il motivo.
   5. **Gli errori e come li abbiamo risolti**, almeno cinque, veri e con la fonte.
-  6. **Come funziona l'applicazione:** il filo della demo (rimando a M9 - T19).
+  6. **Come funziona l'applicazione:** il filo della demo (rimando a M9 - T19), con la pagina pubblica dell'affollamento e la Home dell'app.
   7. **Cosa non c'è e le proposte per il 2027.**
 - In cima, la durata proposta e il tempo per ogni parte, e una riga «Relatori: da decidere (Firas)».
 
@@ -80,7 +81,7 @@ grep -c -i -E 'claude|password *[:=]' docs/lavoro-svolto/M9/scaletta-presentazio
 ## Cosa NON fare
 
 - Non inventare un errore: se non è scritto da nessuna parte, non c'è.
-- Non promettere funzioni non fatte (passaporto, sconti progressivi, pagina pubblica sull'affollamento): sono solo proposte.
+- Non promettere funzioni non fatte (passaporto, sconti progressivi): sono solo proposte. La pagina pubblica e l'affollamento nell'app sono funzioni solo se M9 - T25 è online.
 - Non scegliere i relatori: li sceglie Firas.
 - Non cambiare i numeri delle prove per farli tornare.
 

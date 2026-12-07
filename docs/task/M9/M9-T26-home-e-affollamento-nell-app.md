@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t26-home-e-affollamento-nell-app` |
 | **Dipende da** | M9 - T21 |
-| **Sblocca** | M9 - T4 |
+| **Sblocca** | M9 - T19, M9 - T20, M9 - T4 |
 
 ## Obiettivo
 
@@ -28,7 +28,8 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 - **Livello mai solo con il colore:** colore più testo più forma (`● regolare`, `▲ affollato`, `! soglia superata`, come il cruscotto).
 - **Sul telefono.** La schermata «Affollamento» deve leggersi anche dall'app Power Apps sul telefono. L'app è disegnata per 1366 × 768 (M4 - T1): se il suo layout non lo permette, scrivilo come **limite noto** nello storico, **senza rifare l'app**.
 - **Aggiornamento:** con un controllo Timer, **al massimo una volta al minuto** (60 secondi o più), e solo mentre la schermata è aperta: ogni chiamata passa dal connector.
-- **Esportazione.** Dopo le modifiche la soluzione si esporta in Git come in M3 - T11 (`docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`), poi si avvisa Andrea Comin: il pacchetto di consegna di M9 - T2 va aggiornato con la soluzione nuova.
+- **Esportazione.** La soluzione non la esporti tu: come in M9 - T5 e M9 - T8, salvi e pubblichi l'app nell'ambiente e avvisi Andrea Comin, che fa l'unica esportazione in Git (M9 - T2, come in M3 - T11: `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`) e aggiorna il pacchetto di consegna.
+- **Quando.** Ti basta M9 - T21 (già unita): puoi cominciare subito, così l'esportazione di Andrea Comin e le istruzioni della demo (M9 - T19) hanno l'app finita prima di mercoledì.
 
 ## Input
 
@@ -38,7 +39,7 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 | Definizione dei livelli | `docs/decisioni/2026-12-07-livelli-di-affollamento.md` (M9 - T21) |
 | Regola del cruscotto (costante `AFFOLLATO = 0.7`, `statoDi`) | `api/arcade/src/main/resources/static/js/cruscotto.js` |
 | Operazione del connector e chi la può chiamare | `power-platform/connettore/ARCADE-Milano.swagger.json` (`leggiPresenze`), `api/arcade/LEGGIMI.md` |
-| Procedura di esportazione in Git | `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` |
+| Procedura di esportazione in Git (la usa Andrea Comin, non tu) | `docs/lavoro-svolto/M3/procedura-soluzione-in-git.md` |
 | Indirizzi delle pagine web | `api/arcade/LEGGIMI.md` (sezione sulle pagine): `gestione.html`, `cruscotto.html` |
 | Git per il BAD | `docs/lavoro-svolto/M0/git-per-il-bad.md` |
 
@@ -47,7 +48,7 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 - Nell'app ARCADE back-office:
   - la `HomeScreen` con i pulsanti per ruolo descritti in «Contesto»;
   - una schermata «Affollamento» (`AffollamentoScreen`): per ogni padiglione nome e livello (colore, testo e forma), l'ora dei dati e, se l'origine è il simulatore, un avviso «Anteprima con dati simulati, non è la situazione reale»; un controllo Timer che aggiorna al massimo una volta al minuto; un messaggio chiaro se non ci sono dati per il giorno (`404`), mai zero.
-- La soluzione esportata e scompattata in `power-platform/ARCADE/` come in M3 - T11.
+- L'app salvata e pubblicata nell'ambiente, con la Home e `AffollamentoScreen`: l'esportazione in `power-platform/ARCADE/` la fa Andrea Comin, dopo il tuo avviso.
 - `docs/lavoro-svolto/M9/home-e-affollamento-nell-app.md`: cosa hai fatto (pulsanti per ruolo, formula del livello, durata del timer, Power BI con riquadro o `Launch()`), come l'hai provato (con le schermate, senza email né dati personali), cosa hai deciso e cosa resta aperto; e quando hai avvisato Andrea Comin.
 
 ## Passi
@@ -56,7 +57,7 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 2. Crea il ramo `m9-t26-home-e-affollamento-nell-app` da `origin/main` e spingilo.
 3. Riordina la `HomeScreen` con i pulsanti per ruolo. Prova con il selettore «Ruolo di prova»: il commerciale non vede amministrazione né «Affollamento».
 4. Costruisci `AffollamentoScreen` con `leggiPresenze`, la formula del livello e il Timer.
-5. Prova (sotto), anche aprendo la schermata «Affollamento» dall'app Power Apps su un telefono; poi esporta la soluzione in Git come in M3 - T11.
+5. Prova (sotto), anche aprendo la schermata «Affollamento» dall'app Power Apps su un telefono; poi salva e pubblica l'app.
 6. Scrivi `docs/lavoro-svolto/M9/home-e-affollamento-nell-app.md`, avvisa Andrea Comin. Commit, push e pull request.
 
 ## Fatto quando
@@ -66,11 +67,11 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 - Il Timer aggiorna al massimo una volta al minuto.
 - La schermata «Affollamento» è stata aperta dall'app Power Apps su un telefono: si legge, oppure lo storico lo scrive come limite noto (con il perché), senza che l'app sia stata rifatta.
 - **Alla stessa ora gli stessi livelli della pagina pubblica:** con il simulatore (`origine` `simulatore`, giorno `2025-12-20`) i livelli dell'app e quelli dell'anteprima della pagina pubblica (M9 - T24, entrato come staff) coincidono padiglione per padiglione. Se M9 - T24 non è ancora online, confronta con il cruscotto dello staff alla stessa ora, e scrivi nello storico con cosa hai confrontato. Se i livelli non coincidono, **fermati e dillo al team** (`AGENTS.md`: due calcoli che danno risultati diversi).
-- La soluzione è esportata in `power-platform/ARCADE/` e Andrea Comin è avvisato.
+- L'app è salvata e pubblicata e Andrea Comin è avvisato (data nello storico): l'esportazione la fa lui.
 - Il file `docs/lavoro-svolto/M9/home-e-affollamento-nell-app.md` c'è e dice cosa hai fatto, come l'hai provato e cosa resta aperto.
 - Dopo il merge in `main` il ramo `m9-t26-home-e-affollamento-nell-app` è cancellato, su GitHub («Delete branch») e in locale (`git branch -d`, mai `-D`): dopo `git fetch origin --prune`, `git branch -r` non lo elenca più. Se è ancora su `origin`, la task non è finita (regola 6 di `AGENTS.md`).
 
-**Comando di prova:** dopo l'esportazione, `git status -- power-platform/ARCADE` mostra le schermate cambiate, e `git grep -n -i "AffollamentoScreen" -- power-platform/ARCADE` trova la schermata nuova.
+**Prova:** nell'app pubblicata la schermata `AffollamentoScreen` si apre dal pulsante «Affollamento» con il ruolo `staff` o `amministratore`. Dopo l'esportazione di Andrea Comin, `git grep -n -i "AffollamentoScreen" -- power-platform/ARCADE` trova la schermata nuova (lo controlla lui).
 
 ## Cosa NON fare
 
@@ -79,7 +80,7 @@ Nell'app ARCADE back-office: una schermata Home con i pulsanti giusti per ogni r
 - Non rifare il layout dell'app per il telefono: se la schermata non si legge, è un limite noto.
 - Non far partire il Timer più di una volta al minuto, né quando la schermata è chiusa.
 - Non togliere schermate o pulsanti che la demo usa (`docs/lavoro-svolto/M8/copione-demo.md`) senza dirlo al team.
-- Non esportare la soluzione mentre qualcun altro sta modificando l'app o i flussi: accordati prima.
+- Non esportare la soluzione: la esporta Andrea Comin dopo il tuo avviso. Dopo l'avviso non toccare l'app senza dirglielo.
 
 ## Dati
 

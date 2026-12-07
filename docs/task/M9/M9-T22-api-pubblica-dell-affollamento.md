@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t22-api-pubblica-dell-affollamento` |
 | **Dipende da** | M9 - T21 |
-| **Sblocca** | M9 - T24, M9 - T25 |
+| **Sblocca** | M9 - T24, M9 - T25, M9 - T4 |
 
 ## Obiettivo
 

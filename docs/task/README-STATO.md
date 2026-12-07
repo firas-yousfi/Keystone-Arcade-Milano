@@ -275,7 +275,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [x] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 6/12 · consegna documentale pubblicata il 6/12; verifiche residue dichiarate in trasloco.md
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
 - [ ] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 8/12
-  - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL, in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
+  - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL ma con la grafica della pagina pubblica (variante F), in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
 - [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 8/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
 - [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **si fa solo se Albert gli scrive perché la risposta del cliente cambia qualcosa**
@@ -301,7 +301,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
 - [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12
   - Cosa fare: Costruire il pacchetto con tutti i test verdi, farlo pubblicare su Azure da chi ha l'accesso col sì di Firas, provare online (anche da un telefono vero) che senza accesso si vede solo il reale di oggi e avvisare Alessio e Andrea Comin.
 - [ ] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 9/12
-  - Cosa fare: Nell'app, una Home con i pulsanti per ruolo e una schermata «Affollamento» con gli stessi livelli della pagina pubblica, aggiornata al massimo una volta al minuto; poi esportare la soluzione e avvisare Andrea Comin.
+  - Cosa fare: Nell'app, una Home con i pulsanti per ruolo e una schermata «Affollamento» con gli stessi livelli della pagina pubblica, aggiornata al massimo una volta al minuto; poi avvisare Andrea Comin per l'esportazione.
 - [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
 - [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12 · **scartata il 2/12: non si fa** (nessun trasloco: il controllo dei numeri è in M9 - T2)
