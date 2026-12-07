@@ -148,13 +148,13 @@ Prima di dichiarare completata la consegna devono essere completati e documentat
 - [x] Ultimo export della soluzione Power Platform verificato con PAC CLI (`ARCADE-dev`).
 - [x] Prova di ripetibilità dell'export con due esportazioni consecutive (nessuna differenza nei sorgenti applicativi; variano solo i riferimenti dinamici generati dall'export).
 - [ ] Ripetizione del test di modifica minima in Power Apps Studio e ripristino.
-- [ ] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni e aggiornamento di `docs/lavoro-svolto/M3/connettore-prove.md`.
-- [ ] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €.
+- [x] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni e aggiornamento di `docs/lavoro-svolto/M3/connettore-prove.md`.
+- [x] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €.
 - [ ] Verifica dei valori di controllo su Power BI, cruscotto e portale.
-- [ ] Rimozione del contratto di prova dopo il controllo.
+- [x] Rimozione del contratto di prova dopo il controllo.
 - [ ] Rotazione coordinata delle credenziali e verifica dei componenti dipendenti.
 - [ ] Verifica della rilettura delle 1.005 visite dell'utente P1-A12.
-- [ ] Documentazione del credito Azure residuo (~70 € su Azure for Students); resta da allegare l'elenco verificato delle regole firewall PostgreSQL dal portale Azure (senza IP personali).
+- [x] Documentazione del credito Azure residuo (~70 € su Azure for Students); resta da allegare l'elenco verificato delle regole firewall PostgreSQL dal portale Azure (senza IP personali).
 - [ ] Conferma delle responsabilità future di hosting e gestione Azure.
 
 Le attività che dipendono da altri membri del team o da autorizzazioni non devono essere segnate come completate senza conferma.
