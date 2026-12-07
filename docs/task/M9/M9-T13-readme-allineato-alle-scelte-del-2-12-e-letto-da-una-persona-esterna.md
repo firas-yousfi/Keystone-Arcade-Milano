@@ -7,7 +7,7 @@
 | **Chi** | Andrea Comin |
 | **Squadra** | BAD |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t13-readme-allineato-alle-scelte-del-2-12-e-letto-da-una-persona-esterna` |
 | **Dipende da** | M9 - T2, M9 - T10, M9 - T14 |
 | **Sblocca** | M9 - T4 |

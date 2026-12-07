@@ -7,14 +7,14 @@
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t10-risposte-del-cliente-sui-codici-2026-e-sull-edizione-2027` |
 | **Dipende da** | M7 - T9, M9 - T2, M9 - T14, M9 - T15 |
 | **Sblocca** | M9 - T13, M9 - T4 |
 
 ## Obiettivo
 
-Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande della slide «Cosa ci serve da voi»: la forma dei codici dei biglietti 2026 e le date dell'edizione 2027. **La task parte da un messaggio di Albert** (M9 - T14), che scrive l'esito del SAL e ti avvisa solo se la risposta cambia qualcosa. Se il messaggio non arriva, i codici sono `T` e cifre e le date provvisorie restano: non c'è lavoro da fare e Firas la segna «non serviva». **Se lunedì 7/12 alle 9:00 non ti è arrivato niente, scrivi tu a Firas** («Ciao Firas, non mi è arrivato nessun messaggio di Albert per M9 - T10: se al SAL il cliente non ha cambiato niente la task non serve. La scarti tu? Se invece qualcosa è cambiato, lo chiedo ad Albert.») e non fare altro finché non risponde: la scartata la segna lui.
+Adeguare il sistema a quello che il cliente risponde il 4/12 alle due domande della slide «Cosa ci serve da voi»: la forma dei codici dei biglietti 2026 e le date dell'edizione 2027. **La task parte da un messaggio di Albert** (M9 - T14), che scrive l'esito del SAL e ti avvisa solo se la risposta cambia qualcosa. Se il messaggio non arriva, i codici sono `T` e cifre e le date provvisorie restano: non c'è lavoro da fare e Firas la segna «non serviva». **Se martedì 8/12 alle 12:00 non ti è arrivato niente, scrivi tu a Firas** («Ciao Firas, non mi è arrivato nessun messaggio di Albert per M9 - T10: se al SAL il cliente non ha cambiato niente la task non serve. La scarti tu? Se invece qualcosa è cambiato, lo chiedo ad Albert.») e non fare altro finché non risponde: la scartata la segna lui.
 
 ## Contesto
 

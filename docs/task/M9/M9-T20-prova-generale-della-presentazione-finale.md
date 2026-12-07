@@ -7,7 +7,7 @@
 | **Chi** | Firas Yousfi |
 | **Squadra** | BID |
 | **Ore** | 3 |
-| **Entro** | martedì 8/12 |
+| **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t20-prova-generale-della-presentazione-finale` |
 | **Dipende da** | M9 - T2, M9 - T17, M9 - T18, M9 - T19 |
 | **Sblocca** | M9 - T4 |
@@ -43,7 +43,7 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 ## Passi
 
 1. Crea il ramo `m9-t20-prova-generale-della-presentazione-finale` da `origin/main` e spingilo.
-2. Metti d'accordo con i relatori un'ora per la prova (martedì 8/12 al più tardi: il 9 e il 10/12 restano per correggere).
+2. Metti d'accordo con i relatori un'ora per la prova (mercoledì 9/12 al più tardi: il 10/12 resta per correggere).
 3. Accendi tutto seguendo `istruzioni-demo-finale.md`, a partire dalla rete della sede. Metti il mockup a schermo intero.
 4. Fai la presentazione intera, con il cronometro: parti dello speech, passaggio alla demo, demo. Scrivi i tempi per parte.
 5. Se supera la durata, accorcia; se un numero della demo non coincide con quello scritto, scrivi la causa e non cambiarlo. Rifai le parti corrette.
