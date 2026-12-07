@@ -1,0 +1,76 @@
+/* Il tema F delle pagine interne (M9 - T28): accesso, Gestione, portale, cruscotto e scansione prendono la grafica
+   della home pubblica (variante F, mockup/sito/variante-f.html). Decisione: docs/decisioni/2026-12-07-tema-f-per-le-pagine-interne.md.
+
+   Come funziona: ogni pagina interna carica questo file per ULTIMO, dopo arcade.css e dopo il suo CSS (cruscotto.css,
+   gestione.css, scansione.css). Qui si ridefiniscono le variabili di quei file con i colori di F: le regole restano
+   quelle di arcade.css, che non si modifica. Un :root senza media vince sia sul tema chiaro sia su quello scuro dei file
+   caricati prima, quindi le pagine sono sempre scure.
+
+   Regole del tema: niente animazioni, niente macchie, niente sfocature dietro le superfici, niente caratteri da internet. Ogni testo
+   ha un contrasto di almeno 4,5:1 sul suo fondo: si controlla con `node contrasto-tema-f.mjs` dalla cartella api/arcade.
+   Le sezioni qui sotto sono il posto dove mettere mano per rifinire (M9 - T29). */
+
+/* ── Variabili ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* fondo e superfici: il fondo di F e il suo «vetro» reso pieno, senza sfocatura */
+  --bg: #0D0720;
+  --surface: #1C1238;
+  --soft: #2A1F4A;
+  --line: #7A6E9E;
+
+  /* testo */
+  --ink: #F6F0FF;
+  --muted: #C9BEE3;
+
+  /* accento e allarme: il magenta del marchio di F e il colore «pieno» dei livelli */
+  --accent: #FF2E93;
+  --accent-strong: #FF7DBE;
+  --on-accent: #0D0720;
+  --crit: #FF6A4D;
+
+  /* caratteri: quelli di sistema, come la home pubblica */
+  --f-disp: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* cruscotto (cruscotto.css): i tre padiglioni con i colori delle macchie di F, schiariti per il fondo scuro */
+  --p1: #18C8FF;
+  --p2: #FF7DBE;
+  --p3: #A98BFF;
+
+  /* stati (cruscotto.css e scansione.css): i livelli «regolare» e «affollato» di F; il testo sopra il rosso è scuro */
+  --ok: #34E0A1;
+  --warn: #FFC83D;
+  --su-stato: #0D0720;
+
+  /* il riflesso in alto del vetro di F, solo come ombra interna */
+  --riflesso: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ── Fondo e superfici ─────────────────────────────────────────────────────────────────────────────────────────── */
+.panel, .kp, .numeri, .pad { box-shadow: var(--riflesso); }
+
+/* ── Testo ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Titoli, note e numeri prendono già --ink e --muted da arcade.css: qui c'è solo quello che le variabili non bastano a dire. */
+
+/* ── Moduli e pulsanti ─────────────────────────────────────────────────────────────────────────────────────────── */
+/* .btn resta chiaro con il testo scuro (--ink e --surface): il magenta con il testo bianco sarebbe sotto 4,5:1. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+
+/* ── Tabelle ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Le tabelle della Gestione usano --line e --muted: niente da aggiungere per ora. */
+
+/* ── Cruscotto ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Gli stati hanno sempre la parola («● regolare», «▲ affollato», «! soglia superata») e ogni padiglione il suo riquadro
+   con il nome: il colore non è mai l'unica informazione. */
+
+/* ── Scansione ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Il riquadro della fotocamera resta nero (#000 in scansione.css): è l'immagine, non la pagina. */
+
+/* ── Focus ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Bianco e spesso 3 px su tutto, come nella home pubblica. */
+:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+/* Le scelte «Dati reali / Simulati» del cruscotto: il bordo sta dentro il pulsante (il gruppo taglia quello che esce);
+   l'anello scuro sotto il bianco lo fa vedere anche sulla scelta attiva, che è chiara. */
+.seg input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--bg); }
