@@ -1,21 +1,21 @@
 # M9 - T16 · Scaletta e contenuti della presentazione finale
 
-Autore: Alessio Bonina (BID) · Data: 5/12/2026
+Autore: Alessio Bonina (BID) · Data: 5/12/2026, aggiornata il 7/12/2026 con le decisioni del 7/12 (pagina pubblica, livelli, grafica, uscite)
 
 Questa scaletta dice cosa si racconta nella presentazione finale dell'11/12 e, per ogni parte, i fatti veri con il file da cui vengono. Il mockup finale (M9 - T17) e lo speech (M9 - T18) prendono da qui i contenuti. È un file interno: non va nel Word per il cliente.
 
-**Durata proposta: 20 minuti** (il SAL 2 era di 13 minuti, massimo 15: `docs/lavoro-svolto/M8/presentazione-sal.md`). La durata è una proposta e la conferma Firas.
+**Durata: 15 minuti** (il 7/12 si è passati dai 20 proposti il 5/12 a 15; il SAL 2 era di 13 minuti, massimo 15: `docs/lavoro-svolto/M8/presentazione-sal.md`). La conferma di Firas va scritta nella pull request.
 
 | Parte | Tempo |
 |---|---|
-| 1. Chi siamo | 2 min |
-| 2. Cosa abbiamo fatto | 3 min |
-| 3. Le tecnologie usate | 2 min |
-| 4. Le decisioni | 3 min |
-| 5. Gli errori e come li abbiamo risolti | 3 min |
+| 1. Chi siamo | 1 min |
+| 2. Cosa abbiamo fatto | 2 min |
+| 3. Le tecnologie usate | 1 min |
+| 4. Le decisioni | 2 min |
+| 5. Gli errori e come li abbiamo risolti | 2 min |
 | 6. Come funziona l'applicazione (demo) | 5 min |
 | 7. Cosa non c'è e le proposte per il 2027 | 2 min |
-| **Totale** | **20 min** |
+| **Totale** | **15 min** |
 
 **Relatori:** da decidere (Firas). La scaletta è per parti, non per persona.
 
@@ -88,6 +88,10 @@ Il contratto dell'API è scritto in OpenAPI 2.0 con 12 operazioni (`docs/lavoro-
 | Congelare lo schema e il contratto dell'API alla versione 1 (6/11) | Le squadre lavorano in parallelo: chi vuole cambiare porta il motivo e una migrazione numerata | `docs/decisioni/2026-11-06-congelamento-schema-v1.md`, `2026-11-06-congelamento-contratto-api-v1.md` |
 | Le presenze sono una stima con permanenza di 4 ore | Nei file dei varchi 2024 e 2025 non c'è nessun campo che distingua un'entrata da un'uscita. Il numero per padiglione si presenta come stima | `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md` |
 | Un preventivo rifiutato dal direttore si annulla, e se ne crea uno nuovo | Non serve un nuovo stato nel contratto dell'API e lo stand si libera nello stesso modo ovunque | `docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md` |
+| Tre livelli di affollamento con una sola definizione (regolare, affollato dal 70%, soglia superata): la regola sta nella nuova API pubblica e nell'app, il cruscotto resta com'è (opzione B, 7/12) | Non tocca contratto, connettore, specifica e schema congelati il 6/11; il campo `livello` in `GET /api/presenze` è un'evoluzione dopo la consegna | `docs/decisioni/2026-12-07-livelli-di-affollamento.md` |
+| La pagina pubblica usa la grafica «variante F», solo tema scuro; se il 9/12 non è pronta, la grafica del SAL 1 (7/12) | Il pubblico apre la pagina dal telefono alla fiera; la grafica c'era già ed è provata a 320, 360, 768 e 1280 px, con le regole di accessibilità WCAG 2.2 AA | `docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`, `docs/lavoro-svolto/M9/prove-di-grafica.md` |
+| Il tema F anche per le pagine interne, con un solo file nuovo `tema-f.css` e senza modificare `arcade.css` (7/12) | Una grafica sola da pagina pubblica ad area riservata; rischio basso; il cruscotto in tema chiaro aveva due stati sotto il contrasto 4,5:1 («regolare» 4,27, «affollato» 3,52) | `docs/decisioni/2026-12-07-tema-f-per-le-pagine-interne.md` |
+| Il mockup finale della presentazione usa la grafica del sito (7/12) | Non si disegna due volte la stessa grafica e chi guarda vede quella del prodotto che gli si mostra | `docs/decisioni/2026-12-07-mockup-finale-con-la-grafica-del-sito.md` |
 | «Venduto» vuol dire contratto firmato | Un preventivo non firmato non occupa lo stand e non deve far salire saturazione e ricavo | `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md` (scelta 1) |
 | Il passaporto del visitatore non si realizza | Il cliente non l'ha approvato; resta il personale dello stand che scansiona il biglietto | `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md` |
 | Funzioni congelate dal 27/11: si correggono errori e si finisce il già previsto | Il tempo restante serve a provare e a consegnare | `docs/decisioni/2026-11-26-congelamento-delle-funzioni.md` |
@@ -120,6 +124,8 @@ Il filo è «prima, durante, dopo». Il dettaglio di come avviarla e cosa aprire
 - **Durante:** il cruscotto dello staff sulla giornata simulata del 20/12/2025: presenze per padiglione, picco alle 13:30 e avviso sopra il 90%; una visita registrata dal telefono dello stand.
 - **Dopo:** il portale dell'espositore con le visite del suo stand; in Power BI il confronto fra edizioni e i rinnovi; la campagna di rinnovo.
 
+- **La pagina pubblica dell'affollamento e la schermata «Affollamento» dell'app** (M9 - T21…T28, decise il 7/12). Stato di `docs/task/README-STATO.md` al 7/12: fatte la definizione dei livelli (T21), l'API pubblica (T22), le prove di grafica (T23), la pagina (T24) e il tema F per le pagine interne (T28); aperte la pubblicazione online (T25), la schermata dell'app (T26) e le rifiniture (T27, T29). **Da riscrivere dopo M9 - T25, il 9/12, in uno dei due modi:** (a) se M9 - T25 è online, sono funzioni e si fanno vedere; (b) se non lo è, si dice «pronta, non ancora online» e non si mostra come funzione. In tutti e due i casi: fino al 18/12, senza accesso, la pagina dice «nessun dato» (la fiera è il 18–20/12 e non ci sono letture vere), e i livelli si vedono con lo staff e il simulatore (`docs/decisioni/2026-12-07-mockup-finale-con-la-grafica-del-sito.md`; `docs/task/M9/M9-T16-scaletta-e-contenuti-della-presentazione-finale.md`).
+
 Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prova-durante.md`, problema 3).
 
 ## 7. Cosa non c'è e le proposte per il 2027
@@ -127,7 +133,7 @@ Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prov
 **Non c'è:**
 
 - Il passaporto del visitatore con QR per stand, gli sconti progressivi e la classifica: proposte non approvate dal cliente, non realizzate (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`; M4 - T7, M7 - T11, T12 e T13 in `docs/task/README-STATO.md`).
-- La pagina pubblica con l'affollamento dei padiglioni in tempo reale: è una proposta, non una funzione (`docs/decisioni/2026-12-03-presentazione-finale-e-ordine-di-m9.md`, §1).
+- La pagina pubblica con l'affollamento dei padiglioni: **non è più una proposta**. Dal 7/12 è una funzione (M9 - T21…T28) se M9 - T25 è online il 9/12; altrimenti «pronta, non ancora online». Senza accesso mostra solo i dati reali di oggi, quindi fino al 18/12 dice «nessun dato» (`docs/decisioni/2026-12-07-mockup-finale-con-la-grafica-del-sito.md`, che supera il §1 di `docs/decisioni/2026-12-03-presentazione-finale-e-ordine-di-m9.md`).
 - Le uscite. Il 4/12 il cliente ha detto che il QR del biglietto è letto all'entrata e all'uscita: detto a voce, il cliente non ha risposto per iscritto su quali varchi, quali edizioni e in che forma arrivano i dati (`docs/lavoro-svolto/M9/esito-sal2.md`, domanda 4). Decisione di Firas del 7/12: il sistema non cambia finché non arrivano dati veri. Oggi ogni lettura valida conta come ingresso e la presenza è una stima con permanenza di 4 ore, non una misura. Con le uscite sarebbe una misura (opzione B di `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`): proposta per il 2027, non una funzione.
 
 **Limiti noti** (`README.md`, «Limiti noti e aspetti da completare»; `docs/lavoro-svolto/M8/riepilogo-M8.md`):
@@ -136,14 +142,15 @@ Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prov
 - I messaggi dei flussi partono dall'account di una persona: manca un account di servizio.
 - La chiave condivisa del connettore è meno sicura di credenziali personali.
 - Il blocco dopo 5 password sbagliate sta in memoria.
+- La soglia del 90% vive in due posti: nel database (cruscotto, API, pagina pubblica e app) e nella variabile d'ambiente del flusso «Allerta soglia padiglione». Oggi sono uguali; se il cliente cambia la soglia dalla pagina Gestione, il flusso non la segue finché non si cambia anche la variabile (`docs/decisioni/2026-12-07-livelli-di-affollamento.md`, sezione 2).
 - Il cliente non ha risposto per iscritto a codici dei biglietti 2026, date 2027 e listino 2027: restano i valori provvisori (una `T` e cifre; 17–19/12/2027 non confermate; 20 voci con i prezzi del 2026), che il cliente cambia dalla pagina Gestione (`docs/lavoro-svolto/M9/esito-sal2.md`).
 - L'ambiente di sviluppo è sospeso dal 15/12; chi ospita API e database dopo l'11/12 lo decide Factory Studios.
 
-**Proposte per il 2027:** passaporto e sconti, pagina pubblica sull'affollamento, uscite dei biglietti per misurare la presenza, account di servizio per i messaggi, credenziali personali al posto della chiave condivisa.
+**Proposte per il 2027:** passaporto e sconti, il campo `livello` nell'API delle presenze, uscite dei biglietti per misurare la presenza, account di servizio per i messaggi, credenziali personali al posto della chiave condivisa.
 
 ## Cosa ho fatto, come l'ho provato, cosa ho deciso, cosa resta aperto
 
 - **Fatto.** Le sette parti, con la fonte di ogni fatto, otto errori con il punto dove sono scritti, e una durata proposta.
 - **Provato.** Ho letto README, riepiloghi M2–M8, le decisioni citate, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `riconciliazione-numeri.md` e ho riportato ogni numero come è scritto nella prova da cui viene. Dove due documenti erano in disaccordo (costo per contatto 400,56 € e 396,28 €; presenze +19,5% e +19,6%) ho scritto il valore più recente e la differenza.
-- **Deciso.** Ho proposto 20 minuti, con la demo in 5. Non ho scelto i relatori.
-- **Aperto.** Firas conferma la durata e sceglie i relatori. Se Firas decide di costruire le uscite, la parte 7 cambia. La parte sulle uscite segue `esito-sal2.md` (M9 - T14, scritta da Firas il 7/12, perché Albert non era stato interpellato): se Albert ha note diverse, si corregge. I test dell'API (378 il 26/11) si rilanciano in M9 - T15: se si cita un numero di test, va riletto prima dell'11/12.
+- **Deciso.** Ho proposto 20 minuti; il 7/12 la durata è diventata 15, con la demo sempre in 5 e il resto ridotto (1, 2, 1, 2, 2, 5, 2). Non ho scelto i relatori.
+- **Aperto.** Firas conferma la durata e sceglie i relatori. Dopo M9 - T25 (9/12) vanno riscritte le parti 6 e 7 sulla pagina pubblica: «online» o «pronta, non ancora online». Se Firas decide di costruire le uscite, la parte 7 cambia. La parte sulle uscite segue `esito-sal2.md` (M9 - T14, scritta da Firas il 7/12, perché Albert non era stato interpellato): se Albert ha note diverse, si corregge. In questa scaletta non cito il numero dei test: se serve, la nota di M9 - T16 dice 401 il 7/12 e va riletto prima dell'11/12.
