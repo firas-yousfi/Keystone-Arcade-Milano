@@ -6,10 +6,10 @@
 |---|---|
 | **Chi** | Vincenzo Angellotti |
 | **Squadra** | BID |
-| **Ore** | 3 |
+| **Ore** | 4 |
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t24-pagina-pubblica-dell-affollamento` |
-| **Dipende da** | M9 - T22, M9 - T23 |
+| **Dipende da** | M9 - T22 |
 | **Sblocca** | M9 - T25 |
 
 ## Obiettivo
@@ -21,11 +21,11 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 - Issue #311. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 - Le task del sito pubblico e dell'app (M9 - T21…T26) sono state decise con Firas il 7/12.
 - **I dati** vengono da `GET /api/affollamento` (M9 - T22): giorno, ora dei dati, origine e un livello per padiglione, senza numeri. Senza accesso l'API dà sempre i dati reali di oggi; con la sessione dello staff accetta `giorno` e `origine` (anteprima con il simulatore).
-- **La grafica** è la variante scelta dal team in M9 - T23 (`docs/lavoro-svolto/M9/prove-di-grafica.md`).
+- **La grafica** è una sola, quella del mockup mostrato al cliente (`SAL 1/keystone-arcade-milano.html`) con le variabili e il tema scuro di `css/arcade.css`. M9 - T23 (le varianti) è stata scartata il 7/12: la disegni tu, dentro questa task (un'ora in più).
 - **I livelli** sono quelli decisi in M9 - T21 (`docs/decisioni/2026-12-07-livelli-di-affollamento.md`) e si mostrano con colore **più** testo **più** forma, mai solo con il colore (come `cruscotto.js`: `● regolare`, `▲ affollato`, `! soglia superata`).
 - **Il 401 non porta all'accesso.** `chiama` di `js/api.js` è pensata per le pagine con l'accesso: controlla cosa fa con un `401` prima di usarla. La home è pubblica e non deve mai mandare chi la apre su `accedi.html`; se l'API risponde con un errore, la pagina lo dice e resta lì.
 - **La pagina d'ingresso di M9 - T15** ha un test in `AccessoTest.java` (`GET /` risponde 200 e contiene i quattro link): deve passare ancora.
-- **Il telefono prima di tutto.** La pagina deve funzionare bene sul telefono, dove la apre il pubblico della fiera: la variante di M9 - T23 è già disegnata prima per il telefono e poi allargata al computer.
+- **Il telefono prima di tutto.** La pagina deve funzionare bene sul telefono, dove la apre il pubblico della fiera: disegna la pagina prima per una larghezza di 360–400 px e poi allargala al computer.
 - **Azure.** Questa task non pubblica niente: la pagina va online in M9 - T25.
 
 ## Input
@@ -33,7 +33,7 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 | Cosa | Dove |
 |---|---|
 | La chiamata e la forma della risposta | M9 - T22 e `docs/lavoro-svolto/M9/api-affollamento.md` |
-| La variante scelta | `docs/lavoro-svolto/M9/prove-di-grafica.md` e `mockup/sito/` (M9 - T23) |
+| La grafica | `SAL 1/keystone-arcade-milano.html` e `api/arcade/src/main/resources/static/css/arcade.css` |
 | La definizione dei livelli | `docs/decisioni/2026-12-07-livelli-di-affollamento.md` (M9 - T21) |
 | Pagina d'ingresso di oggi e il suo test | `api/arcade/src/main/resources/static/index.html`, `api/arcade/src/test/java/it/keystone/arcade/AccessoTest.java` |
 | Lo stile delle pagine e dei loro script | `css/arcade.css` (variabili e tema scuro), `js/cruscotto.js` (aggiornamento con `setTimeout`, costante `STATI`), `js/api.js` |
@@ -56,9 +56,9 @@ La pagina d'ingresso dell'API (`index.html`, M9 - T15) diventa la home pubblica 
 
 ## Passi
 
-1. Controlla che M9 - T22 sia unita e che la variante di M9 - T23 sia scelta. Se manca una delle due, fermati e chiedi.
+1. Controlla che M9 - T22 sia unita. Se manca, fermati e chiedi.
 2. Crea il ramo `m9-t24-pagina-pubblica-dell-affollamento` da `origin/main` e spingilo.
-3. Porta la variante scelta in `index.html` e `css/affollamento.css`, con le variabili di `arcade.css`.
+3. Disegna la pagina in `index.html` e `css/affollamento.css`, prima per il telefono, con la grafica del mockup e le variabili di `arcade.css`.
 4. Scrivi `js/affollamento.js`: chiamata, aggiornamento ogni 60 secondi, avviso del simulatore, messaggio per il `404` e per gli errori, nessun rimando all'accesso.
 5. Avvia l'API in locale come dice il `LEGGIMI.md` e prova a mano (sotto), anche con gli strumenti del browser a 360, 768 e 1280 px di larghezza.
 6. Lancia i test dell'API (`bash prova.sh`): passano tutti, compreso quello di M9 - T15.
@@ -104,6 +104,6 @@ Lavora sul **pulito** attraverso `GET /api/affollamento` (M9 - T22), in sola let
 
 - **Ramo:** `m9-t24-pagina-pubblica-dell-affollamento`, staccato da `origin/main` come in `AGENTS.md`.
 - **Messaggio di commit** (una riga): `Chi apre l'indirizzo base vede l'affollamento dei padiglioni di oggi e, sotto, l'area riservata`
-- **Pull request:** titolo `M9 - T24 Pagina pubblica dell'affollamento`. Nel testo scrivi come hai provato i casi (reale, simulatore con lo staff, nessun dato, errore) e la variante di M9 - T23 da cui parti.
+- **Pull request:** titolo `M9 - T24 Pagina pubblica dell'affollamento`. Nel testo scrivi come hai provato i casi (reale, simulatore con lo staff, nessun dato, errore) e la grafica da cui parti.
 - **Casella:** nella stessa pull request, in `docs/task/README-STATO.md`, spunta `- [x] **M9 - T24** …` e aggiungi in fondo alla riga `· fatto il …` (la data vera).
 - **Unione:** la pull request la apri e la unisci tu quando la task è finita, poi cancelli il ramo su GitHub e in locale (regola 6 di `AGENTS.md`; i comandi sono in `docs/lavoro-svolto/M0/git-per-il-bad.md`).

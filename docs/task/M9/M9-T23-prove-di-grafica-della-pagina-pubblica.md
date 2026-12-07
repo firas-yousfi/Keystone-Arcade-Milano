@@ -12,6 +12,8 @@
 | **Dipende da** | nessuna (usa la forma della risposta di M9 - T22) |
 | **Sblocca** | M9 - T24 |
 
+> **Scartata il 7/12/2026 (Firas Yousfi): non si fa.** Vincenzo: nessun ramo e nessun lavoro; la casella resta vuota e le ore non contano nel carico. La pagina pubblica ha una sola grafica, quella del mockup mostrato al cliente (`SAL 1/keystone-arcade-milano.html` e `css/arcade.css`), e la disegna Vincenzo dentro M9 - T24. Quello che segue resta solo come storia.
+
 ## Obiettivo
 
 Preparare due o tre varianti statiche della pagina pubblica dell'affollamento, da far scegliere al team prima di scrivere la pagina vera (M9 - T24).

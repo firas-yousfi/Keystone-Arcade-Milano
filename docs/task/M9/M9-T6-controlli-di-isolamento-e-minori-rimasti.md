@@ -7,7 +7,7 @@
 | **Chi** | Alessio Bonina |
 | **Squadra** | BID |
 | **Ore** | 2 |
-| **Entro** | lunedì 7/12 |
+| **Entro** | martedì 8/12 |
 | **Ramo** | `m9-t6-controlli-di-isolamento-e-minori-rimasti` |
 | **Dipende da** | M8 - T5, M8 - T8, M9 - T2, M9 - T5, M9 - T8 |
 | **Sblocca** | M9 - T4 |
