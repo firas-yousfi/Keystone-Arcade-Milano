@@ -7,6 +7,10 @@
 import { chiama, messaggioDi } from './api.js';
 
 const INTERVALLO_MS = 60_000;
+// Dati reali più vecchi di così, rispetto all'ora del browser, non dicono più dove andare: dopo la chiusura delle 19:00
+// GET /api/affollamento dà le presenze azzerate delle 19:00, e la pagina non deve consigliare un padiglione a fiera
+// chiusa. Con l'anteprima del simulatore (staff) la regola non vale.
+const VECCHI_DOPO_MS = 15 * 60_000;
 
 // I livelli come nella decisione del 7/12 (docs/decisioni/2026-12-07-livelli-di-affollamento.md), con le parole della
 // variante F: «Pieno» è soglia_superata dell'API e «soglia superata» del cruscotto. Mai solo il colore: c'è sempre il
@@ -142,6 +146,12 @@ function mostraLivelli(conLivelli) {
 }
 
 function mostraDati(corpo) {
+  if (corpo.origine === 'reale' && Date.now() - new Date(corpo.ora_dati).getTime() > VECCHI_DOPO_MS) {
+    // Né mappa né livelli né «Dove andare ora»: la prossima chiamata con dati freschi li rimette.
+    mostraMessaggio('La fiera ora è chiusa o i dati non sono aggiornati.',
+      `Ultimo aggiornamento alle ${ora(corpo.ora_dati)}.`, `ULTIMI DATI DELLE ${ora(corpo.ora_dati)}`);
+    return;
+  }
   dati = corpo;
   mostraLivelli(true);
   const simulato = dati.origine === 'simulatore';
@@ -156,11 +166,11 @@ function mostraDati(corpo) {
   disegnaPadiglioni();
 }
 
-function mostraMessaggio(titolo, testo) {
+function mostraMessaggio(titolo, testo, stato = 'IN ATTESA DEI DATI') {
   dati = null;
   mostraLivelli(false);
   elemento('avviso').hidden = true;
-  elemento('stato').textContent = 'IN ATTESA DEI DATI';
+  elemento('stato').textContent = stato;
   elemento('titolo-senza').textContent = titolo;
   elemento('testo-senza').textContent = testo;
 }
