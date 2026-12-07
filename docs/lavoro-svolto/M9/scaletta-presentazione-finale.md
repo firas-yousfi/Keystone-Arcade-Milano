@@ -86,7 +86,7 @@ Il contratto dell'API è scritto in OpenAPI 2.0 con 12 operazioni (`docs/lavoro-
 |---|---|---|
 | Un'API centralizzata e un solo database; Power Apps e flussi passano dal connettore («strada A») | Le regole e i controlli stanno in un posto solo e tutte le interfacce le condividono | `docs/decisioni/2026-10-24-decisioni-architettura-e-ruoli.md`, `README.md` |
 | Congelare lo schema e il contratto dell'API alla versione 1 (6/11) | Le squadre lavorano in parallelo: chi vuole cambiare porta il motivo e una migrazione numerata | `docs/decisioni/2026-11-06-congelamento-schema-v1.md`, `2026-11-06-congelamento-contratto-api-v1.md` |
-| Le presenze sono una stima con permanenza di 4 ore | I varchi registrano solo gli ingressi: non esistono le uscite. Il numero per padiglione si presenta come stima | `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md` |
+| Le presenze sono una stima con permanenza di 4 ore | Nei file dei varchi 2024 e 2025 non c'è nessun campo che distingua un'entrata da un'uscita. Il numero per padiglione si presenta come stima | `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md` |
 | Un preventivo rifiutato dal direttore si annulla, e se ne crea uno nuovo | Non serve un nuovo stato nel contratto dell'API e lo stand si libera nello stesso modo ovunque | `docs/decisioni/2026-11-10-preventivo-rifiutato-si-annulla.md` |
 | «Venduto» vuol dire contratto firmato | Un preventivo non firmato non occupa lo stand e non deve far salire saturazione e ricavo | `docs/decisioni/2026-11-21-controllo-delle-task-aperte.md` (scelta 1) |
 | Il passaporto del visitatore non si realizza | Il cliente non l'ha approvato; resta il personale dello stand che scansiona il biglietto | `docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md` |
@@ -128,7 +128,7 @@ Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prov
 
 - Il passaporto del visitatore con QR per stand, gli sconti progressivi e la classifica: proposte non approvate dal cliente, non realizzate (`docs/decisioni/2026-11-05-risposte-del-cliente-al-sal-1.md`; M4 - T7, M7 - T11, T12 e T13 in `docs/task/README-STATO.md`).
 - La pagina pubblica con l'affollamento dei padiglioni in tempo reale: è una proposta, non una funzione (`docs/decisioni/2026-12-03-presentazione-finale-e-ordine-di-m9.md`, §1).
-- Le uscite. Il 4/12 il cliente ha detto che il QR del biglietto è letto all'entrata e all'uscita: **detto al SAL 2, da confermare con Albert** (`docs/lavoro-svolto/M9/esito-sal2.md`, M9 - T14, non ancora nel repository). Il sistema non le usa: la presenza è una stima con permanenza di 4 ore, non una misura. Con le uscite sarebbe una misura (opzione B di `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`): proposta per il 2027, non una funzione.
+- Le uscite. Il 4/12 il cliente ha detto che il QR del biglietto è letto all'entrata e all'uscita: detto a voce, il cliente non ha risposto per iscritto su quali varchi, quali edizioni e in che forma arrivano i dati (`docs/lavoro-svolto/M9/esito-sal2.md`, domanda 4). Decisione di Firas del 7/12: il sistema non cambia finché non arrivano dati veri. Oggi ogni lettura valida conta come ingresso e la presenza è una stima con permanenza di 4 ore, non una misura. Con le uscite sarebbe una misura (opzione B di `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`): proposta per il 2027, non una funzione.
 
 **Limiti noti** (`README.md`, «Limiti noti e aspetti da completare»; `docs/lavoro-svolto/M8/riepilogo-M8.md`):
 
@@ -136,7 +136,7 @@ Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prov
 - I messaggi dei flussi partono dall'account di una persona: manca un account di servizio.
 - La chiave condivisa del connettore è meno sicura di credenziali personali.
 - Il blocco dopo 5 password sbagliate sta in memoria.
-- La forma dei codici dei biglietti 2026 (una `T` e cifre) è da confermare dal cliente.
+- Il cliente non ha risposto per iscritto a codici dei biglietti 2026, date 2027 e listino 2027: restano i valori provvisori (una `T` e cifre; 17–19/12/2027 non confermate; 20 voci con i prezzi del 2026), che il cliente cambia dalla pagina Gestione (`docs/lavoro-svolto/M9/esito-sal2.md`).
 - L'ambiente di sviluppo è sospeso dal 15/12; chi ospita API e database dopo l'11/12 lo decide Factory Studios.
 
 **Proposte per il 2027:** passaporto e sconti, pagina pubblica sull'affollamento, uscite dei biglietti per misurare la presenza, account di servizio per i messaggi, credenziali personali al posto della chiave condivisa.
@@ -146,4 +146,4 @@ Nel cruscotto la giornata simulata va scelta a mano (`docs/lavoro-svolto/M8/prov
 - **Fatto.** Le sette parti, con la fonte di ogni fatto, otto errori con il punto dove sono scritti, e una durata proposta.
 - **Provato.** Ho letto README, riepiloghi M2–M8, le decisioni citate, `prova-prima.md`, `prova-durante.md`, `prova-dopo.md`, `riconciliazione-numeri.md` e ho riportato ogni numero come è scritto nella prova da cui viene. Dove due documenti erano in disaccordo (costo per contatto 400,56 € e 396,28 €; presenze +19,5% e +19,6%) ho scritto il valore più recente e la differenza.
 - **Deciso.** Ho proposto 20 minuti, con la demo in 5. Non ho scelto i relatori.
-- **Aperto.** Firas conferma la durata e sceglie i relatori. Se Firas decide di costruire le uscite, la parte 7 cambia. `esito-sal2.md` (M9 - T14, Albert) non c'è ancora: la parte sulle uscite va confermata. I test dell'API (378 il 26/11) si rilanciano in M9 - T15: se si cita un numero di test, va riletto prima dell'11/12.
+- **Aperto.** Firas conferma la durata e sceglie i relatori. Se Firas decide di costruire le uscite, la parte 7 cambia. La parte sulle uscite segue `esito-sal2.md` (M9 - T14, scritta da Firas il 7/12, perché Albert non era stato interpellato): se Albert ha note diverse, si corregge. I test dell'API (378 il 26/11) si rilanciano in M9 - T15: se si cita un numero di test, va riletto prima dell'11/12.
