@@ -1,6 +1,6 @@
 # ARCADE Milano
 
-ARCADE Milano è una piattaforma realizzata dal team Keystone per supportare la gestione commerciale degli stand e il monitoraggio dei visitatori di un evento organizzato da Factory Studios.
+ARCADE Milano è una piattaforma realizzata dal team Keystone per supportare la gestione commerciale degli stand e il monitoraggio dei visitatori di un evento organizzato da Factory Studios, che è il cliente.
 
 Il sistema copre tre momenti:
 
@@ -80,6 +80,7 @@ Il lavoro è suddiviso tra il gruppo BAD, responsabile degli aspetti applicativi
 | BID | BID 3 – API e web | API REST, autenticazione, specifica OpenAPI, dashboard e portale web. |
 
 La collaborazione tra i gruppi riguarda in particolare il modello dei dati, la definizione degli indicatori, il contratto API, la qualità dei dati e le verifiche finali.
+
 ## Tecnologie utilizzate
 
 | Componente | Tecnologia |
@@ -283,7 +284,7 @@ Le principali scelte architetturali e le relative motivazioni sono:
 
 - **API centralizzata:** concentra nella stessa applicazione la logica di accesso ai dati e i controlli sulle operazioni. In questo modo le interfacce condividono le stesse regole applicative.
 - **PostgreSQL:** mantiene i dati applicativi in un unico database relazionale. Le viste SQL forniscono definizioni condivise per gli indicatori e le verifiche.
-- **Power Platform e strada A:** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
+- **Power Platform e «strada A» (tutto passa dall'API):** Power Apps e Power Automate utilizzano il connettore personalizzato per raggiungere l'API, senza collegarsi direttamente al database. La scelta permette di centralizzare nell'API i controlli sulle operazioni.
 - **Power BI:** legge direttamente le viste SQL per consultare gli indicatori, utilizzando le stesse definizioni dei dati adottate dal sistema.
 - **Separazione degli ambienti:** sviluppo, dimostrazione e utilizzo operativo sono distinti. La separazione limita le interferenze delle prove sui dati e sull'ambiente destinato alla consegna.
 
@@ -299,7 +300,7 @@ Riferimenti:
 
 L'API e il database sono ospitati su Azure nella regione Norway East, nella sottoscrizione Azure for Students utilizzata durante lo sviluppo.
 
-Il sistema viene consegnato a Factory Studios l'11 dicembre 2026. Dopo la consegna, sarà Factory Studios a decidere se e come proseguirne l'utilizzo. Non è prevista l'installazione in una sandbox ITS o in un altro ambiente del team.
+Il sistema viene consegnato a Factory Studios l'11 dicembre 2026. Dopo la consegna, sarà Factory Studios a decidere se e come proseguirne l'utilizzo. Non è prevista l'installazione in un altro ambiente del team.
 
 L'ambiente Power Platform Developer condiviso è utilizzato per lo sviluppo e le prove. Dal 15 dicembre 2026 le app e i flussi ospitati in tale ambiente non saranno più raggiungibili; la sua successiva eliminazione è prevista dal 15 gennaio 2027.
 
@@ -312,7 +313,6 @@ Il pacchetto di consegna comprende:
 - adattatori;
 - istruzioni per ricostruire e utilizzare il sistema.
 
-Al SAL del 4 dicembre il cliente ha riferito che il QR del biglietto viene letto sia all'entrata sia all'uscita dalla fiera. Le modalità di raccolta e trasmissione dei dati delle uscite e il loro eventuale utilizzo nel calcolo delle presenze sono da chiarire.
 ## Licenze e costi
 
 La soluzione utilizza servizi e componenti Microsoft con requisiti di licenza differenti.
@@ -333,7 +333,6 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 - La continuità dell'hosting Azure dopo la consegna deve essere concordata con Factory Studios.
 - La chiave condivisa utilizzata per l'integrazione del connettore è meno sicura di un sistema basato su credenziali personali.
 - La permanenza media dei visitatori pari a quattro ore è una stima dichiarata e non una misurazione individuale certificata.
-- Le modalità di raccolta e trasmissione dei dati delle uscite riferite dal cliente al SAL del 4 dicembre devono essere chiarite prima di poterle utilizzare nel calcolo delle presenze.
 - Il portale visitatore è un mockup dimostrativo e non rappresenta una funzionalità completa pronta per la produzione.
 - Il blocco dopo cinque tentativi di password errati è gestito in memoria: chi conosce l'indirizzo e-mail di un amministratore può provocare un blocco temporaneo dell'accesso.
 - Il controllo dei biglietti 2026 non scarta automaticamente un biglietto del giorno sbagliato individuato soltanto a fine giornata.
@@ -343,6 +342,7 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 - I crediti aperti relativi a edizioni passate senza invio di solleciti rappresentano una scelta concordata con il cliente, non un malfunzionamento.
 - Il titolare del trattamento dei dati dei visitatori è Factory Studios.
 - Il passaporto visitatore con QR code è una proposta progettuale e non è stato implementato; il relativo inquadramento legale è ancora da chiarire.
+
 Questi limiti devono essere considerati nella valutazione di un eventuale passaggio all'utilizzo operativo.
 
 
