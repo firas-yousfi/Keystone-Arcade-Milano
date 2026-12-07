@@ -141,4 +141,4 @@ Test eseguiti sull'API reale con identità demo amministratore.
 - `registraPagamento`
 - `aggiornaAnomalia`
 
-La verifica funzionale del connettore è quindi parziale: 7 operazioni GET su 12 riuscite; le 5 operazioni di scrittura e il preventivo di controllo `P1-A07` (imponibile 30.704,40 €, con successiva pulizia dal database) restano da eseguire con credenziali dedicate e comandi standard (`pac connector` / flusso di prova) prima della chiusura definitiva.
+La verifica funzionale del connettore è completa (07/12/2026, ambiente ARCADE-dev, identità amministratore@esempio.test): 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
