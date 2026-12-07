@@ -292,7 +292,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Provare una volta la presentazione intera con i relatori e il cronometro, scrivere i tempi, provare il piano B e preparare i Word per i relatori.
 - [ ] **M9 - T22** API pubblica dell'affollamento · Vincenzo (BID) · 3 h · entro 8/12
   - Cosa fare: Aggiungere `GET /api/affollamento`, pubblica e senza numeri, con il livello di ogni padiglione: senza accesso solo i dati reali di oggi, con lo staff anche giorno e origine; fuori dal connector e dalla specifica.
-- [ ] **M9 - T23** Prove di grafica della pagina pubblica · Vincenzo (BID) · 3 h · entro 8/12
+- [x] **M9 - T23** Prove di grafica della pagina pubblica · Vincenzo (BID) · 3 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Preparare in `mockup/sito/` le varianti statiche della pagina pubblica, disegnate prima per il telefono, con dati d'esempio nella forma di M9 - T22; il team ha scelto la variante F, confermata da Firas il 7/12 (`docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`).
 - [ ] **M9 - T27** Rifinitura del frontend della pagina pubblica · Alessio (BID) · 3 h · entro 8/12
   - Cosa fare: Rifinire la variante F in `mockup/sito/` (soprattutto il CSS) da 320 a 1440 px, senza testi tagliati né errori visivi e con le regole di accessibilità (WCAG 2.2 AA), così M9 - T24 la porta nella pagina vera già pulita.
