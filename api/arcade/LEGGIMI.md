@@ -60,7 +60,7 @@ I test sono di questi tipi, tutti su un database vero:
 - **Le quattro operazioni di lettura** (`IoTest`, `ListinoTest`, `StandTest`, `EspositoriTest`): il contenuto delle risposte su uno scenario di dati inventati (`src/test/resources/scenario.sql`), compresi i casi di un preventivo scaduto, annullato o in bozza.
 - **Le operazioni di vendita** (`PreventiviTest`, `ApprovazioneTest`, `FirmaTest`, `PagamentiTest`, `ContrattiTest`, tutte sulla base `ProvaVendita`): lo scenario di base più `src/test/resources/scenario-vendite.sql` (altri due stand, il resto del listino, tre contratti 2025). Provano le cifre (il preventivo di controllo su `P1-A07`), ogni errore, la transazione (una riga che fallisce non lascia niente nel database, nemmeno l'annullamento di un preventivo scaduto), le scadenze, i ritardi e i ruoli. `CalcoloPreventivoTest` e `RegolePagamentiTest` provano i calcoli da soli, senza database.
 - **Conformità alla specifica** (`ValidatoreSpecifica`): ogni risposta, anche gli errori, si controlla contro `api/specifica/arcade-openapi-2.0.json` (la 1.2.0). Il codice deve essere fra quelli dichiarati per l'operazione e ogni campo deve essere dichiarato, con il tipo giusto: un campo di troppo (per esempio un'email) o un nome sbagliato fa fallire la prova.
-- **La fiera** (`IngressiTest`, `PresenzeTest`, sulla base `ProvaFiera`; `LettureInRitardoTest` e `ServizioPresenzeTest` senza database): la lettura rinviata, il codice sconosciuto, le regole dei tornelli anche a cavallo di due blocchi, il blocco da 1.000, le due origini, le letture in ritardo, la chiave dei varchi, le presenze e la soglia. Regole e varchi li scrive il file SQL dell'adattatore dei tornelli; i dati sono in `scenario-ingressi.sql`.
+- **La fiera** (`IngressiTest`, `PresenzeTest`, `AffollamentoTest`, sulla base `ProvaFiera`; `LettureInRitardoTest`, `ServizioPresenzeTest` e `LivelloAffollamentoTest` senza database): la lettura rinviata, il codice sconosciuto, le regole dei tornelli anche a cavallo di due blocchi, il blocco da 1.000, le due origini, le letture in ritardo, la chiave dei varchi, le presenze e la soglia, i livelli di affollamento ai confini e chi può scegliere giorno e origine. Regole e varchi li scrive il file SQL dell'adattatore dei tornelli; i dati sono in `scenario-ingressi.sql`.
 - **Configurazione** (`ConfigurazioneTest`): chiavi e password vuote, o due chiavi uguali, sono rifiutate.
 
 I test scrivono i dati dello scenario con l'utente amministratore del database di prova (`ARCADE_TEST_ADMIN_*`), mentre l'API gira come `ruolo_api`, come in esercizio. Lo scenario comincia cancellando le tabelle: per questo si rifiuta di lavorare su un database il cui nome non finisce con `_test`.
@@ -82,6 +82,7 @@ Tutte rispondono `application/json`. Un errore ha sempre il corpo `{"errore": "t
 | `POST /api/contratti/{id}/pagamenti` (`registraPagamento`) | `amministratore`, `commerciale` | `201` con `{pagamento, contratto}`: la data di pagamento di un acconto o di un saldo; il contratto passa a `acconto pagato` e poi a `saldato` |
 | `POST /api/ingressi` (`registraIngressi`, non è nel connector) | chi ha la chiave dei varchi | `200` con `ricevute`, `accettate`, `gia_viste` e le `scartate` con il motivo. Fino a 1.000 letture; una lettura rinviata non conta due volte. Le regole sono quelle dell'adattatore dei tornelli, lo stesso file SQL |
 | `GET /api/presenze?giorno=&origine=` (`leggiPresenze`) | `amministratore`, `staff` | Le presenze stimate per padiglione con capienza e soglia, il picco e l'ora con più ingressi. Dettagli delle due operazioni: `docs/lavoro-svolto/M7/api-ingressi-e-presenze.md` |
+| `GET /api/affollamento?giorno=&origine=` (pubblica, non è nel connector né nella specifica) | chiunque, anche senza accesso | Il livello di affollamento di ogni padiglione per la pagina pubblica (M9 - T22): `regolare`, `affollato`, `soglia_superata` o `non_disponibile`, con l'ora dei dati e mai un numero. Senza il ruolo di `amministratore` o `staff` sempre i dati reali di oggi (`giorno` e `origine` si ignorano); con quei ruoli come `GET /api/presenze`, e senza `giorno` vale oggi. La regola dei livelli: `docs/decisioni/2026-12-07-livelli-di-affollamento.md`; i dettagli: `docs/lavoro-svolto/M9/api-affollamento.md` |
 
 `edizione` vale 2026 se manca (non nei filtri di `GET /api/contratti`, dove manca = tutte). Errori comuni: `401` «Non autenticato: manca la chiave o l'utente.»; `403` «Utente non riconosciuto: non ha un ruolo.» (email sconosciuta o utente disattivato) oppure «Il tuo ruolo non può fare questa operazione.»; `404` «Non c'è un listino per l'edizione 2025.» (listino), «Edizione non trovata.» e «Padiglione non trovato.» (stand), «Risorsa non trovata.» (percorso sconosciuto); `405` per un metodo non ammesso.
 
@@ -155,6 +156,7 @@ Decisione del 3/11 (M7 - T1, `docs/decisioni/2026-11-03-autenticazione-staff-ed-
 | listino, stand, espositori, preventivi, contratti, firma, pagamenti, anomalie | sì | sì | no | no |
 | `POST /api/contratti/{id}/approvazione` | sì | no | no | no |
 | `GET /api/presenze`, `GET /api/presenze/andamento` | sì | no | sì | no |
+| `GET /api/affollamento` (pubblica: anche senza accesso) | sì, con `giorno` e `origine` | sì, solo oggi e reale | sì, con `giorno` e `origine` | sì, solo oggi e reale |
 | `GET /api/espositori/me/visite` | no | no | no | sì |
 | `POST /web/password`, `GET /web/sessione` | se è entrato dal web | se è entrato dal web | sì | sì |
 | `/web/gestione/listino/{edizione}` (scarica e carica) | solo dal web | solo dal web | no | no |
@@ -206,7 +208,8 @@ src/main/java/it/keystone/arcade/
   preventivi/ POST /api/preventivi: controller, servizio (una transazione sola), repository, NuovoPreventivo (il corpo)
   ingressi/   POST /api/ingressi: controller, servizio (un blocco, una transazione), repository, RegoleTornelli (lancia il file SQL
               dell'adattatore), LettureInRitardo
-  presenze/   GET /api/presenze e /andamento: controller, servizio, repository (legge kpi.presenze_stimate), Presenze e Andamento (le risposte)
+  presenze/   GET /api/presenze e /andamento: controller, servizio, repository (legge kpi.presenze_stimate), Presenze e Andamento (le risposte);
+              GET /api/affollamento (M9 - T22): ControllerAffollamento, Affollamento (la risposta), LivelloAffollamento (la regola)
   gestione/   le chiamate della pagina Gestione: listino in CSV (ListinoCsv), utenti, contratti (IVA e disdetta,
               RegoleDisdetta), destinatari e date
   errori/     GestoreErrori: ogni errore diventa {"errore": "..."}
