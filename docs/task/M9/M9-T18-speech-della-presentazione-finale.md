@@ -19,7 +19,7 @@ Scrivere lo speech della presentazione finale dell'11/12: cosa dice ogni relator
 ## Contesto
 
 - **I relatori li sceglie Firas** (tre o quattro persone, da decidere dopo il SAL): la task parte quando Firas te li dice. Se non l'ha ancora fatto, scrivigli; non scegliere tu.
-- Lo speech segue le parti della scaletta (`scaletta-presentazione-finale.md`, M9 - T16): chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione, per il 2027. Il mockup (`Presentazione finale/mockup-finale.html`, M9 - T17) le mostra nello stesso ordine: **non lo aspetti**; se è già unito, controlla che l'ordine coincida. Poi parla chi fa la demo (M9 - T19).
+- I fatti dello speech sono quelli della scaletta (`scaletta-presentazione-finale.md`, M9 - T16), ma **l'ordine è quello delle slide** (decisione del 7/12 sera, `docs/decisioni/2026-12-07-presentazione-finale-in-powerpoint.md`): Keystone, il team, cosa ci ha chiesto il cliente, come l'abbiamo costruito, le scelte, la demo dal vivo, i problemi gravi risolti, il 2027, la chiusura. La presentazione (`Presentazione finale/presentazione-finale.pptx`, M9 - T17) le mostra così: **non la aspetti**; se è già unita, controlla che l'ordine coincida. Poi parla chi fa la demo (M9 - T19).
 - Il modello è `docs/lavoro-svolto/M8/speech-sal.md`: una sezione per persona, con le sue parti, lo stacco «Passo la parola a…» e i tempi. Il Word per i relatori lo produce Firas in M9 - T20.
 - La durata totale è quella confermata da Firas in M9 - T16. Ogni persona dice solo cose che sa spiegare: chi consegna sa spiegare ogni riga (`AGENTS.md`).
 - Il passaporto e gli sconti progressivi sono proposte per il 2027, non funzioni. La pagina pubblica sull'affollamento e la Home dell'app sono funzioni solo se M9 - T25 è online (vedi M9 - T16).
@@ -34,7 +34,7 @@ Scrivere lo speech della presentazione finale dell'11/12: cosa dice ogni relator
 | Cosa | Dove |
 |---|---|
 | Parti, contenuti, durata | `docs/lavoro-svolto/M9/scaletta-presentazione-finale.md` (M9 - T16) |
-| Ordine delle parti | la scaletta; il mockup `Presentazione finale/mockup-finale.html` (M9 - T17), se è già unito |
+| Ordine delle parti | la decisione del 7/12 (`docs/decisioni/2026-12-07-presentazione-finale-in-powerpoint.md`); la presentazione `Presentazione finale/presentazione-finale.pptx` (M9 - T17), se è già unita |
 | Modello | `docs/lavoro-svolto/M8/speech-sal.md` |
 | Domande probabili | `docs/lavoro-svolto/M8/copione-demo.md` (sezione 4) |
 | Esito del SAL 2 | `docs/lavoro-svolto/M9/esito-sal2.md` (M9 - T14) |

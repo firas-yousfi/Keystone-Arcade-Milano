@@ -24,7 +24,7 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 - La prova mostra anche la pagina pubblica online (anteprima con lo staff e il simulatore) e la Home e «Affollamento» dell'app, come scritto in `istruzioni-demo-finale.md` (M9 - T19).
 - Se M9 - T25 non è online entro mercoledì 9/12 alle 11:00, la prova generale passa a giovedì 10/12 mattina e M9 - T4 al pomeriggio. Dopo le 12:00 di mercoledì Azure non si cambia più fino all'11/12.
 - I relatori sono tre o quattro (li ha scelti Firas). Chi porta il PC e chi approva alla demo devono esserci.
-- **Word per i relatori.** Gli strumenti per produrli sono in `_fuori-repository/presentazione-sal/` (sul computer di Firas): leggono `speech-sal.md` e `istruzioni-pc-demo.md`. Vanno adattati per leggere `speech-presentazione-finale.md` e `istruzioni-demo-finale.md`; i Word vanno in `Presentazione finale/` (`speech-finale.docx`, `istruzioni-demo-finale.docx`). Il PowerPoint non c'è: il mockup finale è la pagina HTML.
+- **Word per i relatori.** Gli strumenti per produrli sono in `_fuori-repository/presentazione-sal/` (sul computer di Firas): leggono `speech-sal.md` e `istruzioni-pc-demo.md`. Vanno adattati per leggere `speech-presentazione-finale.md` e `istruzioni-demo-finale.md`; i Word vanno in `Presentazione finale/` (`speech-finale.docx`, `istruzioni-demo-finale.docx`). Il PowerPoint della presentazione c'è già (`presentazione-finale.pptx`, M9 - T17): i Word sono solo lo speech e le istruzioni della demo.
 - La prova si fa **prima** di scrivere «fatto»: se i tempi superano la durata, si accorcia lo speech o la demo, non si corre.
 - Niente dati personali, email, password nel file e nelle schermate. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 
@@ -32,7 +32,7 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 
 | Cosa | Dove |
 |---|---|
-| Mockup | `Presentazione finale/mockup-finale.html` (M9 - T17) |
+| Presentazione | `Presentazione finale/presentazione-finale.pptx` e, come piano B, `presentazione-finale-piano-b.pptx` (M9 - T17): da provare in sala, con il passaggio alla demo e il ritorno alle slide, e con il passaggio al piano B |
 | Speech e durata | `docs/lavoro-svolto/M9/speech-presentazione-finale.md` (M9 - T18) |
 | Istruzioni della demo | `docs/lavoro-svolto/M9/istruzioni-demo-finale.md` (M9 - T19) |
 | Strumenti per i Word | `_fuori-repository/presentazione-sal/` (solo sul computer di Firas) |

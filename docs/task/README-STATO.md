@@ -36,7 +36,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 | Ven 20/11 e 27/11 | Stato scritto al cliente |
 | Ven 27/11 | Congelamento delle funzioni: da qui solo correzioni |
 | Ven 4/12 | SAL 2: presentazione con demo sulle tre fasi |
-| Ven 11/12 | Consegna del progetto e presentazione finale (mockup finale e demo) |
+| Ven 11/12 | Consegna del progetto e presentazione finale (presentazione in PowerPoint e demo) |
 | Mar 15/12 | Gli ambienti Developer non gestiti vengono sospesi |
 
 ## M0 — Avvio
@@ -274,7 +274,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere cosa si racconta l'11/12 (chi siamo, cosa abbiamo fatto, tecnologie, decisioni, errori e come li abbiamo risolti, come funziona l'applicazione), con la fonte di ogni fatto e la durata da confermare.
 - [ ] **M9 - T2** Soluzione e API portate nell'ambiente scelto · Andrea Comin (BAD) · 6 h · entro 9/12 · sera: la rotazione di password e chiavi (passo 5) entro 8/12 ore 12:00; consegna documentale pubblicata il 6/12, verifiche residue in trasloco.md
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
-- [ ] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 8/12
+- [x] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL ma con la grafica della pagina pubblica (variante F), in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
 - [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 8/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
