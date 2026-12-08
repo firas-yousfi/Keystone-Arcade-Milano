@@ -54,4 +54,4 @@ Dopo la rotazione sono state riprovate le parti che dipendono dai valori nuovi:
 2. **`db/.env` di chi ne ha uno con quelle password:** le password di `arcade_admin` e `ruolo_analisi` sono cambiate, i loro file vanno aggiornati a mano. Per gli script di `caricamento/` da un PC verso Azure servono anche `DB_HOST` e `DB_SSL=true`: senza, il server rifiuta la connessione (errore 28000, trovato l'8/12).
 3. **`ARCADE_DB_PASSWORD`** (password di `ruolo_api`) non è stata cambiata: non era nella lista. Se la rotazione deve comprenderla, va cambiata sul database e nell'App Service insieme.
 4. **I flussi spenti** («Scadenze e solleciti» e «Allerta soglia padiglione») non sono stati provati con la chiave nuova, perché non girano da soli: si provano quando si accendono per la fiera.
-5. **Power BI sul PC della presentazione:** si verifica prima dell'11/12 che si colleghi.
+5. **Power BI sul PC della presentazione:** la guida di M9 - T19 per chi porta il PC dice come collegarsi (rete della sede, hotspot, piano B); il collegamento si prova su quel PC prima dell'11/12.
