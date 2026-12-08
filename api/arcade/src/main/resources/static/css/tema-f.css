@@ -58,6 +58,10 @@
 /* .btn resta chiaro con il testo scuro (--ink e --surface): il magenta con il testo bianco sarebbe sotto 4,5:1. */
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 
+/* Il pulsante «Scegli file» dei moduli di caricamento (Gestione): prende lo stile degli altri pulsanti del tema, non il grigio del browser. */
+input[type="file"] { max-width: 100%; }
+input[type="file"]::file-selector-button { font: 600 14px var(--f-body); color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; margin-right: 12px; cursor: pointer; }
+
 /* ── Tabelle ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 /* Le tabelle della Gestione usano --line e --muted: niente da aggiungere per ora. */
 
