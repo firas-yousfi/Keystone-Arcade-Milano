@@ -32,12 +32,26 @@
 - **Windows PowerShell 5.1** non ha `RandomNumberGenerator.Fill`: si usa `Create()` e `GetBytes`.
 - **Quattro copie della chiave dell'API.** Ci sono quattro connessioni al connector: tre di Andrea Asselle e «ARCADE Milano Connessione» di Babacar Sy, usata dai flussi. Ognuna ha la sua copia della chiave: dopo ogni rotazione vanno aggiornate tutte.
 
+## Verifiche dell'8/12/2026
+
+Dopo la rotazione sono state riprovate le parti che dipendono dai valori nuovi:
+
+| Cosa | Chi | Esito |
+|---|---|---|
+| Connessione di Babacar Sy al connector e connessioni dei quattro flussi | Babacar Sy | chiave nuova inserita; nessuna connessione rossa; stato dei flussi invariato («Approvazione sconti» e «Campagna di rinnovo» accesi, «Scadenze e solleciti» e «Allerta soglia padiglione» spenti) |
+| Le due connessioni «ARCADE Milano» di Andrea Comin | Andrea Comin | aggiornate; **prima** la planimetria era vuota, **dopo** mostra 132 stand: ogni persona ha le sue connessioni e vanno aggiornate tutte |
+| Connector 1.3.0, cinque scritture | Babacar Sy | riuscite con la chiave nuova (`docs/lavoro-svolto/M3/connettore-prove.md`) |
+| «Approvazione sconti» dall'app | Andrea Comin | riuscita: contratto `C2026-9004`, richiesta ricevuta, approvata per email con un commento, contratto «da firmare» con approvatore e commento salvati |
+| «Campagna di rinnovo» | Babacar Sy | riuscita alle 12:40, `inProva` acceso, due inviti «[PROVA]» ai due espositori demo |
+| Simulatore su Azure | Vincenzo Angellotti | chiave dei varchi e password di `arcade_admin` nuove: 68 letture accettate, 210 visite, poi `--azzera --non-locale` con gli stessi numeri; i dati reali non sono cambiati |
+| Portale di `P1-A12` | Babacar Sy | password nuova; 1.005 visite (268 + 412 + 325) |
+| Power BI | Andrea Asselle | dal suo PC, dopo «Aggiorna»: «Contratti 2026» 2 stand, 28 m², 0,6%; tutti gli indicatori 2024 e 2025 della pagina «Confronto» uguali a quelli attesi |
+| Power BI dal PC di Andrea Comin | Andrea Comin | **non riuscito**: la porta 5432 del server non è raggiungibile da quel PC (il suo indirizzo non è tra le regole del firewall di Azure). Si prova sul PC della presentazione |
+
 ## Cosa resta aperto
 
-1. **Babacar Sy:** aggiornare la chiave nella connessione «ARCADE Milano Connessione» e provare i flussi («Approvazione sconti» e «Campagna di rinnovo» sono accesi; «Scadenze e solleciti» è spento, letto il 7/12; «Allerta soglia padiglione» risultava spento il 5/12, non riletto). Finché non lo fa, i flussi rispondono «non autenticato».
-2. **Vincenzo:** aggiornare `ARCADE_CHIAVE_VARCHI` nel file delle variabili del simulatore e riavviarlo.
-3. **Andrea Comin:** «Modifica autorizzazioni» dell'origine dati di Power BI con la password nuova di `ruolo_analisi`, su ogni PC che aggiorna il report.
-4. **Utenti demo con password temporanea:** chi entra la prima volta deve scegliere la sua password. Quelli che servono alla presentazione dell'11/12 vanno fatti entrare una volta prima (decide Firas se lasciarle temporanee o metterle definitive). Vale anche per l'utente del portale di `P1-A12`: la rilettura delle 1.005 visite (sezione 8 di `trasloco.md`) si fa con la password nuova.
-5. **`db/.env` di chi ne ha uno con quelle password:** le password di `arcade_admin` e `ruolo_analisi` sono cambiate, i loro file vanno aggiornati a mano.
-6. **`ARCADE_DB_PASSWORD`** (password di `ruolo_api`) non è stata cambiata: non era nella lista. Se la rotazione deve comprenderla, va cambiata sul database e nell'App Service insieme.
-7. Non è stato controllato che i flussi di Babacar, il simulatore e Power BI funzionino con i valori nuovi: la rotazione, come dice la sezione 6 di `trasloco.md`, non è completa finché non è verificato.
+1. **Utenti demo con password temporanea:** chi entra la prima volta deve scegliere la sua password. Quelli che servono alla presentazione dell'11/12 vanno fatti entrare una volta prima (decide Firas se lasciarle temporanee o metterle definitive). Vale anche per l'utente del portale di `P1-A12`.
+2. **`db/.env` di chi ne ha uno con quelle password:** le password di `arcade_admin` e `ruolo_analisi` sono cambiate, i loro file vanno aggiornati a mano. Per gli script di `caricamento/` da un PC verso Azure servono anche `DB_HOST` e `DB_SSL=true`: senza, il server rifiuta la connessione (errore 28000, trovato l'8/12).
+3. **`ARCADE_DB_PASSWORD`** (password di `ruolo_api`) non è stata cambiata: non era nella lista. Se la rotazione deve comprenderla, va cambiata sul database e nell'App Service insieme.
+4. **I flussi spenti** («Scadenze e solleciti» e «Allerta soglia padiglione») non sono stati provati con la chiave nuova, perché non girano da soli: si provano quando si accendono per la fiera.
+5. **Power BI sul PC della presentazione:** si verifica prima dell'11/12 che si colleghi.
