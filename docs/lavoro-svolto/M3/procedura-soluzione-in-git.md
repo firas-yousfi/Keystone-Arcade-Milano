@@ -402,7 +402,7 @@ Il 7 dicembre 2026 sono state eseguite due esportazioni ed estrazioni consecutiv
 
 ### Ultima esportazione e prova della modifica minima dell'8 dicembre 2026 (M9 - T2)
 
-Fatta da Andrea Asselle dall'ambiente `ARCADE-dev`, dopo che l'app con le modifiche di M9 - T26 era stata salvata e pubblicata. Strumenti: .NET SDK `10.0.201` e PAC CLI **`2.14.1`**, quella già installata sul PC. Il PAC fissato in `dotnet-tools.json` (`2.15.1`) non era scaricato su quel PC e non è stato installato (serviva `dotnet tool restore`). I comandi sono quelli delle sezioni 6, 7 e 8, con `pac` al posto di `dotnet tool run pac --`.
+Fatta da Andrea Asselle dall'ambiente `ARCADE-dev`, dopo che l'app con le modifiche di M9 - T26 era stata salvata e pubblicata. Strumenti: .NET SDK `10.0.201` e PAC CLI **`2.14.1`**, quella già installata sul PC. Il PAC fissato in `dotnet-tools.json` (`2.15.1`) non era scaricato su quel PC (serviva `dotnet tool restore`): per le esportazioni si è usata la 2.14.1; la 2.15.1 è stata messa solo in una cartella temporanea fuori dal repository, per il confronto qui sotto. I comandi sono quelli delle sezioni 6, 7 e 8, con `pac` al posto di `dotnet tool run pac --`.
 
 | Passo | Cosa si è visto |
 |---|---|
@@ -417,4 +417,6 @@ Fatta da Andrea Asselle dall'ambiente `ARCADE-dev`, dopo che l'app con le modifi
 
 **Prova nell'app pubblicata (8/12).** La planimetria si vede, gli stand sono 132 e funziona anche la vista 3D.
 
-**Cosa resta aperto.** Il confronto del primo passo non era «solo T26» per il ritardo dei sorgenti: va riferito a Firas. In `docs/lavoro-svolto/M9/trasloco.md` restano frasi sulla dipendenza da `PlanimetriaV3` (sezione 10 e paragrafo «Dipendenza da chiarire nell'esportazione Power Platform») che ora sono superate. La differenza di versione di PAC (2.14.1 contro 2.15.1) non è stata confrontata.
+**Cosa resta aperto.** Il confronto del primo passo non era «solo T26» per il ritardo dei sorgenti: va riferito a Firas. In `docs/lavoro-svolto/M9/trasloco.md` restano frasi sulla dipendenza da `PlanimetriaV3` (sezione 10 e paragrafo «Dipendenza da chiarire nell'esportazione Power Platform») che ora sono superate.
+
+**Confronto fra le versioni di PAC (2.14.1 contro 2.15.1, 8/12).** La 2.15.1 è stata installata con `dotnet tool install --tool-path` in una cartella temporanea, senza installazioni globali. Lo stesso `ARCADE.zip` della quarta esportazione, estratto con la 2.15.1, dà gli stessi 57 file, uguali byte per byte (compreso il `.msapp`) a quelli estratti con la 2.14.1. Una nuova esportazione con la 2.15.1, estratta in una cartella a parte, differisce dal repository solo nei due `workflowName` di `key_arcadebackoffice_310e8.meta.xml`. Con questi dati la versione di PAC non cambia il risultato.
