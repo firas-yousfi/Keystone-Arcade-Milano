@@ -18,19 +18,19 @@ I valori non esposti da una fonte sono indicati come «non disponibile». I cont
 
 | KPI | Edizione | Vista SQL | Power BI | Cruscotto | Portale | Differenza / note |
 |---|---:|---:|---:|---:|---:|---|
-| Visitatori unici | 2024 | 41.434 | 41.434 | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Visitatori unici | 2025 | 49.441 | 49.441 | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Presenze | 2024 | 45.670 | 45.670 | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Presenze | 2025 | 54.619 | 54.619 | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Saturazione | 2024 | 66,11% | 66,11% | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Saturazione | 2025 | 70,84% | 70,84% | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Saturazione | 2026 | 0,60% | 0,60% | Verificato: coincide | Non disponibile | Nessuna differenza; 2 stand e 28 m² venduti |
+| Visitatori unici | 2024 | 41.434 | 41.434 | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Visitatori unici | 2025 | 49.441 | 49.441 | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Presenze | 2024 | 45.670 | 45.670 | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Presenze | 2025 | 54.619 | 54.619 | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Saturazione | 2024 | 66,11% | 66,11% | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Saturazione | 2025 | 70,84% | 70,84% | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Saturazione | 2026 | 0,60% | 0,60% | Non disponibile (8/12) | Non disponibile | Nessuna differenza; 2 stand e 28 m² venduti |
 | Saturazione | 2027 | 0,00% | Non disponibile | Non disponibile | Non disponibile | Valore presente nella vista SQL |
-| Ricavo per m² | 2024 | 159,15 € | 159,15 € | Verificato: coincide | Non disponibile | Nessuna differenza |
-| Ricavo per m² | 2025 | 170,79 € | 170,79 € | Verificato: coincide | Non disponibile | Nessuna differenza |
+| Ricavo per m² | 2024 | 159,15 € | 159,15 € | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
+| Ricavo per m² | 2025 | 170,79 € | 170,79 € | Non disponibile (8/12) | Non disponibile | Nessuna differenza |
 | Ricavo per m² | 2026 | Non disponibile | Non disponibile | Non disponibile | Non disponibile | Nessuna riga disponibile nella vista SQL |
-| Picco presenze stimate | 2024 | 15.859 | Non disponibile | Non disponibile | Non disponibile | Picco SQL del 21/12/2024 alle 13:30 ora italiana |
-| Picco presenze stimate | 2025 | 19.243 | 19.243 | Verificato: coincide | Non disponibile | Sabato 20/12/2025 alle 13:30; SQL registra le 12:30 UTC |
+| Picco presenze stimate | 2024 | 15.859 | Non disponibile | Verificato l'8/12: coincide | Non disponibile | Picco SQL del 21/12/2024 alle 13:30 ora italiana; nel cruscotto sabato 21/12/2024 alle 13:30: 15.859 |
+| Picco presenze stimate | 2025 | 19.243 | 19.243 | Verificato: coincide | Non disponibile | Sabato 20/12/2025 alle 13:30; SQL registra le 12:30 UTC; riletto nel cruscotto l'8/12 |
 | Visite agli stand | 2025 | 35.301 | 35.301 | Verificato: coincide | 1.005 per P1-A12 | Il portale mostra il dato del singolo stand, non il totale fiera |
 | Contatti | 2025 | 1.684 | 1.684 | Verificato: coincide | Non disponibile | Nessuna differenza |
 | Costo per visita | 2025 | 18,90 € | 18,90 € | Verificato: coincide | Non disponibile | Nessuna differenza |
@@ -67,7 +67,7 @@ Il valore del portale riguarda il singolo stand e non è direttamente confrontab
 ## 4. Esito e punti aperti
 
 - I KPI confrontabili tra vista SQL e Power BI coincidono.
-- Il cruscotto staff è stato verificato il 4/12 e i dati risultavano coincidenti.
+- Il cruscotto staff è stato verificato il 4/12 e i dati risultavano coincidenti; l'8/12 si è visto che non mostra i totali annuali (correzione qui sotto).
 - Il portale P1-A12 mostra 1.005 visite nell'edizione 2025.
 - Il ricavo per m² 2026 non è disponibile nella vista SQL.
 - Il picco 2024 non è esposto nella pagina Power BI controllata.
@@ -75,6 +75,14 @@ Il valore del portale riguarda il singolo stand e non è direttamente confrontab
 - Non sono state modificate formule KPI, dati applicativi o query di produzione.
 
 **Esito complessivo:** confronto completato per i valori disponibili. Non sono state rilevate differenze nei KPI confrontabili.
+
+### Correzione dell'8/12/2026 sul cruscotto
+
+L'8/12 il cruscotto staff è stato riaperto con le password nuove (utente demo staff). Mostra le presenze stimate per giornata e per padiglione, con la percentuale istantanea: **non ha una pagina con i totali annuali** di visitatori, presenze, saturazione e ricavo per m². Le celle «Verificato: coincide» di quelle righe nella colonna «Cruscotto» erano quindi sbagliate e sono state cambiate in «Non disponibile». Quei totali coincidono tra vista SQL e Power BI (colonne «Vista SQL» e «Power BI», riprovati da Andrea Asselle l'8/12 dopo la pulizia dei dati).
+
+Nel cruscotto sono stati letti i due picchi: sabato 21/12/2024 alle 13:30, 15.859 presenze stimate; sabato 20/12/2025 alle 13:30, 19.243. Coincidono con la vista SQL.
+
+Le righe «Visite agli stand», «Contatti», «Costo per visita» e «Costo per contatto» (2025) non sono state riprovate sul cruscotto l'8/12 e restano come scritte: chi le ha controllate il 4/12 deve dire dove le ha lette.
 
 ## 5. Riferimenti
 

@@ -142,4 +142,18 @@ Le cinque scritture sono state eseguite il 7/12: vedi sotto.
 
 Verifica del 7/12/2026 (ambiente ARCADE-dev, identità demo di amministratore), come dichiarata da Babacar Sy: la verifica funzionale del connettore è completa, 12 operazioni su 12 riuscite, incluse le 5 operazioni di scrittura (creaPreventivo, registraEsitoApprovazione, firmaContratto, registraPagamento, aggiornaAnomalia) e il preventivo di controllo multi-riga su P1-A07 (arredo base, allaccio 6 kW, sconto 10%: imponibile 30.704,40 €). Al termine delle prove sono stati eliminati i flussi temporanei e ripulito il database PostgreSQL (rimosso contratto di prova e ripristinata la riga 1 in quarantena.riga_quarantena a da_gestire).
 
-**Da ripetere.** La sera del 7/12 la lettura del database (solo lettura) ha confermato la riga 1 della quarantena a `da_gestire`, con `gestita_da`, `gestita_il` e `nota` vuoti, e nessun pagamento dal 2026 in poi. Ha però trovato tre contratti 2026 di prova ancora presenti, oltre ai due dimostrativi: la pulizia dichiarata non è completa. Non sono scritti la data di firma usata né il contratto su cui la firma ha funzionato, e dal 3/12 la data limite delle vendite 2026 impedisce la firma senza una data passata. La prova delle cinque scritture e del preventivo di controllo si ripete dopo la pulizia dei contratti (M9 - T2, `docs/lavoro-svolto/M9/trasloco.md`).
+### Prova ripetuta l'8 dicembre 2026, con la chiave nuova
+
+La dichiarazione del 7/12 qui sopra non diceva i dati usati, e il database dopo quelle prove non coincideva con la pulizia dichiarata (restavano tre contratti di prova, tolti la sera stessa). Per questo le cinque scritture sono state ripetute l'8/12, dopo il cambio delle chiavi (`docs/lavoro-svolto/M9/rotazione-password-e-chiavi-7-12.md`) e a database pulito, da Babacar Sy, dalla scheda Test del connector 1.3.0 (ambiente `ARCADE-dev`, identità demo di amministratore, nessuna modifica a mano al database):
+
+| # | Operazione | Dati usati | Esito |
+|---|---|---|---|
+| 1 | `creaPreventivo` | stand `P1-A07`, espositore `ESP001`, sconto 15%, voce `EX-EL3` | 201, preventivo `C2026-9003` |
+| 2 | `registraEsitoApprovazione` | `C2026-9003`, esito «approvato» con un commento | 200 |
+| 3 | `firmaContratto` | `C2026-9003`, `data_firma` 2026-12-01 | 200 |
+| 4 | `registraPagamento` | `C2026-9003`, acconto di 7.738,23 €, pagato l'8/12 | 200, stato «acconto pagato» |
+| 5 | `aggiornaAnomalia` | riga 1 (`tornelli_2024`), da `da_gestire` a «corretta» | 200 |
+
+La firma è stata fatta con `data_firma` 2026-12-01, perché la data limite delle vendite 2026 è il 3/12 (risposta del cliente C8) e senza data l'API usa quella di oggi e risponde «Vendite chiuse». Le sette letture sono del 6/12 (con la chiave di prima); con la chiave nuova sono state usate dall'app (la planimetria con 132 stand) e dal flusso «Campagna di rinnovo» (`leggiListino` ed `elencoContratti`), ma non sono state rilanciate una per una dalla scheda Test.
+
+La pulizia l'ha fatta Andrea Asselle l'8/12, in una sola transazione: tolti `C2026-9003` e `C2026-9004` (quest'ultimo creato dall'app da Andrea Comin per provare «Approvazione sconti»), con 2 pagamenti e 4 righe di contratto; la riga 1 della quarantena è tornata a `da_gestire`, con `gestita_da`, `gestita_il` e `nota` vuoti. Controllato in sola lettura: restano solo `C2026-9001` e `C2026-9002`, `P1-A07` e `P1-A01` sono libere, nessun pagamento dal 2026 in poi, e nelle 7 tabelle con `id_contratto` non resta nessuna riga dei contratti tolti.
