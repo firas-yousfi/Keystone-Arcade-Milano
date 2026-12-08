@@ -114,7 +114,7 @@ Scritti l'8/12/2026 da quello che è stato fatto e provato in `ARCADE-dev` e su 
 8. **Utenti.** I flussi chiamano l'API con utenti demo di amministratore e di commerciale: nell'ambiente nuovo vanno creati (passo 3) o cambiati nei flussi. Gli utenti `demo.*` e quello del portale di `P1-A12` hanno una password temporanea; chi serve alla demo la cambia una volta prima, e la password definitiva si passa in privato.
 9. **Power BI.** «Modifica autorizzazioni» dell'origine dati con la password di `ruolo_analisi`, su ogni PC che aggiorna il report. Il PC deve poter raggiungere la porta 5432 del server: il suo indirizzo deve essere tra le regole del firewall di Azure (si aggiunge solo con il sì di chi gestisce Azure).
 10. **Simulatore.** Dalla cartella `caricamento/`, con `--non-locale`, `ARCADE_API_URL`, la chiave dei varchi e le variabili `DB_HOST`, `DB_NOME`, `DB_AMMINISTRATORE`, `DB_PASSWORD_AMMINISTRATORE` e `DB_SSL=true` (`caricamento/simulatore/LEGGIMI.md`, sezione «Su Azure»). A prove finite, `--azzera --non-locale`.
-11. **Chi paga e gestisce Azure.** Il database e l'API stanno nell'abbonamento Azure for Students di Albert Buche Spinu; il credito residuo al 7/12 è di circa 70 €. Dopo l'11/12 decide Factory Studios chi li paga e li gestisce: oggi non è deciso né confermato.
+11. **Chi paga e gestisce Azure.** Il database e l'API stanno nell'abbonamento Azure for Students di Albert Buche Spinu; il credito residuo al 7/12 è di circa 70 €. Dopo la consegna li paga e li gestisce il cliente (decisione di Firas dell'8/12, `docs/decisioni/2026-12-08-azure-pc-della-presentazione-e-righe-del-cruscotto.md`). Come avviene il passaggio (chi apre l'abbonamento nuovo e quando si sposta il database) non è deciso: si concorda con il cliente.
 12. **Dopo un cambio di chiavi o password.** Si aggiornano, nell'ordine: le impostazioni dell'App Service (chiavi e `ARCADE_DB_PASSWORD`), il database (le password dei ruoli), le connessioni di ogni persona, le connessioni dei flussi, il file delle variabili del simulatore, Power BI e le password degli utenti dalla pagina Gestione. Poi si prova ogni pezzo: `docs/lavoro-svolto/M9/rotazione-password-e-chiavi-7-12.md` dice come è stato fatto e provato il 7 e l'8/12.
 
 ## 5. Situazione dell'ambiente Azure e Power Platform
@@ -123,7 +123,7 @@ In base alle decisioni condivise il 2 dicembre:
 
 - dal 15 dicembre 2026 l'ambiente Developer condiviso non sarà più disponibile per l'utilizzo di app e flussi;
 - API e database restano ospitati su Azure;
-- la gestione futura dell'hosting e dei relativi costi deve essere concordata con Factory Studios.
+- la gestione futura dell'hosting e dei relativi costi spetta al cliente (decisione dell'8/12); le modalità del passaggio si concordano con Factory Studios.
 
 Prima della consegna devono essere documentati il credito Azure eventualmente residuo e le regole di accesso attualmente presenti. Non vengono modificati firewall, risorse o configurazioni Azure senza autorizzazione esplicita.
 
@@ -176,7 +176,7 @@ Prima di dichiarare completata la consegna devono essere completati e documentat
 - [x] Rotazione coordinata delle credenziali e verifica dei componenti dipendenti. Fatta il 7/12 da Andrea Asselle (le due chiavi, le password di `ruolo_analisi` e `arcade_admin`, gli utenti `demo.*` e di `P1-A12`) e riprovata l'8/12: connessioni di tutti, flussi accesi, connector, simulatore e Power BI dal PC di Andrea Asselle funzionano con i valori nuovi (`docs/lavoro-svolto/M9/rotazione-password-e-chiavi-7-12.md`). Restano scritti come limiti: Power BI dal PC di Andrea Comin non si collega, i due flussi spenti non sono provati e `ARCADE_DB_PASSWORD` non è stata cambiata.
 - [x] Verifica della rilettura delle 1.005 visite dell'utente P1-A12: l'8/12 con la password nuova, 268 + 412 + 325.
 - [x] Credito Azure residuo (circa 70 €, sezione 5) ed elenco dei nomi delle regole del firewall (sezione 5), senza indirizzi.
-- [ ] Conferma delle responsabilità future di hosting e gestione Azure.
+- [x] Responsabilità future di hosting e gestione Azure: ci pensa il cliente (decisione di Firas dell'8/12); le modalità del passaggio si concordano con Factory Studios.
 
 Le attività che dipendono da altri membri del team o da autorizzazioni non devono essere segnate come completate senza conferma.
 
@@ -200,7 +200,7 @@ La consegna non è completata finché non è fatta l'ultima esportazione della s
 - Nessuna installazione in un altro ambiente è stata provata (scelta del 2/12): le istruzioni di questo documento non sono eseguite da zero e l'importazione con i connettori premium non è mai provata.
 - Per il 2026 la data limite delle vendite è il 3/12/2026 (risposta del cliente C8): dopo quella data l'API risponde «Vendite chiuse» alla firma di un contratto 2026 con una data di firma successiva (anche quella di oggi, se la data non è indicata). Il 2027 ha la data limite al 2/12/2027, con date dell'edizione provvisorie.
 - Dal 15/12 app e flussi dell'ambiente Developer non sono più raggiungibili e dopo l'11/12 decide Factory Studios.
-- Power BI dal PC di Andrea Comin non si collega al database (porta 5432 non raggiungibile: il suo indirizzo non è tra le regole del firewall di Azure). Il report si aggiorna da un PC raggiunto dal firewall; va riprovato sul PC della presentazione.
+- Power BI dal PC di Andrea Comin non si collega al database (porta 5432 non raggiungibile: il suo indirizzo non è tra le regole del firewall di Azure). Il report si aggiorna da un PC raggiunto dal firewall. Per la presentazione chi porta il PC riceve la guida di avvio (M9 - T19, `docs/lavoro-svolto/M9/istruzioni-demo-finale.md`), che dice come far partire tutto, compresa la rete; il collegamento si prova su quel PC.
 - I flussi «Scadenze e solleciti» e «Allerta soglia padiglione» sono spenti e non sono stati provati con la chiave nuova: si provano quando si accendono.
 - `ARCADE_DB_PASSWORD` (password di `ruolo_api`, usata dall'API) non è stata cambiata nella rotazione.
 - Ogni persona che usa l'app ha le sue connessioni al connector, ciascuna con la sua copia della chiave: dopo ogni cambio di chiave vanno aggiornate tutte (sezione 4.5, passo 4).
@@ -214,6 +214,6 @@ Nell'esportazione della soluzione, `Solution.xml` dichiara `key_Keystone.Planime
 
 **Fatto e provato.** Il 7 e l'8/12 sono state cambiate le due chiavi e le password di `ruolo_analisi`, `arcade_admin`, degli utenti `demo.*` e dell'utente del portale di `P1-A12`, e ogni pezzo è stato riprovato (`docs/lavoro-svolto/M9/rotazione-password-e-chiavi-7-12.md`). Il connector 1.3.0 ha provato le 12 operazioni (le 7 letture il 6/12, le 5 scritture l'8/12 con la chiave nuova: `docs/lavoro-svolto/M3/connettore-prove.md`). «Approvazione sconti» e «Campagna di rinnovo» sono state provate dall'app con la chiave nuova. Il simulatore è stato provato su Azure e ripulito. I contratti di prova sono stati tolti: restano `C2026-9001` e `C2026-9002`, e Power BI mostra 2 stand, 28 m² e 0,6%. I passi per rifare tutto da zero sono nella sezione 4.5.
 
-**Ancora da fare.** L'ultima esportazione della soluzione Power Platform, dopo la chiusura di M9 - T26, con la prova della modifica minima: la fa Andrea Asselle (sezione 8). La conferma di chi gestisce e paga Azure dopo la consegna. Il collegamento di Power BI dal PC della presentazione.
+**Ancora da fare.** L'ultima esportazione della soluzione Power Platform, dopo la chiusura di M9 - T26, con la prova della modifica minima: la fa Andrea Asselle (sezione 8). Il collegamento di Power BI dal PC della presentazione lo copre la guida di M9 - T19 per chi porta il PC. Azure lo paga e lo gestisce il cliente (decisione dell'8/12).
 
 Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate nei limiti noti della sezione 10.

@@ -82,7 +82,7 @@ L'8/12 il cruscotto staff è stato riaperto con le password nuove (utente demo s
 
 Nel cruscotto sono stati letti i due picchi: sabato 21/12/2024 alle 13:30, 15.859 presenze stimate; sabato 20/12/2025 alle 13:30, 19.243. Coincidono con la vista SQL.
 
-Le righe «Visite agli stand», «Contatti», «Costo per visita» e «Costo per contatto» (2025) non sono state riprovate sul cruscotto l'8/12 e restano come scritte: chi le ha controllate il 4/12 deve dire dove le ha lette.
+Le righe «Visite agli stand», «Contatti», «Costo per visita» e «Costo per contatto» (2025) non sono state riprovate sul cruscotto l'8/12 e restano come le ha scritte Andrea Comin. Per scelta di Firas dell'8/12 la questione è chiusa, anche se non è stato detto dove sono state lette il 4/12 (`docs/decisioni/2026-12-08-azure-pc-della-presentazione-e-righe-del-cruscotto.md`).
 
 ## 5. Riferimenti
 
