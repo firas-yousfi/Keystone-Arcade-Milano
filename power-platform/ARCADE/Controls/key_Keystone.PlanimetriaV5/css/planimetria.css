@@ -1,0 +1,65 @@
+/* Stili della planimetria 3D (V5, stile «plastico» chiaro): contenitore, etichette HTML sopra la scena, comandi, legenda.
+   Le misure sono in em: la scena imposta la dimensione del carattere del contenitore (12 px per il fattore k) per compensare
+   il rimpicciolimento che Power Apps applica a tutta l'app, così testi e comandi crescono insieme. */
+.pl3dv5 { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; border-radius: 14px;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; background: #EEF1F5; color: #0B2048; }
+.pl3dv5 canvas { display: block; }
+.pl3dv5 .strato, .pl3dv5 .fili, .pl3dv5 .riga-cartelli { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+/* CSS2DRenderer dà a ogni etichetta il suo z-index: lo strato delle etichette resta sotto i comandi, che non vengono mai coperti. */
+.pl3dv5 .strato { z-index: 0; }
+.pl3dv5 .fili, .pl3dv5 .riga-cartelli, .pl3dv5 .barra, .pl3dv5 .zoom, .pl3dv5 .legenda { z-index: 1; }
+
+/* Etichette degli stand: pillola con la punta sullo stand; se è stata alzata per non coprirne un'altra, una lineetta la ricollega. */
+.pl3dv5 .cart { position: relative; margin-bottom: .4em; padding: .12em .55em; border-radius: .8em; border: .1em solid;
+  font-weight: 700; font-size: 1em; line-height: 1.3em; white-space: nowrap; text-align: center; }
+.pl3dv5 .cart::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -.35em; border: .35em solid transparent;
+  border-top-color: inherit; border-bottom: 0; }
+.pl3dv5 .cart::before { content: ""; position: absolute; left: 50%; top: calc(100% + .35em); width: 1px; height: var(--filo, 0px);
+  background: #5B6B80; opacity: .7; }
+.pl3dv5 .cart small { display: block; font-size: .8em; font-weight: 600; opacity: .85; line-height: 1.2em; }
+.pl3dv5 .cart.libero { background: #FFFFFF; color: #1F6B3E; border-color: #3E9C62; }
+.pl3dv5 .cart.prev { background: #FFF8E5; color: #8A5A00; border-color: #B87D05; }
+.pl3dv5 .cart.venduto { background: #B93A31; color: #FFFFFF; border-color: #8E241D; }
+.pl3dv5 .cart.altro { background: #FFFFFF; color: #4A5767; border-color: #8A949E; }
+.pl3dv5 .cart.scelto { background: #0B2048; color: #FFFFFF; border-color: #0B2048; padding: .2em .9em; font-size: 1.15em; }
+.pl3dv5 .cart.ingresso { background: transparent; border-color: transparent; color: #0A646C; letter-spacing: .12em;
+  text-transform: uppercase; }
+.pl3dv5 .cart.ingresso::after { display: none; }
+
+/* Vista generale: cartelli dei padiglioni in fila sotto la barra, collegati al loro padiglione da una linea tratteggiata.
+   La larghezza la decide la scena, secondo lo spazio. */
+.pl3dv5 .fili line { stroke: #5B6B80; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.pl3dv5 .fili circle { fill: #5B6B80; }
+.pl3dv5 .cartello { position: absolute; width: 15em; padding: .55em .7em; box-sizing: border-box; pointer-events: auto;
+  display: flex; flex-direction: column; gap: .4em; text-align: left; cursor: pointer; background: #FFFFFF; color: #0B2048;
+  border: 1px solid #D6DCE2; border-radius: .9em; box-shadow: 0 2px 8px rgba(11,32,72,.10); font: inherit; }
+.pl3dv5 .cartello:hover { border-color: #0D7B85; }
+.pl3dv5 .cartello .testa { display: block; font-size: 1em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl3dv5 .cartello em { font-style: normal; background: #0D7B85; color: #FFFFFF; border-radius: .5em; padding: .05em .45em; margin-right: .4em; }
+.pl3dv5 .barra-stato { display: flex; height: .45em; border-radius: .25em; overflow: hidden; background: #E9EEF4; }
+.pl3dv5 .barra-stato i { display: block; height: 100%; }
+.pl3dv5 .conti { display: flex; align-items: center; gap: .7em; font-size: .92em; color: #33435A; white-space: nowrap; overflow: hidden; }
+.pl3dv5 .conti b { font-weight: 600; margin-right: auto; }
+.pl3dv5 .conti span { display: flex; align-items: center; gap: .3em; font-weight: 700; }
+.pl3dv5 .conti i { width: .7em; height: .7em; border-radius: .2em; }
+
+/* Comandi in alto, sulla stessa riga: a sinistra la barra (padiglioni o ritorno), a destra lo zoom. In basso a sinistra la legenda, dove la vista dall'ingresso lascia il pavimento libero. */
+.pl3dv5 .barra { position: absolute; left: .8em; top: .8em; display: flex; flex-wrap: wrap; gap: .5em; max-width: calc(100% - 8.5em); }
+.pl3dv5 .chip { min-height: 2.6em; min-width: 3.4em; padding: 0 1em; box-sizing: border-box; display: flex; align-items: center;
+  justify-content: center; border-radius: 1.3em; border: 1px solid #D6DCE2; background: #FFFFFF; color: #0B2048;
+  font: 700 1.05em "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+.pl3dv5 button.chip { cursor: pointer; }
+.pl3dv5 button.chip:hover { border-color: #0D7B85; }
+.pl3dv5 .chip.attivo { background: #0B2048; border-color: #0B2048; color: #FFFFFF; }
+.pl3dv5 .chip.nome::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: #0D7B85; margin-right: .5em; }
+.pl3dv5 .zoom { position: absolute; right: .8em; top: .8em; display: flex; gap: .5em; }
+.pl3dv5 .zoom button { width: 1.75em; height: 1.75em; border-radius: 50%; border: 1px solid #D6DCE2; background: #FFFFFF; color: #0B2048;
+  font: 400 1.6em "Segoe UI", system-ui, sans-serif; line-height: 1; padding: 0; cursor: pointer; }
+.pl3dv5 button:focus-visible { outline: 2px solid #3860B2; outline-offset: 2px; }
+.pl3dv5 .legenda { position: absolute; left: .8em; bottom: .8em; max-width: calc(100% - 1.6em); box-sizing: border-box; display: flex;
+  flex-wrap: wrap; align-items: center; gap: .25em 1em; background: rgba(255,255,255,.94); border: 1px solid #D6DCE2; border-radius: .9em;
+  padding: .45em .9em; font-size: 1em; line-height: 1.4em; }
+.pl3dv5 .legenda span { display: flex; align-items: center; gap: .4em; }
+.pl3dv5 .legenda i { width: 1em; height: 1em; border-radius: .3em; }
+.pl3dv5 .legenda .bandierina { width: 0; height: 0; border-left: 1.1em solid #F2B01E; border-top: .45em solid transparent;
+  border-bottom: .45em solid transparent; }

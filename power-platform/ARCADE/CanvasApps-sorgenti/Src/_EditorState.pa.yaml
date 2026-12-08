@@ -16,3 +16,5 @@ EditorState:
     - PagamentiScreen
     - RinnoviScreen
     - AnomalieScreen
+    - ApprovazioneScreen
+    - AffollamentoScreen

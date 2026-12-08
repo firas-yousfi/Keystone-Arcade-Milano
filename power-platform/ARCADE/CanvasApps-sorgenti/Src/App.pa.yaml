@@ -23,8 +23,42 @@ App:
       TotaleListino = AreaPreventivo + MaggiorazionePreventivo + ExtraPreventivo + SponsorPreventivo;
       EdizioneRinnovo = Edizione + 1;
       ScadenzaPrelazione = IfError(DateValue(ARCADEMilanoAPI.leggiListino(EmailUtente, {edizione: EdizioneRinnovo}).parametri_edizione.scadenza_prelazione), Blank());
-      EmailUtente = "amministratore@esempio.test";
+      EmailUtente = Switch(varRuolo, "amministratore", "demo.approvatore@esempio.test", "staff", "demo.staff@esempio.test", "demo.commerciale@esempio.test");
       EdizionePreventivo = If(IsBlank(varRinnovo), Edizione, EdizioneRinnovo);
+      HaAccesso = varRuolo = "amministratore" Or varRuolo = "commerciale";
+      ColSfondo = RGBA(242, 244, 247, 1);
+      ColSuperficie = RGBA(255, 255, 255, 1);
+      ColTesto = RGBA(11, 32, 72, 1);
+      ColTestoSec = RGBA(74, 87, 103, 1);
+      ColLinee = RGBA(221, 226, 232, 1);
+      ColAccento = RGBA(184, 66, 15, 1);
+      ColFocus = RGBA(56, 96, 178, 1);
+      ColVerde = RGBA(46, 139, 78, 1);
+      ColAmbra = RGBA(184, 125, 5, 1);
+      ColRosso = RGBA(195, 52, 45, 1);
+      ColP1 = RGBA(13, 123, 133, 1);
+      ColP2 = RGBA(176, 62, 134, 1);
+      ColP3 = RGBA(90, 79, 207, 1);
+      ColMenu = RGBA(11, 32, 72, 1);
+      ColMenuTesto = RGBA(214, 224, 242, 1);
+      ColMenuTestoAttivo = RGBA(255, 255, 255, 1);
+      ColMenuSecondario = RGBA(143, 163, 196, 1);
+      ColMenuLinea = RGBA(38, 58, 105, 1);
+      ColMenuAttiva = RGBA(38, 58, 105, 1);
+      ColMenuHover = RGBA(26, 47, 92, 1);
+      ColMenuAvatar = RGBA(38, 58, 105, 1);
+      ColMenuAccento = RGBA(240, 115, 61, 1);
+      // Chi ha un ruolo riconosciuto vede la Home: lo staff ci trova solo «Affollamento».
+      HaRuolo = varRuolo = "amministratore" Or varRuolo = "commerciale" Or varRuolo = "staff";
+      // L'affollamento lo leggono solo amministratore e staff: leggiPresenze risponde 403 al commerciale.
+      VedeAffollamento = varRuolo = "amministratore" Or varRuolo = "staff";
+      // Soglia «affollato»: il 70% della capienza, come scritto in docs/decisioni/2026-12-07-livelli-di-affollamento.md.
+      // Sta qui e in nessun altro punto dell'app: la formula del livello (AffollamentoScreen) la legge da qui.
+      SogliaAffollato = 0.7;
+      IndirizzoApi = "https://arcade-keystone-vera-dfhka4edf9hnfne9.norwayeast-01.azurewebsites.net";
+      // Indirizzo del report Power BI nel servizio. Il report sta nello spazio personale di Albert: si apre solo con un account a cui e stato condiviso.
+      // Se l'indirizzo e vuoto la scheda avvisa e non apre nulla.
+      IndirizzoPowerBI = "https://app.powerbi.com/groups/me/reports/972a3046-50bc-4c71-ab4c-90ebe6ba541a/6118000998caaad57d17?experience=power-bi";
     OnStart: |-
       =ClearCollect(colUtente,
           {nome: "Amministratore di prova", email: "amministratore.prova@example.org", ruolo: "amministratore", id_espositore: Blank()},

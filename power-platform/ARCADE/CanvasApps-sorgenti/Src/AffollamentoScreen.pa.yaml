@@ -1,0 +1,703 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  AffollamentoScreen:
+    Properties:
+      Fill: =ColSfondo
+      LoadingSpinnerColor: =ColAccento
+      OnHidden: |-
+        =UpdateContext({ctxAttivo: false})
+      OnVisible: |-
+        =UpdateContext({ctxOrigine: "reale", ctxCodice: 0, ctxLettura: Blank(), ctxAttivo: true});
+        Select(btnAffLeggi)
+    Children:
+      - rectAffSb:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenu
+            Height: =Parent.Height
+            TabIndex: =0
+            Width: =216
+      - lblAffSbMarca:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =19
+            TabIndex: =0
+            Text: ="ARCADE"
+            Width: =176
+            X: =20
+            Y: =8
+      - lblAffSbSotto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Back-office"
+            Width: =176
+            X: =20
+            Y: =33
+      - rectAffSbLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =56
+      - btnAffSbHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Home"
+            Width: =192
+            X: =12
+            Y: =72
+      - icoAffSbHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Home
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Width: =20
+            X: =26
+            Y: =84
+      - btnAffSbAffollamento:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTestoAttivo
+            Fill: =ColMenuAttiva
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuAttiva
+            OnSelect: =Navigate(AffollamentoScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Affollamento"
+            Width: =192
+            X: =12
+            Y: =128
+      - icoAffSbAffollamento:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTestoAttivo
+            Icon: =Icon.People
+            OnSelect: =Navigate(AffollamentoScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTestoAttivo
+            TabIndex: =0
+            Width: =20
+            X: =26
+            Y: =140
+      - rectAffSbBarra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAccento
+            Height: =28
+            TabIndex: =0
+            Width: =4
+            Y: =136
+      - rectAffSbPiedeLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =Parent.Height - 76
+      - cirAffSbAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAvatar
+            Height: =36
+            TabIndex: =0
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblAffSbIniziale:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =Upper(Left(LookUp(colUtente, ruolo = varRuolo, nome), 1))
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblAffSbNome:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            VerticalAlign: =VerticalAlign.Bottom
+            Width: =148
+            X: =60
+            Y: =Parent.Height - 76
+      - lblAffSbRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =varRuolo
+            Width: =148
+            Wrap: =false
+            X: =60
+            Y: =Parent.Height - 34
+      - rectAffTestata:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColSuperficie
+            Height: =56
+            TabIndex: =0
+            Width: =Parent.Width - 216
+            X: =216
+      - rectAffTestataLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColLinee
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width - 216
+            X: =216
+            Y: =56
+      - schAffEdizione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Width: =190
+            X: =244
+            Y: =8
+      - icoAffEdizione:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.CalendarBlank
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Width: =20
+            X: =256
+            Y: =18
+      - lblAffEdizione:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =144
+            X: =284
+            Y: =8
+      - lblAffTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =30
+            TabIndex: =0
+            Text: ="Affollamento"
+            Width: =340
+            X: =244
+            Y: =76
+      - lblAffSottotitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Livello di ogni padiglione, calcolato come sulla pagina pubblica"
+            Width: =700
+            X: =244
+            Y: =120
+      - schAffSegm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            Text: =""
+            Width: =372
+            X: =Parent.Width - 28 - 372
+            Y: =78
+      - btnAffReali:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(ctxOrigine = "reale", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(ctxOrigine = "reale", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(ctxOrigine = "reale", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(ctxOrigine = "reale", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(ctxOrigine = "reale", ColMenu, ColLinee)
+            OnSelect: |-
+              =UpdateContext({ctxOrigine: "reale"});
+              Select(btnAffLeggi)
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="Reali di oggi"
+            Width: =140
+            X: =Parent.Width - 28 - 372 + 6
+            Y: =83
+      - btnAffSimulatore:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(ctxOrigine = "simulatore", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(ctxOrigine = "simulatore", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(ctxOrigine = "simulatore", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(ctxOrigine = "simulatore", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(ctxOrigine = "simulatore", ColMenu, ColLinee)
+            OnSelect: |-
+              =UpdateContext({ctxOrigine: "simulatore"});
+              Select(btnAffLeggi)
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="Simulatore 20/12/2025"
+            Width: =214
+            X: =Parent.Width - 28 - 372 + 152
+            Y: =83
+      - lblAffInfo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =If(IsBlank(ctxLettura), "", If(ctxLettura.origine = "simulatore", "Giornata simulata del " & Text(ctxLettura.picco.istante, "dd/mm/yyyy") & " · ", "") & "Letti alle " & Text(ctxLetto, "hh:mm") & " · si aggiorna ogni minuto")
+            Width: =Parent.Width - 272
+            X: =244
+            Y: =160
+      - schAffBanner:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColAmbra
+            BorderThickness: =1
+            DisabledBorderColor: =ColAmbra
+            DisabledFill: =RGBA(184, 125, 5, 0.16)
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(184, 125, 5, 0.16)
+            Height: =48
+            HoverBorderColor: =ColAmbra
+            HoverFill: =RGBA(184, 125, 5, 0.16)
+            PressedBorderColor: =ColAmbra
+            PressedFill: =RGBA(184, 125, 5, 0.16)
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Visible: =Not(IsBlank(ctxLettura)) And ctxLettura.origine = "simulatore"
+            Width: =Parent.Width - 272
+            X: =244
+            Y: =190
+      - icoAffBanner:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.Warning
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Visible: =Not(IsBlank(ctxLettura)) And ctxLettura.origine = "simulatore"
+            Width: =20
+            X: =262
+            Y: =204
+      - lblAffBanner:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =48
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =15
+            TabIndex: =0
+            Text: ="Anteprima con dati simulati, non è la situazione reale"
+            Visible: =Not(IsBlank(ctxLettura)) And ctxLettura.origine = "simulatore"
+            Width: =700
+            X: =296
+            Y: =190
+      - galAffPadiglioni:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Livello di affollamento per padiglione"
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =3 * 116
+            Items: =colAffollamento
+            Selectable: =false
+            ShowScrollbar: =false
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =116
+            Visible: =ctxCodice = 0
+            Width: =Parent.Width - 272
+            X: =244
+            Y: =250
+          Children:
+            - schAffPadScheda:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColLinee
+                  BorderThickness: =1
+                  DisabledBorderColor: =ColLinee
+                  DisabledFill: =ColSuperficie
+                  DisplayMode: =DisplayMode.View
+                  Fill: =ColSuperficie
+                  Height: =100
+                  HoverBorderColor: =ColLinee
+                  HoverFill: =ColSuperficie
+                  PressedBorderColor: =ColLinee
+                  PressedFill: =ColSuperficie
+                  RadiusBottomLeft: =14
+                  RadiusBottomRight: =14
+                  RadiusTopLeft: =14
+                  RadiusTopRight: =14
+                  Text: =""
+                  Width: =Parent.TemplateWidth
+            - cirAffPadPunto:
+                Control: Circle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =Switch(ThisItem.livello, "regolare", ColVerde, "affollato", ColAmbra, "soglia", ColRosso, ColTestoSec)
+                  Height: =18
+                  TabIndex: =0
+                  Width: =18
+                  X: =28
+                  Y: =41
+            - lblAffPadNome:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  Font: =Font.Lato
+                  FontWeight: =FontWeight.Bold
+                  Height: =36
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =22
+                  TabIndex: =0
+                  Text: =ThisItem.padiglione & " · " & ThisItem.nome
+                  Width: =Parent.TemplateWidth - 400
+                  X: =62
+                  Y: =18
+            - lblAffPadSotto:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  Height: =24
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =14
+                  TabIndex: =0
+                  Text: =Switch(ThisItem.livello, "regolare", "Ingressi nella norma", "affollato", "Dal " & Text(SogliaAffollato * 100, "0") & "% della capienza", "soglia", "Soglia di avviso raggiunta", "Capienza non indicata")
+                  Width: =Parent.TemplateWidth - 400
+                  X: =62
+                  Y: =56
+            - schAffPadLivello:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =Switch(ThisItem.livello, "regolare", ColVerde, "affollato", ColAmbra, "soglia", ColRosso, ColTestoSec)
+                  Color: =ColTesto
+                  DisabledBorderColor: =Switch(ThisItem.livello, "regolare", ColVerde, "affollato", ColAmbra, "soglia", ColRosso, ColTestoSec)
+                  DisabledFill: =Switch(ThisItem.livello, "regolare", RGBA(46, 139, 78, 0.14), "affollato", RGBA(184, 125, 5, 0.16), "soglia", RGBA(195, 52, 45, 0.14), RGBA(233, 236, 240, 1))
+                  DisplayMode: =DisplayMode.View
+                  Fill: =Switch(ThisItem.livello, "regolare", RGBA(46, 139, 78, 0.14), "affollato", RGBA(184, 125, 5, 0.16), "soglia", RGBA(195, 52, 45, 0.14), RGBA(233, 236, 240, 1))
+                  FontWeight: =FontWeight.Bold
+                  Height: =48
+                  HoverBorderColor: =Switch(ThisItem.livello, "regolare", ColVerde, "affollato", ColAmbra, "soglia", ColRosso, ColTestoSec)
+                  HoverFill: =Switch(ThisItem.livello, "regolare", RGBA(46, 139, 78, 0.14), "affollato", RGBA(184, 125, 5, 0.16), "soglia", RGBA(195, 52, 45, 0.14), RGBA(233, 236, 240, 1))
+                  PressedBorderColor: =Switch(ThisItem.livello, "regolare", ColVerde, "affollato", ColAmbra, "soglia", ColRosso, ColTestoSec)
+                  PressedFill: =Switch(ThisItem.livello, "regolare", RGBA(46, 139, 78, 0.14), "affollato", RGBA(184, 125, 5, 0.16), "soglia", RGBA(195, 52, 45, 0.14), RGBA(233, 236, 240, 1))
+                  RadiusBottomLeft: =24
+                  RadiusBottomRight: =24
+                  RadiusTopLeft: =24
+                  RadiusTopRight: =24
+                  Size: =18
+                  Text: =Switch(ThisItem.livello, "regolare", "● regolare", "affollato", "▲ affollato", "soglia", "! soglia superata", "livello non disponibile")
+                  Width: =280
+                  X: =Parent.TemplateWidth - 28 - 280
+                  Y: =26
+      - schAffStato:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =200
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =18
+            RadiusBottomRight: =18
+            RadiusTopLeft: =18
+            RadiusTopRight: =18
+            Text: =""
+            Visible: =ctxCodice <> 0
+            Width: =Parent.Width - 272
+            X: =244
+            Y: =250
+      - lblAffStatoTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading2
+            Size: =22
+            TabIndex: =0
+            Text: =If(ctxCodice = 404, "Nessun dato per questo giorno", If(ctxCodice = 401 Or ctxCodice = 403, "Questo utente non può leggere le presenze", "Non è stato possibile leggere le presenze"))
+            Visible: =ctxCodice <> 0
+            Width: =Parent.Width - 328
+            X: =272
+            Y: =292
+      - lblAffStatoTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =60
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =15
+            TabIndex: =0
+            Text: |-
+              =If(ctxCodice = 404, "Non ci sono ancora ingressi registrati. Riprova più tardi o guarda il simulatore.", If(ctxCodice = 401 Or ctxCodice = 403, "Serve il ruolo staff o amministratore.", "Controlla la connessione: l'app riprova da sola tra un minuto."))
+            Visible: =ctxCodice <> 0
+            Width: =Parent.Width - 328
+            X: =272
+            Y: =340
+      - lblAffLegenda:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="● regolare  ·  ▲ affollato dal " & Text(SogliaAffollato * 100, "0") & "% della capienza  ·  ! soglia superata  ·  «livello non disponibile» se il padiglione non ha capienza"
+            Visible: =ctxCodice = 0
+            Width: =Parent.Width - 272
+            X: =244
+            Y: =622
+      - tmrAffAggiorna:
+          Control: Timer@2.1.0
+          Properties:
+            OnTimerEnd: =Select(btnAffLeggi)
+            Repeat: =true
+            Start: =ctxAttivo
+            Visible: =false
+      - btnAffLeggi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            OnSelect: |-
+              =UpdateContext({ctxCodice: 0});
+              UpdateContext({ctxLettura: IfError(
+                  ARCADEMilanoAPI.leggiPresenze(If(ctxOrigine = "simulatore", "2025-12-20", Text(Today(), "yyyy-mm-dd")), EmailUtente, {origine: ctxOrigine}),
+                  UpdateContext({ctxCodice: If(IsBlank(FirstError.Details.HttpStatusCode), -1, FirstError.Details.HttpStatusCode)});
+                  Blank()
+              )});
+              UpdateContext({ctxLetto: Now()});
+              If(IsBlank(ctxLettura),
+                  Clear(colAffollamento),
+                  ClearCollect(colAffollamento,
+                      AddColumns(ctxLettura.per_padiglione,
+                          livello, If(IsBlank(capienza) Or capienza = 0, "nd", If(soglia_superata, "soglia", If(percentuale >= SogliaAffollato, "affollato", "regolare"))),
+                          nome, With({p: padiglione}, LookUp(colStand, padiglione = p, nome_padiglione))
+                      )
+                  )
+              )
+            Text: ="Leggi"
+            Visible: =false

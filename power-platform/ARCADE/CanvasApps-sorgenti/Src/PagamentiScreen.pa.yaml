@@ -9,8 +9,8 @@
 Screens:
   PagamentiScreen:
     Properties:
-      Fill: =RGBA(239, 242, 245, 1)
-      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      Fill: =ColSfondo
+      LoadingSpinnerColor: =ColAccento
       OnVisible: |-
         =Reset(drpPagEdizione);
         Reset(drpPagFiltro);
@@ -21,69 +21,852 @@ Screens:
             Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
         )
     Children:
+      - rectPagSb:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenu
+            Height: =Parent.Height
+            TabIndex: =0
+            Width: =216
+      - lblPagSbMarca:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =19
+            TabIndex: =0
+            Text: ="ARCADE"
+            Width: =176
+            X: =20
+            Y: =8
+      - lblPagSbSotto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Back-office"
+            Width: =176
+            X: =20
+            Y: =33
+      - rectPagSbLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =56
+      - btnPagSbHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Home"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =72
+      - icoPagSbHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Home
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =84
+      - lblPagSbGrListino:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="VENDITA"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =130
+      - btnPagSbListino:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Listino"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =152
+      - icoPagSbListino:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DetailList
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =164
+      - btnPagSbPlanimetria:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Planimetria"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =200
+      - icoPagSbPlanimetria:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Location
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =212
+      - btnPagSbPreventivi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Preventivi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =248
+      - icoPagSbPreventivi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Document
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =260
+      - lblPagSbGrContratti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="CONTRATTI E INCASSI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =306
+      - btnPagSbContratti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Contratti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =328
+      - icoPagSbContratti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DocumentWithContent
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =340
+      - btnPagSbPagamenti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTestoAttivo
+            Fill: =ColMenuAttiva
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuAttiva
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Pagamenti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =376
+      - icoPagSbPagamenti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTestoAttivo
+            Icon: =Icon.Currency
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTestoAttivo
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =388
+      - rectPagSbBarra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAccento
+            Height: =28
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =4
+            Y: =384
+      - btnPagSbRinnovi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Rinnovi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =424
+      - icoPagSbRinnovi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Sync
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =436
+      - lblPagSbGrAnomalie:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DATI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =482
+      - btnPagSbAnomalie:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Anomalie"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =504
+      - icoPagSbAnomalie:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Warning
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =516
+      - lblPagSbGrSconti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DIREZIONE"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =180
+            X: =20
+            Y: =562
+      - btnPagSbSconti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Approvazione sconti"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =192
+            X: =12
+            Y: =584
+      - icoPagSbSconti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.CheckBadge
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =20
+            X: =26
+            Y: =596
+      - rectPagSbPiedeLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =216
+            Y: =Parent.Height - 76
+      - cirPagSbAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAvatar
+            Height: =36
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblPagSbIniziale:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =Upper(Left(LookUp(colUtente, ruolo = varRuolo, nome), 1))
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblPagSbNome:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaAccesso
+            Width: =148
+            X: =60
+            Y: =Parent.Height - 76
+      - lblPagSbRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =varRuolo
+            Visible: =HaAccesso
+            Width: =148
+            Wrap: =false
+            X: =60
+            Y: =Parent.Height - 34
       - rectPagTestata:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =72
+            Fill: =ColSuperficie
+            Height: =56
             TabIndex: =0
-            Width: =Parent.Width
+            Width: =Parent.Width - 216
+            X: =216
       - rectPagTestataLinea:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(214, 220, 226, 1)
+            Fill: =ColLinee
             Height: =1
             TabIndex: =0
-            Width: =Parent.Width
-            Y: =72
-      - lblPagTitolo:
+            Width: =Parent.Width - 216
+            X: =216
+            Y: =56
+      - schPagEdizione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Width: =190
+            X: =244
+            Y: =8
+      - icoPagEdizione:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.CalendarBlank
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Width: =20
+            X: =256
+            Y: =18
+      - lblPagEdizione:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
-            Height: =44
-            Role: =TextRole.Heading1
-            Size: =20
-            TabIndex: =0
-            Text: ="Pagamenti"
-            Width: =400
-            X: =32
-            Y: =14
-      - btnPagIndietro:
-          Control: ModernButton@1.0.0
-          Properties:
-            AccessibleLabel: ="Torna alla Home"
-            Appearance: =ButtonAppearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
-            Height: =44
-            Icon: ="ArrowLeft"
-            OnSelect: =Back()
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
             Size: =14
-            Text: ="Indietro"
-            Width: =140
-            X: =Parent.Width - 32 - 140
-            Y: =14
-      - rectPagElenco:
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =144
+            X: =284
+            Y: =8
+      - rectPagRuoloProva:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColTestoSec
+            BorderStyle: =BorderStyle.Dashed
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =Parent.Height - 116
+            Fill: =ColSuperficie
+            Height: =44
             TabIndex: =0
-            Width: =Parent.Width - 528
-            X: =32
-            Y: =92
+            Visible: =CountRows(colUtente) > 1
+            Width: =452
+            X: =Parent.Width - 28 - 452
+            Y: =6
+      - lblPagRuoloProva:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="RUOLO DI PROVA"
+            Visible: =CountRows(colUtente) > 1
+            Width: =90
+            X: =Parent.Width - 28 - 452 + 12
+            Y: =6
+      - schPagRuoloSegm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =36
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            Text: =""
+            Visible: =CountRows(colUtente) > 1
+            Width: =332
+            X: =Parent.Width - 28 - 452 + 108
+            Y: =10
+      - btnPagRuolo1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "amministratore", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "amministratore", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "amministratore", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "amministratore")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="amministratore"
+            Visible: =CountRows(colUtente) > 1
+            Width: =126
+            X: =Parent.Width - 28 - 452 + 112
+            Y: =13
+      - btnPagRuolo2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "commerciale", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "commerciale", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "commerciale", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "commerciale")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="commerciale"
+            Visible: =CountRows(colUtente) > 1
+            Width: =116
+            X: =Parent.Width - 28 - 452 + 240
+            Y: =13
+      - btnPagRuolo3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "staff", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "staff", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "staff", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "staff")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="staff"
+            Visible: =CountRows(colUtente) > 1
+            Width: =80
+            X: =Parent.Width - 28 - 452 + 358
+            Y: =13
+      - lblPagTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =26
+            TabIndex: =0
+            Text: ="Pagamenti"
+            Width: =400
+            Wrap: =false
+            X: =244
+            Y: =62
+      - schPagElenco:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =Parent.Width - 244 - 28 - 24 - 420
+            X: =244
+            Y: =112
       - lblPagEdizioneEt:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =36
@@ -92,13 +875,13 @@ Screens:
             Text: ="Edizione"
             Width: =76
             Wrap: =false
-            X: =rectPagElenco.X + 16
-            Y: =104
+            X: =schPagElenco.X + 16
+            Y: =124
       - lblPagMostraEt:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =36
@@ -107,42 +890,42 @@ Screens:
             Text: ="Mostra"
             Width: =68
             Wrap: =false
-            X: =rectPagElenco.X + 204
-            Y: =104
+            X: =schPagElenco.X + 200
+            Y: =124
       - lblPagConta:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Right
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =36
             Live: =Live.Polite
             Size: =12
             TabIndex: =0
             Text: =galPagElenco.AllItemsCount & If(galPagElenco.AllItemsCount = 1, " contratto firmato", " contratti firmati")
-            Width: =220
-            X: =rectPagElenco.X + 602
-            Y: =104
+            Width: =170
+            X: =schPagElenco.X + schPagElenco.Width - 16 - 170
+            Y: =124
       - lblPagIntContratto:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =30
             Size: =10
             TabIndex: =0
             Text: ="Contratto"
-            Width: =100
-            X: =rectPagElenco.X + 16
-            Y: =152
+            Width: =104
+            X: =schPagElenco.X + 16
+            Y: =172
       - lblPagIntStand:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =30
@@ -150,73 +933,75 @@ Screens:
             TabIndex: =0
             Text: ="Stand"
             Width: =70
-            X: =rectPagElenco.X + 128
-            Y: =152
+            X: =schPagElenco.X + 128
+            Y: =172
       - lblPagIntEsp:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =30
             Size: =10
             TabIndex: =0
             Text: ="Espositore"
-            Width: =270
-            X: =rectPagElenco.X + 212
-            Y: =152
+            Width: =156
+            X: =schPagElenco.X + 206
+            Y: =172
       - lblPagIntAcc:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =30
             Size: =10
             TabIndex: =0
             Text: ="Acconto"
-            X: =rectPagElenco.X + 494
-            Y: =152
+            Width: =128
+            X: =schPagElenco.X + 370
+            Y: =172
       - lblPagIntSal:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =30
             Size: =10
             TabIndex: =0
             Text: ="Saldo"
-            X: =rectPagElenco.X + 656
-            Y: =152
+            Width: =128
+            X: =schPagElenco.X + 506
+            Y: =172
       - rectPagIntLinea:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(214, 220, 226, 1)
+            Fill: =ColLinee
             Height: =1
             TabIndex: =0
-            Width: =rectPagElenco.Width
-            X: =rectPagElenco.X
-            Y: =182
+            Width: =schPagElenco.Width
+            X: =schPagElenco.X
+            Y: =202
       - galPagElenco:
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
             AccessibleLabel: ="Contratti firmati con i loro pagamenti"
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            Height: =rectPagElenco.Height - 91
+            Height: =schPagElenco.Height - 91
             Items: |-
               =SortByColumns(
                   Filter(
                       colPagamenti,
-                      (stato = "firmato" Or stato = "acconto pagato" Or stato = "saldato") And
+                      (stato = "firmato" Or stato = "acconto pagato" Or stato = "saldato" Or stato = "disdetto") And
                       Switch(
                           drpPagFiltro.Selected.Value,
                           "Da registrare", CountRows(Filter(pagamenti, IsBlank(pagato_il))) > 0,
@@ -231,15 +1016,15 @@ Screens:
             TabIndex: =0
             TemplatePadding: =0
             TemplateSize: =44
-            Width: =rectPagElenco.Width
-            X: =rectPagElenco.X
-            Y: =183
+            Width: =schPagElenco.Width
+            X: =schPagElenco.X
+            Y: =203
           Children:
             - rectPagRSelezione:
                 Control: Rectangle@2.3.0
                 Properties:
                   AccessibleLabel: ="A"
-                  Fill: =RGBA(232, 237, 245, 1)
+                  Fill: =RGBA(184, 66, 15, 0.08)
                   Height: =Parent.TemplateHeight
                   TabIndex: =0
                   Visible: =ThisItem.id_contratto = galPagElenco.Selected.id_contratto
@@ -247,22 +1032,22 @@ Screens:
             - lblPagRCodice:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   FontWeight: =FontWeight.Semibold
                   Height: =Parent.TemplateHeight
                   Size: =11
                   TabIndex: =0
                   Text: =ThisItem.id_contratto
-                  Width: =100
+                  Width: =104
                   Wrap: =false
                   X: =16
             - lblPagRStand:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
                   Size: =11
@@ -274,21 +1059,21 @@ Screens:
             - lblPagREsp:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
                   Size: =11
                   TabIndex: =0
                   Text: =If(IsBlank(ThisItem.espositore.ragione_sociale), "—", ThisItem.espositore.ragione_sociale)
-                  Width: =270
+                  Width: =156
                   Wrap: =false
-                  X: =212
+                  X: =206
             - lblPagRAccStato:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =20
                   Size: =10
@@ -300,8 +1085,8 @@ Screens:
             - lblPagRSalStato:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =20
                   Size: =10
@@ -316,34 +1101,34 @@ Screens:
                 Properties:
                   AccessibleLabel: |-
                     ="Acconto: " & lblPagRAccStato.Text
-                  BorderColor: =Switch(lblPagRAccStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+                  BorderColor: =Switch(lblPagRAccStato.Text, "Pagato", ColVerde, "Pagato in ritardo", ColAmbra, "In ritardo", ColRosso, "Da pagare", ColFocus, RGBA(107, 119, 128, 1))
                   BorderStyle: =BorderStyle.Solid
                   BorderThickness: =1
-                  Color: =RGBA(11, 32, 72, 1)
+                  Color: =ColTesto
                   Content: =lblPagRAccStato.Text
                   Fill: =Switch(lblPagRAccStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
                   Height: =28
                   Shape: =BadgeShape.Rounded
-                  Size: =11
-                  Width: =150
-                  X: =494
+                  Size: =10
+                  Width: =128
+                  X: =370
                   Y: =(Parent.TemplateHeight - 28) / 2
             - bdgPagRSal:
                 Control: ModernBadge@1.0.0
                 Properties:
                   AccessibleLabel: |-
                     ="Saldo: " & lblPagRSalStato.Text
-                  BorderColor: =Switch(lblPagRSalStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+                  BorderColor: =Switch(lblPagRSalStato.Text, "Pagato", ColVerde, "Pagato in ritardo", ColAmbra, "In ritardo", ColRosso, "Da pagare", ColFocus, RGBA(107, 119, 128, 1))
                   BorderStyle: =BorderStyle.Solid
                   BorderThickness: =1
-                  Color: =RGBA(11, 32, 72, 1)
+                  Color: =ColTesto
                   Content: =lblPagRSalStato.Text
                   Fill: =Switch(lblPagRSalStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
                   Height: =28
                   Shape: =BadgeShape.Rounded
-                  Size: =11
-                  Width: =150
-                  X: =656
+                  Size: =10
+                  Width: =128
+                  X: =506
                   Y: =(Parent.TemplateHeight - 28) / 2
             - rectPagRSeparatore:
                 Control: Rectangle@2.3.0
@@ -354,36 +1139,46 @@ Screens:
                   TabIndex: =0
                   Width: =Parent.TemplateWidth
                   Y: =Parent.TemplateHeight - 1
-      - rectPagDettaglio:
-          Control: Rectangle@2.3.0
+      - schPagDettaglio:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =Parent.Height - 116
-            TabIndex: =0
-            Width: =440
-            X: =Parent.Width - 472
-            Y: =92
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =420
+            X: =Parent.Width - 28 - 420
+            Y: =112
       - lblPagVuoto:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             TabIndex: =0
             Text: ="Scegli un contratto dall'elenco per vedere i pagamenti."
             Visible: =IsBlank(galPagElenco.Selected)
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =300
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =320
       - lblPagDettId:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =32
@@ -392,32 +1187,32 @@ Screens:
             TabIndex: =0
             Text: =galPagElenco.Selected.id_contratto
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =250
+            Width: =240
             Wrap: =false
-            X: =rectPagDettaglio.X + 20
-            Y: =108
+            X: =schPagDettaglio.X + 20
+            Y: =128
       - bdgPagDettStato:
           Control: ModernBadge@1.0.0
           Properties:
             AccessibleLabel: ="Stato " & galPagElenco.Selected.stato
-            BorderColor: =Switch(galPagElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 1), "da firmare", RGBA(56, 96, 178, 1), "firmato", RGBA(46, 139, 78, 1), "acconto pagato", RGBA(14, 116, 144, 1), "saldato", RGBA(11, 32, 72, 1), RGBA(107, 119, 128, 1))
+            BorderColor: =Switch(galPagElenco.Selected.stato, "in approvazione", ColAmbra, "da firmare", ColFocus, "firmato", ColVerde, "acconto pagato", RGBA(14, 116, 144, 1), "saldato", ColTesto, "disdetto", RGBA(160, 40, 40, 1), RGBA(107, 119, 128, 1))
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
-            Color: =RGBA(11, 32, 72, 1)
+            Color: =ColTesto
             Content: =galPagElenco.Selected.stato
-            Fill: =Switch(galPagElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), RGBA(107, 119, 128, 0.14))
+            Fill: =Switch(galPagElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), "disdetto", RGBA(160, 40, 40, 0.14), RGBA(107, 119, 128, 0.14))
             Height: =30
             Shape: =BadgeShape.Rounded
             Size: =12
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =130
-            X: =rectPagDettaglio.X + 290
-            Y: =108
+            X: =schPagDettaglio.X + 270
+            Y: =128
       - lblPagDettStandEt:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =20
@@ -425,30 +1220,30 @@ Screens:
             TabIndex: =0
             Text: ="Stand"
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =190
-            X: =rectPagDettaglio.X + 20
-            Y: =156
+            Width: =175
+            X: =schPagDettaglio.X + 20
+            Y: =176
       - lblPagDettStand:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =26
-            Size: =12
+            Size: =11
             TabIndex: =0
             Text: |-
               =With({s: LookUp(colStand, codice_stand = galPagElenco.Selected.codice_stand)}, galPagElenco.Selected.codice_stand & If(IsBlank(s), "", " · " & s.mq & " m² · " & s.posizione))
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =200
+            Width: =190
             Wrap: =false
-            X: =rectPagDettaglio.X + 20
-            Y: =174
+            X: =schPagDettaglio.X + 20
+            Y: =194
       - lblPagDettEspEt:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =20
@@ -456,29 +1251,29 @@ Screens:
             TabIndex: =0
             Text: ="Espositore"
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =190
-            X: =rectPagDettaglio.X + 230
-            Y: =156
+            Width: =165
+            X: =schPagDettaglio.X + 235
+            Y: =176
       - lblPagDettEsp:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =26
-            Size: =12
+            Size: =11
             TabIndex: =0
             Text: =If(IsBlank(galPagElenco.Selected.espositore.ragione_sociale), "—", galPagElenco.Selected.espositore.ragione_sociale)
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =190
+            Width: =165
             Wrap: =false
-            X: =rectPagDettaglio.X + 230
-            Y: =174
+            X: =schPagDettaglio.X + 235
+            Y: =194
       - lblPagStessoGiorno:
           Control: Label@2.5.1
           Properties:
             Color: =RGBA(133, 88, 0, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =20
@@ -487,27 +1282,37 @@ Screens:
             Text: ="Acconto e saldo scadono lo stesso giorno."
             Visible: |-
               =Not(IsBlank(galPagElenco.Selected)) And With({a: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto"), s: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, Not(IsBlank(a)) And Not(IsBlank(s)) And a.scadenza = s.scadenza)
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =198
-      - rectPagAcc:
-          Control: Rectangle@2.3.0
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =218
+      - schPagAcc:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(239, 242, 245, 1)
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
             Height: =124
-            TabIndex: =0
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =220
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =240
       - lblPagAccTit:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =28
@@ -516,17 +1321,17 @@ Screens:
             Text: ="Acconto"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =160
-            X: =rectPagAcc.X + 16
-            Y: =230
+            X: =schPagAcc.X + 16
+            Y: =250
       - bdgPagAcc:
           Control: ModernBadge@1.0.0
           Properties:
             AccessibleLabel: |-
               ="Acconto: " & lblPagAccStato.Text
-            BorderColor: =Switch(lblPagAccStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+            BorderColor: =Switch(lblPagAccStato.Text, "Pagato", ColVerde, "Pagato in ritardo", ColAmbra, "In ritardo", ColRosso, "Da pagare", ColFocus, RGBA(107, 119, 128, 1))
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
-            Color: =RGBA(11, 32, 72, 1)
+            Color: =ColTesto
             Content: =lblPagAccStato.Text
             Fill: =Switch(lblPagAccStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
             Height: =28
@@ -534,13 +1339,13 @@ Screens:
             Size: =11
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =150
-            X: =rectPagAcc.X + 234
-            Y: =228
+            X: =schPagAcc.X + 214
+            Y: =248
       - lblPagAccEt1:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -548,14 +1353,14 @@ Screens:
             TabIndex: =0
             Text: ="Scadenza"
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =120
-            X: =rectPagAcc.X + 16
-            Y: =266
+            Width: =110
+            X: =schPagAcc.X + 16
+            Y: =286
       - lblPagAccVal1:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -563,15 +1368,15 @@ Screens:
             Text: |-
               =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "—", Text(DateValue(p.scadenza), DateTimeFormat.ShortDate)))
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =120
+            Width: =110
             Wrap: =false
-            X: =rectPagAcc.X + 16
-            Y: =284
+            X: =schPagAcc.X + 16
+            Y: =304
       - lblPagAccEt2:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -580,13 +1385,13 @@ Screens:
             Text: ="Importo previsto"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =120
-            X: =rectPagAcc.X + 146
-            Y: =266
+            X: =schPagAcc.X + 132
+            Y: =286
       - lblPagAccVal2:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -596,13 +1401,13 @@ Screens:
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =120
             Wrap: =false
-            X: =rectPagAcc.X + 146
-            Y: =284
+            X: =schPagAcc.X + 132
+            Y: =304
       - lblPagAccEt3:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -611,13 +1416,13 @@ Screens:
             Text: ="Pagato il"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =110
-            X: =rectPagAcc.X + 276
-            Y: =266
+            X: =schPagAcc.X + 258
+            Y: =286
       - lblPagAccVal3:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -627,13 +1432,13 @@ Screens:
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =110
             Wrap: =false
-            X: =rectPagAcc.X + 276
-            Y: =284
+            X: =schPagAcc.X + 258
+            Y: =304
       - lblPagAccNota:
           Control: Label@2.5.1
           Properties:
-            Color: =Switch(lblPagAccStato.Text, "In ritardo", RGBA(195, 52, 45, 1), "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), RGBA(86, 99, 111, 1))
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =Switch(lblPagAccStato.Text, "In ritardo", ColRosso, "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), ColTestoSec)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =22
@@ -651,14 +1456,14 @@ Screens:
                   )
               )
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =368
-            X: =rectPagAcc.X + 16
-            Y: =314
+            Width: =348
+            X: =schPagAcc.X + 16
+            Y: =334
       - lblPagAccStato:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =20
             Size: =10
@@ -667,26 +1472,36 @@ Screens:
               =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "acconto")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
             Visible: =false
             Width: =100
-            X: =rectPagAcc.X + 16
-            Y: =320
-      - rectPagSal:
-          Control: Rectangle@2.3.0
+            X: =schPagAcc.X + 16
+            Y: =340
+      - schPagSal:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(239, 242, 245, 1)
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
             Height: =124
-            TabIndex: =0
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =354
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =374
       - lblPagSalTit:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =28
@@ -695,17 +1510,17 @@ Screens:
             Text: ="Saldo"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =160
-            X: =rectPagSal.X + 16
-            Y: =364
+            X: =schPagSal.X + 16
+            Y: =384
       - bdgPagSal:
           Control: ModernBadge@1.0.0
           Properties:
             AccessibleLabel: |-
               ="Saldo: " & lblPagSalStato.Text
-            BorderColor: =Switch(lblPagSalStato.Text, "Pagato", RGBA(46, 139, 78, 1), "Pagato in ritardo", RGBA(184, 125, 5, 1), "In ritardo", RGBA(195, 52, 45, 1), "Da pagare", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+            BorderColor: =Switch(lblPagSalStato.Text, "Pagato", ColVerde, "Pagato in ritardo", ColAmbra, "In ritardo", ColRosso, "Da pagare", ColFocus, RGBA(107, 119, 128, 1))
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
-            Color: =RGBA(11, 32, 72, 1)
+            Color: =ColTesto
             Content: =lblPagSalStato.Text
             Fill: =Switch(lblPagSalStato.Text, "Pagato", RGBA(46, 139, 78, 0.14), "Pagato in ritardo", RGBA(184, 125, 5, 0.14), "In ritardo", RGBA(195, 52, 45, 0.14), "Da pagare", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
             Height: =28
@@ -713,13 +1528,13 @@ Screens:
             Size: =11
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =150
-            X: =rectPagSal.X + 234
-            Y: =362
+            X: =schPagSal.X + 214
+            Y: =382
       - lblPagSalEt1:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -727,14 +1542,14 @@ Screens:
             TabIndex: =0
             Text: ="Scadenza"
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =120
-            X: =rectPagSal.X + 16
-            Y: =400
+            Width: =110
+            X: =schPagSal.X + 16
+            Y: =420
       - lblPagSalVal1:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -742,15 +1557,15 @@ Screens:
             Text: |-
               =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "—", Text(DateValue(p.scadenza), DateTimeFormat.ShortDate)))
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =120
+            Width: =110
             Wrap: =false
-            X: =rectPagSal.X + 16
-            Y: =418
+            X: =schPagSal.X + 16
+            Y: =438
       - lblPagSalEt2:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -759,13 +1574,13 @@ Screens:
             Text: ="Importo previsto"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =120
-            X: =rectPagSal.X + 146
-            Y: =400
+            X: =schPagSal.X + 132
+            Y: =420
       - lblPagSalVal2:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -775,13 +1590,13 @@ Screens:
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =120
             Wrap: =false
-            X: =rectPagSal.X + 146
-            Y: =418
+            X: =schPagSal.X + 132
+            Y: =438
       - lblPagSalEt3:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -790,13 +1605,13 @@ Screens:
             Text: ="Pagato il"
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =110
-            X: =rectPagSal.X + 276
-            Y: =400
+            X: =schPagSal.X + 258
+            Y: =420
       - lblPagSalVal3:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =22
             Size: =12
@@ -806,13 +1621,13 @@ Screens:
             Visible: =Not(IsBlank(galPagElenco.Selected))
             Width: =110
             Wrap: =false
-            X: =rectPagSal.X + 276
-            Y: =418
+            X: =schPagSal.X + 258
+            Y: =438
       - lblPagSalNota:
           Control: Label@2.5.1
           Properties:
-            Color: =Switch(lblPagSalStato.Text, "In ritardo", RGBA(195, 52, 45, 1), "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), RGBA(86, 99, 111, 1))
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =Switch(lblPagSalStato.Text, "In ritardo", ColRosso, "Pagato in ritardo", RGBA(133, 88, 0, 1), "Pagato", RGBA(30, 110, 60, 1), ColTestoSec)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =22
@@ -830,14 +1645,14 @@ Screens:
                   )
               )
             Visible: =Not(IsBlank(galPagElenco.Selected))
-            Width: =368
-            X: =rectPagSal.X + 16
-            Y: =448
+            Width: =348
+            X: =schPagSal.X + 16
+            Y: =468
       - lblPagSalStato:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =20
             Size: =10
@@ -846,13 +1661,13 @@ Screens:
               =With({p: LookUp(galPagElenco.Selected.pagamenti, tipo = "saldo")}, If(IsBlank(p), "Non presente", If(IsBlank(p.pagato_il), If(p.in_ritardo, "In ritardo", "Da pagare"), If(p.in_ritardo, "Pagato in ritardo", "Pagato"))))
             Visible: =false
             Width: =100
-            X: =rectPagSal.X + 16
-            Y: =454
+            X: =schPagSal.X + 16
+            Y: =474
       - lblPagModuloAttivo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =20
             Size: =10
@@ -860,69 +1675,75 @@ Screens:
             Text: =If(Not(IsBlank(galPagElenco.Selected)) And drpPagEdizione.Selected.Value = Edizione And (varRuolo = "amministratore" Or varRuolo = "commerciale") And CountRows(Filter(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))) > 0, "1", "0")
             Visible: =false
             Width: =100
-            X: =rectPagDettaglio.X + 20
-            Y: =470
+            X: =schPagDettaglio.X + 20
+            Y: =490
       - lblPagModuloTit:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =24
             TabIndex: =0
             Text: ="Registra un pagamento"
             Visible: =lblPagModuloAttivo.Text = "1"
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =496
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =516
       - lblPagModuloNota:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Size: =12
             TabIndex: =0
             Text: |-
               =If(varRuolo <> "amministratore" And varRuolo <> "commerciale", "Solo commerciale e amministratore possono registrare i pagamenti.", drpPagEdizione.Selected.Value <> Edizione, "Edizione " & drpPagEdizione.Selected.Value & ": sola lettura. I pagamenti si registrano sull'edizione " & Edizione & ".", "Nessun pagamento da registrare per questo contratto.")
             Visible: =Not(IsBlank(galPagElenco.Selected)) And lblPagModuloAttivo.Text = "0"
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =496
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =516
       - lblPagModuloHint:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =32
             Size: =11
             TabIndex: =0
             Text: |-
-              ="Si registra solo la data: gli importi sono quelli previsti (C8). Senza data il pagamento non si registra."
+              ="Si registra solo la data: gli importi sono quelli previsti. Senza data il pagamento non si registra."
             Visible: =lblPagModuloAttivo.Text = "1"
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =624
-      - rectPagErrore:
-          Control: Rectangle@2.3.0
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =644
+      - schPagErrore:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(195, 52, 45, 1)
+            BorderColor: =ColRosso
             BorderThickness: =1
+            DisabledBorderColor: =ColRosso
+            DisabledFill: =RGBA(195, 52, 45, 0.10)
+            DisplayMode: =DisplayMode.View
             Fill: =RGBA(195, 52, 45, 0.10)
             Height: =64
-            TabIndex: =0
+            HoverBorderColor: =ColRosso
+            HoverFill: =RGBA(195, 52, 45, 0.10)
+            PressedBorderColor: =ColRosso
+            PressedFill: =RGBA(195, 52, 45, 0.10)
+            Text: =""
             Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =664
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =684
       - lblPagErroreTit:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(195, 52, 45, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColRosso
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =22
@@ -931,14 +1752,14 @@ Screens:
             TabIndex: =0
             Text: =Switch(ctxErrore.stato, 409, "Conflitto con lo stato attuale", 422, "Dati non validi", 403, "Operazione non consentita", 401, "Accesso non riuscito", "Errore")
             Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
-            Width: =376
-            X: =rectPagDettaglio.X + 32
-            Y: =670
+            Width: =356
+            X: =schPagDettaglio.X + 32
+            Y: =690
       - lblPagErroreTesto:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =34
             Live: =Live.Polite
@@ -946,27 +1767,33 @@ Screens:
             TabIndex: =0
             Text: =ctxErrore.messaggio
             Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galPagElenco.Selected.id_contratto
-            Width: =376
-            X: =rectPagDettaglio.X + 32
-            Y: =692
-      - rectPagEsito:
-          Control: Rectangle@2.3.0
+            Width: =356
+            X: =schPagDettaglio.X + 32
+            Y: =712
+      - schPagEsito:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(46, 139, 78, 1)
+            BorderColor: =ColVerde
             BorderThickness: =1
+            DisabledBorderColor: =ColVerde
+            DisabledFill: =RGBA(46, 139, 78, 0.10)
+            DisplayMode: =DisplayMode.View
             Fill: =RGBA(46, 139, 78, 0.10)
             Height: =56
-            TabIndex: =0
+            HoverBorderColor: =ColVerde
+            HoverFill: =RGBA(46, 139, 78, 0.10)
+            PressedBorderColor: =ColVerde
+            PressedFill: =RGBA(46, 139, 78, 0.10)
+            Text: =""
             Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.contratto.id_contratto = galPagElenco.Selected.id_contratto
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =664
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =684
       - lblPagEsito:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =48
             Live: =Live.Polite
@@ -975,14 +1802,14 @@ Screens:
             Text: |-
               =Switch(ctxEsito.pagamento.tipo, "acconto", "Acconto", "Saldo") & " registrato: pagato il " & Text(DateValue(ctxEsito.pagamento.pagato_il), DateTimeFormat.ShortDate) & ". Il contratto è ora «" & ctxEsito.contratto.stato & "»."
             Visible: =Not(IsBlank(ctxEsito)) And ctxEsito.contratto.id_contratto = galPagElenco.Selected.id_contratto
-            Width: =376
-            X: =rectPagDettaglio.X + 32
-            Y: =668
+            Width: =356
+            X: =schPagDettaglio.X + 32
+            Y: =688
       - btnPagRegistra:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: ="Registra il pagamento del contratto " & galPagElenco.Selected.id_contratto
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =44
             OnSelect: |-
               =UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
@@ -1004,30 +1831,30 @@ Screens:
             Size: =14
             Text: ="Registra pagamento"
             Visible: =lblPagModuloAttivo.Text = "1"
-            Width: =400
-            X: =rectPagDettaglio.X + 20
-            Y: =572
+            Width: =380
+            X: =schPagDettaglio.X + 20
+            Y: =592
       - drpPagFiltro:
           Control: ModernDropdown@1.0.3
           Properties:
             AccessibleLabel: ="Filtra i contratti"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Default: |-
               ={Value: "Tutti"}
             Height: =36
             ItemDisplayText: =ThisItem.Value
             Items: =["Tutti", "Da registrare", "Crediti in ritardo"]
             OnChange: =Reset(datPagData)
-            Width: =250
-            X: =rectPagElenco.X + 276
-            Y: =104
+            Width: =184
+            X: =schPagElenco.X + 272
+            Y: =124
       - drpPagEdizione:
           Control: ModernDropdown@1.0.3
           Properties:
             AccessibleLabel: ="Edizione"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Default: |-
               ={Value: Edizione}
             Height: =36
@@ -1041,28 +1868,28 @@ Screens:
                   Notify("Non è stato possibile leggere i pagamenti. Riprova tra poco.", NotificationType.Error)
               )
             Width: =92
-            X: =rectPagElenco.X + 96
-            Y: =104
+            X: =schPagElenco.X + 96
+            Y: =124
       - drpPagTipo:
           Control: ModernDropdown@1.0.3
           Properties:
             AccessibleLabel: ="Pagamento da registrare"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Default: =LookUp(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))
             Height: =36
             ItemDisplayText: =Switch(ThisItem.tipo, "acconto", "Acconto", "saldo", "Saldo", ThisItem.tipo)
             Items: =Filter(galPagElenco.Selected.pagamenti, IsBlank(pagato_il))
             Visible: =lblPagModuloAttivo.Text = "1"
-            Width: =190
-            X: =rectPagDettaglio.X + 20
-            Y: =524
+            Width: =180
+            X: =schPagDettaglio.X + 20
+            Y: =544
       - datPagData:
           Control: ModernDatePicker@1.0.2
           Properties:
             AccessibleLabel: ="Data di pagamento"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             DefaultDate: =Blank()
             EndDate: =Today()
             Format: =DatePickerFormat.Short
@@ -1071,5 +1898,5 @@ Screens:
             StartOfWeek: =StartOfWeek.Monday
             Visible: =lblPagModuloAttivo.Text = "1"
             Width: =190
-            X: =rectPagDettaglio.X + 230
-            Y: =524
+            X: =schPagDettaglio.X + 210
+            Y: =544

@@ -86,12 +86,8 @@
       <RootComponent type="300" schemaName="key_arcadebackoffice_310e8" behavior="0" />
       <RootComponent type="372" id="{c4d6a91b-ae31-44c6-a075-99e5adf6fb2a}" schemaName="key_arcade-20milano" behavior="0" />
       <RootComponent type="66" schemaName="key_Keystone.PlanimetriaV1" behavior="0" />
+      <RootComponent type="66" schemaName="key_Keystone.PlanimetriaV5" behavior="0" />
     </RootComponents>
-    <MissingDependencies>
-      <MissingDependency>
-        <Required type="66" schemaName="key_Keystone.PlanimetriaV3" displayName="key_Keystone.PlanimetriaV3" solution="Active" />
-        <Dependent type="300" schemaName="key_arcadebackoffice_310e8" displayName="ARCADE Back-office" />
-      </MissingDependency>
-    </MissingDependencies>
+    <MissingDependencies />
   </SolutionManifest>
 </ImportExportXml>

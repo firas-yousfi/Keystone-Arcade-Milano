@@ -1,0 +1,1892 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ApprovazioneScreen:
+    Properties:
+      Fill: =ColSfondo
+      LoadingSpinnerColor: =ColAccento
+      OnVisible: |-
+        =UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
+        Reset(tabApprStato);
+        Reset(txtApprCommento);
+        IfError(
+            ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto)),
+            Notify("Non è stato possibile leggere le richieste. Riprova tra poco.", NotificationType.Error)
+        )
+    Children:
+      - rectApprSb:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenu
+            Height: =Parent.Height
+            TabIndex: =0
+            Width: =216
+      - lblApprSbMarca:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =19
+            TabIndex: =0
+            Text: ="ARCADE"
+            Width: =176
+            X: =20
+            Y: =8
+      - lblApprSbSotto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Back-office"
+            Width: =176
+            X: =20
+            Y: =33
+      - rectApprSbLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =56
+      - btnApprSbHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Home"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =72
+      - icoApprSbHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Home
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =84
+      - lblApprSbGrListino:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="VENDITA"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =130
+      - btnApprSbListino:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Listino"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =152
+      - icoApprSbListino:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DetailList
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =164
+      - btnApprSbPlanimetria:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Planimetria"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =200
+      - icoApprSbPlanimetria:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Location
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =212
+      - btnApprSbPreventivi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Preventivi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =248
+      - icoApprSbPreventivi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Document
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =260
+      - lblApprSbGrContratti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="CONTRATTI E INCASSI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =306
+      - btnApprSbContratti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Contratti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =328
+      - icoApprSbContratti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DocumentWithContent
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =340
+      - btnApprSbPagamenti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Pagamenti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =376
+      - icoApprSbPagamenti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Currency
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =388
+      - btnApprSbRinnovi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Rinnovi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =424
+      - icoApprSbRinnovi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Sync
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =436
+      - lblApprSbGrAnomalie:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DATI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =482
+      - btnApprSbAnomalie:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Anomalie"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =504
+      - icoApprSbAnomalie:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Warning
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =516
+      - lblApprSbGrSconti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DIREZIONE"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =180
+            X: =20
+            Y: =562
+      - btnApprSbSconti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTestoAttivo
+            Fill: =ColMenuAttiva
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuAttiva
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Approvazione sconti"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =192
+            X: =12
+            Y: =584
+      - icoApprSbSconti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTestoAttivo
+            Icon: =Icon.CheckBadge
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTestoAttivo
+            TabIndex: =0
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =20
+            X: =26
+            Y: =596
+      - rectApprSbBarra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAccento
+            Height: =28
+            TabIndex: =0
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =4
+            Y: =592
+      - rectApprSbPiedeLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =216
+            Y: =Parent.Height - 76
+      - cirApprSbAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAvatar
+            Height: =36
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblApprSbIniziale:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =Upper(Left(LookUp(colUtente, ruolo = varRuolo, nome), 1))
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblApprSbNome:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaAccesso
+            Width: =148
+            X: =60
+            Y: =Parent.Height - 76
+      - lblApprSbRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =varRuolo
+            Visible: =HaAccesso
+            Width: =148
+            Wrap: =false
+            X: =60
+            Y: =Parent.Height - 34
+      - rectApprTestata:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColSuperficie
+            Height: =56
+            TabIndex: =0
+            Width: =Parent.Width - 216
+            X: =216
+      - rectApprTestataLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColLinee
+            Height: =1
+            TabIndex: =0
+            Width: =Parent.Width - 216
+            X: =216
+            Y: =56
+      - schApprEdizione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Width: =190
+            X: =244
+            Y: =8
+      - icoApprEdizione:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.CalendarBlank
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Width: =20
+            X: =256
+            Y: =18
+      - lblApprEdizione:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =144
+            X: =284
+            Y: =8
+      - rectApprRuoloProva:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =ColTestoSec
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =1
+            Fill: =ColSuperficie
+            Height: =44
+            TabIndex: =0
+            Visible: =CountRows(colUtente) > 1
+            Width: =452
+            X: =Parent.Width - 28 - 452
+            Y: =6
+      - lblApprRuoloProva:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="RUOLO DI PROVA"
+            Visible: =CountRows(colUtente) > 1
+            Width: =90
+            X: =Parent.Width - 28 - 452 + 12
+            Y: =6
+      - schApprRuoloSegm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =36
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            Text: =""
+            Visible: =CountRows(colUtente) > 1
+            Width: =332
+            X: =Parent.Width - 28 - 452 + 108
+            Y: =10
+      - btnApprRuolo1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "amministratore", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "amministratore", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "amministratore", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "amministratore")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="amministratore"
+            Visible: =CountRows(colUtente) > 1
+            Width: =126
+            X: =Parent.Width - 28 - 452 + 112
+            Y: =13
+      - btnApprRuolo2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "commerciale", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "commerciale", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "commerciale", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "commerciale")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="commerciale"
+            Visible: =CountRows(colUtente) > 1
+            Width: =116
+            X: =Parent.Width - 28 - 452 + 240
+            Y: =13
+      - btnApprRuolo3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "staff", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "staff", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "staff", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "staff")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="staff"
+            Visible: =CountRows(colUtente) > 1
+            Width: =80
+            X: =Parent.Width - 28 - 452 + 358
+            Y: =13
+      - lblApprTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =26
+            TabIndex: =0
+            Text: ="Approvazione sconti"
+            Width: =420
+            Wrap: =false
+            X: =244
+            Y: =62
+      - lblApprRegola:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =30
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: ="Sconti oltre il " & Text(SogliaSconto * 100, "0") & "% · massimo 20%"
+            Width: =420
+            X: =Parent.Width - 28 - 420
+            Y: =70
+      - schApprElenco:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =420
+            X: =244
+            Y: =112
+      - tabApprStato:
+          Control: ModernTabList@1.0.2
+          Properties:
+            AccessibleLabel: |-
+              ="Richieste di approvazione: in attesa o decise"
+            Appearance: =TabListAppearance.SubtleCircular
+            BasePaletteColor: =ColMenu
+            Height: =44
+            ItemDisplayText: =ThisItem.Value & " (" & ThisItem.n & ")"
+            Items: |-
+              =Table({Value: "In attesa", n: CountRows(Filter(colApprovazioni, stato = "in approvazione"))}, {Value: "Decise", n: CountRows(Filter(colApprovazioni, stato <> "in approvazione"))})
+            OnSelect: |-
+              =UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()})
+            TabSize: =TabSize.Medium
+            Width: =380
+            X: =264
+            Y: =126
+      - rectApprLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColLinee
+            Height: =1
+            TabIndex: =0
+            Width: =418
+            X: =245
+            Y: =178
+      - galApprElenco:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Richieste di approvazione degli sconti"
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =schApprElenco.Height - 80
+            Items: =SortByColumns(Filter(colApprovazioni, (tabApprStato.Selected.Value = "In attesa") = (stato = "in approvazione")), "id_contratto", SortOrder.Descending)
+            OnSelect: |-
+              =UpdateContext({ctxEsito: Blank(), ctxErrore: Blank()});
+              Reset(txtApprCommento)
+            TabIndex: =0
+            TemplatePadding: =0
+            TemplateSize: =92
+            Width: =418
+            X: =245
+            Y: =179
+          Children:
+            - rectApprRSelezione:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =RGBA(184, 66, 15, 0.08)
+                  Height: =Parent.TemplateHeight
+                  TabIndex: =0
+                  Visible: =ThisItem.id_contratto = galApprElenco.Selected.id_contratto
+                  Width: =Parent.TemplateWidth
+            - rectApprRBarra:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =ColAccento
+                  Height: =Parent.TemplateHeight
+                  TabIndex: =0
+                  Visible: =ThisItem.id_contratto = galApprElenco.Selected.id_contratto
+                  Width: =4
+            - lblApprRId:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Bold
+                  Height: =24
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  TabIndex: =0
+                  Text: =ThisItem.id_contratto
+                  Width: =200
+                  Wrap: =false
+                  X: =18
+                  Y: =10
+            - bdgApprRStato:
+                Control: ModernBadge@1.0.0
+                Properties:
+                  AccessibleLabel: ="Stato " & ThisItem.stato
+                  BorderColor: =Switch(ThisItem.stato, "in approvazione", ColAmbra, "da firmare", ColFocus, "firmato", ColVerde, "acconto pagato", RGBA(14, 116, 144, 1), "saldato", ColTesto, "disdetto", RGBA(160, 40, 40, 1), RGBA(107, 119, 128, 1))
+                  BorderStyle: =BorderStyle.Solid
+                  BorderThickness: =1
+                  Color: =ColTesto
+                  Content: =ThisItem.stato
+                  Fill: =Switch(ThisItem.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), "disdetto", RGBA(160, 40, 40, 0.14), RGBA(107, 119, 128, 0.14))
+                  Height: =26
+                  Shape: =BadgeShape.Rounded
+                  Size: =11
+                  Width: =124
+                  X: =Parent.TemplateWidth - 140
+                  Y: =10
+            - lblApprREsp:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  FontWeight: =FontWeight.Bold
+                  Height: =26
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =14
+                  TabIndex: =0
+                  Text: =If(IsBlank(ThisItem.espositore.ragione_sociale), "—", ThisItem.espositore.ragione_sociale)
+                  Width: =Parent.TemplateWidth - 36
+                  Wrap: =false
+                  X: =18
+                  Y: =36
+            - lblApprRMeta:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
+                  TabIndex: =0
+                  Text: =ThisItem.codice_stand & " · sconto " & Text(ThisItem.sconto_pct * 100, "0") & "%"
+                  Width: =Parent.TemplateWidth - 190
+                  Wrap: =false
+                  X: =18
+                  Y: =62
+            - lblApprRScade:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
+                  FocusedBorderThickness: =1
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
+                  TabIndex: =0
+                  Text: =If(ThisItem.stato = "in approvazione", IfError("scade tra " & DateDiff(Today(), DateValue(ThisItem.valido_fino_al), TimeUnit.Days) & " giorni", ""), "")
+                  Width: =154
+                  Wrap: =false
+                  X: =Parent.TemplateWidth - 170
+                  Y: =62
+            - rectApprRSep:
+                Control: Rectangle@2.3.0
+                Properties:
+                  AccessibleLabel: ="A"
+                  Fill: =ColLinee
+                  Height: =1
+                  TabIndex: =0
+                  Width: =Parent.TemplateWidth
+                  Y: =Parent.TemplateHeight - 1
+      - lblApprVuotoElenco:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =30
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =If(tabApprStato.Selected.Value = "In attesa", "Nessuna richiesta in attesa.", "Nessuna richiesta decisa.")
+            Visible: =galApprElenco.AllItemsCount = 0
+            Width: =380
+            X: =264
+            Y: =260
+      - schApprDett:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =(Parent.Width - 28 - 684)
+            X: =684
+            Y: =112
+      - lblApprDVuoto:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Scegli una richiesta dall'elenco per vederne il dettaglio."
+            Visible: =IsBlank(galApprElenco.Selected) And IsBlank(ctxEsito)
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =300
+      - lblApprDId:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading2
+            Size: =26
+            TabIndex: =0
+            Text: =galApprElenco.Selected.id_contratto
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =300
+            Wrap: =false
+            X: =schApprDett.X + 20
+            Y: =126
+      - bdgApprDStato:
+          Control: ModernBadge@1.0.0
+          Properties:
+            AccessibleLabel: ="Stato " & galApprElenco.Selected.stato
+            BorderColor: =Switch(galApprElenco.Selected.stato, "in approvazione", ColAmbra, "da firmare", ColFocus, "firmato", ColVerde, "acconto pagato", RGBA(14, 116, 144, 1), "saldato", ColTesto, "disdetto", RGBA(160, 40, 40, 1), RGBA(107, 119, 128, 1))
+            BorderStyle: =BorderStyle.Solid
+            BorderThickness: =1
+            Color: =ColTesto
+            Content: =galApprElenco.Selected.stato
+            Fill: =Switch(galApprElenco.Selected.stato, "in approvazione", RGBA(184, 125, 5, 0.14), "da firmare", RGBA(56, 96, 178, 0.14), "firmato", RGBA(46, 139, 78, 0.14), "acconto pagato", RGBA(14, 116, 144, 0.14), "saldato", RGBA(11, 32, 72, 0.14), "disdetto", RGBA(160, 40, 40, 0.14), RGBA(107, 119, 128, 0.14))
+            Height: =30
+            Shape: =BadgeShape.Rounded
+            Size: =12
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =150
+            X: =schApprDett.X + schApprDett.Width - 20 - 150
+            Y: =132
+      - lblApprDValido:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: =If(IsBlank(galApprElenco.Selected.valido_fino_al), "", "Valido fino al " & IfError(Text(DateValue(galApprElenco.Selected.valido_fino_al), DateTimeFormat.ShortDate), ""))
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =168
+      - lblApprDEspEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="ESPOSITORE"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            X: =schApprDett.X + 20 + 0
+            Y: =200
+      - lblApprDEsp:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =galApprElenco.Selected.id_espositore & " · " & galApprElenco.Selected.espositore.ragione_sociale
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =schApprDett.X + 20 + 0
+            Y: =220
+      - lblApprDStandEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="STAND"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            X: =schApprDett.X + 20 + 0
+            Y: =252
+      - lblApprDStand:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: |-
+              =With({t: LookUp(colStand, codice_stand = galApprElenco.Selected.codice_stand)}, galApprElenco.Selected.codice_stand & If(IsBlank(t), "", " · " & t.mq & " m² · " & t.posizione))
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =schApprDett.X + 20 + 0
+            Y: =272
+      - lblApprDExtraEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="EXTRA"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            X: =schApprDett.X + 20 + 0
+            Y: =304
+      - lblApprDExtra:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: |-
+              =With({r: Filter(galApprElenco.Selected.righe, StartsWith(codice_voce, "EX-"))}, If(CountRows(r) = 0, "nessuno", Concat(r, descrizione, ", ")))
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =schApprDett.X + 20 + 0
+            Y: =324
+      - lblApprDSponsEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="SPONSORIZZAZIONI"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            X: =schApprDett.X + 20 + 0
+            Y: =356
+      - lblApprDSpons:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: |-
+              =With({r: Filter(galApprElenco.Selected.righe, StartsWith(codice_voce, "SP-"))}, If(CountRows(r) = 0, "nessuna", Concat(r, descrizione, ", ")))
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =250
+            Wrap: =false
+            X: =schApprDett.X + 20 + 0
+            Y: =376
+      - schApprTot:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =200
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280
+            X: =schApprDett.X + 20 + 280
+            Y: =204
+      - lblApprTotLEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: ="Totale a listino"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =160
+            X: =schApprDett.X + 20 + 280 + 16
+            Y: =216
+      - lblApprTotL:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: =Text(galApprElenco.Selected.imponibile_listino_eur, "#,##0.00") & " €"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280 - 176
+            X: =schApprDett.X + 20 + 280 + 160
+            Y: =216
+      - lblApprTotSEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: ="Sconto " & Text(galApprElenco.Selected.sconto_pct * 100, "0") & "%"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =160
+            X: =schApprDett.X + 20 + 280 + 16
+            Y: =242
+      - lblApprTotS:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: ="− " & Text(galApprElenco.Selected.imponibile_listino_eur - galApprElenco.Selected.imponibile_eur, "#,##0.00") & " €"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280 - 176
+            X: =schApprDett.X + 20 + 280 + 160
+            Y: =242
+      - rectApprTotLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColLinee
+            Height: =1
+            TabIndex: =0
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280 - 32
+            X: =schApprDett.X + 20 + 280 + 16
+            Y: =272
+      - lblApprTotIEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Imponibile"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =120
+            X: =schApprDett.X + 20 + 280 + 16
+            Y: =280
+      - lblApprTotI:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =20
+            TabIndex: =0
+            Text: =Text(galApprElenco.Selected.imponibile_eur, "#,##0.00") & " €"
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280 - 146
+            X: =schApprDett.X + 20 + 280 + 130
+            Y: =278
+      - lblApprTotNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =76
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: |-
+              ="Con il " & Text(SogliaSconto * 100, "0") & "% l'imponibile sarebbe " & Text(galApprElenco.Selected.imponibile_listino_eur * (1 - SogliaSconto), "#,##0.00") & " €: lo sconto in più vale " & Text(galApprElenco.Selected.imponibile_listino_eur * (1 - SogliaSconto) - galApprElenco.Selected.imponibile_eur, "#,##0.00") & " €."
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected))
+            Width: =schApprDett.Width - 40 - 280 - 32
+            X: =schApprDett.X + 20 + 280 + 16
+            Y: =318
+      - schApprDecisione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColTesto
+            DisabledBorderColor: =ColTesto
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =276
+            HoverBorderColor: =ColTesto
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColTesto
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =408
+      - lblApprDecTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =28
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading3
+            Size: =17
+            TabIndex: =0
+            Text: ="La tua decisione"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =300
+            X: =schApprDett.X + 40
+            Y: =420
+      - lblApprDecEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: ="Commento · obbligatorio, anche se approvi"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =schApprDett.Width - 80
+            X: =schApprDett.X + 40
+            Y: =450
+      - txtApprCommento:
+          Control: ModernTextInput@1.1.3
+          Properties:
+            AccessibleLabel: ="Commento sulla decisione, obbligatorio anche se approvi"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =ColFocus
+            Height: =70
+            Placeholder: ="Scrivi il motivo della decisione"
+            Type: =TextInputType.Multiline
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =schApprDett.Width - 80
+            X: =schApprDett.X + 40
+            Y: =474
+      - btnApprRifiuta:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColRosso
+            BorderThickness: =1
+            Color: =ColRosso
+            DisabledBorderColor: =ColLinee
+            DisabledColor: =ColTestoSec
+            DisabledFill: =ColSfondo
+            DisplayMode: =If(IsBlank(Substitute(txtApprCommento.Text, " ", "")), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =ColSuperficie
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =ColRosso
+            HoverColor: =ColRosso
+            HoverFill: =RGBA(195, 52, 45, 0.10)
+            OnSelect: |-
+              =UpdateContext({ctxErrore: Blank(), ctxEsito: Blank()});
+              With({numero: galApprElenco.Selected.id_contratto, scelta: "rifiutato", testo: Trim(txtApprCommento.Text), stand: galApprElenco.Selected.codice_stand},
+                  With({r: IfError(
+                          ARCADEMilanoAPI.registraEsitoApprovazione(numero, EmailUtente, scelta, testo),
+                          UpdateContext({ctxErrore: {id_contratto: numero, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile registrare la decisione. Riprova tra poco.", m))}});
+                          Blank()
+                      )},
+                      If(Not(IsBlank(r)),
+                          ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto));
+                          ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
+                          UpdateContext({ctxEsito: {id_contratto: numero, esito: scelta, stato: r.stato, codice_stand: stand}});
+                          Reset(txtApprCommento)
+                      )
+                  )
+              )
+            PressedBorderColor: =ColRosso
+            PressedColor: =ColRosso
+            PressedFill: =RGBA(195, 52, 45, 0.20)
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: ="Rifiuta"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =(schApprDett.Width - 80 - 16) / 2
+            X: =schApprDett.X + 40
+            Y: =556
+      - btnApprApprova:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColAccento
+            BorderThickness: =1
+            Color: =ColMenuTestoAttivo
+            DisabledBorderColor: =ColLinee
+            DisabledColor: =ColTestoSec
+            DisabledFill: =ColSfondo
+            DisplayMode: =If(IsBlank(Substitute(txtApprCommento.Text, " ", "")), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =ColAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =ColAccento
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =RGBA(150, 50, 10, 1)
+            OnSelect: |-
+              =UpdateContext({ctxErrore: Blank(), ctxEsito: Blank()});
+              With({numero: galApprElenco.Selected.id_contratto, scelta: "approvato", testo: Trim(txtApprCommento.Text), stand: galApprElenco.Selected.codice_stand},
+                  With({r: IfError(
+                          ARCADEMilanoAPI.registraEsitoApprovazione(numero, EmailUtente, scelta, testo),
+                          UpdateContext({ctxErrore: {id_contratto: numero, stato: FirstError.Details.HttpStatusCode, messaggio: With({m: IfError(Text(ParseJSON(FirstError.Details.HttpResponse).errore), "")}, If(m = "", "Non è stato possibile registrare la decisione. Riprova tra poco.", m))}});
+                          Blank()
+                      )},
+                      If(Not(IsBlank(r)),
+                          ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto));
+                          ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
+                          UpdateContext({ctxEsito: {id_contratto: numero, esito: scelta, stato: r.stato, codice_stand: stand}});
+                          Reset(txtApprCommento)
+                      )
+                  )
+              )
+            PressedBorderColor: =ColAccento
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =RGBA(120, 40, 8, 1)
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: ="Approva"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =(schApprDett.Width - 80 - 16) / 2
+            X: =schApprDett.X + 40 + (schApprDett.Width - 80 - 16) / 2 + 16
+            Y: =556
+      - lblApprDecRifiuta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Diventa «annullato», lo stand torna libero."
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =(schApprDett.Width - 80 - 16) / 2
+            X: =schApprDett.X + 40
+            Y: =604
+      - lblApprDecApprova:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Diventa «da firmare»."
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =(schApprDett.Width - 80 - 16) / 2
+            X: =schApprDett.X + 40 + (schApprDett.Width - 80 - 16) / 2 + 16
+            Y: =604
+      - lblApprDecNota:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =48
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: |-
+              ="Se per questo contratto è già partita una richiesta con «Chiedi approvazione», decidere qui chiude la pratica: la risposta data dopo alla richiesta viene respinta dall'API e il flusso segnala un errore, senza modificare il contratto."
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato = "in approvazione" And varRuolo = "amministratore" And IsBlank(ctxEsito)
+            Width: =schApprDett.Width - 80
+            X: =schApprDett.X + 40
+            Y: =628
+      - schApprDecisa:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =140
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato <> "in approvazione"
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =408
+      - lblApprDecisaEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: ="Deciso da"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato <> "in approvazione"
+            Width: =140
+            X: =schApprDett.X + 36
+            Y: =420
+      - lblApprDecisa:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Right
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: =If(IsBlank(galApprElenco.Selected.approvato_da), "—", galApprElenco.Selected.approvato_da)
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato <> "in approvazione"
+            Width: =schApprDett.Width - 40 - 36 - 140 - 16
+            Wrap: =false
+            X: =schApprDett.X + 36 + 140
+            Y: =420
+      - lblApprDecisaCEt:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: ="Commento"
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato <> "in approvazione"
+            Width: =140
+            X: =schApprDett.X + 36
+            Y: =450
+      - lblApprDecisaC:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =64
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: =If(IsBlank(galApprElenco.Selected.commento_approvazione), "—", galApprElenco.Selected.commento_approvazione)
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(galApprElenco.Selected)) And galApprElenco.Selected.stato <> "in approvazione"
+            Width: =schApprDett.Width - 40 - 36 - 16
+            X: =schApprDett.X + 36
+            Y: =474
+      - schApprOk:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColVerde
+            BorderThickness: =1
+            DisabledBorderColor: =ColVerde
+            DisabledFill: =RGBA(46, 139, 78, 0.10)
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(46, 139, 78, 0.10)
+            Height: =124
+            HoverBorderColor: =ColVerde
+            HoverFill: =RGBA(46, 139, 78, 0.10)
+            PressedBorderColor: =ColVerde
+            PressedFill: =RGBA(46, 139, 78, 0.10)
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Visible: =Not(IsBlank(ctxEsito))
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =408
+      - lblApprOkTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColVerde
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =15
+            TabIndex: =0
+            Text: =If(ctxEsito.esito = "rifiutato", "Preventivo rifiutato.", "Preventivo approvato.")
+            Visible: =Not(IsBlank(ctxEsito))
+            Width: =schApprDett.Width - 72
+            X: =schApprDett.X + 36
+            Y: =420
+      - lblApprOkTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =76
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: =ctxEsito.id_contratto & " è ora «" & ctxEsito.stato & "»" & If(ctxEsito.esito = "rifiutato", " e lo stand " & ctxEsito.codice_stand & " è tornato libero. Chi vende vede l'esito e il tuo commento e può rifare un preventivo.", ". Chi vende può farlo firmare.")
+            VerticalAlign: =VerticalAlign.Top
+            Visible: =Not(IsBlank(ctxEsito))
+            Width: =schApprDett.Width - 72
+            X: =schApprDett.X + 36
+            Y: =450
+      - schApprErrore:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColRosso
+            BorderThickness: =1
+            DisabledBorderColor: =ColRosso
+            DisabledFill: =RGBA(195, 52, 45, 0.10)
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(195, 52, 45, 0.10)
+            Height: =44
+            HoverBorderColor: =ColRosso
+            HoverFill: =RGBA(195, 52, 45, 0.10)
+            PressedBorderColor: =ColRosso
+            PressedFill: =RGBA(195, 52, 45, 0.10)
+            Text: =""
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galApprElenco.Selected.id_contratto
+            Width: =schApprDett.Width - 40
+            X: =schApprDett.X + 20
+            Y: =692
+      - lblApprErroreTit:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColRosso
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =Switch(ctxErrore.stato, 409, "Conflitto con lo stato attuale", 422, "Dati non validi", 403, "Operazione non consentita", 401, "Accesso non riuscito", "Errore")
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galApprElenco.Selected.id_contratto
+            Width: =schApprDett.Width - 64
+            X: =schApprDett.X + 32
+            Y: =694
+      - lblApprErroreTesto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: =ctxErrore.messaggio
+            Visible: =Not(IsBlank(ctxErrore)) And ctxErrore.id_contratto = galApprElenco.Selected.id_contratto
+            Width: =schApprDett.Width - 64
+            Wrap: =false
+            X: =schApprDett.X + 32
+            Y: =712
