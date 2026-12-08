@@ -3,8 +3,7 @@
 Autore: Andrea Asselle (BAD) · lavoro dell'8/12/2026 · ramo `m9-t26-home-e-affollamento-nell-app` · issue #313
 
 Stato: app **salvata e pubblicata due volte l'8/12/2026** (la seconda con la correzione dell'ora e la Planimetria 3D
-nuova); Andrea Comin **non ancora avvisato**. La riga «Avviso» e il confronto con la pagina pubblica si compilano quando
-succedono.
+nuova); Andrea Comin **avvisato l'8/12/2026**. Il confronto con la pagina pubblica si fa dopo M9 - T25.
 
 ## Cosa ho fatto
 
@@ -168,5 +167,6 @@ e **non è nell'app**. La sessione è stata riletta dopo ogni modifica e dopo og
   Power BI dentro. **Seconda pubblicazione, sempre l'8/12**: la correzione dell'ora (scelta A) e, insieme, la
   Planimetria 3D con il componente `PlanimetriaV5` (cambiato da me in un'altra sessione e già importato nella
   soluzione): la pubblicazione porta con sé tutta la sessione.
-- **Avviso ad Andrea Comin:** da fare dopo la pubblicazione, con il messaggio che dice di non toccare l'app senza
-  dirlo. _Data: da compilare._
+- **Avviso ad Andrea Comin: fatto l'8/12/2026** da Andrea Asselle, dopo la seconda pubblicazione: l'app è nella versione
+  finale, l'esportazione in Git è sua e nessuno tocca l'app senza dirlo. **Da verificare dopo l'esportazione** (lo
+  controlla lui): `git grep -n -i "AffollamentoScreen" -- power-platform/ARCADE` deve trovare la schermata nuova.
