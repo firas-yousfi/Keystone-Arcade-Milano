@@ -9,8 +9,8 @@
 Screens:
   AnomalieScreen:
     Properties:
-      Fill: =RGBA(239, 242, 245, 1)
-      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      Fill: =ColSfondo
+      LoadingSpinnerColor: =ColAccento
       OnVisible: |-
         =UpdateContext({ctxAzione: "", ctxLetturaKo: false, ctxRiga: Blank()});
         Reset(tabAnomStato);
@@ -23,78 +23,860 @@ Screens:
         ClearCollect(colAnomFonti, {Value: "Tutte le fonti"});
         Collect(colAnomFonti, SortByColumns(Distinct(colAnomalie, fonte), "Value"))
     Children:
+      - rectAnomSb:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenu
+            Height: =Parent.Height
+            TabIndex: =0
+            Width: =216
+      - lblAnomSbMarca:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =19
+            TabIndex: =0
+            Text: ="ARCADE"
+            Width: =176
+            X: =20
+            Y: =8
+      - lblAnomSbSotto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Back-office"
+            Width: =176
+            X: =20
+            Y: =33
+      - rectAnomSbLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =56
+      - btnAnomSbHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Home"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =72
+      - icoAnomSbHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Home
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =84
+      - lblAnomSbGrListino:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="VENDITA"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =130
+      - btnAnomSbListino:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Listino"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =152
+      - icoAnomSbListino:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DetailList
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =164
+      - btnAnomSbPlanimetria:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Planimetria"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =200
+      - icoAnomSbPlanimetria:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Location
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =212
+      - btnAnomSbPreventivi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Preventivi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =248
+      - icoAnomSbPreventivi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Document
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =260
+      - lblAnomSbGrContratti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="CONTRATTI E INCASSI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =306
+      - btnAnomSbContratti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Contratti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =328
+      - icoAnomSbContratti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DocumentWithContent
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =340
+      - btnAnomSbPagamenti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Pagamenti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =376
+      - icoAnomSbPagamenti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Currency
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =388
+      - btnAnomSbRinnovi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Rinnovi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =424
+      - icoAnomSbRinnovi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Sync
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =436
+      - lblAnomSbGrAnomalie:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DATI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =482
+      - btnAnomSbAnomalie:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTestoAttivo
+            Fill: =ColMenuAttiva
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuAttiva
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Anomalie"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =504
+      - icoAnomSbAnomalie:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTestoAttivo
+            Icon: =Icon.Warning
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTestoAttivo
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =516
+      - rectAnomSbBarra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAccento
+            Height: =28
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =4
+            Y: =512
+      - lblAnomSbGrSconti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DIREZIONE"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =180
+            X: =20
+            Y: =562
+      - btnAnomSbSconti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Approvazione sconti"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =192
+            X: =12
+            Y: =584
+      - icoAnomSbSconti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.CheckBadge
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =20
+            X: =26
+            Y: =596
+      - rectAnomSbPiedeLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =216
+            Y: =Parent.Height - 76
+      - cirAnomSbAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAvatar
+            Height: =36
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblAnomSbIniziale:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =Upper(Left(LookUp(colUtente, ruolo = varRuolo, nome), 1))
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblAnomSbNome:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaAccesso
+            Width: =148
+            X: =60
+            Y: =Parent.Height - 76
+      - lblAnomSbRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =varRuolo
+            Visible: =HaAccesso
+            Width: =148
+            Wrap: =false
+            X: =60
+            Y: =Parent.Height - 34
       - rectAnomTestata:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =72
+            Fill: =ColSuperficie
+            Height: =56
             TabIndex: =0
-            Width: =Parent.Width
+            Width: =Parent.Width - 216
+            X: =216
       - rectAnomTestataLinea:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(214, 220, 226, 1)
+            Fill: =ColLinee
             Height: =1
             TabIndex: =0
-            Width: =Parent.Width
-            Y: =72
-      - lblAnomTitolo:
+            Width: =Parent.Width - 216
+            X: =216
+            Y: =56
+      - schAnomEdizione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Width: =190
+            X: =244
+            Y: =8
+      - icoAnomEdizione:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.CalendarBlank
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Width: =20
+            X: =256
+            Y: =18
+      - lblAnomEdizione:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
-            Height: =36
-            Role: =TextRole.Heading1
-            Size: =20
-            TabIndex: =0
-            Text: ="Anomalie"
-            Width: =400
-            X: =32
-            Y: =8
-      - lblAnomSottotitolo:
-          Control: Label@2.5.1
-          Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
-            FocusedBorderThickness: =1
-            Height: =22
-            Size: =12
-            TabIndex: =0
-            Text: |-
-              ="Righe che i dati non riescono a pulire: l'ufficio le corregge o le esclude"
-            Width: =Parent.Width - 240
-            X: =32
-            Y: =44
-      - btnAnomIndietro:
-          Control: ModernButton@1.0.0
-          Properties:
-            AccessibleLabel: ="Torna alla Home"
-            Appearance: =ButtonAppearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
-            Height: =44
-            Icon: ="ArrowLeft"
-            OnSelect: =Back()
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
             Size: =14
-            Text: ="Indietro"
-            Width: =140
-            X: =Parent.Width - 32 - 140
-            Y: =14
-      - rectAnomElenco:
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =144
+            X: =284
+            Y: =8
+      - rectAnomRuoloProva:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColTestoSec
+            BorderStyle: =BorderStyle.Dashed
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =Parent.Height - 116
+            Fill: =ColSuperficie
+            Height: =44
             TabIndex: =0
-            Width: =Parent.Width - 528
-            X: =32
-            Y: =92
+            Visible: =CountRows(colUtente) > 1
+            Width: =452
+            X: =Parent.Width - 28 - 452
+            Y: =6
+      - lblAnomRuoloProva:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="RUOLO DI PROVA"
+            Visible: =CountRows(colUtente) > 1
+            Width: =90
+            X: =Parent.Width - 28 - 452 + 12
+            Y: =6
+      - schAnomRuoloSegm:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =36
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            Text: =""
+            Visible: =CountRows(colUtente) > 1
+            Width: =332
+            X: =Parent.Width - 28 - 452 + 108
+            Y: =10
+      - btnAnomRuolo1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "amministratore", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "amministratore", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "amministratore", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "amministratore")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="amministratore"
+            Visible: =CountRows(colUtente) > 1
+            Width: =126
+            X: =Parent.Width - 28 - 452 + 112
+            Y: =13
+      - btnAnomRuolo2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "commerciale", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "commerciale", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "commerciale", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "commerciale")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="commerciale"
+            Visible: =CountRows(colUtente) > 1
+            Width: =116
+            X: =Parent.Width - 28 - 452 + 240
+            Y: =13
+      - btnAnomRuolo3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "staff", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "staff", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "staff", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "staff")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="staff"
+            Visible: =CountRows(colUtente) > 1
+            Width: =80
+            X: =Parent.Width - 28 - 452 + 358
+            Y: =13
+      - lblAnomTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =26
+            TabIndex: =0
+            Text: ="Anomalie"
+            Width: =170
+            Wrap: =false
+            X: =244
+            Y: =62
+      - lblAnomSottotitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =22
+            TabIndex: =0
+            Text: |-
+              ="Righe che i dati non riescono a pulire: l'ufficio le corregge o le esclude"
+            Width: =Parent.Width - 448
+            X: =420
+            Y: =70
+      - schAnomElenco:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =Parent.Width - 244 - 28 - 24 - 400
+            X: =244
+            Y: =112
       - rectAnomSchedeLinea:
           Control: Rectangle@2.3.0
           Properties:
@@ -102,14 +884,14 @@ Screens:
             Fill: =RGBA(230, 234, 238, 1)
             Height: =1
             TabIndex: =0
-            Width: =rectAnomElenco.Width
-            X: =rectAnomElenco.X
-            Y: =140
+            Width: =schAnomElenco.Width
+            X: =schAnomElenco.X
+            Y: =160
       - lblAnomFonteEtichetta:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =36
             Size: =12
@@ -117,22 +899,22 @@ Screens:
             Text: ="Fonte"
             Width: =52
             Wrap: =false
-            X: =rectAnomElenco.X + 16
-            Y: =150
+            X: =schAnomElenco.X + 16
+            Y: =170
       - lblAnomConteggio:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Right
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =36
             Size: =12
             TabIndex: =0
             Text: =galAnomElenco.AllItemsCount & If(galAnomElenco.AllItemsCount = 1, " riga", " righe")
             Width: =220
-            X: =rectAnomElenco.X + rectAnomElenco.Width - 16 - 220
-            Y: =150
+            X: =schAnomElenco.X + schAnomElenco.Width - 16 - 220
+            Y: =170
       - rectAnomIntestazione:
           Control: Rectangle@2.3.0
           Properties:
@@ -140,28 +922,28 @@ Screens:
             Fill: =RGBA(247, 249, 251, 1)
             Height: =34
             TabIndex: =0
-            Width: =rectAnomElenco.Width
-            X: =rectAnomElenco.X
-            Y: =196
+            Width: =schAnomElenco.Width
+            X: =schAnomElenco.X
+            Y: =216
       - lblAnomColFonte:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =34
             Size: =11
             TabIndex: =0
             Text: ="FONTE · REGOLA"
-            Width: =200
-            X: =rectAnomElenco.X + 16
-            Y: =196
+            Width: =190
+            X: =schAnomElenco.X + 16
+            Y: =216
       - lblAnomColMotivo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =34
@@ -169,14 +951,14 @@ Screens:
             TabIndex: =0
             Text: ="MOTIVO"
             Width: =200
-            X: =rectAnomElenco.X + 232
-            Y: =196
+            X: =schAnomElenco.X + 216
+            Y: =216
       - lblAnomColNumero:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Right
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =34
@@ -184,16 +966,16 @@ Screens:
             TabIndex: =0
             Text: ="N."
             Width: =56
-            X: =rectAnomElenco.X + rectAnomElenco.Width - 72
-            Y: =196
+            X: =schAnomElenco.X + schAnomElenco.Width - 72
+            Y: =216
       - galAnomElenco:
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
             AccessibleLabel: ="Anomalie in quarantena"
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            Height: =rectAnomElenco.Height - 139
+            Height: =schAnomElenco.Height - 139
             Items: |-
               =SortByColumns(
                   Filter(colAnomalie, stato = tabAnomStato.Selected.stato And (IsBlank(drpAnomFonte.Selected) Or drpAnomFonte.Selected.Value = "Tutte le fonti" Or fonte = drpAnomFonte.Selected.Value)),
@@ -204,10 +986,10 @@ Screens:
               =UpdateContext({ctxAzione: "", ctxRiga: galAnomElenco.Selected.id})
             TabIndex: =0
             TemplatePadding: =0
-            TemplateSize: =64
-            Width: =rectAnomElenco.Width
-            X: =rectAnomElenco.X
-            Y: =231
+            TemplateSize: =76
+            Width: =schAnomElenco.Width
+            X: =schAnomElenco.X
+            Y: =251
           Children:
             - rectAnomRSelezione:
                 Control: Rectangle@2.3.0
@@ -222,7 +1004,7 @@ Screens:
                 Control: Rectangle@2.3.0
                 Properties:
                   AccessibleLabel: ="A"
-                  Fill: =RGBA(184, 66, 15, 1)
+                  Fill: =ColAccento
                   Height: =Parent.TemplateHeight
                   TabIndex: =0
                   Visible: =ThisItem.id = ctxRiga
@@ -230,51 +1012,52 @@ Screens:
             - lblAnomRFonte:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   FontWeight: =FontWeight.Semibold
                   Height: =24
                   Size: =12
                   TabIndex: =0
                   Text: =ThisItem.fonte
-                  Width: =200
+                  Width: =190
                   Wrap: =false
                   X: =16
-                  Y: =10
+                  Y: =14
             - lblAnomRRegola:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(86, 99, 111, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =20
                   Size: =11
                   TabIndex: =0
                   Text: =ThisItem.regola
-                  Width: =200
+                  Width: =190
                   Wrap: =false
                   X: =16
-                  Y: =34
+                  Y: =38
             - lblAnomRMotivo:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  Height: =52
-                  Size: =12
+                  Height: =66
+                  Size: =11
                   TabIndex: =0
                   Text: =ThisItem.motivo
-                  Width: =Parent.TemplateWidth - 232 - 88
-                  X: =232
-                  Y: =6
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Parent.TemplateWidth - 216 - 88
+                  X: =216
+                  Y: =5
             - lblAnomRNumero:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Right
-                  Color: =RGBA(86, 99, 111, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
                   Size: =11
@@ -296,21 +1079,21 @@ Screens:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =60
             TabIndex: =0
             Text: =If(ctxLetturaKo, "Non è stato possibile leggere le anomalie. Riprova tra poco.", If(IsBlank(drpAnomFonte.Selected) Or drpAnomFonte.Selected.Value = "Tutte le fonti", If(tabAnomStato.Selected.stato = "da_gestire", "Non resta niente da gestire. Le righe corrette o escluse sono nelle altre due schede.", "Nessuna riga in questa scheda."), "Nessuna riga in questa scheda con la fonte scelta."))
             Visible: =galAnomElenco.AllItemsCount = 0
-            Width: =rectAnomElenco.Width - 48
-            X: =rectAnomElenco.X + 24
-            Y: =270
+            Width: =schAnomElenco.Width - 48
+            X: =schAnomElenco.X + 24
+            Y: =290
       - btnAnomRiprova:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: ="Riprova a leggere le anomalie"
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =40
             OnSelect: |-
               =UpdateContext({ctxLetturaKo: false});
@@ -325,39 +1108,49 @@ Screens:
             Text: ="Riprova"
             Visible: =ctxLetturaKo
             Width: =140
-            X: =rectAnomElenco.X + rectAnomElenco.Width / 2 - 70
-            Y: =340
-      - rectAnomDett:
-          Control: Rectangle@2.3.0
+            X: =schAnomElenco.X + schAnomElenco.Width / 2 - 70
+            Y: =360
+      - schAnomDett:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =Parent.Height - 116
-            TabIndex: =0
-            Width: =440
-            X: =Parent.Width - 472
-            Y: =92
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 124
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =400
+            X: =Parent.Width - 28 - 400
+            Y: =112
       - lblAnomDVuoto:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Center
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =60
             TabIndex: =0
             Text: ="Nessuna riga scelta. Tocca una riga dell'elenco per vedere i dettagli."
             Visible: =IsBlank(ctxRiga)
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =140
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =160
       - lblAnomDTitolo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =28
@@ -366,17 +1159,17 @@ Screens:
             TabIndex: =0
             Text: ="Anomalia " & galAnomElenco.Selected.id
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =260
-            X: =rectAnomDett.X + 20
-            Y: =108
+            Width: =240
+            X: =schAnomDett.X + 20
+            Y: =128
       - bdgAnomDStato:
           Control: ModernBadge@1.0.0
           Properties:
             AccessibleLabel: ="Stato " & Switch(galAnomElenco.Selected.stato, "da_gestire", "Da gestire", "corretta", "Corretta", "esclusa", "Esclusa", galAnomElenco.Selected.stato)
-            BorderColor: =Switch(galAnomElenco.Selected.stato, "da_gestire", RGBA(184, 125, 5, 1), "corretta", RGBA(46, 139, 78, 1), "esclusa", RGBA(56, 96, 178, 1), RGBA(107, 119, 128, 1))
+            BorderColor: =Switch(galAnomElenco.Selected.stato, "da_gestire", ColAmbra, "corretta", ColVerde, "esclusa", ColFocus, RGBA(107, 119, 128, 1))
             BorderStyle: =BorderStyle.Solid
             BorderThickness: =1
-            Color: =RGBA(11, 32, 72, 1)
+            Color: =ColTesto
             Content: =Switch(galAnomElenco.Selected.stato, "da_gestire", "Da gestire", "corretta", "Corretta", "esclusa", "Esclusa", galAnomElenco.Selected.stato)
             Fill: =Switch(galAnomElenco.Selected.stato, "da_gestire", RGBA(184, 125, 5, 0.14), "corretta", RGBA(46, 139, 78, 0.14), "esclusa", RGBA(56, 96, 178, 0.14), RGBA(107, 119, 128, 0.14))
             Height: =28
@@ -384,13 +1177,13 @@ Screens:
             Size: =11
             Visible: =Not(IsBlank(ctxRiga))
             Width: =120
-            X: =rectAnomDett.X + 20 + 280
-            Y: =108
+            X: =schAnomDett.X + 20 + 240
+            Y: =128
       - lblAnomDCapFonte:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -398,28 +1191,28 @@ Screens:
             TabIndex: =0
             Text: ="FONTE E REGOLA"
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =148
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =168
       - lblAnomDFonte:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =24
             TabIndex: =0
             Text: =galAnomElenco.Selected.fonte & " · " & galAnomElenco.Selected.regola
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
+            Width: =360
             Wrap: =false
-            X: =rectAnomDett.X + 20
-            Y: =166
+            X: =schAnomDett.X + 20
+            Y: =186
       - lblAnomDCapRiga:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -427,27 +1220,33 @@ Screens:
             TabIndex: =0
             Text: ="COM'ERA NEL FILE"
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =200
-      - rectAnomDRiga:
-          Control: Rectangle@2.3.0
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =220
+      - schAnomDRiga:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =RGBA(247, 249, 251, 1)
+            DisplayMode: =DisplayMode.View
             Fill: =RGBA(247, 249, 251, 1)
             Height: =144
-            TabIndex: =0
+            HoverBorderColor: =ColLinee
+            HoverFill: =RGBA(247, 249, 251, 1)
+            PressedBorderColor: =ColLinee
+            PressedFill: =RGBA(247, 249, 251, 1)
+            Text: =""
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =218
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =238
       - lblAnomDRiga:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =132
             Overflow: =Overflow.Scroll
@@ -457,14 +1256,14 @@ Screens:
               =If(StartsWith(galAnomElenco.Selected.regola, "Q-CON"), "Non mostrata: contiene dati di contatto di visitatori, anche minorenni.", galAnomElenco.Selected.riga_grezza)
             VerticalAlign: =VerticalAlign.Top
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =384
-            X: =rectAnomDett.X + 28
-            Y: =224
+            Width: =344
+            X: =schAnomDett.X + 28
+            Y: =244
       - lblAnomDCapMotivo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -472,14 +1271,14 @@ Screens:
             TabIndex: =0
             Text: ="MOTIVO"
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =372
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =392
       - lblAnomDMotivo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =80
             Overflow: =Overflow.Scroll
@@ -488,14 +1287,14 @@ Screens:
             Text: =galAnomElenco.Selected.motivo
             VerticalAlign: =VerticalAlign.Top
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =390
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =410
       - lblAnomDCapProposta:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =18
@@ -503,14 +1302,14 @@ Screens:
             TabIndex: =0
             Text: ="PROPOSTA DEL SISTEMA"
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =478
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =498
       - lblAnomDProposta:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =70
             Overflow: =Overflow.Scroll
@@ -519,14 +1318,14 @@ Screens:
             Text: =galAnomElenco.Selected.proposta
             VerticalAlign: =VerticalAlign.Top
             Visible: =Not(IsBlank(ctxRiga))
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =496
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =516
       - btnAnomCorreggi:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: ="Correggi l'anomalia " & galAnomElenco.Selected.id
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =44
             OnSelect: |-
               =UpdateContext({ctxAzione: "corretta"});
@@ -534,15 +1333,15 @@ Screens:
             Size: =14
             Text: ="Correggi"
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato = "da_gestire" And ctxAzione = ""
-            Width: =194
-            X: =rectAnomDett.X + 20
-            Y: =578
+            Width: =174
+            X: =schAnomDett.X + 20
+            Y: =598
       - btnAnomEscludi:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: ="Escludi l'anomalia " & galAnomElenco.Selected.id
             Appearance: =ButtonAppearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =44
             OnSelect: |-
               =UpdateContext({ctxAzione: "esclusa"});
@@ -550,42 +1349,42 @@ Screens:
             Size: =14
             Text: ="Escludi"
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato = "da_gestire" And ctxAzione = ""
-            Width: =194
-            X: =rectAnomDett.X + 20 + 206
-            Y: =578
+            Width: =174
+            X: =schAnomDett.X + 20 + 186
+            Y: =598
       - lblAnomFormEtichetta:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Semibold
             Height: =22
             TabIndex: =0
             Text: =If(ctxAzione = "corretta", "Valore corretto", "Motivo dell'esclusione")
             Visible: =Not(IsBlank(ctxRiga)) And ctxAzione <> ""
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =562
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =582
       - lblAnomFormAvviso:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(195, 52, 45, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColRosso
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =20
             Size: =11
             TabIndex: =0
             Text: ="Una volta confermata, la riga non si può riaprire."
             Visible: =Not(IsBlank(ctxRiga)) And ctxAzione <> ""
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =654
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =674
       - btnAnomConferma:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: =If(ctxAzione = "corretta", "Conferma la correzione", "Conferma l'esclusione")
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             DisplayMode: =If(IsBlank(Substitute(txtAnomTesto.Text, " ", "")), DisplayMode.Disabled, DisplayMode.Edit)
             Height: =44
             OnSelect: |-
@@ -614,72 +1413,78 @@ Screens:
             Size: =14
             Text: ="Conferma"
             Visible: =Not(IsBlank(ctxRiga)) And ctxAzione <> ""
-            Width: =194
-            X: =rectAnomDett.X + 20
-            Y: =678
+            Width: =174
+            X: =schAnomDett.X + 20
+            Y: =698
       - btnAnomAnnulla:
           Control: ModernButton@1.0.0
           Properties:
             AccessibleLabel: ="Annulla senza salvare"
             Appearance: =ButtonAppearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =44
             OnSelect: |-
               =UpdateContext({ctxAzione: ""})
             Size: =14
             Text: ="Annulla"
             Visible: =Not(IsBlank(ctxRiga)) And ctxAzione <> ""
-            Width: =194
-            X: =rectAnomDett.X + 20 + 206
-            Y: =678
-      - rectAnomDGestita:
-          Control: Rectangle@2.3.0
+            Width: =174
+            X: =schAnomDett.X + 20 + 186
+            Y: =698
+      - schAnomDGestita:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =RGBA(247, 249, 251, 1)
+            DisplayMode: =DisplayMode.View
             Fill: =RGBA(247, 249, 251, 1)
             Height: =92
-            TabIndex: =0
+            HoverBorderColor: =ColLinee
+            HoverFill: =RGBA(247, 249, 251, 1)
+            PressedBorderColor: =ColLinee
+            PressedFill: =RGBA(247, 249, 251, 1)
+            Text: =""
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato <> "da_gestire"
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =574
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =594
       - lblAnomDGestita1:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =24
             Size: =12
             TabIndex: =0
             Text: =If(IsBlank(galAnomElenco.Selected.gestita_da), "Gestita", "Gestita da " & galAnomElenco.Selected.gestita_da)
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato <> "da_gestire"
-            Width: =376
+            Width: =336
             Wrap: =false
-            X: =rectAnomDett.X + 32
-            Y: =584
+            X: =schAnomDett.X + 32
+            Y: =604
       - lblAnomDGestita2:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =24
             Size: =12
             TabIndex: =0
             Text: ="il " & Text(galAnomElenco.Selected.gestita_il, DateTimeFormat.ShortDateTime)
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato <> "da_gestire"
-            Width: =376
+            Width: =336
             Wrap: =false
-            X: =rectAnomDett.X + 32
-            Y: =608
+            X: =schAnomDett.X + 32
+            Y: =628
       - lblAnomDGestita3:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =28
             Size: =11
@@ -687,28 +1492,28 @@ Screens:
             Text: ="Il testo scritto con «Correggi» o «Escludi» resta salvato con la riga."
             VerticalAlign: =VerticalAlign.Top
             Visible: =Not(IsBlank(ctxRiga)) And galAnomElenco.Selected.stato <> "da_gestire"
-            Width: =376
-            X: =rectAnomDett.X + 32
-            Y: =632
+            Width: =336
+            X: =schAnomDett.X + 32
+            Y: =652
       - txtAnomTesto:
-          Control: ModernTextInput@1.1.2
+          Control: ModernTextInput@1.1.3
           Properties:
             AccessibleLabel: =If(ctxAzione = "corretta", "Valore corretto", "Motivo dell'esclusione")
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Height: =64
             Placeholder: =If(ctxAzione = "corretta", "Scrivi il valore giusto", "Scrivi perché la riga non va usata")
             Type: =TextInputType.Multiline
             Visible: =Not(IsBlank(ctxRiga)) And ctxAzione <> ""
-            Width: =400
-            X: =rectAnomDett.X + 20
-            Y: =586
+            Width: =360
+            X: =schAnomDett.X + 20
+            Y: =606
       - drpAnomFonte:
           Control: ModernDropdown@1.0.3
           Properties:
             AccessibleLabel: ="Filtra le anomalie per fonte"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColAccento
             Default: |-
               ={Value: "Tutte le fonti"}
             Height: =36
@@ -717,14 +1522,14 @@ Screens:
             OnChange: |-
               =UpdateContext({ctxAzione: "", ctxRiga: Blank()})
             Width: =260
-            X: =rectAnomElenco.X + 72
-            Y: =150
+            X: =schAnomElenco.X + 72
+            Y: =170
       - tabAnomStato:
           Control: ModernTabList@1.0.2
           Properties:
             AccessibleLabel: ="Stato delle anomalie"
             Appearance: =TabListAppearance.Subtle
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColMenu
             Height: =44
             ItemDisplayText: =ThisItem.Value & " (" & ThisItem.n & ")"
             Items: |-
@@ -739,5 +1544,5 @@ Screens:
               =UpdateContext({ctxAzione: "", ctxRiga: Blank()})
             TabSize: =TabSize.Medium
             Width: =480
-            X: =rectAnomElenco.X + 8
-            Y: =94
+            X: =schAnomElenco.X + 8
+            Y: =114

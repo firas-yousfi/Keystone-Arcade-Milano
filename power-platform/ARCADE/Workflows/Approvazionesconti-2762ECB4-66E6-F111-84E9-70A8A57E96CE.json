@@ -25,13 +25,13 @@
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$authentication": {
-          "defaultValue": {},
-          "type": "SecureObject"
-        },
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
         }
       },
       "triggers": {
@@ -81,15 +81,16 @@
           },
           "type": "OpenApiConnection",
           "inputs": {
-            "parameters": {
-              "id_contratto": "@triggerBody()['text']",
-              "X-Utente-Email": "demo.commerciale@esempio.test"
-            },
             "host": {
-              "apiId": "",
+              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
               "operationId": "elencoContratti",
-              "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
-            }
+              "apiId": ""
+            },
+            "parameters": {
+              "X-Utente-Email": "demo.commerciale@esempio.test",
+              "id_contratto": "@triggerBody()['text']"
+            },
+            "authentication": "@parameters('$authentication')"
           }
         },
         "Applica_a_ogni": {
@@ -100,20 +101,25 @@
                 "Condizione_2": {
                   "actions": {
                     "Registra_l'esito_dell'approvazione": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "59890eb4-f509-4a7d-a50c-e104c6d0f423"
+                      },
                       "type": "OpenApiConnection",
                       "inputs": {
+                        "host": {
+                          "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                          "operationId": "registraEsitoApprovazione",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                        },
                         "parameters": {
+                          "X-Utente-Email": "demo.approvatore@esempio.test",
                           "id_contratto": "@triggerBody()?['text']",
                           "approvazione/esito": "@if(equals(body('Avvia_e_attendi_un''approvazione')?['outcome'], 'Approve'), 'approvato', 'rifiutato')",
                           "approvazione/commento": "@variables('commento')",
-                          "approvazione/approvato_da": "@triggerBody()?['email']",
-                          "X-Utente-Email": "demo.approvatore@esempio.test"
+                          "approvazione/approvato_da": "@triggerBody()?['email']"
                         },
-                        "host": {
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                          "operationId": "registraEsitoApprovazione",
-                          "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
-                        }
+                        "authentication": "@parameters('$authentication')"
                       }
                     },
                     "Imposta_variabile_3": {
@@ -122,6 +128,9 @@
                           "Failed",
                           "TimedOut"
                         ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "4c722487-c744-45d9-9274-6076ac727a57"
                       },
                       "type": "SetVariable",
                       "inputs": {
@@ -138,6 +147,10 @@
                   "else": {
                     "actions": {
                       "Imposta_variabile_2": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "53d498b5-630d-4bee-b654-7ef121d40c17"
+                        },
                         "type": "SetVariable",
                         "inputs": {
                           "name": "motivo",
@@ -164,6 +177,10 @@
                 "Do_until": {
                   "actions": {
                     "Incrementa_variabile": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7982a60b-3e6f-417a-8b65-67deb4863839"
+                      },
                       "type": "IncrementVariable",
                       "inputs": {
                         "name": "tentativi",
@@ -176,6 +193,9 @@
                           "Succeeded"
                         ]
                       },
+                      "metadata": {
+                        "operationMetadataId": "346947ee-cebd-4610-8ab2-c7e5b7a66ba8"
+                      },
                       "type": "OpenApiConnectionWebhook",
                       "inputs": {
                         "parameters": {
@@ -187,9 +207,9 @@
                           "WebhookApprovalCreationInput/enableReassignment": true
                         },
                         "host": {
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                          "connectionName": "shared_approvals_2",
                           "operationId": "StartAndWaitForAnApproval",
-                          "connectionName": "shared_approvals_2"
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
                         }
                       }
                     },
@@ -199,6 +219,9 @@
                           "Succeeded"
                         ]
                       },
+                      "metadata": {
+                        "operationMetadataId": "a7bc9730-8d90-4b67-9db6-3c5ea3dcc7e8"
+                      },
                       "type": "SetVariable",
                       "inputs": {
                         "name": "commento",
@@ -206,10 +229,14 @@
                       }
                     }
                   },
+                  "runAfter": {},
                   "expression": "@or(greater(length(variables('commento')), 0), greaterOrEquals(variables('tentativi'), 3))",
                   "limit": {
                     "count": 3,
                     "timeout": "P30D"
+                  },
+                  "metadata": {
+                    "operationMetadataId": "466cba6d-1a35-4d6d-abf9-9a6752dfd2ea"
                   },
                   "type": "Until"
                 },
@@ -220,6 +247,9 @@
                       "TimedOut"
                     ]
                   },
+                  "metadata": {
+                    "operationMetadataId": "1ac621db-203b-4ae2-a712-c82e0da332f1"
+                  },
                   "type": "SetVariable",
                   "inputs": {
                     "name": "motivo",
@@ -227,9 +257,14 @@
                   }
                 }
               },
+              "runAfter": {},
               "else": {
                 "actions": {
                   "Imposta_variabile": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "85e94a49-9113-4544-9af0-ddf7f4b70709"
+                    },
                     "type": "SetVariable",
                     "inputs": {
                       "name": "motivo",
@@ -284,6 +319,9 @@
         },
         "Inizializza_variabile": {
           "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "99c343be-e21e-4697-952a-3d23df3fabb2"
+          },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
@@ -299,6 +337,9 @@
             "Inizializza_variabile": [
               "Succeeded"
             ]
+          },
+          "metadata": {
+            "operationMetadataId": "6c4f7ef5-dfd7-48f3-b969-a9407ec27b57"
           },
           "type": "InitializeVariable",
           "inputs": {
@@ -316,6 +357,9 @@
               "Succeeded"
             ]
           },
+          "metadata": {
+            "operationMetadataId": "28aed469-7dd1-4f6a-9169-a9d9fa076cb0"
+          },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
@@ -330,6 +374,10 @@
         "Condizione_1": {
           "actions": {
             "Termina": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "17fbf382-0a16-458d-b295-ece54bbc2607"
+              },
               "type": "Terminate",
               "inputs": {
                 "runStatus": "Failed",
@@ -346,9 +394,6 @@
               "Failed"
             ]
           },
-          "else": {
-            "actions": {}
-          },
           "expression": {
             "and": [
               {
@@ -359,11 +404,14 @@
               }
             ]
           },
+          "metadata": {
+            "operationMetadataId": "7cc05574-df51-4874-baaf-ca27d085e5fc"
+          },
           "type": "If"
         }
       }
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

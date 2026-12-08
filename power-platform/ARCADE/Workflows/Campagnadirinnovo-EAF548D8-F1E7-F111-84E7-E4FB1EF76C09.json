@@ -25,13 +25,13 @@
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$authentication": {
-          "defaultValue": {},
-          "type": "SecureObject"
-        },
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
         }
       },
       "triggers": {
@@ -72,6 +72,7 @@
         "Condizione": {
           "actions": {
             "Oggi": {
+              "runAfter": {},
               "metadata": {
                 "operationMetadataId": "a8c9abe1-6609-42ee-9275-81430b6ccc8b"
               },
@@ -101,14 +102,18 @@
               },
               "type": "OpenApiConnection",
               "inputs": {
+                "host": {
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "leggiListino",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                },
                 "parameters": {
                   "X-Utente-Email": "demo.commerciale@esempio.test",
                   "edizione": "@int(triggerBody()['text'])"
                 },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                  "operationId": "leggiListino",
-                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
                 }
               }
             },
@@ -147,14 +152,18 @@
               },
               "type": "OpenApiConnection",
               "inputs": {
+                "host": {
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "elencoContratti",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                },
                 "parameters": {
                   "X-Utente-Email": "demo.commerciale@esempio.test",
                   "edizione": "@outputs('Edizione_precedente')"
                 },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                  "operationId": "elencoContratti",
-                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
                 }
               }
             },
@@ -169,14 +178,18 @@
               },
               "type": "OpenApiConnection",
               "inputs": {
+                "host": {
+                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
+                  "operationId": "elencoContratti",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                },
                 "parameters": {
                   "X-Utente-Email": "demo.commerciale@esempio.test",
                   "edizione": "@int(triggerBody()['text'])"
                 },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4",
-                  "operationId": "elencoContratti",
-                  "connectionName": "shared_arcade-20milano-5f3bd310e4d74e5c64-5f6d32bc37d7752fe4"
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
                 }
               }
             },
@@ -246,6 +259,9 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "87d0c655-c5e1-4ca0-be41-0eebef91c60b"
+              },
               "type": "Compose",
               "inputs": "@if(variables('inProva'),body('Espositori_di_prova'),outputs('Espositori_unici'))"
             },
@@ -255,6 +271,7 @@
                   "foreach": "@outputs('Espositori_da_invitare')",
                   "actions": {
                     "Contratti_dell_espositore": {
+                      "runAfter": {},
                       "metadata": {
                         "operationMetadataId": "d6d71a3b-7a0f-48c4-9a5d-87910dbd2731"
                       },
@@ -290,21 +307,26 @@
                       },
                       "type": "OpenApiConnection",
                       "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "operationId": "SendEmailV2",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        },
                         "parameters": {
                           "emailMessage/To": "@first(body('Contratti_dell_espositore'))?['espositore']?['email_referente']",
-                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
                           "emailMessage/Subject": "@concat(if(variables('inProva'),'[PROVA] ',''),'Invito a rinnovare per ARCADE Milano ',triggerBody()['text'])",
                           "emailMessage/Body": "<p>Gentile @{first(body('Contratti_dell_espositore'))?['espositore']?['ragione_sociale']},</p><p>vi invitiamo a rinnovare la partecipazione ad ARCADE Milano @{triggerBody()['text']}.</p><p>Stand @{outputs('Edizione_precedente')}: @{join(body('Stand_dell_espositore'),', ')}.</p><p>@{outputs('Testo_prelazione')}</p><p>Per confermare il rinnovo e mantenere lo stand, rispondete a questa email o contattate l'ufficio commerciale entro la scadenza indicata.</p><p>Cordiali saluti,<br>Ufficio commerciale ARCADE Milano</p>",
+                          "emailMessage/Cc": "@body('Legge_il_listino')?['destinatari']?['ufficio_commerciale']",
                           "emailMessage/Importance": "Normal"
                         },
-                        "host": {
-                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
-                          "operationId": "SendEmailV2",
-                          "connectionName": "shared_office365"
+                        "authentication": {
+                          "type": "Raw",
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
                         }
                       }
                     }
                   },
+                  "runAfter": {},
                   "metadata": {
                     "operationMetadataId": "66e2dd41-399e-4224-ade3-60f91132436f"
                   },
@@ -319,6 +341,7 @@
               "else": {
                 "actions": {
                   "Termina_indirizzi_mancanti": {
+                    "runAfter": {},
                     "metadata": {
                       "operationMetadataId": "5ae8e18b-67ba-4fa0-a434-c7770c6b893a"
                     },
@@ -350,6 +373,9 @@
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "5f681099-9074-4a7f-b3b9-70a0e05a9477"
+              },
               "type": "Compose",
               "inputs": "@union(body('Id_espositori_rinnovabili'),body('Id_espositori_rinnovabili'))"
             },
@@ -358,6 +384,9 @@
                 "Espositori_unici": [
                   "Succeeded"
                 ]
+              },
+              "metadata": {
+                "operationMetadataId": "5214aae7-5fb3-4758-95d5-d181ee0f2c2e"
               },
               "type": "Query",
               "inputs": {
@@ -370,9 +399,6 @@
             "Variabile_in_prova": [
               "Succeeded"
             ]
-          },
-          "else": {
-            "actions": {}
           },
           "expression": {
             "equals": [
@@ -403,7 +429,7 @@
         }
       }
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

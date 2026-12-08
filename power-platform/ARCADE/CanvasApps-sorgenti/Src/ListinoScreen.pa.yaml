@@ -9,381 +9,1228 @@
 Screens:
   ListinoScreen:
     Properties:
-      Fill: =RGBA(239, 242, 245, 1)
-      LoadingSpinnerColor: =RGBA(184, 66, 15, 1)
+      Fill: =ColSfondo
+      LoadingSpinnerColor: =ColAccento
     Children:
+      - rectListSb:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenu
+            Height: =Parent.Height
+            TabIndex: =0
+            Width: =216
+      - lblListSbMarca:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuAccento
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =19
+            TabIndex: =0
+            Text: ="ARCADE"
+            Width: =176
+            X: =20
+            Y: =8
+      - lblListSbSotto:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
+            TabIndex: =0
+            Text: ="Back-office"
+            Width: =176
+            X: =20
+            Y: =33
+      - rectListSbLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Width: =216
+            Y: =56
+      - btnListSbHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Home"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =72
+      - icoListSbHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Home
+            OnSelect: =Navigate(HomeScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =84
+      - lblListSbGrListino:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="VENDITA"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =130
+      - btnListSbListino:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTestoAttivo
+            Fill: =ColMenuAttiva
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuAttiva
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Listino"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =152
+      - icoListSbListino:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTestoAttivo
+            Icon: =Icon.DetailList
+            OnSelect: =Navigate(ListinoScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTestoAttivo
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =164
+      - rectListSbBarra:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAccento
+            Height: =28
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =4
+            Y: =160
+      - btnListSbPlanimetria:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Planimetria"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =200
+      - icoListSbPlanimetria:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Location
+            OnSelect: =Navigate(PlanimetriaScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =212
+      - btnListSbPreventivi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Preventivi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =248
+      - icoListSbPreventivi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Document
+            OnSelect: =Navigate(PreventiviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =260
+      - lblListSbGrContratti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="CONTRATTI E INCASSI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =306
+      - btnListSbContratti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Contratti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =328
+      - icoListSbContratti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.DocumentWithContent
+            OnSelect: =Navigate(ContrattiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =340
+      - btnListSbPagamenti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Pagamenti"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =376
+      - icoListSbPagamenti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Currency
+            OnSelect: =Navigate(PagamentiScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =388
+      - btnListSbRinnovi:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Rinnovi"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =424
+      - icoListSbRinnovi:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Sync
+            OnSelect: =Navigate(RinnoviScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =436
+      - lblListSbGrAnomalie:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DATI"
+            Visible: =HaAccesso
+            Width: =180
+            X: =20
+            Y: =482
+      - btnListSbAnomalie:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Anomalie"
+            Visible: =HaAccesso
+            Width: =192
+            X: =12
+            Y: =504
+      - icoListSbAnomalie:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.Warning
+            OnSelect: =Navigate(AnomalieScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =20
+            X: =26
+            Y: =516
+      - lblListSbGrSconti:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
+            TabIndex: =0
+            Text: ="DIREZIONE"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =180
+            X: =20
+            Y: =562
+      - btnListSbSconti:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Align: =Align.Left
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =ColMenuTesto
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderColor: =ColMenuAccento
+            FocusedBorderThickness: =2
+            Height: =44
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =ColMenuTestoAttivo
+            HoverFill: =ColMenuHover
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PaddingLeft: =50
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenuAttiva
+            Size: =14
+            Text: ="Approvazione sconti"
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =192
+            X: =12
+            Y: =584
+      - icoListSbSconti:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColMenuTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColMenuTesto
+            Icon: =Icon.CheckBadge
+            OnSelect: =Navigate(ApprovazioneScreen, ScreenTransition.None)
+            PressedColor: =ColMenuTesto
+            TabIndex: =0
+            Visible: =HaAccesso And varRuolo = "amministratore"
+            Width: =20
+            X: =26
+            Y: =596
+      - rectListSbPiedeLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuLinea
+            Height: =1
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =216
+            Y: =Parent.Height - 76
+      - cirListSbAvatar:
+          Control: Circle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColMenuAvatar
+            Height: =36
+            TabIndex: =0
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblListSbIniziale:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            Height: =36
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: =Upper(Left(LookUp(colUtente, ruolo = varRuolo, nome), 1))
+            Visible: =HaAccesso
+            Width: =36
+            X: =16
+            Y: =Parent.Height - 56
+      - lblListSbNome:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuTestoAttivo
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =LookUp(colUtente, ruolo = varRuolo, nome)
+            VerticalAlign: =VerticalAlign.Bottom
+            Visible: =HaAccesso
+            Width: =148
+            X: =60
+            Y: =Parent.Height - 76
+      - lblListSbRuolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColMenuSecondario
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =12
+            TabIndex: =0
+            Text: =varRuolo
+            Visible: =HaAccesso
+            Width: =148
+            Wrap: =false
+            X: =60
+            Y: =Parent.Height - 34
       - rectListTestata:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =72
+            Fill: =ColSuperficie
+            Height: =56
             TabIndex: =0
-            Width: =Parent.Width
+            Width: =Parent.Width - 216
+            X: =216
       - rectListTestataLinea:
           Control: Rectangle@2.3.0
           Properties:
             AccessibleLabel: ="A"
-            Fill: =RGBA(214, 220, 226, 1)
+            Fill: =ColLinee
             Height: =1
             TabIndex: =0
-            Width: =Parent.Width
-            Y: =72
-      - lblListTitolo:
+            Width: =Parent.Width - 216
+            X: =216
+            Y: =56
+      - schListEdizione:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColLinee
+            BorderThickness: =1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Text: =""
+            Width: =190
+            X: =244
+            Y: =8
+      - icoListEdizione:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            AccessibleLabel: ="A"
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =20
+            HoverColor: =ColTesto
+            Icon: =Icon.CalendarBlank
+            PressedColor: =ColTesto
+            TabIndex: =0
+            Width: =20
+            X: =256
+            Y: =18
+      - lblListEdizione:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Bold
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
+            TabIndex: =0
+            Text: ="Edizione " & Edizione
+            Width: =144
+            X: =284
+            Y: =8
+      - rectListRuoloProva:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            BorderColor: =ColTestoSec
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =1
+            Fill: =ColSuperficie
+            Height: =44
+            TabIndex: =0
+            Visible: =CountRows(colUtente) > 1
+            Width: =452
+            X: =Parent.Width - 28 - 452
+            Y: =6
+      - lblListRuoloProva:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             FontWeight: =FontWeight.Bold
             Height: =44
-            Role: =TextRole.Heading1
-            Size: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =10
             TabIndex: =0
-            Text: ="Listino 2026"
-            Width: =200
-            X: =32
-            Y: =14
-      - bdgListSolaLettura:
-          Control: ModernBadge@1.0.0
+            Text: ="RUOLO DI PROVA"
+            Visible: =CountRows(colUtente) > 1
+            Width: =90
+            X: =Parent.Width - 28 - 452 + 12
+            Y: =6
+      - schListRuoloSegm:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="Il listino è in sola lettura"
-            BorderColor: =RGBA(214, 220, 226, 1)
-            BorderStyle: =BorderStyle.Solid
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Color: =RGBA(11, 32, 72, 1)
-            Content: ="Sola lettura"
-            Fill: =RGBA(230, 234, 238, 1)
-            Height: =28
-            Shape: =BadgeShape.Rounded
-            Size: =13
-            Width: =110
-            X: =240
-            Y: =22
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSfondo
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSfondo
+            Height: =36
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSfondo
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSfondo
+            Text: =""
+            Visible: =CountRows(colUtente) > 1
+            Width: =332
+            X: =Parent.Width - 28 - 452 + 108
+            Y: =10
+      - btnListRuolo1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "amministratore", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "amministratore", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "amministratore", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "amministratore", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "amministratore")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="amministratore"
+            Visible: =CountRows(colUtente) > 1
+            Width: =126
+            X: =Parent.Width - 28 - 452 + 112
+            Y: =13
+      - btnListRuolo2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "commerciale", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "commerciale", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "commerciale", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "commerciale", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "commerciale")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="commerciale"
+            Visible: =CountRows(colUtente) > 1
+            Width: =116
+            X: =Parent.Width - 28 - 452 + 240
+            Y: =13
+      - btnListRuolo3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderThickness: =0
+            Color: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTestoSec)
+            Fill: =If(varRuolo = "staff", ColMenu, RGBA(0, 0, 0, 0))
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =2
+            FontWeight: =If(varRuolo = "staff", FontWeight.Bold, FontWeight.Semibold)
+            Height: =30
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =If(varRuolo = "staff", ColMenuTestoAttivo, ColTesto)
+            HoverFill: =If(varRuolo = "staff", ColMenu, ColLinee)
+            OnSelect: =Set(varRuolo, "staff")
+            PaddingLeft: =2
+            PaddingRight: =2
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =ColMenuTestoAttivo
+            PressedFill: =ColMenu
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =12
+            Text: ="staff"
+            Visible: =CountRows(colUtente) > 1
+            Width: =80
+            X: =Parent.Width - 28 - 452 + 358
+            Y: =13
+      - lblListBriciole:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            TabIndex: =0
+            Text: ="Vendita › Listino"
+            Width: =400
+            X: =244
+            Y: =74
+      - lblListTitolo:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            Font: =Font.Lato
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =30
+            TabIndex: =0
+            Text: ="Listino " & Edizione
+            Width: =330
+            Wrap: =false
+            X: =244
+            Y: =96
       - lblListConteggio:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Align: =Align.Right
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            Height: =44
-            Size: =12
+            Height: =30
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =14
             TabIndex: =0
             Text: =CountRows(colListino) & " voci · " & CountRows(colCondizioni) & " condizioni"
             Width: =300
-            X: =366
-            Y: =14
-      - btnListIndietro:
-          Control: ModernButton@1.0.0
-          Properties:
-            AccessibleLabel: ="Torna alla Home"
-            Appearance: =ButtonAppearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
-            Height: =44
-            Icon: ="ArrowLeft"
-            OnSelect: =Back()
-            Size: =14
-            Text: ="Indietro"
-            Width: =140
-            X: =Parent.Width - 32 - 140
-            Y: =14
+            X: =Parent.Width - 28 - 300
+            Y: =104
       - tabListTipo:
           Control: ModernTabList@1.0.2
           Properties:
             AccessibleLabel: ="Tipo di voce del listino"
             Appearance: =TabListAppearance.SubtleCircular
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColMenu
             Default: |-
               ={Value: "Tutte"}
             Height: =44
             Items: =["Tutte", "Aree", "Maggiorazioni", "Sponsorizzazioni", "Extra"]
             TabSize: =TabSize.Medium
-            Width: =560
-            X: =24
-            Y: =92
+            Width: =580
+            X: =244
+            Y: =156
       - txtListCerca:
-          Control: ModernTextInput@1.1.2
+          Control: ModernTextInput@1.1.3
           Properties:
             AccessibleLabel: ="Cerca nel listino per codice o voce"
             Appearance: =Appearance.Outline
-            BasePaletteColor: =RGBA(184, 66, 15, 1)
+            BasePaletteColor: =ColFocus
             Height: =40
             Placeholder: ="Cerca codice o voce"
             Type: =TextInputType.Search
             Width: =280
-            X: =rectListTabella.X + rectListTabella.Width - 280
-            Y: =94
-      - rectListTabella:
-          Control: Rectangle@2.3.0
+            X: =schListTabella.X + schListTabella.Width - 280
+            Y: =158
+      - schListTabella:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =Parent.Height - 148 - 20
-            TabIndex: =0
-            Width: =Parent.Width - 24 - 20 - 340 - 24
-            X: =24
-            Y: =148
-      - rectListIntestazione:
-          Control: Rectangle@2.3.0
-          Properties:
-            AccessibleLabel: ="A"
-            Fill: =RGBA(230, 234, 238, 1)
-            Height: =40
-            TabIndex: =0
-            Width: =rectListTabella.Width - 2
-            X: =rectListTabella.X + 1
-            Y: =rectListTabella.Y + 1
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =Parent.Height - 212 - 28
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =(Parent.Width - 244 - 28 - 20 - 280)
+            X: =244
+            Y: =212
       - lblListIntCodice:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            FontWeight: =FontWeight.Semibold
-            Size: =10
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
             TabIndex: =0
-            Text: ="Codice"
-            X: =rectListTabella.X + 16
-            Y: =rectListIntestazione.Y
+            Text: ="CODICE"
+            X: =schListTabella.X + 20
+            Y: =schListTabella.Y + 1
       - lblListIntVoce:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            FontWeight: =FontWeight.Semibold
-            Size: =10
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
             TabIndex: =0
-            Text: ="Voce"
+            Text: ="VOCE"
             Width: =200
-            X: =rectListTabella.X + 178
-            Y: =rectListIntestazione.Y
+            X: =schListTabella.X + 176
+            Y: =schListTabella.Y + 1
       - lblListIntUnita:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            FontWeight: =FontWeight.Semibold
-            Size: =10
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
             TabIndex: =0
-            Text: ="Unità"
-            Width: =100
-            X: =rectListTabella.X + rectListTabella.Width - 16 - 110 - 12 - 130 - 12 - 100
-            Y: =rectListIntestazione.Y
+            Text: ="UNITÀ"
+            Width: =80
+            X: =schListTabella.X + schListTabella.Width - 20 - 100 - 12 - 110 - 12 - 80
+            Y: =schListTabella.Y + 1
       - lblListIntPrezzo:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Right
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            FontWeight: =FontWeight.Semibold
-            Size: =10
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
             TabIndex: =0
-            Text: ="Prezzo"
-            Width: =130
-            X: =rectListTabella.X + rectListTabella.Width - 16 - 110 - 12 - 130
-            Y: =rectListIntestazione.Y
+            Text: ="PREZZO"
+            Width: =110
+            X: =schListTabella.X + schListTabella.Width - 20 - 100 - 12 - 110
+            Y: =schListTabella.Y + 1
       - lblListIntDisp:
           Control: Label@2.5.1
           Properties:
             Align: =Align.Right
-            Color: =RGBA(86, 99, 111, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            FontWeight: =FontWeight.Semibold
-            Size: =10
+            FontWeight: =FontWeight.Bold
+            Height: =46
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
+            Size: =11
             TabIndex: =0
-            Text: ="Disponibili"
-            Width: =110
-            X: =rectListTabella.X + rectListTabella.Width - 16 - 110
-            Y: =rectListIntestazione.Y
+            Text: ="DISPONIBILI"
+            Width: =100
+            X: =schListTabella.X + schListTabella.Width - 20 - 100
+            Y: =schListTabella.Y + 1
+      - rectListIntLinea:
+          Control: Rectangle@2.3.0
+          Properties:
+            AccessibleLabel: ="A"
+            Fill: =ColLinee
+            Height: =1
+            TabIndex: =0
+            Width: =schListTabella.Width - 2
+            X: =schListTabella.X + 1
+            Y: =schListTabella.Y + 48
       - galListVoci:
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
-            AccessibleLabel: ="Voci del listino 2026"
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            AccessibleLabel: ="Voci del listino " & Edizione
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            Height: =rectListTabella.Height - 42
+            Height: =schListTabella.Height - 52
             Items: =Filter(Search(colListino, txtListCerca.Text, codice, voce), StartsWith(codice, Switch(tabListTipo.Selected.Value, "Aree", "SPAZIO-", "Maggiorazioni", "MAGG-", "Sponsorizzazioni", "SP-", "Extra", "EX-", "")))
             Selectable: =false
             TabIndex: =0
             TemplatePadding: =0
-            TemplateSize: =30
-            Width: =rectListTabella.Width
-            X: =rectListTabella.X
-            Y: =rectListTabella.Y + 41
+            TemplateSize: =44
+            Width: =schListTabella.Width - 2
+            X: =schListTabella.X + 1
+            Y: =schListTabella.Y + 49
           Children:
             - lblListCodice:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  FontWeight: =FontWeight.Semibold
+                  FontWeight: =FontWeight.Bold
                   Height: =Parent.TemplateHeight
-                  Size: =11
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
                   TabIndex: =0
                   Text: =ThisItem.codice
-                  X: =16
+                  Wrap: =false
+                  X: =20
             - lblListVoce:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
-                  Size: =11
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
                   TabIndex: =0
                   Text: =ThisItem.voce
-                  Width: =Parent.TemplateWidth - 178 - 16 - 110 - 12 - 130 - 12 - 100 - 12
+                  Width: =Parent.TemplateWidth - 176 - 20 - 100 - 12 - 110 - 12 - 80 - 12
                   Wrap: =false
-                  X: =178
+                  X: =176
             - lblListUnita:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(86, 99, 111, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
-                  Size: =11
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
                   TabIndex: =0
                   Text: =ThisItem.unita
-                  Width: =100
+                  Width: =80
                   Wrap: =false
-                  X: =Parent.TemplateWidth - 16 - 110 - 12 - 130 - 12 - 100
+                  X: =Parent.TemplateWidth - 20 - 100 - 12 - 110 - 12 - 80
             - lblListPrezzo:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Right
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  FontWeight: =FontWeight.Semibold
+                  Font: =Font.Lato
+                  FontWeight: =FontWeight.Bold
                   Height: =Parent.TemplateHeight
-                  Size: =11
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
                   TabIndex: =0
                   Text: =If(StartsWith(ThisItem.unita, "%"), Text(ThisItem.percentuale * 100, "0") & "%", Text(ThisItem.prezzo_unitario_eur, "#,##0.00") & " €")
-                  Width: =130
+                  Width: =110
                   Wrap: =false
-                  X: =Parent.TemplateWidth - 16 - 110 - 12 - 130
+                  X: =Parent.TemplateWidth - 20 - 100 - 12 - 110
             - lblListDisp:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Right
-                  Color: =RGBA(86, 99, 111, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
                   Height: =Parent.TemplateHeight
-                  Size: =11
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =12
                   TabIndex: =0
                   Text: =If(IsBlank(ThisItem.disponibilita), "—", ThisItem.disponibili & " su " & ThisItem.disponibilita)
-                  Width: =110
+                  Width: =100
                   Wrap: =false
-                  X: =Parent.TemplateWidth - 16 - 110
+                  X: =Parent.TemplateWidth - 20 - 100
             - rectListSeparatore:
                 Control: Rectangle@2.3.0
                 Properties:
                   AccessibleLabel: ="A"
-                  Fill: =RGBA(230, 234, 238, 1)
+                  Fill: =ColLinee
                   Height: =1
                   TabIndex: =0
                   Width: =Parent.TemplateWidth
                   Y: =Parent.TemplateHeight - 1
-      - rectListCondizioni:
-          Control: Rectangle@2.3.0
+      - schListCondizioni:
+          Control: Classic/Button@2.2.0
           Properties:
-            AccessibleLabel: ="A"
-            BorderColor: =RGBA(214, 220, 226, 1)
+            BorderColor: =ColLinee
             BorderThickness: =1
-            Fill: =RGBA(255, 255, 255, 1)
-            Height: =250
-            TabIndex: =0
-            Width: =340
-            X: =Parent.Width - 24 - 340
-            Y: =148
+            DisabledBorderColor: =ColLinee
+            DisabledFill: =ColSuperficie
+            DisplayMode: =DisplayMode.View
+            Fill: =ColSuperficie
+            Height: =284
+            HoverBorderColor: =ColLinee
+            HoverFill: =ColSuperficie
+            PressedBorderColor: =ColLinee
+            PressedFill: =ColSuperficie
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Text: =""
+            Width: =280
+            X: =Parent.Width - 28 - 280
+            Y: =212
       - lblListCondTitolo:
           Control: Label@2.5.1
           Properties:
-            Color: =RGBA(11, 32, 72, 1)
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            Color: =ColTesto
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
+            Font: =Font.Lato
             FontWeight: =FontWeight.Bold
             Height: =32
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingTop: =0
             Role: =TextRole.Heading2
-            Size: =14
+            Size: =17
             TabIndex: =0
             Text: ="Condizioni"
-            Width: =300
-            X: =rectListCondizioni.X + 20
-            Y: =rectListCondizioni.Y + 16
+            Width: =240
+            X: =Parent.Width - 28 - 280 + 20
+            Y: =228
       - galListCondizioni:
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
             AccessibleLabel: ="Condizioni del listino"
-            FocusedBorderColor: =RGBA(56, 96, 178, 1)
+            FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
-            Height: =2 * 84
+            Height: =2 * 96
             Items: =colCondizioni
             Selectable: =false
             TabIndex: =0
             TemplatePadding: =0
-            TemplateSize: =84
-            Width: =300
-            X: =rectListCondizioni.X + 20
-            Y: =rectListCondizioni.Y + 56
+            TemplateSize: =96
+            Width: =260
+            X: =Parent.Width - 28 - 280 + 20
+            Y: =268
           Children:
             - rectListCondLinea:
                 Control: Rectangle@2.3.0
                 Properties:
                   AccessibleLabel: ="A"
-                  Fill: =RGBA(230, 234, 238, 1)
+                  Fill: =ColLinee
                   Height: =1
                   TabIndex: =0
                   Width: =Parent.TemplateWidth
             - lblListCondCodice:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  FontWeight: =FontWeight.Semibold
-                  Height: =30
-                  Size: =11
+                  FontWeight: =FontWeight.Bold
+                  Height: =28
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =15
                   TabIndex: =0
-                  Text: =ThisItem.codice
-                  Width: =Parent.TemplateWidth - 80
-                  Y: =6
+                  Text: =Switch(ThisItem.codice, "COND-ACCONTO", "Acconto", "COND-PRELAZ", "Diritto di prelazione", ThisItem.codice)
+                  Width: =Parent.TemplateWidth - If(IsBlank(ThisItem.valore), 0, 80)
+                  Wrap: =false
+                  Y: =10
             - lblListCondValore:
                 Control: Label@2.5.1
                 Properties:
                   Align: =Align.Right
-                  Color: =RGBA(11, 32, 72, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTesto
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  FontWeight: =FontWeight.Semibold
-                  Height: =30
-                  Size: =11
+                  Font: =Font.Lato
+                  FontWeight: =FontWeight.Bold
+                  Height: =34
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
+                  Size: =22
                   TabIndex: =0
-                  Text: =If(IsBlank(ThisItem.valore), "—", Text(ThisItem.valore * 100, "0") & "%")
+                  Text: =If(IsBlank(ThisItem.valore), "", Text(ThisItem.valore * 100, "0") & "%")
                   Width: =80
                   X: =Parent.TemplateWidth - 80
                   Y: =6
             - lblListCondNota:
                 Control: Label@2.5.1
                 Properties:
-                  Color: =RGBA(86, 99, 111, 1)
-                  FocusedBorderColor: =RGBA(56, 96, 178, 1)
+                  Color: =ColTestoSec
+                  FocusedBorderColor: =ColFocus
                   FocusedBorderThickness: =1
-                  Height: =44
-                  Size: =11
+                  Height: =48
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingTop: =0
                   TabIndex: =0
                   Text: =ThisItem.nota
                   VerticalAlign: =VerticalAlign.Top
                   Width: =Parent.TemplateWidth
-                  Y: =36
+                  Y: =40
