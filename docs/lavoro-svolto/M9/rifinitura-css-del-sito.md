@@ -39,5 +39,15 @@ Non ho provato: le schermate «prima» e «dopo» (non fatte), le larghezze di 3
 
 - Le schermate prima e dopo non ci sono.
 - Le larghezze e i controlli elencati sopra come «non provati» vanno ripetuti, se serve, prima della pubblicazione.
-- Dopo l'unione: costruire il jar da main (`bash prova.sh package`) e scrivere qui dimensione e SHA-256.
 - La pubblicazione su Azure non è di questa task: serve il sì di Firas, anche per l'eccezione al congelamento.
+## Il jar costruito da main
+
+Dopo l'unione della pull request #350 (commit di merge 0c607b3) ho costruito il jar da main con `bash prova.sh package`: 405 test, 0 falliti, BUILD SUCCESS.
+
+| Dato | Valore |
+|---|---|
+| File | target/arcade-0.0.1-SNAPSHOT.jar |
+| Dimensione | 28.690.919 byte |
+| SHA-256 | 866e2d57e1b42ee0c3dcc7a250545bc2db24ddfb840cf9d186729563697117b6 |
+
+Firas ha deciso che la pull request la univo io e ha dato il sì alla pubblicazione su Azure, con l'eccezione al congelamento solo per questo jar. Il messaggio per la pubblicazione è stato mandato il 9/12 a chi ha l'accesso ad Azure; l'esito del deploy lo scrive chi pubblica. Le schermate prima e dopo non servono (Firas, 9/12).
