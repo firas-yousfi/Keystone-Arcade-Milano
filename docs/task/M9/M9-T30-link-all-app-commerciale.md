@@ -10,7 +10,7 @@
 | **Entro** | mercoledì 9/12 |
 | **Ramo** | `m9-t30-link-all-app-commerciale` |
 | **Dipende da** | M9 - T25 |
-| **Sblocca** | M9 - T19, M9 - T20 |
+| **Sblocca** | M9 - T19, M9 - T20, M9 - T31 |
 
 ## Obiettivo
 

@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12, ore 20:00 (ultimo margine: mercoledì 9/12, ore 9:00) |
 | **Ramo** | `m9-t29-rifinitura-delle-pagine-interne` |
 | **Dipende da** | M9 - T28 |
-| **Sblocca** | M9 - T25 |
+| **Sblocca** | M9 - T25, M9 - T31 |
 
 ## Obiettivo
 
