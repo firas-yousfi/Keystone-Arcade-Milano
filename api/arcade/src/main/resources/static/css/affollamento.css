@@ -274,3 +274,28 @@ h1 em, .area-riservata h2 em { font-style: normal; color: var(--link); }
   .testata { position: sticky; top: 0; z-index: 20; height: 64px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   main { scroll-margin-top: 64px; }
 }
+
+
+/* ── Rifinitura (M9 - T31) ─────────────────────────────────────────────────────────────────────────────────────── */
+/* Il movimento nuovo della home. Sta sotto le regole di «Ferma animazioni» e del movimento ridotto più in alto
+(animation: none !important), quindi con il pulsante premuto o con «riduci il movimento» non resta nulla in corso. La
+mappa dei padiglioni non si anima mai: lo sfarfallio. */
+
+/* All'apertura la riga di stato, il titolo, l'avviso e l'area riservata salgono e compaiono una volta sola. Con
+«backwards» a fine corsa non resta nessun effetto attivo sull'elemento. */
+@keyframes ingresso-home { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.stato, h1, .attenzione, .area-riservata { animation: ingresso-home .5s ease-out backwards; }
+h1 { animation-delay: .06s; }
+.attenzione { animation-delay: .1s; }
+.area-riservata { animation-delay: .16s; }
+
+/* La parola evidenziata del titolo: la sfumatura scorre piano da un colore all'altro. */
+@keyframes sfumatura-titolo { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+h1 em, .area-riservata h2 em { background-image: linear-gradient(90deg, var(--p1), var(--marchio), var(--p1));
+background-size: 200% 100%; animation: sfumatura-titolo 6s ease-in-out infinite alternate; }
+}
+
+/* Le schede dell'area riservata: sotto il mouse si alzano (già prima) e prendono un bagliore rosa. */
+.area-riservata a { transition: transform .3s, border-color .3s, box-shadow .3s; }
+.area-riservata a:hover { box-shadow: var(--ombra-scheda), var(--riflesso), 0 14px 36px -12px rgba(255, 46, 147, 0.5); }

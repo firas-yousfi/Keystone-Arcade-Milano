@@ -1,0 +1,43 @@
+Autore: Alessio Bonina (BID) · fatto il 9/12/2026 · ramo m9-t31-rifinitura-css-del-sito
+
+# M9 - T31 · Rifinitura CSS del sito
+
+## Cosa ho fatto
+
+Ho rifinito solo l'aspetto della home e delle cinque pagine interne, cambiando soltanto tre fogli di stile. HTML, JavaScript, Java e API non sono stati toccati.
+
+- **comune.css** (fermo, nessun movimento, nessun `url()` nuovo): scrollbar sottile nei colori del sito, selezione del testo magenta, ombra morbida sotto la testata, un velo viola attorno alle schede in vetro, pulsanti con bagliore rosa sotto il mouse e `:active` che li schiaccia un poco, bordo viola sui pulsanti con `aria-pressed="true"`, nessuna reazione sui pulsanti spenti.
+- **tema-f.css** (fermo): nelle tabelle la riga sotto il mouse si illumina, i campi sotto il mouse prendono il bordo magenta, alone più morbido sulle barre dei giorni e sulle colonne delle ore del portale.
+- **affollamento.css** (solo home, qui c'è il movimento): ingresso della riga di stato, del titolo, dell'avviso e dell'area riservata (salgono e compaiono una volta sola), sfumatura della parola evidenziata del titolo che scorre piano, bagliore rosa sulle schede dell'area riservata sotto il mouse. La mappa 3D non ha nessun effetto nuovo.
+
+## Come l'ho provato
+
+| Controllo | Esito |
+|---|---|
+| `node contrasto-tema-f.mjs` | Verde: 23 coppie su 23 sopra il minimo, uscita 0 |
+| Ricerca di `animation`, `transition`, `@keyframes`, `url(` in comune.css | Solo i sette `@font-face` dei caratteri |
+| Ricerca di animazioni, `url(`, `backdrop-filter`, `prefers-color-scheme`, `@import`, `http` in tema-f.css | Nessuna riga |
+| Nomi dei `@keyframes` di affollamento.css | I cinque di prima più `ingresso-home` e `sfumatura-titolo`, nessuno doppio |
+| `bash prova.sh` | BUILD SUCCESS, 405 test, 0 falliti, 0 errori |
+| Home, animazioni in corso con «Ferma animazioni» premuto | 0 |
+| Home, animazioni in corso senza premerlo | 25 |
+| Contrast issues di Chrome (CSS overview) | Vuota su accedi, scansione, Gestione, portale e cruscotto |
+| Gestione (amministratore, scheda «Listino») a larghezza normale e a 320 px | Nessun testo tagliato, nessuno scorrimento di lato; il pulsante dell'app commerciale c'è ancora |
+| Portale (espositore) a larghezza normale e a 320 px | Nessun testo tagliato, nessuno scorrimento di lato |
+| Cruscotto (staff, 20/12/2025, «Dati reali») a larghezza normale e a 320 px | Nessun testo tagliato, nessuno scorrimento di lato |
+| Utenti di prova (admin.t31, staff.t31, espositore.t31) | Creati nel database locale e cancellati: `DELETE 3`, utenti 5 prima e 5 dopo |
+
+Non ho provato: le schermate «prima» e «dopo» (non fatte), le larghezze di 360, 768, 1024 e 1440 px su Gestione, portale e cruscotto, il focus con la tastiera su ogni elemento, lo zoom al 200%.
+
+## Cosa ho deciso
+
+- Il movimento sta solo in affollamento.css, come da scheda: comune.css e tema-f.css restano fermi, per le due prove di PagineStaticheTest e per le decisioni del 7/12 e dell'8/12. Nelle pagine interne gli effetti al passaggio del mouse sono quindi cambi immediati di colore, bordo e ombra.
+- La mappa 3D della home non ha animazioni nuove, per non farla sfarfallare.
+- Nessun colore di testo nuovo: le coppie di contrasto non sono cambiate e contrasto-tema-f.mjs non è stato toccato.
+
+## Cosa resta aperto
+
+- Le schermate prima e dopo non ci sono.
+- Le larghezze e i controlli elencati sopra come «non provati» vanno ripetuti, se serve, prima della pubblicazione.
+- Dopo l'unione: costruire il jar da main (`bash prova.sh package`) e scrivere qui dimensione e SHA-256.
+- La pubblicazione su Azure non è di questa task: serve il sì di Firas, anche per l'eccezione al congelamento.
