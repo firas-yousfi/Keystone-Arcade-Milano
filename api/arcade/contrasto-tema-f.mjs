@@ -1,5 +1,6 @@
-// Il contrasto del tema F delle pagine interne (M9 - T28). Legge i colori da src/main/resources/static/css/tema-f.css
-// e calcola, con la formula delle WCAG 2.2, il rapporto di ogni coppia testo/fondo che le pagine usano davvero.
+// Il contrasto del tema F delle pagine interne (M9 - T28). Legge i colori da src/main/resources/static/css/comune.css
+// (i colori di tutte le pagine, M9 - T27) e da tema-f.css (che riporta le variabili di arcade.css a quelle di
+// comune.css: «--surface: var(--vetro-coprente)»), e calcola, con la formula delle WCAG 2.2, il rapporto di ogni coppia testo/fondo che le pagine usano davvero.
 // Solo Node, senza librerie. Si lancia dalla cartella api/arcade:
 //
 //   node contrasto-tema-f.mjs
@@ -8,11 +9,15 @@
 // il testo grande (i numeri del cruscotto) e per i bordi dei campi (WCAG 1.4.11).
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('./src/main/resources/static/css/tema-f.css', import.meta.url), 'utf8');
+const leggi = (file) => readFileSync(new URL('./src/main/resources/static/css/' + file, import.meta.url), 'utf8');
+const css = leggi('comune.css') + '\n' + leggi('tema-f.css');
 
-// Le variabili «--nome: #RRGGBB;» del tema; le altre (caratteri, ombre) non sono colori e si saltano.
+// Le variabili «--nome: #RRGGBB;» e «--nome: var(--altro);»; le altre (caratteri, ombre, sfumature) non sono un colore
+// solo e si saltano: le superfici in vetro, che lasciano vedere lo sfondo, si misurano sui pixel della pagina vera.
 const colori = {};
 for (const [, nome, valore] of css.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\s*;/g)) colori[nome] = valore;
+const rimandi = [...css.matchAll(/--([a-z0-9-]+):\s*var\(--([a-z0-9-]+)\)\s*;/g)];
+for (let giro = 0; giro < 5; giro++) for (const [, nome, altro] of rimandi) if (colori[altro]) colori[nome] = colori[altro];
 
 // Luminanza relativa di un colore #RRGGBB (WCAG 2.2, definizione di «relative luminance»).
 function luminanza(esadecimale) {
@@ -36,12 +41,16 @@ const coppie = [
   ['muted', 'bg', TESTO, 'note sul fondo della pagina'],
   ['muted', 'surface', TESTO, 'note, intestazioni delle tabelle, schede non scelte'],
   ['muted', 'soft', TESTO, 'note dentro i messaggi «fatto»'],
-  ['surface', 'ink', TESTO, 'pulsanti, scelta attiva del cruscotto, fumetto del grafico'],
+  ['on-accent', 'accent', TESTO, 'pulsanti principali, scheda aperta della Gestione, scelta attiva del cruscotto (M9 - T27)'],
+  ['surface', 'ink', TESTO, 'fumetto del grafico del cruscotto'],
+  ['accent', 'bg', TESTO, 'punto magenta di «ARCADE·MILANO» e gamepad del logo (M9 - T27)'],
   ['accent', 'surface', TESTO, 'colonne del portale e linea della scheda scelta (grafica: qui si chiede di più del 3:1)'],
   ['crit', 'surface', TESTO, 'titolo «rifiutata» della scansione'],
   ['su-stato', 'crit', TESTO, 'avviso di soglia e stato «soglia superata» del cruscotto'],
-  ['ok', 'surface', TESTO, 'stato «regolare» del cruscotto, titolo «registrata» della scansione'],
-  ['warn', 'surface', TESTO, 'stato «affollato» del cruscotto'],
+  ['ok', 'surface', TESTO, 'titolo «registrata» della scansione'],
+  ['su-regolare', 'regolare', TESTO, 'pillola piena «● regolare» del cruscotto, come nella home (M9 - T27)'],
+  ['su-affollato', 'affollato', TESTO, 'pillola piena «▲ affollato» del cruscotto'],
+  ['bianco', 'pieno-scuro', TESTO, 'pillola piena «! soglia superata» del cruscotto'],
   ['p1', 'surface', GRANDE, 'riquadro e curva di P1 nel cruscotto'],
   ['p2', 'surface', GRANDE, 'riquadro e curva di P2 nel cruscotto'],
   ['p3', 'surface', GRANDE, 'riquadro e curva di P3 nel cruscotto'],
@@ -56,7 +65,7 @@ for (const [davanti, dietro, minimo, dove] of coppie) {
   const a = davanti.startsWith('#') ? davanti : colori[davanti];
   const b = colori[dietro];
   if (!a || !b) {
-    console.log(`MANCA  --${a ? dietro : davanti} in tema-f.css (${dove})`);
+    console.log(`MANCA  --${a ? dietro : davanti} in comune.css e tema-f.css (${dove})`);
     sotto++;
     continue;
   }

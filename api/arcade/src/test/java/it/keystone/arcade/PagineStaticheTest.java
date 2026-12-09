@@ -32,7 +32,7 @@ class PagineStaticheTest extends ProvaBase {
 		for (String indirizzo : new String[] { "/accedi.html", "/portale.html", "/cruscotto.html", "/css/arcade.css",
 				"/css/cruscotto.css", "/js/api.js", "/js/accedi.js", "/js/portale.js", "/js/cruscotto.js", "/js/curve.js",
 				"/scansione.html", "/css/scansione.css", "/js/scansione.js", "/gestione.html", "/css/gestione.css",
-				"/js/gestione.js", "/css/tema-f.css" }) {
+				"/js/gestione.js", "/css/tema-f.css", "/css/comune.css" }) {
 			MvcResult esito = mvc.perform(get(indirizzo)).andReturn();
 			assertThat(esito.getResponse().getStatus()).as(indirizzo).isEqualTo(200);
 			// Nessun codice di stand e nessun indirizzo email scritto nei file: arriva tutto dalle chiamate.
@@ -81,15 +81,19 @@ class PagineStaticheTest extends ProvaBase {
 	}
 
 	@Test
-	void lePagineInterne_caricanoIlTemaF_perUltimo() throws Exception {
-		// Tema F per le pagine interne (M9 - T28): tema-f.css ridefinisce le variabili di arcade.css e dei CSS delle
-		// pagine, quindi deve arrivare dopo tutti; arcade.css resta il primo.
+	void lePagineInterne_caricanoArcadeComuneETemaF_inQuestOrdine() throws Exception {
+		// Tema F per le pagine interne (M9 - T28), coerente con la home (M9 - T27): arcade.css per primo, poi il CSS della
+		// pagina, comune.css (le parti uguali alla home) e per ultimo tema-f.css, che riporta le variabili di arcade.css
+		// a quelle di comune.css e adatta tabelle, moduli, grafici e scansione. Lo sfondo e il logo sono quelli della home.
 		for (String pagina : new String[] { "/accedi.html", "/gestione.html", "/portale.html", "/cruscotto.html",
 				"/scansione.html" }) {
 			List<String> fogli = fogliDiStile(pagina);
 			assertThat(fogli).as(pagina).first().isEqualTo("css/arcade.css");
 			assertThat(fogli).as(pagina).last().isEqualTo("css/tema-f.css");
-			assertThat(fogli).as(pagina).containsOnlyOnce("css/tema-f.css");
+			assertThat(fogli).as(pagina).containsOnlyOnce("css/arcade.css", "css/comune.css", "css/tema-f.css");
+			assertThat(fogli.get(fogli.size() - 2)).as(pagina).isEqualTo("css/comune.css");
+			assertThat(corpo(mvc.perform(get(pagina)).andReturn())).as(pagina)
+					.contains("<div class=\"fondo\" aria-hidden=\"true\">", "<span class=\"logo\"><svg class=\"ic-logo\"");
 		}
 	}
 
@@ -97,15 +101,31 @@ class PagineStaticheTest extends ProvaBase {
 	void ilTemaF_eSoloScuro_eSenzaAnimazioni() throws Exception {
 		String tema = corpo(mvc.perform(get("/css/tema-f.css")).andReturn());
 		assertThat(tema).contains("color-scheme: dark");
-		// Niente tema chiaro, niente movimento, niente sfocature e niente da fuori (caratteri o immagini).
+		// Niente tema chiaro, niente movimento, niente sfocature e niente da fuori (caratteri o immagini): i caratteri
+		// sono in comune.css (M9 - T27).
 		assertThat(tema).doesNotContain("prefers-color-scheme").doesNotContain("@keyframes").doesNotContain("animation")
 				.doesNotContain("transition").doesNotContain("backdrop-filter").doesNotContain("@import")
-				.doesNotContain("url(");
+				.doesNotContain("url(").doesNotContain("http://", "https://");
 	}
 
 	@Test
-	void laHomePubblica_nonUsaIlTemaDellePagineInterne() throws Exception {
-		// La home ha la sua grafica F (affollamento.css): il tema delle pagine interne non la tocca.
-		assertThat(fogliDiStile("/index.html")).isNotEmpty().doesNotContain("css/tema-f.css", "css/arcade.css");
+	void ilCssComune_eFermo_eUsaSoloCaratteriDelProgetto() throws Exception {
+		// comune.css (M9 - T27) lo caricano tutte le pagine: niente movimento (quello della home sta in affollamento.css),
+		// niente tema chiaro e niente da fuori; gli unici url() sono i sette file .woff2 del repository.
+		String comune = corpo(mvc.perform(get("/css/comune.css")).andReturn());
+		assertThat(comune).contains("color-scheme: dark").doesNotContain("prefers-color-scheme")
+				.doesNotContain("@keyframes").doesNotContain("animation").doesNotContain("transition")
+				.doesNotContain("@import").doesNotContain("http://", "https://");
+		assertThat(Pattern.compile("url\\(([^)]*)\\)").matcher(comune).results().map(r -> r.group(1)).toList())
+				.hasSize(7).allMatch(u -> u.matches("\"caratteri/[a-z0-9-]+\\.woff2\""));
+		assertThat(mvc.perform(get("/css/caratteri/orbitron-900.woff2")).andReturn().getResponse().getContentAsByteArray())
+				.isNotEmpty();
+	}
+
+	@Test
+	void laHomePubblica_caricaComuneEPoiIlSuoCss() throws Exception {
+		// La home carica comune.css (le parti uguali in tutte le pagine) e poi affollamento.css (quello che è solo suo):
+		// arcade.css e il tema delle pagine interne non la toccano.
+		assertThat(fogliDiStile("/index.html")).containsExactly("css/comune.css", "css/affollamento.css");
 	}
 }

@@ -7,94 +7,92 @@
   <title>ARCADE Milano · La fiera adesso</title>
   <!-- Nessuna icona: così il browser non chiede /favicon.ico, che non c'è, e la console resta senza errori. -->
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/comune.css">
   <link rel="stylesheet" href="css/affollamento.css">
   <script type="module" src="js/affollamento.js"></script>
 </head>
 <body>
   <a href="#contenuto" class="salta">Vai al contenuto</a>
 
+  <!-- Lo sfondo (solo per gli occhi): tre macchie di colore, la griglia e le particelle che salgono. -->
   <div class="fondo" aria-hidden="true">
-    <div class="macchia m1"></div>
-    <div class="macchia m2"></div>
-    <div class="macchia m3"></div>
+    <i class="macchia m1"></i><i class="macchia m2"></i><i class="macchia m3"></i>
+    <div class="particelle"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 
-  <div class="pagina">
-    <header class="testata">
-      <span class="logo">ARCADE<span>·</span>MILANO</span>
-      <a class="riservata vetro" href="accedi.html">Area riservata</a>
-    </header>
+  <header class="testata">
+    <span class="logo"><svg class="ic-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="8" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11v5M4.5 13.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="15" r="1.5" fill="currentColor"/></svg>ARCADE<b>·</b>MILANO</span>
+    <div class="comandi">
+      <button type="button" id="animazioni" class="pulsante" aria-pressed="false"><span id="icona-animazioni" aria-hidden="true">❚❚</span> <span class="testo-pulsante">Ferma animazioni</span></button>
+      <a class="pulsante primario" href="accedi.html">Accedi</a>
+    </div>
+  </header>
 
-    <main id="contenuto" tabindex="-1">
-      <div class="stato">
-        <p id="stato" class="vivo attesa" role="status">IN ATTESA DEI DATI</p>
-        <button type="button" id="animazioni" class="animazioni" aria-pressed="false"><span id="icona-animazioni" aria-hidden="true">❚❚</span> Ferma animazioni</button>
-      </div>
+  <main id="contenuto" tabindex="-1">
+    <div class="stato">
+      <p id="stato" class="vivo attesa" role="status">IN ATTESA DEI DATI</p>
+    </div>
 
-      <p id="avviso" class="avviso" role="status" hidden>Anteprima con dati simulati, non è la situazione reale</p>
+    <p id="avviso" class="avviso" role="status" hidden>Anteprima con dati simulati, non è la situazione reale</p>
 
-      <h1>La fiera adesso</h1>
+    <h1>La fiera <em>adesso</em></h1>
 
-      <div id="schede" class="schede" data-stato="senza">
-        <section id="dove-andare" class="dove-andare vetro" aria-labelledby="titolo-dove" hidden>
-          <h2 id="titolo-dove" class="etichetta-mono">DOVE ANDARE ORA</h2>
-          <p id="dove-nome" class="dove-nome"></p>
-          <p id="dove-sotto" class="dove-sotto"></p>
-          <p id="dove-frase"></p>
-        </section>
-
-        <section id="senza-dati" class="senza-dati vetro" aria-labelledby="titolo-senza">
-          <h2 id="titolo-senza">Carico i dati sull'affollamento…</h2>
-          <p id="testo-senza">Quando la fiera è aperta qui vedi come sono i padiglioni, aggiornati ogni minuto.</p>
-          <noscript><p>Per vedere l'affollamento il browser deve avere JavaScript attivo.</p></noscript>
-        </section>
-
-        <section id="padiglioni" class="padiglioni vetro" aria-labelledby="titolo-padiglioni" hidden>
-          <h2 id="titolo-padiglioni">I padiglioni</h2>
-          <div class="mappa" aria-hidden="true">
-            <div id="piano" class="piano"></div>
-          </div>
-          <div id="scegli" class="scegli" role="group" aria-label="Scegli un padiglione"></div>
-          <div class="dettaglio" aria-live="polite">
-            <p id="dettaglio-livello" class="dettaglio-livello"></p>
-            <p id="dettaglio-nome" class="dettaglio-nome"></p>
-            <p id="dettaglio-testo"></p>
-          </div>
-        </section>
-
-        <section class="legenda vetro" aria-labelledby="titolo-legenda">
-          <h2 id="titolo-legenda">Come leggere i livelli</h2>
-          <ul>
-            <li data-livello="regolare"><b><span aria-hidden="true">● </span>Regolare</b> · si gira bene</li>
-            <li data-livello="affollato"><b><span aria-hidden="true">▲ </span>Affollato</b> · c'è gente, ma si gira</li>
-            <li data-livello="soglia_superata"><b><span aria-hidden="true">! </span>Pieno</b> · meglio passare più tardi</li>
-            <li data-livello="non_disponibile"><b>Livello non disponibile</b> · per quel padiglione il dato non c'è</li>
-          </ul>
-          <p>Mostriamo solo il livello di ogni padiglione: nessun numero e nessun dato degli stand.</p>
-        </section>
-      </div>
-
-      <section class="area-riservata" aria-labelledby="titolo-riservata">
-        <h2 id="titolo-riservata">Area riservata</h2>
-        <ul>
-          <li><a class="vetro" href="accedi.html"><b>Accedi</b>
-            <span>Per tutti: si entra con email e password.</span></a></li>
-          <li><a class="vetro" href="gestione.html"><b>Gestione</b>
-            <span>Ufficio vendite e amministrazione: listino, utenti, contratti e date delle edizioni.</span></a></li>
-          <li><a class="vetro" href="portale.html"><b>Portale degli espositori</b>
-            <span>Espositori: le visite al proprio stand.</span></a></li>
-          <li><a class="vetro" href="cruscotto.html"><b>Cruscotto dello staff</b>
-            <span>Staff: le presenze in fiera.</span></a></li>
-        </ul>
+    <div id="schede" class="schede" data-stato="senza">
+      <section id="dove-andare" class="dove-andare vetro" aria-labelledby="titolo-dove" hidden>
+        <h2 id="titolo-dove" class="etichetta">Dove andare ora</h2>
+        <p id="dove-nome" class="dove-nome"></p>
+        <p id="dove-livello" class="dove-livello pillola" hidden></p>
+        <p id="dove-sotto" class="dove-sotto"></p>
+        <p id="dove-frase"></p>
       </section>
-    </main>
-  </div>
+
+      <section id="senza-dati" class="senza-dati vetro" aria-labelledby="titolo-senza">
+        <h2 id="titolo-senza">Carico i dati sull'affollamento…</h2>
+        <p id="testo-senza">Quando la fiera è aperta qui vedi come sono i padiglioni, aggiornati ogni minuto.</p>
+        <noscript><p>Per vedere l'affollamento il browser deve avere JavaScript attivo.</p></noscript>
+      </section>
+
+      <section id="padiglioni" class="padiglioni" aria-labelledby="titolo-padiglioni" hidden>
+        <h2 id="titolo-padiglioni">I padiglioni</h2>
+        <div class="mappa" aria-hidden="true">
+          <div id="quartiere" class="quartiere"></div>
+        </div>
+        <div id="scegli" class="scegli" role="group" aria-label="Scegli un padiglione"></div>
+        <div class="dettaglio" aria-live="polite">
+          <p id="dettaglio-livello" class="dettaglio-livello pillola"></p>
+          <p id="dettaglio-nome" class="dettaglio-nome"></p>
+          <p id="dettaglio-testo" class="dettaglio-testo"></p>
+        </div>
+      </section>
+
+      <section class="legenda vetro" aria-labelledby="titolo-legenda">
+        <h2 id="titolo-legenda" class="etichetta">Come leggere i livelli</h2>
+        <ul>
+          <li data-livello="regolare"><b class="pillola"><span aria-hidden="true">● </span>Regolare</b> · si gira bene</li>
+          <li data-livello="affollato"><b class="pillola"><span aria-hidden="true">▲ </span>Affollato</b> · c'è gente, ma si gira</li>
+          <li data-livello="soglia_superata"><b class="pillola"><span aria-hidden="true">! </span>Pieno</b> · meglio passare più tardi</li>
+          <li data-livello="non_disponibile"><b class="pillola">Livello non disponibile</b> · per quel padiglione il dato non c'è</li>
+        </ul>
+        <p>Mostriamo solo il livello di ogni padiglione: nessun numero e nessun dato degli stand.</p>
+      </section>
+    </div>
+
+    <section class="area-riservata" aria-labelledby="titolo-riservata">
+      <h2 id="titolo-riservata">Area <em>riservata</em></h2>
+      <ul>
+        <li><a class="vetro" href="gestione.html"><b>Gestione</b>
+          <span>Ufficio vendite e amministrazione: listino, utenti, contratti e date delle edizioni.</span></a></li>
+        <li><a class="vetro" href="portale.html"><b>Portale degli espositori</b>
+          <span>Espositori: le visite al proprio stand.</span></a></li>
+        <li><a class="vetro" href="cruscotto.html"><b>Cruscotto dello staff</b>
+          <span>Staff: le presenze in fiera.</span></a></li>
+      </ul>
+    </section>
+  </main>
 
   <footer class="piede">
-    <div class="piede-in">
-      <p>Questa pagina non usa cookie e non raccoglie dati personali.</p>
-      <p>ARCADE Milano · organizzato da Factory Studios</p>
-    </div>
+    <p>Questa pagina non usa cookie e non raccoglie dati personali.</p>
+    <p>ARCADE Milano · organizzato da Factory Studios</p>
   </footer>
 </body>
 </html>

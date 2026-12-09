@@ -1,203 +1,276 @@
-/* La pagina pubblica dell'affollamento (index.html, M9 - T24): la variante F di M9 - T23, scelta dal team e confermata da
-   Firas il 7/12 (docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md). Viene da mockup/sito/variante-f.css senza
-   le regole della barra delle prove e dei link del piede. Solo tema scuro, «vetro liquido» sopra tre macchie di colore
-   sfocate. Pensata prima per il telefono (360–400 px), poi una colonna più larga da 600 px e due colonne da 900 px.
-   Regole: WCAG 2.2 AA (contrasto del testo almeno 4,5:1, focus visibile, animazioni ferme con prefers-reduced-motion e
-   con il pulsante, niente scorrimento orizzontale a 320 px). Non usa arcade.css, che resta alle pagine interne: i colori
-   sono qui sotto. */
-:root {
-  color-scheme: dark;
-  --fondo: #0D0720;
-  --testo: #F6F0FF;
-  --testo-tenue: #D8CCF0;
-  --marchio: #FF2E93;
-  --link: #FF7DBE;
-  --link-sopra: #FFB3D9;
-  --macchia-magenta: #FF2E93;
-  --macchia-viola: #6D3BFF;
-  --macchia-azzurro: #18C8FF;
-  --regolare: #34E0A1;
-  --affollato: #FFC83D;
-  --pieno: #FF6A4D;
-  --non-disponibile: #B8AED0;
-  --vetro: rgba(30, 18, 60, 0.6);
-  --vetro-coprente: rgba(30, 18, 60, 0.94);
-  --vetro-bordo: rgba(255, 255, 255, 0.3);
-  --vetro-riflesso: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --consiglio: linear-gradient(135deg, rgba(194, 24, 110, 0.92), rgba(91, 43, 214, 0.9));
-  --avviso: #FFC83D;
-  --su-avviso: #0D0720;
-  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-  /* Il lato della mappa: entra a 320 px (il quadrato ruotato occupa circa 1,45 volte il lato). */
-  --lato: min(190px, calc((100vw - 64px) / 1.45));
-}
+/* La home pubblica dell'affollamento (index.html). M9 - T24 l'ha fatta con la variante F; M9 - T27 le ha dato l'aspetto
+   del prototipo di Alessio (decisione dell'8/12: docs/decisioni/2026-12-08-home-pubblica-come-il-prototipo-di-alessio.md):
+   sfondo vivo (macchie, griglia, particelle), testata con il logo, «vetro», mappa 3D dei padiglioni fatta
+   di stand, schede P1/P2/P3 con la pillola del livello e le tacche, caratteri Orbitron, Chakra Petch e Press Start 2P
+   (file in css/caratteri, licenza OFL in css/caratteri/OFL.txt).
+   Regole: WCAG 2.2 AA (testo almeno 4,5:1 anche sopra le macchie, focus visibile, comandi di almeno 44 × 44 px, livelli
+   mai solo con il colore), niente scorrimento orizzontale da 320 px, tutto fermo con «Ferma animazioni» e con
+   prefers-reduced-motion. La mappa 3D non sta mai sotto un backdrop-filter e sul telefono gli stand non hanno animazioni
+   continue: sono le due cause più comuni dello sfarfallio. Le parti uguali in tutte le pagine (colori, caratteri,
+   sfondo, testata, logo, vetro, pulsanti, pillole, focus) sono in comune.css, che index.html carica prima di questo file;
+   qui si usano solo le sue variabili. Non usa arcade.css né tema-f.css (pagine interne). */
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; background: var(--fondo); }
-body { margin: 0; min-height: 100dvh; background: var(--fondo); color: var(--testo);
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+/* La base, i colori, i caratteri, lo sfondo fermo, l'aspetto della testata, il logo, il vetro, i pulsanti e le pillole
+   dei livelli sono in comune.css, uguali per tutte le pagine. Qui c'è solo quello che è della home. */
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font-size: 16px; line-height: 1.5; }
 h1, h2 { margin: 0; line-height: 1.1; }
 p { margin: 0; }
-a { color: var(--link); }
-a:hover { color: var(--link-sopra); }
-a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
-  outline: 3px solid #FFFFFF; outline-offset: 3px; }
+main:focus { outline: none; }
 
 /* Il collegamento per saltare al contenuto: fuori schermo finché non ha il focus. */
-.salta { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 14px; border-radius: 10px;
-  background: #FFFFFF; color: var(--fondo); font-weight: 800; min-height: 44px; } /* 44 px anche qui (M9 - T24) */
+.salta { position: absolute; left: 12px; top: -80px; z-index: 40; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 16px; border-radius: var(--pillola); background: var(--bianco); color: var(--fondo); font-weight: 700; }
 .salta:focus { top: 12px; color: var(--fondo); }
 
-/* Le tre macchie dietro tutto: fisse, così non allungano la pagina e non la fanno scorrere di lato. */
-.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.macchia { position: absolute; border-radius: 50%; animation: macchia 9s ease-in-out infinite; }
-.macchia.m1 { width: 320px; height: 320px; left: -90px; top: 80px; background: var(--macchia-magenta);
-  filter: blur(70px); opacity: .5; }
-.macchia.m2 { width: 300px; height: 300px; right: -110px; top: 42%; background: var(--macchia-viola);
-  filter: blur(70px); opacity: .55; animation-delay: -4s; }
-.macchia.m3 { width: 260px; height: 260px; left: 10%; bottom: -60px; background: var(--macchia-azzurro);
-  filter: blur(80px); opacity: .3; animation-delay: -2s; }
-@keyframes macchia { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -25px) scale(1.15); } }
-@keyframes respiro { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+/* ── Lo sfondo vivo ────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Lo sfondo è quello di comune.css; nella home le macchie si muovono piano e i pallini salgono. Fermi, restano dove li
+   mette comune.css: come nelle pagine interne. */
+.macchia { animation: vaga 22s ease-in-out infinite alternate; }
+.macchia.m2 { animation-duration: 28s; animation-delay: -8s; }
+.macchia.m3 { animation-duration: 25s; animation-delay: -14s; }
+.particelle i { animation: sale var(--t) linear infinite; animation-delay: var(--d); }
+
+@keyframes vaga { to { transform: translate(8vw, -6vh) scale(1.18); } }
+@keyframes sale { from { transform: translateY(0); opacity: 0; } 12% { opacity: .7; } 85% { opacity: .5; }
+  to { transform: translateY(-105vh); opacity: 0; } }
 @keyframes vivo { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes alza { from { transform: scaleZ(0.02); } to { transform: scaleZ(1); } }
+@keyframes allarme { 0%, 100% { opacity: .15; } 50% { opacity: .8; } }
 
 /* Ferma tutte le animazioni: con il pulsante (.fermo) o con la preferenza del sistema, salvo che chi guarda le abbia
-   riattivate con il pulsante (.muovi). */
+   riattivate con il pulsante (.muovi). js/affollamento.js mette le due classi su <html>. */
 .fermo *, .fermo *::before, .fermo *::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.muovi) *, html:not(.muovi) *::before, html:not(.muovi) *::after {
     animation: none !important; transition: none !important; }
 }
 
-/* Il vetro delle schede. Dove backdrop-filter non c'è, lo sfondo è quasi pieno, così il testo resta leggibile. */
-.vetro { background: var(--vetro); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid var(--vetro-bordo); box-shadow: var(--vetro-riflesso); border-radius: 24px; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .vetro { background: var(--vetro-coprente); }
+/* ── Testata ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* L'aspetto (fondo, riga sotto, logo, pulsanti) è in comune.css. Qui la disposizione: il contenuto della testata sta
+   nella stessa larghezza della pagina (1240 px). */
+.testata { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 64px;
+  padding: 10px max(var(--margine), calc((100% - 1240px) / 2 + var(--margine))); }
+.comandi { display: flex; align-items: center; gap: 8px; }
+
+/* ── La pagina ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px var(--margine) 40px;
+  display: flex; flex-direction: column; gap: var(--spazio); }
+
+/* La riga di stato: una pillola con il pallino, che resta sulla prima riga quando il testo va a capo. */
+.stato { display: flex; }
+.vivo { display: inline-flex; align-items: flex-start; gap: 8px; padding: 6px 14px; border-radius: var(--raggio-interno);
+  border: 1px solid var(--linea); background: var(--scuro); font: 700 13px/1.5 var(--f-testo); letter-spacing: .04em; }
+.vivo::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: calc((1.5em - 8px) / 2); border-radius: 50%;
+  background: var(--regolare); box-shadow: 0 0 10px var(--regolare); animation: vivo 1.4s ease-in-out infinite; }
+.vivo.attesa::before { background: var(--non-disponibile); box-shadow: none; animation: none; }
+
+.avviso { padding: 12px 16px; border-radius: var(--raggio-interno); background: var(--avviso); color: var(--su-avviso);
+  font-size: 16px; font-weight: 700; }
+
+h1 { font: 900 clamp(34px, 9vw, 76px)/1.04 var(--f-titoli); letter-spacing: -.01em; }
+h1 em, .area-riservata h2 em { font-style: normal; color: var(--link); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 em, .area-riservata h2 em { background: linear-gradient(90deg, var(--p1), var(--marchio)); -webkit-background-clip: text;
+    background-clip: text; color: transparent; }
 }
 
-/* La pagina */
-.pagina { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; }
-.testata { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
-.logo { font: 800 17px var(--mono); letter-spacing: 2px; }
-.logo span { color: var(--marchio); }
-.riservata { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
-  color: var(--testo); text-decoration: none; font-size: 14px; font-weight: 700; }
-.riservata:hover { color: var(--testo); border-color: var(--marchio); }
+/* Le etichette in pixel: corte, mai sotto i 12 px. */
+.etichetta { font: 400 12px/1.6 var(--f-pixel); letter-spacing: .04em; text-transform: uppercase; }
 
-main:focus { outline: none; }
-main { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 16px; }
-.stato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.vivo { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--mono); letter-spacing: .5px; }
-.vivo::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--regolare);
-  box-shadow: 0 0 10px var(--regolare); animation: vivo 1.4s ease-in-out infinite; }
-.vivo.attesa::before { background: var(--non-disponibile); box-shadow: none; animation: none; }
-.animazioni { min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--vetro);
-  border: 1px solid var(--vetro-bordo); color: var(--testo); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.avviso { padding: 12px 14px; border-radius: 14px; background: var(--avviso); color: var(--su-avviso);
-  font-size: 16px; font-weight: 800; }
-h1 { font-size: 30px; font-weight: 800; line-height: 1.05; }
-
-/* Le schede: in colonna sul telefono, in due colonne dal computer (sotto). */
-.schede { display: grid; gap: 16px; grid-template-areas: "dove" "pad" "leg"; }
-.dove-andare { grid-area: dove; }
+/* ── Le schede ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* In colonna fino a 1000 px; da 1000 px due colonne che fanno un rettangolo (sotto). */
+.schede { display: grid; gap: var(--spazio); grid-template-areas: "dove" "pad" "leg"; }
+.dove-andare, .senza-dati { grid-area: dove; }
 .padiglioni { grid-area: pad; }
 .legenda { grid-area: leg; }
 .schede > * { min-width: 0; }
 
-/* Dove andare ora: il padiglione meno affollato, scritto in bianco sul gradiente, con un riflesso in alto. */
-.dove-andare { position: relative; overflow: hidden; padding: 20px; background: var(--consiglio);
-  border-color: rgba(255, 255, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 40px rgba(13, 7, 32, 0.5); color: #FFFFFF; }
-.dove-andare::before { content: ""; position: absolute; left: -30px; top: -60px; width: 220px; height: 120px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.35), transparent); transform: rotate(-12deg); pointer-events: none; }
-.dove-andare > * { position: relative; }
-.dove-andare { display: flex; flex-direction: column; gap: 6px; }
-.etichetta-mono { font: 800 13px var(--mono); letter-spacing: 2px; }
-.dove-nome { font-size: 32px; font-weight: 800; line-height: 1.05; }
-.dove-sotto { font-size: 15px; font-weight: 600; }
+/* Dove andare ora: il padiglione meno affollato, in bianco sul gradiente magenta e viola. Il titolo prende la misura
+   dalla larghezza della scheda (cqi), così non ne esce mai: «Padiglione» sta su una riga da 320 a 1440 px. */
+.dove-andare { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  padding: var(--spazio); background: var(--consiglio); border-color: var(--linea-forte); color: var(--bianco); }
+.dove-nome { font: 900 clamp(22px, 11.5cqi, 48px)/1.08 var(--f-titoli); max-width: 100%; }
+.dove-sotto { font-size: 18px; font-weight: 600; }
 
-.senza-dati { grid-area: dove; padding: 20px; display: flex; flex-direction: column; gap: 6px; background: rgba(30, 18, 60, 0.85); }
-.senza-dati h2 { font-size: 20px; font-weight: 800; }
+.senza-dati { display: flex; flex-direction: column; gap: 8px; padding: var(--spazio); }
+.senza-dati h2 { font: 700 20px/1.25 var(--f-titoli); }
 
-/* I padiglioni: la mappa in prospettiva (solo per gli occhi), i tre pulsanti e il dettaglio. */
-.padiglioni { padding: 12px; display: flex; flex-direction: column; gap: 12px;
-  background: linear-gradient(160deg, rgba(40, 26, 80, 0.72), rgba(20, 12, 45, 0.72)); }
-.padiglioni h2, .legenda h2 { font-size: 18px; font-weight: 800; }
-.mappa { height: calc(var(--lato) + 20px); perspective: 900px; display: flex; align-items: center; justify-content: center;
-  overflow: hidden; }
-/* Il piano: 1em vale un 190° del lato, così le ombre a strati (in em) crescono con la mappa. */
-.piano { position: relative; width: var(--lato); height: var(--lato); font-size: calc(var(--lato) / 190);
-  transform: rotateX(58deg) rotateZ(-38deg); transform-style: preserve-3d; border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 10px; background-image: linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px); background-size: 10% 10%; }
-.blocco { --ombra: color-mix(in srgb, var(--liv) 53%, transparent); position: absolute; border-radius: 6px; cursor: pointer; background: var(--liv); transition: transform .3s ease; }
-.blocco[data-pad=P1] { left: 5.3%; top: 5.3%; width: 51.6%; height: 89.4%; }
-.blocco[data-pad=P2] { left: 62.1%; top: 5.3%; width: 32.6%; height: 40%; }
-.blocco[data-pad=P3] { left: 62.1%; top: 54.7%; width: 32.6%; height: 40%; }
-.blocco.scelto { transform: translate(-8em, -8em); outline: 3px solid #FFFFFF; }
-.blocco[data-livello=soglia_superata] { animation: respiro 1.6s ease-in-out infinite; }
-.blocco[data-livello=non_disponibile] { background: rgba(184, 174, 208, 0.25); outline: 2px dashed var(--non-disponibile); }
-.blocco[data-livello=non_disponibile].scelto { outline: 3px solid #FFFFFF; }
+/* I padiglioni. Ha l'aspetto del vetro ma non il backdrop-filter: la mappa 3D sotto uno sfoco sfarfalla sui telefoni. */
+.padiglioni { display: flex; flex-direction: column; gap: 14px; padding: var(--spazio); border-radius: var(--raggio);
+  border: 1px solid var(--linea); background: var(--fondo-mappa); box-shadow: var(--ombra-scheda), var(--riflesso); }
+.padiglioni h2 { font: 700 20px/1.25 var(--f-titoli); }
 
-[data-livello=regolare] { --liv: var(--regolare); }
-[data-livello=affollato] { --liv: var(--affollato); }
-[data-livello=soglia_superata] { --liv: var(--pieno); }
-[data-livello=non_disponibile] { --liv: var(--non-disponibile); }
+/* La mappa: tre padiglioni in prospettiva, ognuno nella sua scatola di vetro con gli stand dentro; solo per gli occhi
+   (le stesse cose le dicono le schede sotto). La misura di uno stand (--s) viene dalla larghezza della mappa: tutto
+   entra senza tagli da 320 px. Se la colonna è più alta, la mappa resta al centro dello spazio. */
+.mappa { container-type: inline-size; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden; border-radius: var(--raggio-interno); }
+.quartiere { --s: 9px; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: end;
+  column-gap: calc(var(--s) * 1.2); padding: 4px 0 calc(var(--s) * .8); }
+.pad[data-pad=P1] { grid-column: 1 / -1; justify-self: center; }
+@container (max-width: 519.98px) { .quartiere { --s: min(13px, calc((100cqi - 24px) / 28)); } }
+@container (min-width: 520px) {
+  .quartiere { --s: min(15px, calc((100cqi - 48px) / 46)); grid-template-columns: auto auto auto; }
+  .pad[data-pad=P1] { grid-column: auto; }
+}
+.pad { --u: calc(var(--s) * 1.22); --g: calc(var(--s) * .22); --H: calc(var(--s) * 3.8); position: relative; cursor: pointer;
+  width: calc((10 + var(--righe)) * var(--u) * .74 + 12px);
+  height: calc((10 + var(--righe)) * var(--u) * .4 + var(--H) * .87 + var(--s) * 2.4); }
+.pad[data-pad=P1] { --colore: var(--p1); --righe: 5; }
+.pad[data-pad=P2] { --colore: var(--p2); --righe: 4; }
+.pad[data-pad=P3] { --colore: var(--p3); --righe: 4; }
+.pad .nome { position: absolute; left: 50%; top: 0; translate: -50% 0; font: 900 13px/1 var(--f-titoli); letter-spacing: .2em;
+  color: var(--colore); text-shadow: 0 0 14px var(--colore); }
+.pad.scelto .nome { text-shadow: 0 0 22px var(--colore), 0 0 6px var(--colore); }
+.piano { position: absolute; left: 50%; bottom: calc(var(--s) * .4 + (10 + var(--righe)) * var(--u) * .2);
+  box-sizing: content-box; width: calc(10 * var(--u) - var(--g)); height: calc(var(--righe) * var(--u) - var(--g));
+  padding: calc(var(--s) * .6); display: grid; grid-template-columns: repeat(10, var(--s)); grid-auto-rows: var(--s);
+  gap: var(--g); translate: -50% 50%; transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d; }
+/* Il pavimento a griglia, con il bordo e il bagliore del colore del padiglione. */
+.piano::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--colore); border-radius: 6px;
+  background-color: var(--pavimento); background-image: linear-gradient(var(--griglia) 1px, transparent 1px),
+  linear-gradient(90deg, var(--griglia) 1px, transparent 1px); background-size: var(--u) var(--u);
+  box-shadow: 0 0 28px var(--colore), var(--riflesso-pavimento); transform: translateZ(-3px); }
+.pad.scelto .piano::before { box-shadow: 0 0 60px var(--colore), var(--riflesso-pavimento-forte); }
+/* Un padiglione pieno pulsa piano: un solo elemento per padiglione, solo opacità. */
+.piano::after { content: ""; position: absolute; inset: 0; border-radius: 6px; box-shadow: 0 0 34px 6px var(--pieno);
+  opacity: 0; transform: translateZ(-2px); pointer-events: none; }
+.pad[data-livello=soglia_superata] .piano::after { opacity: .5; animation: allarme 2.4s ease-in-out infinite; }
 
-.scegli { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.scegli button { min-height: 60px; padding: 6px 2px; border-radius: 16px; font: inherit; color: var(--testo); cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
-  background: rgba(13, 7, 32, 0.55); border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-.scegli button[aria-pressed=true] { background: rgba(255, 46, 147, 0.28); border-color: var(--marchio); }
-.scegli .codice { font-size: 20px; font-weight: 800; }
-.scegli .breve { font-size: 16px; font-weight: 800; line-height: 1.15; color: var(--liv); }
+/* La scatola di vetro: tetto e quattro pareti trasparenti del colore del padiglione, alte --H. Si alza una volta sola
+   all'apertura; poi è ferma (niente animazioni continue sopra il 3D). Il padiglione scelto ha i bordi più luminosi. */
+.scatola { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50% 0; pointer-events: none;
+  animation: alza 1.2s cubic-bezier(.2, .9, .25, 1.1) both; }
+.scatola i { position: absolute; display: block;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--colore) 22%, transparent), color-mix(in srgb, var(--colore) 6%, transparent));
+  border: 1.5px solid color-mix(in srgb, var(--colore) 70%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--colore) 35%, transparent); }
+.scatola .tetto { inset: 0; transform: translateZ(var(--H)); background: color-mix(in srgb, var(--colore) 10%, transparent); }
+.scatola .davanti, .scatola .dietro { left: 0; width: 100%; height: var(--H); transform-origin: top;
+  transform: translateZ(var(--H)) rotateX(-90deg); }
+.scatola .davanti { top: 100%; }
+.scatola .dietro { top: 0; }
+.scatola .destra, .scatola .sinistra { top: 0; height: 100%; width: var(--H); transform-origin: left;
+  transform: translateZ(var(--H)) rotateY(90deg); }
+.scatola .destra { left: 100%; }
+.scatola .sinistra { left: 0; }
+.pad.scelto .scatola i { border: 2.5px solid var(--colore);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--colore) 55%, transparent), 0 0 14px color-mix(in srgb, var(--colore) 45%, transparent); }
+.pad.scelto .scatola .tetto { background: color-mix(in srgb, var(--colore) 18%, transparent); }
 
-.dettaglio { border-radius: 16px; padding: 14px; background: rgba(13, 7, 32, 0.65); border: 1px solid rgba(255, 255, 255, 0.18);
-  display: flex; flex-direction: column; gap: 4px; }
-.dettaglio-livello { font-size: 16px; font-weight: 800; color: var(--liv); }
-.dettaglio-nome { font-size: 18px; font-weight: 800; }
+/* Gli stand: il colore e l'altezza vengono dal livello del padiglione; --r (da 0 a 1) li rende un po' diversi fra loro. */
+.pad[data-livello=regolare] { --liv: var(--regolare); --alto: .35; --varia: .3; }
+.pad[data-livello=affollato] { --liv: var(--affollato); --alto: .6; --varia: .45; }
+.pad[data-livello=soglia_superata] { --liv: var(--pieno); --alto: .95; --varia: .75; }
+.pad[data-livello=non_disponibile] { --liv: var(--non-disponibile); --alto: .08; --varia: 0; }
+.st { position: relative; transform-style: preserve-3d; --h: calc(var(--s) * (var(--alto) + var(--r) * var(--varia))); }
+.st .cubo { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50% 0;
+  animation: alza .9s cubic-bezier(.2, .9, .25, 1.1) both; animation-delay: calc(var(--i) * 6ms); }
+.st i { position: absolute; display: block; }
+.st .t { inset: 0; transform: translateZ(var(--h)); border-radius: 2px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--liv) 55%, var(--bianco)), var(--liv) 55%, color-mix(in srgb, var(--liv) 80%, var(--nero)));
+  box-shadow: inset 0 0 0 1px var(--spigolo), 0 0 10px -1px var(--liv); }
+.st .f { left: 0; top: 100%; width: 100%; height: var(--h); transform-origin: top; transform: translateZ(var(--h)) rotateX(-90deg);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--liv) 72%, var(--nero)), color-mix(in srgb, var(--liv) 40%, var(--nero))); }
+.st .r { left: 100%; top: 0; width: var(--h); height: 100%; transform-origin: left; transform: translateZ(var(--h)) rotateY(90deg);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--liv) 55%, var(--nero)), color-mix(in srgb, var(--liv) 30%, var(--nero))); }
+.pad[data-livello=non_disponibile] .st .t { background: transparent; box-shadow: inset 0 0 0 1px var(--non-disponibile); }
 
-/* La legenda in parole. */
-.legenda { padding: 14px 16px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; background: rgba(20, 12, 45, 0.7); }
-.legenda ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.legenda b { color: var(--liv); }
+/* Le schede dei padiglioni, come nel prototipo: sono i pulsanti per scegliere. Una sotto l'altra fino a 820 px, poi in
+   riga, alte uguali. */
+.scegli { display: grid; gap: 14px; }
+.scegli button { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px;
+  padding: 16px 18px; border-radius: var(--raggio-interno); border: 1px solid var(--linea); background: var(--scuro);
+  color: var(--testo); font: inherit; text-align: left; cursor: pointer; transition: border-color .25s, box-shadow .25s; }
+.scegli button:hover { border-color: var(--linea-forte); }
+.scegli button[aria-pressed=true] { border: 1px solid var(--colore); box-shadow: 0 0 30px -4px var(--colore), inset 0 0 0 1px var(--colore); }
+.scegli button[data-pad=P1] { --colore: var(--p1); }
+.scegli button[data-pad=P2] { --colore: var(--p2); }
+.scegli button[data-pad=P3] { --colore: var(--p3); }
+.scegli .testa { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; align-self: stretch; }
+.scegli .codice { font: 900 clamp(36px, 4vw, 48px)/1 var(--f-titoli); color: var(--colore); text-shadow: 0 0 22px var(--colore); }
+.scegli .numero { font-size: 14px; color: var(--testo-tenue); white-space: nowrap; }
+.scegli .nome-pad { font-size: 15px; font-weight: 600; }
+.scegli .pillola { font-size: 17px; }
+.scegli .frase { font-size: 15px; color: var(--testo-tenue); }
+.scegli .tacche { align-self: stretch; margin-top: auto; padding-top: 4px; }
+.tacche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tacche i { height: 10px; border-radius: var(--pillola); background: var(--tacca-spenta); }
+[data-livello=regolare] .tacche i:nth-child(1),
+[data-livello=affollato] .tacche i:nth-child(-n+2),
+[data-livello=soglia_superata] .tacche i { background: var(--liv); box-shadow: 0 0 12px var(--liv); }
+
+/* Il dettaglio del padiglione scelto. Nome e testo tengono il posto delle righe che servono al testo più lungo a quella
+   larghezza (misurate con tutti i nomi e tutti i livelli), così scegliendo un altro padiglione niente salta e non resta
+   spazio vuoto in più. */
+.dettaglio { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 14px 16px; border-radius: var(--raggio-interno); border: 1px solid var(--linea); background: var(--scuro); }
+.dettaglio-nome { font: 700 17px/1.3 var(--f-testo); min-height: 1.3em; }
+.dettaglio-testo { line-height: 1.5; min-height: 1.5em; }
+@container (max-width: 499.98px) { .dettaglio-testo { min-height: 3em; } }
+@container (max-width: 299.98px) { .dettaglio-nome { min-height: 2.6em; } }
+@container (max-width: 254.98px) { .dettaglio-testo { min-height: 4.5em; } }
+@container (max-width: 179.98px) { .dettaglio-nome { min-height: 3.9em; } .dettaglio-testo { min-height: 6em; } }
+
+/* La legenda in parole. Da 1000 px si allunga fino in fondo alla colonna. */
+.legenda { display: flex; flex-direction: column; gap: 12px; padding: var(--spazio); }
+.legenda ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .legenda p { font-size: 14px; color: var(--testo-tenue); }
 
-/* L'area riservata: i quattro link della pagina d'ingresso (M9 - T15), in colonna sul telefono e in riga da 900 px. */
-.area-riservata { display: flex; flex-direction: column; gap: 12px; }
-.area-riservata h2 { font-size: 18px; font-weight: 800; }
-.area-riservata ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.area-riservata a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; height: 100%;
-  padding: 12px 16px; border-radius: 18px; color: var(--testo); text-decoration: none; }
-.area-riservata a b { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-.area-riservata a:hover { border-color: var(--marchio); }
-.area-riservata a:hover b { color: var(--link-sopra); }
-.area-riservata span { font-size: 14px; color: var(--testo-tenue); }
+/* L'area riservata: Gestione, Portale e Cruscotto. «Accedi» sta solo in testata. */
+.area-riservata { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.area-riservata h2 { font: 900 clamp(24px, 5vw, 38px)/1.1 var(--f-titoli); }
+.area-riservata ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.area-riservata a { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; height: 100%; min-height: 64px;
+  padding: var(--spazio); color: var(--testo); text-decoration: none; transition: transform .3s, border-color .3s; }
+.area-riservata a b { font: 900 17px/1.25 var(--f-titoli); color: var(--testo); text-decoration: underline;
+  text-decoration-color: var(--marchio); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.area-riservata a:hover { color: var(--testo); border-color: var(--marchio); transform: translateY(-4px); }
+.area-riservata span { font-size: 15px; color: var(--testo-tenue); }
 
-/* Il piede: lo sfondo va da un bordo all'altro, il testo sta nella stessa larghezza della pagina. */
-body { display: flex; flex-direction: column; }
-.piede { margin-top: auto; padding: 20px 16px 28px; border-top: 1px solid rgba(255, 255, 255, 0.15); background: rgba(13, 7, 32, 0.85);
-  font-size: 14px; }
-.piede-in { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-.piede p { color: var(--testo-tenue); }
+/* Il piede: le due frasi, al centro. */
+.piede { margin-top: auto; padding: 28px var(--margine) 36px; border-top: 1px solid var(--linea); background: var(--testata);
+  text-align: center; font-size: 14px; color: var(--testo-tenue); }
+.piede p + p { margin-top: 6px; }
 
-/* Da 600 px: ancora una colonna, con la mappa più grande. */
-@media (min-width: 600px) {
-  :root { --lato: 260px; }
-  main, .testata { padding-left: 24px; padding-right: 24px; }
-  .padiglioni { padding: 16px; }
-  .scegli { gap: 8px; }
-  .piede { padding-left: 24px; padding-right: 24px; }
+/* ── Larghezze ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Sotto i 600 px «Ferma animazioni» mostra solo l'icona; il nome resta per i lettori di schermo. */
+@media (max-width: 599.98px) {
+  .testo-pulsante { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #animazioni { padding: 0; }
+}
+@media (max-width: 359.98px) {
+  .logo { font-size: 12px; letter-spacing: .02em; }
+  .ic-logo { width: 20px; height: 20px; margin-right: 5px; }
+  .pulsante.primario { padding: 0 12px; }
 }
 
-/* Da 900 px: due colonne, a sinistra «Dove andare ora» e la legenda, a destra i padiglioni con la mappa grande. */
-@media (min-width: 900px) {
-  :root { --lato: 320px; }
-  h1 { font-size: 36px; }
-  .schede { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr;
-    grid-template-areas: "dove pad" "leg pad"; align-items: start; }
-  .schede[data-stato=senza] { grid-template-areas: "dove leg"; grid-template-rows: auto; }
-  .area-riservata ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .piede-in { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 32px; }
+/* Da 600 px: più spazio, le tre schede dei padiglioni in riga. */
+@media (min-width: 600px) {
+  :root { --margine: 24px; --spazio: 22px; }
+  main { padding-top: 32px; }
+  .area-riservata ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Da 820 px le tre schede dei padiglioni in riga, alte uguali. */
+@media (min-width: 820px) {
+  .scegli { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Da 1000 px: due colonne che fanno un rettangolo, come nel prototipo: a sinistra «Dove andare ora» e la legenda, a
+   destra i padiglioni; stessa riga in alto e stesso bordo in basso. La legenda si allunga per riempire la colonna (1fr),
+   e se la colonna di sinistra è più alta i padiglioni si allungano (la mappa resta al centro). */
+@media (min-width: 1000px) {
+  .schede { grid-template-columns: minmax(300px, .75fr) minmax(0, 1.7fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "dove pad" "leg pad"; align-items: stretch; }
+  /* Senza dati: il messaggio e la legenda affiancati, alti uguali. */
+  .schede[data-stato=senza] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "dove leg";
+    grid-template-rows: auto; align-items: stretch; }
+}
+
+/* Da 900 px e con abbastanza altezza, la testata resta in alto scorrendo (sul telefono e con lo zoom al
+   200% no: coprirebbero troppo). Il vetro della testata non sta mai sopra la mappa sul telefono. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .testata { position: sticky; top: 0; z-index: 20; height: 64px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  main { scroll-margin-top: 64px; }
 }

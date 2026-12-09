@@ -1,0 +1,224 @@
+/* Le parti comuni a tutte le pagine di ARCADE Milano (M9 - T27): la home pubblica (index.html) e le cinque pagine
+   interne (accedi, gestione, portale, cruscotto, scansione). Vengono dalla home nuova, con l'aspetto del prototipo di
+   Alessio (docs/decisioni/2026-12-08-home-pubblica-come-il-prototipo-di-alessio.md).
+
+   Qui: le variabili dei colori, i caratteri, lo sfondo (macchie, griglia, pallini), l'aspetto della testata, il logo,
+   le schede in vetro, i pulsanti a pillola, le pillole dei livelli e il focus. Dove una pagina interna ha una sua classe
+   per la stessa cosa (.btn, .scheda, .panel, .stato del cruscotto), la classe sta nella stessa regola di quella della
+   home: così l'aspetto non può essere diverso.
+
+   Questo file non ha animazioni né movimento: le pagine interne sono ferme per costruzione (PagineStaticheTest lo
+   controlla). Lo sfondo vivo della home, il suo movimento e tutto quello che è solo della home stanno in affollamento.css;
+   gli adattamenti delle pagine interne (tabelle, moduli, grafici, scansione) in tema-f.css.
+   Ordine: la home carica comune.css e poi affollamento.css; le pagine interne arcade.css, il loro CSS, comune.css e per
+   ultimo tema-f.css. I caratteri sono file del repository (licenza OFL in caratteri/OFL.txt): niente da internet. */
+
+@font-face { font-family: "Orbitron"; font-weight: 700; font-style: normal; font-display: swap; src: url("caratteri/orbitron-700.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 900; font-style: normal; font-display: swap; src: url("caratteri/orbitron-900.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 400; font-style: normal; font-display: swap; src: url("caratteri/chakra-petch-400.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 500; font-style: normal; font-display: swap; src: url("caratteri/chakra-petch-500.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-style: normal; font-display: swap; src: url("caratteri/chakra-petch-600.woff2") format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-style: normal; font-display: swap; src: url("caratteri/chakra-petch-700.woff2") format("woff2"); }
+@font-face { font-family: "Press Start 2P"; font-weight: 400; font-style: normal; font-display: swap; src: url("caratteri/press-start-2p-400.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  /* I caratteri. I file sono ridotti ai caratteri latini: ● e ▲ (e in Orbitron · « ») non ci sono, e il browser li prende
+     da solo dal carattere di sistema che chiude ogni elenco. */
+  --f-titoli: "Orbitron", "Chakra Petch", system-ui, "Segoe UI", Roboto, sans-serif;
+  --f-testo: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-pixel: "Press Start 2P", "Chakra Petch", ui-monospace, monospace;
+
+  /* Fondo e testo: gli stessi di tema-f.css (--bg, --ink). */
+  --fondo: #0D0720;
+  --alone: #2A0F5C;
+  --testo: #F6F0FF;
+  --testo-tenue: #D8CCF0;
+  --bianco: #FFFFFF;
+  --nero: #000000;
+
+  /* Il marchio: il magenta di tema-f.css (--accent, --accent-strong). */
+  --marchio: #FF2E93;
+  --link: #FF7DBE;
+  --link-sopra: #FFB3D9;
+
+  /* I padiglioni: i colori di tema-f.css (--p1, --p2, --p3), gli stessi del cruscotto. */
+  --p1: #18C8FF;
+  --p2: #FF7DBE;
+  --p3: #A98BFF;
+
+  /* I livelli: gli stessi di tema-f.css (--ok, --warn, --crit), che usano cruscotto e scansione. */
+  --regolare: #34E0A1;
+  --affollato: #FFC83D;
+  --pieno: #FF6A4D;
+  --non-disponibile: #B8AED0;
+  /* Le pillole piene: testo scuro su verde e giallo, bianco sul rosso scuro (lo stesso rosso dell'app, ColRosso). */
+  --su-regolare: #04281A;
+  --su-affollato: #2A1C00;
+  --pieno-scuro: #C3342D;
+  --anello-pieno: rgba(255, 255, 255, 0.55);
+
+  /* Lo sfondo vivo. */
+  --macchia-1: #FF2E93;
+  --macchia-2: #2F7BFF;
+  --macchia-3: #7A3CFF;
+  --griglia: rgba(255, 255, 255, 0.035);
+  --particella: rgba(255, 255, 255, 0.85);
+
+  /* Il vetro: scuro abbastanza da tenere il testo sopra 4,5:1 anche davanti alla macchia magenta. Senza
+     backdrop-filter diventa il fondo pieno --vetro-coprente. */
+  --vetro: linear-gradient(135deg, rgba(44, 28, 88, 0.8), rgba(22, 13, 48, 0.8));
+  --vetro-coprente: #1C1238;
+  /* Le superfici piene delle pagine interne (messaggi, campi) e il bordo dei campi, che deve stare sopra 3:1. */
+  --superficie-tenue: #2A1F4A;
+  --bordo-campo: #7A6E9E;
+  --vetro-chiaro: rgba(255, 255, 255, 0.07);
+  --linea: rgba(255, 255, 255, 0.16);
+  --linea-forte: rgba(255, 255, 255, 0.32);
+  --riflesso: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --ombra-scheda: 0 24px 60px rgba(0, 0, 0, 0.4);
+  /* La testata: fondo sfumato e la riga sotto con il gradiente magenta → azzurro e il bagliore. */
+  --testata: linear-gradient(180deg, rgba(13, 7, 32, 0.92), rgba(13, 7, 32, 0.74));
+  --riga-testata: linear-gradient(90deg, transparent, var(--marchio) 30%, var(--p1) 70%, transparent);
+  --bagliore-riga: 0 0 12px rgba(255, 46, 147, 0.55);
+  --scuro: rgba(13, 7, 32, 0.6);
+  --consiglio: linear-gradient(135deg, rgba(214, 30, 124, 0.74), rgba(110, 50, 230, 0.68));
+  --fondo-mappa: radial-gradient(ellipse at 50% 15%, rgba(122, 60, 255, 0.3), transparent 65%),
+    linear-gradient(160deg, #221545, #120a2b);
+  --pavimento: rgba(255, 255, 255, 0.05);
+  --tacca-spenta: rgba(255, 255, 255, 0.14);
+  --spigolo: rgba(255, 255, 255, 0.45);
+  --riflesso-pavimento: inset 0 0 24px rgba(255, 255, 255, 0.05);
+  --riflesso-pavimento-forte: inset 0 0 30px rgba(255, 255, 255, 0.12);
+
+  /* L'avviso del simulatore: giallo pieno, testo scuro. */
+  --avviso: #FFC83D;
+  --su-avviso: #0D0720;
+
+  /* Misure: un raggio per le schede, uno per quello che sta dentro, la pillola per i pulsanti. */
+  --raggio: 22px;
+  --raggio-interno: 14px;
+  --pillola: 999px;
+  --spazio: 18px;
+  --margine: 16px;
+}
+
+/* ── La base ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--fondo); }
+/* Il body non ha uno sfondo suo: se lo avesse coprirebbe lo sfondo, che sta sotto (z-index: -1). */
+body { background: none; color: var(--testo); font-family: var(--f-testo); font-weight: 500; overflow-wrap: break-word; }
+a { color: var(--link); }
+a:hover { color: var(--link-sopra); }
+/* Il focus: bianco e spesso 3 px su tutto. */
+:focus-visible { outline: 3px solid var(--bianco); outline-offset: 3px; }
+
+/* ── Lo sfondo ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Fisso dietro tutto, così non allunga la pagina e non la fa scorrere di lato. Qui è fermo: il movimento è solo della
+   home (affollamento.css). */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(1200px 700px at 70% -10%, var(--alone), transparent 60%); }
+.macchia { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; }
+.macchia.m1 { width: max(46vw, 280px); height: max(46vw, 280px); left: -10vw; top: 8vh; background: var(--macchia-1); }
+.macchia.m2 { width: max(42vw, 260px); height: max(42vw, 260px); right: -8vw; top: 36vh; background: var(--macchia-2); }
+.macchia.m3 { width: max(36vw, 230px); height: max(36vw, 230px); left: 30vw; bottom: -12vh; background: var(--macchia-3); }
+/* La griglia, che sfuma verso i bordi. */
+.fondo::after { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--griglia) 1px, transparent 1px), linear-gradient(90deg, var(--griglia) 1px, transparent 1px);
+  background-size: 56px 56px; mask-image: radial-gradient(circle at 50% 30%, var(--nero) 0, transparent 75%); }
+/* I pallini: venti pixel sparsi a mezz'aria (--y). */
+.particelle i { position: absolute; bottom: 0; left: var(--x); width: 3px; height: 3px; background: var(--particella);
+  box-shadow: 0 0 6px var(--particella); opacity: .55; transform: translateY(calc(var(--y) * -1)); }
+.particelle i:nth-child(3n) { background: var(--macchia-1); box-shadow: 0 0 6px var(--macchia-1); }
+.particelle i:nth-child(4n) { background: var(--p1); box-shadow: 0 0 6px var(--p1); }
+.particelle i:nth-child(1) { --x: 4%; --y: 20vh; --t: 19s; --d: -3s; }
+.particelle i:nth-child(2) { --x: 11%; --y: 64vh; --t: 23s; --d: -12s; }
+.particelle i:nth-child(3) { --x: 17%; --y: 38vh; --t: 17s; --d: -7s; }
+.particelle i:nth-child(4) { --x: 24%; --y: 82vh; --t: 26s; --d: -19s; }
+.particelle i:nth-child(5) { --x: 29%; --y: 12vh; --t: 21s; --d: -1s; }
+.particelle i:nth-child(6) { --x: 35%; --y: 55vh; --t: 18s; --d: -10s; }
+.particelle i:nth-child(7) { --x: 41%; --y: 30vh; --t: 24s; --d: -16s; }
+.particelle i:nth-child(8) { --x: 47%; --y: 74vh; --t: 20s; --d: -5s; }
+.particelle i:nth-child(9) { --x: 52%; --y: 8vh; --t: 27s; --d: -21s; }
+.particelle i:nth-child(10) { --x: 58%; --y: 47vh; --t: 16s; --d: -8s; }
+.particelle i:nth-child(11) { --x: 63%; --y: 90vh; --t: 22s; --d: -14s; }
+.particelle i:nth-child(12) { --x: 69%; --y: 25vh; --t: 19s; --d: -2s; }
+.particelle i:nth-child(13) { --x: 74%; --y: 60vh; --t: 25s; --d: -18s; }
+.particelle i:nth-child(14) { --x: 79%; --y: 16vh; --t: 18s; --d: -11s; }
+.particelle i:nth-child(15) { --x: 84%; --y: 70vh; --t: 23s; --d: -6s; }
+.particelle i:nth-child(16) { --x: 89%; --y: 42vh; --t: 20s; --d: -15s; }
+.particelle i:nth-child(17) { --x: 94%; --y: 85vh; --t: 26s; --d: -9s; }
+.particelle i:nth-child(18) { --x: 8%; --y: 50vh; --t: 28s; --d: -24s; }
+.particelle i:nth-child(19) { --x: 38%; --y: 95vh; --t: 21s; --d: -13s; }
+.particelle i:nth-child(20) { --x: 66%; --y: 4vh; --t: 17s; --d: -4s; }
+
+/* ── La testata ────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* .testata è la testata della home e del cruscotto, .barra quella di accesso, gestione, portale e scansione: stesso
+   fondo sfumato e stessa riga sotto, con il gradiente magenta → azzurro e il bagliore. */
+.testata, .barra { position: relative; background: var(--testata); border-bottom: 1px solid var(--linea); }
+.testata::after, .barra::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--riga-testata); box-shadow: var(--bagliore-riga); opacity: .85; pointer-events: none; }
+
+/* Il logo: il gamepad magenta con il bagliore (solo decorazione, aria-hidden) e «ARCADE·MILANO» in Orbitron. Nelle pagine
+   interne sta dentro .marchio, accanto al nome della pagina: «.marchio > span.logo» vince sulle regole «.marchio span» di
+   arcade.css e «.testata .marchio span» di cruscotto.css (comune.css viene dopo). */
+.logo, .marchio > span.logo { display: inline-flex; flex: none; align-items: center; margin: 0; color: var(--testo);
+  font: 900 15px/1 var(--f-titoli); letter-spacing: .06em; white-space: nowrap; }
+.ic-logo { flex: none; width: 26px; height: 26px; margin-right: 8px; color: var(--marchio);
+  filter: drop-shadow(0 0 8px var(--marchio)); }
+.logo b { color: var(--marchio); font-weight: 900; }
+@media (max-width: 359.98px) {
+  .logo, .marchio > span.logo { font-size: 12px; letter-spacing: .02em; }
+  .ic-logo { width: 20px; height: 20px; margin-right: 5px; }
+}
+
+/* ── Le schede in vetro ────────────────────────────────────────────────────────────────────────────────────────── */
+/* Stesso fondo, bordo, raggio e ombra per le schede della home (.vetro) e per i riquadri delle pagine interne. Lo sfoco
+   (backdrop-filter) è solo della home, dove lo sfondo si muove: sulle pagine interne lo sfondo è fermo e le macchie sono
+   già sfocate, quindi si vede lo stesso. */
+.vetro, .panel, .kp, .numeri, .esito, body.cruscotto .pad {
+  background: var(--vetro); border: 1px solid var(--linea); border-radius: var(--raggio);
+  box-shadow: var(--ombra-scheda), var(--riflesso); }
+.vetro { -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vetro { background: var(--vetro-coprente); }
+}
+
+/* ── I pulsanti: la pillola ────────────────────────────────────────────────────────────────────────────────────── */
+/* Un solo stile di pulsante. Il pulsante principale è pieno magenta con il testo scuro (Accedi della home; Entra, Salva
+   e simili delle pagine interne); gli altri hanno il bordo («Ferma animazioni», «Esci», le schede della Gestione, «Dati
+   reali / Simulati»). La scelta attiva è piena come il principale. */
+.pulsante, .btn, .btn.sec, .scheda, .seg span {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px;
+  margin: 0; padding: 0 16px; border-radius: var(--pillola); border: 1px solid var(--linea-forte); background: var(--vetro-chiaro);
+  color: var(--testo); font: 700 14px/1.2 var(--f-testo); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.pulsante:hover, .btn:hover, .btn.sec:hover, .scheda:hover, .seg label:hover span { color: var(--testo); border-color: var(--marchio); }
+.pulsante.primario, .btn:not(.sec), .scheda[aria-current="page"], .seg input:checked + span {
+  background: var(--marchio); border-color: var(--marchio); color: var(--fondo); }
+.pulsante.primario:hover, .btn:not(.sec):hover, .scheda[aria-current="page"]:hover, .seg input:checked + span:hover {
+  background: var(--link); border-color: var(--link); color: var(--fondo); }
+/* Un pulsante spento resta com'è, più tenue, e non reagisce al passaggio del mouse. */
+.btn[disabled] { opacity: .55; cursor: default; }
+.btn.sec[disabled]:hover { border-color: var(--linea-forte); }
+.btn:not(.sec)[disabled]:hover { background: var(--marchio); border-color: var(--marchio); }
+
+/* ── Le pillole dei livelli ────────────────────────────────────────────────────────────────────────────────────── */
+/* Le pillole dei livelli, piene come nel prototipo: testo scuro sul verde e sul giallo, bianco sul rosso scuro. Il
+   livello non disponibile resta una pillola vuota, col bordo. Sempre con la parola, e con il segno. */
+[data-livello=regolare] { --liv: var(--regolare); --pillola-fondo: var(--regolare); --pillola-testo: var(--su-regolare); }
+[data-livello=affollato] { --liv: var(--affollato); --pillola-fondo: var(--affollato); --pillola-testo: var(--su-affollato); }
+[data-livello=soglia_superata] { --liv: var(--pieno); --pillola-fondo: var(--pieno-scuro); --pillola-testo: var(--bianco);
+  --pillola-anello: var(--anello-pieno); }
+[data-livello=non_disponibile] { --liv: var(--non-disponibile); --pillola-fondo: var(--scuro); --pillola-testo: var(--non-disponibile);
+  --pillola-anello: var(--non-disponibile); }
+.pillola { display: inline-block; padding: 1px 12px; border-radius: var(--pillola); background: var(--pillola-fondo);
+  color: var(--pillola-testo); box-shadow: inset 0 0 0 1.5px var(--pillola-anello, transparent);
+  font: 800 16px/1.5 var(--f-testo); white-space: nowrap; }
+/* Gli stati del cruscotto (.stato con data-stato regolare, affollato, soglia) sono le stesse pillole piene; la misura
+   del testo resta quella del cruscotto (cruscotto.css), da leggere da lontano. */
+.stato[data-stato=regolare] { --pillola-fondo: var(--regolare); --pillola-testo: var(--su-regolare); }
+.stato[data-stato=affollato] { --pillola-fondo: var(--affollato); --pillola-testo: var(--su-affollato); }
+.stato[data-stato=soglia] { --pillola-fondo: var(--pieno-scuro); --pillola-testo: var(--bianco); --pillola-anello: var(--anello-pieno); }
+.stato[data-stato] { border: 0; border-radius: var(--pillola); background: var(--pillola-fondo); color: var(--pillola-testo);
+  box-shadow: inset 0 0 0 1.5px var(--pillola-anello, transparent); font-family: var(--f-testo); font-weight: 800; white-space: nowrap; }
