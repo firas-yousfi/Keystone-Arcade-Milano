@@ -38,8 +38,11 @@ class PagineStaticheTest extends ProvaBase {
 			// Nessun codice di stand e nessun indirizzo email scritto nei file: arriva tutto dalle chiamate.
 			assertThat(corpo(esito)).as(indirizzo).doesNotContainPattern("P[123]-[A-C]\\d\\d")
 					.doesNotContainPattern("@[a-z0-9-]+\\.[a-z]{2,}");
-			// Niente da indirizzi esterni a runtime (decisione sulle pagine web, M7 - T3).
-			assertThat(corpo(esito)).as(indirizzo).doesNotContain("http://").doesNotContain("https://");
+			// Niente da indirizzi esterni a runtime (decisione sulle pagine web, M7 - T3). L'unica eccezione è l'indirizzo del
+			// link all'app commerciale della Gestione (M9 - T30), che apre un'altra scheda e non carica niente nella pagina.
+			String daControllare = indirizzo.equals("/gestione.html") ? senzaIndirizzoDellAppCommerciale(corpo(esito))
+					: corpo(esito);
+			assertThat(daControllare).as(indirizzo).doesNotContain("http://").doesNotContain("https://");
 		}
 	}
 
@@ -120,6 +123,48 @@ class PagineStaticheTest extends ProvaBase {
 				.hasSize(7).allMatch(u -> u.matches("\"caratteri/[a-z0-9-]+\\.woff2\""));
 		assertThat(mvc.perform(get("/css/caratteri/orbitron-900.woff2")).andReturn().getResponse().getContentAsByteArray())
 				.isNotEmpty();
+	}
+
+	/**
+	 * Toglie dalla Gestione solo l'indirizzo del link all'app commerciale (M9 - T30), e solo se è un indirizzo di Power Apps
+	 * ({@code https://apps.powerapps.com/}): un altro indirizzo, anche in quel link, resta e il controllo lo trova.
+	 */
+	private static String senzaIndirizzoDellAppCommerciale(String pagina) {
+		return pagina.replaceAll("(<a class=\"pulsante app-commerciale\" href=\")https://apps\\.powerapps\\.com/[^\"]*\"",
+				"$1\"");
+	}
+
+	@Test
+	void lEccezioneDegliIndirizziEsterni_valeSoloPerPowerAppsNelLinkDellAppCommerciale() {
+		assertThat(senzaIndirizzoDellAppCommerciale(
+				"<a class=\"pulsante app-commerciale\" href=\"https://apps.powerapps.com/play/x?a=1\" target=\"_blank\">"))
+				.doesNotContain("https://");
+		assertThat(senzaIndirizzoDellAppCommerciale(
+				"<a class=\"pulsante app-commerciale\" href=\"https://esempio.test/apps.powerapps.com/\" target=\"_blank\">"))
+				.contains("https://");
+		assertThat(senzaIndirizzoDellAppCommerciale(
+				"<a class=\"pulsante\" href=\"https://apps.powerapps.com/play/x\">")).contains("https://");
+		assertThat(senzaIndirizzoDellAppCommerciale(
+				"<a class=\"pulsante app-commerciale\" href=\"https://apps.powerapps.com/x\"><img src=\"https://cdn.esempio.test/a.png\">"))
+				.contains("https://cdn.esempio.test/");
+	}
+
+	@Test
+	void laGestione_apreLAppCommerciale_inUnaNuovaScheda_eLaHomeNo() throws Exception {
+		// M9 - T30: nella testata della Gestione, accanto a «Esci», il link all'app commerciale con la planimetria 3D. Si
+		// apre in una nuova scheda, senza dare alla pagina aperta l'accesso a questa (rel="noopener"). Il nome per chi usa
+		// lettore di schermo o comandi vocali contiene esattamente il testo visibile (WCAG 2.5.3). La home pubblica non ha
+		// il link: l'app è per chi lavora nell'ufficio vendite.
+		Matcher link = Pattern.compile("<a class=\"pulsante app-commerciale\"[^>]*>(.*?)</a>")
+				.matcher(corpo(mvc.perform(get("/gestione.html")).andReturn()));
+		assertThat(link.find()).as("il link nella Gestione").isTrue();
+		assertThat(link.group()).contains("href=\"https://apps.powerapps.com/play/", "target=\"_blank\"",
+				"rel=\"noopener\"", "aria-label=\"Apri l'app commerciale (planimetria 3D), si apre in una nuova scheda\"");
+		String testoVisibile = link.group(1).replaceAll("<[^>]+>", "");
+		assertThat(testoVisibile).isEqualTo("Apri l'app commerciale (planimetria 3D)");
+		assertThat(link.find()).as("un solo link").isFalse();
+		assertThat(corpo(mvc.perform(get("/index.html")).andReturn())).doesNotContain("app-commerciale")
+				.doesNotContain("Apri l'app commerciale");
 	}
 
 	@Test
