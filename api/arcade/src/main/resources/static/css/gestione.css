@@ -2,6 +2,18 @@
 main { max-width: 1080px; }
 .barra-in { max-width: 1080px; }
 
+/* Il link all'app commerciale accanto a «Esci» (M9 - T30), con la pillola di comune.css. La pillola non si stringe: se
+   manca spazio va a capo il nome di chi è entrato. Sotto i 640 px il nome sta su una riga sua e sotto ci sono il link e
+   «Esci»; sui telefoni stretti il testo del link va su due righe, solo prima di «(planimetria 3D)». */
+.chi > #nome { min-width: 0; }
+.chi .app-commerciale { flex: none; flex-wrap: wrap; gap: 0 .3em; }
+@media (max-width: 639.98px) {
+  .chi { flex-wrap: wrap; width: 100%; row-gap: 8px; }
+  .chi > #nome { flex: 1 1 100%; }
+  .chi .app-commerciale { flex: 1 1 0; max-width: max-content; }
+  .chi .btn { flex: none; }
+}
+
 .schede { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
 .scheda { font: 600 14px var(--f-body); background: transparent; color: var(--muted); border: 0;
   border-bottom: 3px solid transparent; padding: 8px 12px; cursor: pointer; }
