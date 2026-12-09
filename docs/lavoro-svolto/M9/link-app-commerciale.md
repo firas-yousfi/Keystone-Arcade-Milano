@@ -80,6 +80,15 @@ La prova `laGestione_apreLAppCommerciale_inUnaNuovaScheda_eLaHomeNo` controlla:
 
   È costruito dal ramo di questa task, che parte da `main` al commit `cd45c35` (lo stesso del jar di M9 - T25) e cambia
   solo questa pagina.
+- **La pubblicazione su Azure e i controlli online**, il 9/12, con l'ok di Firas:
+
+  | Controllo | Esito |
+  |---|---|
+  | Deploy | 9/12 dalle 15:24:45 alle 15:26:56 ora italiana (14:24:45–14:26:56 UTC), fatto da Andrea Asselle (BAD): `RuntimeSuccessful`, 1 istanza riuscita e 0 fallite, sito `Running` |
+  | `app.jar` letto da Kudu | 28.689.712 byte, SHA-256 `E2AA295CF4DAFCA919FF112701C2D934543EAFA77256952920323A5DB065381A`: uguale al jar costruito dal ramo |
+  | Il jar di prima | quello di M9 - T25 (28.689.211 byte, SHA-256 `5DA1788F…BBF1`): Andrea Asselle ne tiene una copia per tornare indietro |
+  | Pagine online | `/`, `/accedi.html`, `/gestione.html`, `/portale.html` e `/cruscotto.html` rispondono `200`; `/api/` risponde `401`, come prima |
+  | Il link nella Gestione | dopo il login il pulsante «Apri l'app commerciale (planimetria 3D)» compare accanto a «Esci» e apre l'app ARCADE in una nuova scheda |
 
 ## Chi può aprire l'app
 
@@ -105,16 +114,15 @@ senza ricostruirlo:
   che va nel jar;
 - quindi un jar costruito da `main` avrebbe lo stesso contenuto, e ricostruirlo non serve.
 
-Dopo la pubblicazione:
-- dimensione e SHA-256 del jar su Azure si confrontano con quelli qui sopra;
-- online, entrati nella Gestione, il link apre l'app in una nuova scheda.
+Pubblicato il 9/12 alle 15:26: l'esito e i controlli online sono nella tabella di «Come l'ho provato».
 
 Per tornare indietro si ripubblica il jar di M9 - T25 (`docs/lavoro-svolto/M9/pagina-pubblica-online.md`).
 
 ## Cosa resta aperto
 
-1. **Pubblicazione e controllo online** (Andrea Asselle, col sì di Firas): impronta del jar su Azure e link aperto dalla
-   Gestione online, da scrivere qui.
+1. **Il controllo dello stato a fine deploy:** il comando `az` è andato in timeout mentre controllava lo stato
+   (`BuildSuccessful` con 0 istanze). Riletto subito dopo, era `RuntimeSuccessful`. Nella prossima pubblicazione, se
+   capita di nuovo, si rilegge lo stato prima di considerare il deploy fallito.
 2. **Presentazione dell'11/12** (M9 - T19 e M9 - T20): chi presenta dev'essere un utente abilitato all'app con la
    licenza; da scrivere nelle istruzioni della demo.
 3. **Il link dipende dall'app:** se l'app ARCADE si importa in un altro ambiente (`docs/lavoro-svolto/M9/trasloco.md`),
