@@ -95,7 +95,17 @@ La prova `laGestione_apreLAppCommerciale_inUnaNuovaScheda_eLaHomeNo` controlla:
 ## La pubblicazione
 
 Si pubblica il jar qui sopra, con il sì di Firas e la sua eccezione al congelamento del 9/12. Pubblica Andrea Asselle,
-come per M9 - T25. Dopo la pubblicazione:
+come per M9 - T25.
+
+**Si pubblica il jar del ramo, non uno costruito da `main`.** La scheda della task chiedeva il jar costruito da `main` dopo
+l'unione. Il 9/12 alle 14:44 **Firas ha dato l'ok a pubblicare quello già costruito dal ramo** (SHA-256 `E2AA295C…381A`),
+senza ricostruirlo:
+- il ramo partiva da `cd45c35`, il commit del jar di M9 - T25;
+- dopo il jar nel ramo è entrata solo l'unione di M9 - T25 (`6833d72`), che cambia due file in `docs/` e niente di quello
+  che va nel jar;
+- quindi un jar costruito da `main` avrebbe lo stesso contenuto, e ricostruirlo non serve.
+
+Dopo la pubblicazione:
 - dimensione e SHA-256 del jar su Azure si confrontano con quelli qui sopra;
 - online, entrati nella Gestione, il link apre l'app in una nuova scheda.
 
