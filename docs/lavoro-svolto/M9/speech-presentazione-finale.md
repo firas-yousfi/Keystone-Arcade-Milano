@@ -4,7 +4,7 @@ Autore: Vincenzo Angellotti (BID) · fatto il 9/12/2026 · ramo `m9-t18-speech-d
 
 **Relatori** (9/12): **Vincenzo Angellotti** presenta le slide; **Andrea Asselle** fa tutta la demo dal vivo, dal PC collegato al proiettore, e la racconta mentre la fa. Due voci sole: niente passaggi di parola durante la demo.
 
-**Durata:** 15 minuti: 3:45 di apertura, 7:00 di demo dal vivo, 3:30 di chiusura e 45 secondi di margine. I tempi sono **stimati**: si misurano con il cronometro alla prova generale (M9 - T20) e si correggono qui.
+**Durata:** 15 minuti: 3:45 di apertura, 7:00 di demo dal vivo, 3:30 di chiusura e 45 secondi di margine. I tempi sono **misurati**: alla prova generale del 9/12 (M9 - T20), con il cronometro, corrispondono a quelli scritti qui.
 
 **Cosa si proietta:** la presentazione in HTML `presentazione-finale.html`, con i colori del sito. Si apre nel browser e si mette a schermo intero con **F**. Ci si muove con **→** e **←**, **N** mostra le note di chi parla e **T** avvia il cronometro. I pulsanti della slide 5 aprono la demo in una scheda nuova; finita la demo si torna con **Alt+Tab**.
 
@@ -282,11 +282,11 @@ Le scelte sono di Firas, del 9/12; le motivazioni sono in `docs/decisioni/2026-1
 
 ## Cosa resta aperto
 
-- **Da confermare con Firas alla prova generale:**
+- **Confermato da Firas alla prova generale del 9/12:**
   - l'ordine delle slide: Keystone e il team sono alla fine, non all'inizio come il 7/12, e non c'è «le scelte»;
   - la frase sulla presenza come stima, per le uscite che mancano (slide 7 e demo «Durante»), che il 7/12 era tolta.
 
   Dettagli in `docs/decisioni/2026-12-09-presentazione-finale-in-html.md`.
-- **Tempi** da misurare con il cronometro alla prova generale (M9 - T20).
+- **Tempi** misurati con il cronometro alla prova generale del 9/12 (M9 - T20): corrispondono a quelli della tabella.
 - **Percorso della demo «Prima»:** stand, cliente e importi del contratto 2027 da allineare alle istruzioni di M9 - T19.
 - **Power BI:** l'indirizzo del report va scritto in cima a `presentazione-finale.html` (oggi il pulsante è spento).

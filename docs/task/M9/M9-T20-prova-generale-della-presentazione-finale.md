@@ -19,6 +19,13 @@ Provare la presentazione finale dell'11/12 una volta intera con i relatori, mock
 ## Contesto
 
 - **Nota dell'8/12.** Mercoledì la catena è: M9 - T25 (online entro le 11:00), poi M9 - T19 (Alessio, fino a circa le 14:00), poi questa task (dalle 15:00). Se uno dei tre slitta, la prova generale passa a giovedì 10/12 mattina e M9 - T4 al pomeriggio.
+- **Nota del 9/12.** Dopo `docs/decisioni/2026-12-09-presentazione-finale-in-html.md` la presentazione che si proietta è
+  `Presentazione finale/presentazione-finale.html`, e i due PowerPoint sono il piano B; i relatori sono due: Vincenzo
+  Angellotti presenta le slide e Andrea Asselle fa la demo. Dove questa scheda dice altro (il `.pptx` come presentazione
+  principale, «tre o quattro» relatori) vale la decisione. In sala si provano anche l'HTML a schermo intero, le note e il
+  cronometro (tasti **F**, **N**, **T**), i pulsanti della demo, il ritorno con Alt+Tab e la cartella `foto/` sul PC. Si
+  confermano le due scelte che la decisione lascia aperte (l'ordine delle slide e la frase sulle uscite): **decide Firas**.
+  Lo strumento per i Word, adattato allo speech a due voci, è `_fuori-repository/presentazione-sal/crea-word-finale.mjs`.
 - Questa task è il passo 6 di M8 - T13 (la prova con il cronometro) per la presentazione finale. Per il SAL 2 la sezione «Prove con il cronometro» di `copione-demo.md` non ha tempi scritti: qui si scrivono.
 - Si fa dopo il cambio di password e chiavi di M9 - T2: la prova usa i valori nuovi. Le password si danno ai relatori in privato.
 - La prova mostra anche la pagina pubblica online (anteprima con lo staff e il simulatore) e la Home e «Affollamento» dell'app, come scritto in `istruzioni-demo-finale.md` (M9 - T19).

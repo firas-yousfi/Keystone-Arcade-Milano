@@ -36,7 +36,7 @@ La casella si spunta, con la data, nella pull request della task. I codici non s
 | Ven 20/11 e 27/11 | Stato scritto al cliente |
 | Ven 27/11 | Congelamento delle funzioni: da qui solo correzioni |
 | Ven 4/12 | SAL 2: presentazione con demo sulle tre fasi |
-| Ven 11/12 | Consegna del progetto e presentazione finale (presentazione in PowerPoint e demo) |
+| Ven 11/12 | Consegna del progetto e presentazione finale (presentazione in HTML e demo) |
 | Mar 15/12 | Gli ambienti Developer non gestiti vengono sospesi |
 
 ## M0 — Avvio
@@ -288,7 +288,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Scrivere lo speech dell'11/12 per i relatori scelti da Firas, parte per parte, con i tempi misurati e le risposte alle domande probabili.
 - [ ] **M9 - T19** Istruzioni per avviare e far vedere la demo finale · Alessio (BID) · 3 h · entro 9/12
   - Cosa fare: Scrivere come si avvia la demo dell'11/12 e cosa si apre in ogni parte, con i dati controllati dopo il 4/12, le password nuove e il piano B.
-- [ ] **M9 - T20** Prova generale della presentazione finale · Firas (BID) · 3 h · entro 9/12
+- [x] **M9 - T20** Prova generale della presentazione finale · Firas (BID) · 3 h · entro 9/12 · fatto il 9/12 (il Word delle istruzioni si fa quando M9 - T19 è unita)
   - Cosa fare: Provare una volta la presentazione intera con i relatori e il cronometro, scrivere i tempi, provare il piano B e preparare i Word per i relatori.
 - [x] **M9 - T22** API pubblica dell'affollamento · Vincenzo (BID) · 3 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Aggiungere `GET /api/affollamento`, pubblica e senza numeri, con il livello di ogni padiglione: senza accesso solo i dati reali di oggi, con lo staff anche giorno e origine; fuori dal connector e dalla specifica.
