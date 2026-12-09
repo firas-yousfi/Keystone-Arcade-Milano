@@ -125,3 +125,17 @@ body.cruscotto .pad[data-stato=soglia] { border: 2px solid var(--pieno); box-sha
 .esito.rifiutata { border-color: var(--pieno); }
 .inquadratura { border-radius: var(--raggio-interno); }
 .scansione .btn.grande { min-height: 52px; font-size: 17px; }
+
+
+/* ── Rifinitura (M9 - T31) ─────────────────────────────────────────────────────────────────────────────────────── */
+/* Solo aspetto, tutto fermo: cambi di colore, bordo e ombra immediati. Nessun colore di testo nuovo. */
+
+/* Nelle tabelle la riga sotto il mouse si illumina un poco, per seguirla con l'occhio. */
+tbody tr:hover td { background: var(--vetro-chiaro); }
+
+/* I campi sotto il mouse prendono il bordo magenta (più contrastato di quello normale); spenti restano com'erano. */
+input:where(:not([type="checkbox"]):not([type="radio"]):not([type="file"])):not(:disabled):hover,
+select:not(:disabled):hover, textarea:not(:disabled):hover { border-color: var(--marchio); }
+
+/* Le colonne delle ore del portale e le barre dei giorni: un alone più morbido. */
+.giorni .t i { box-shadow: 0 0 12px -3px var(--marchio); }

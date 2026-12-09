@@ -222,3 +222,30 @@ a:hover { color: var(--link-sopra); }
 .stato[data-stato=soglia] { --pillola-fondo: var(--pieno-scuro); --pillola-testo: var(--bianco); --pillola-anello: var(--anello-pieno); }
 .stato[data-stato] { border: 0; border-radius: var(--pillola); background: var(--pillola-fondo); color: var(--pillola-testo);
   box-shadow: inset 0 0 0 1.5px var(--pillola-anello, transparent); font-family: var(--f-testo); font-weight: 800; white-space: nowrap; }
+
+  
+/* ── Rifinitura (M9 - T31) ─────────────────────────────────────────────────────────────────────────────────────── */
+/* Solo aspetto, tutto fermo: ombre, bordi, scrollbar e stati dei pulsanti. Nessun colore di testo nuovo. */
+
+/* La barra di scorrimento nei colori del sito, e la selezione del testo. */
+html { scrollbar-width: thin; scrollbar-color: var(--macchia-3) var(--fondo); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--fondo); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--marchio), var(--macchia-3)); border: 2px solid var(--fondo);
+border-radius: var(--pillola); }
+::selection { background: var(--marchio); color: var(--fondo); }
+
+/* La testata si stacca dal contenuto con un'ombra morbida. */
+.testata, .barra { box-shadow: 0 10px 30px rgba(8, 2, 22, 0.55); }
+
+/* Le schede in vetro: un velo viola attorno, oltre all'ombra di prima. */
+.vetro, .panel, .kp, .numeri, .esito, body.cruscotto .pad {
+box-shadow: var(--ombra-scheda), var(--riflesso), 0 0 44px -20px rgba(122, 60, 255, 0.55); }
+
+/* I pulsanti: sotto il mouse prendono un bagliore rosa, premuti si schiacciano un poco; la scelta attiva
+(aria-pressed) ha il bordo viola. Un pulsante spento non reagisce. */
+.pulsante[aria-pressed="true"], .btn[aria-pressed="true"] { border-color: var(--p3); }
+.pulsante:hover, .btn:hover, .scheda:hover, .seg label:hover span { box-shadow: 0 6px 22px -6px rgba(255, 46, 147, 0.55); }
+.pulsante[aria-pressed="true"]:hover, .btn[aria-pressed="true"]:hover { border-color: var(--marchio); }
+.pulsante:active, .btn:active, .scheda:active { transform: scale(0.97); }
+.btn[disabled]:hover, .btn[disabled]:active { box-shadow: none; transform: none; }
