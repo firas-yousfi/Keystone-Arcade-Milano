@@ -126,12 +126,33 @@ class AccessoTest extends ProvaBase {
 		String pagina = mvc.perform(get("/index.html")).andReturn().getResponse()
 				.getContentAsString(StandardCharsets.UTF_8);
 		assertThat(pagina).contains("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-				"href=\"css/affollamento.css\"", "<script type=\"module\" src=\"js/affollamento.js\">",
+				"href=\"css/comune.css\"", "href=\"css/affollamento.css\"",
+				"<script type=\"module\" src=\"js/affollamento.js\">",
 				"Anteprima con dati simulati, non è la situazione reale")
 				.doesNotContain("arcade.css", "href=\"#\"");
-		for (String risorsa : new String[] { "/css/affollamento.css", "/js/affollamento.js" }) {
+		for (String risorsa : new String[] { "/css/comune.css", "/css/affollamento.css", "/js/affollamento.js" }) {
 			assertThat(mvc.perform(get(risorsa)).andReturn().getResponse().getStatus()).as(risorsa).isEqualTo(200);
 		}
+	}
+
+	@Test
+	void iCaratteriDellaHomeSonoPubbliciENonScrivonoCookie() throws Exception {
+		// M9 - T27: i caratteri stanno sotto /css/ (pubblico come il CSS), con la loro licenza OFL; niente da internet.
+		for (String carattere : new String[] { "orbitron-700", "orbitron-900", "chakra-petch-400", "chakra-petch-500",
+				"chakra-petch-600", "chakra-petch-700", "press-start-2p-400" }) {
+			String percorso = "/css/caratteri/" + carattere + ".woff2";
+			MvcResult esito = mvc.perform(get(percorso)).andReturn();
+			assertThat(esito.getResponse().getStatus()).as(percorso).isEqualTo(200);
+			assertThat(esito.getResponse().getHeaders("Set-Cookie")).as(percorso).isEmpty();
+		}
+		assertThat(mvc.perform(get("/css/caratteri/OFL.txt")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8)).contains("SIL OPEN FONT LICENSE Version 1.1");
+		// I caratteri li dichiara comune.css, che caricano tutte le pagine; affollamento.css non prende niente da fuori.
+		assertThat(mvc.perform(get("/css/comune.css")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8)).contains("url(\"caratteri/orbitron-900.woff2\")")
+				.doesNotContain("http://", "https://");
+		assertThat(mvc.perform(get("/css/affollamento.css")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8)).doesNotContain("url(", "http://", "https://");
 	}
 
 	@Test
@@ -146,8 +167,8 @@ class AccessoTest extends ProvaBase {
 	@Test
 	void laHomeSenzaAccessoNonScriveCookie() throws Exception {
 		// Il piede dice «Questa pagina non usa cookie»: né la pagina né i suoi file ne scrivono a chi non ha l'accesso.
-		for (String percorso : new String[] { "/", "/index.html", "/css/affollamento.css", "/js/affollamento.js",
-				"/js/api.js" }) {
+		for (String percorso : new String[] { "/", "/index.html", "/css/comune.css", "/css/affollamento.css",
+				"/js/affollamento.js", "/js/api.js" }) {
 			MvcResult esito = mvc.perform(get(percorso)).andReturn();
 			assertThat(esito.getResponse().getHeaders("Set-Cookie")).as(percorso).isEmpty();
 		}

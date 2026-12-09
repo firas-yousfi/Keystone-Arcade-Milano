@@ -19,6 +19,19 @@ Rifinire il frontend della home pubblica vera (`index.html`, `css/affollamento.c
 ## Contesto
 
 - **Nota dell'8/12: cosa è cambiato.** La task era di Alessio e rifiniva `mockup/sito/variante-f.*` perché M9 - T24 la portasse nella pagina vera. M9 - T24 è stata fatta il 7/12 prima, partendo da F così com'è (`docs/lavoro-svolto/M9/pagina-pubblica.md`, «Cosa resta aperto», punto 1): rifinire il mockup non cambierebbe la pagina che si pubblica. Per questo (Firas, 7/12 sera, `docs/decisioni/2026-12-07-ordine-di-m9-dall-8-al-10-12.md`) la task passa a Vincenzo, che ha scritto la home, e si fa direttamente sulla pagina vera. `mockup/sito/` non si tocca più: è lo storico di M9 - T23 e la base di M9 - T17.
+- **Nota dell'8/12 sera: cambio di direzione.** Dopo le schermate «prima» (14 problemi della variante F, nello
+  storico), Firas e Vincenzo hanno deciso che la home pubblica non si rifinisce: prende l'**aspetto** del prototipo di
+  Alessio (`sito-arcade-milano.html`, fuori dal repository) e tiene il **comportamento** di M9 - T24
+  (`docs/decisioni/2026-12-08-home-pubblica-come-il-prototipo-di-alessio.md`). Cambiano quindi anche `index.html` e
+  `js/affollamento.js` (struttura, mappa 3D, schede, striscia in testata) e arrivano i caratteri in `css/caratteri/`
+  con la loro licenza. «Accedi» resta solo in testata e l'area riservata ha tre schede. I 14 problemi di prima restano
+  i controlli da rifare sulla versione nuova. Il resto di questa task (sei casi, cinque larghezze, accessibilità,
+  `prova.sh`, pulizia del database, storico) vale come prima.
+- **Nota del 9/12: pagine interne e striscia.** Su richiesta di Vincenzo, durante la task: la striscia che scorreva
+  sotto la testata è stata tolta (ripeteva livelli e stato), e le cinque pagine interne hanno preso l'aspetto della home
+  con un file comune, `css/comune.css`. Per questo, diversamente da quanto scritto sotto, `css/tema-f.css` e i cinque
+  HTML interni cambiano, ma solo nell'aspetto: script, id, classi lette dagli script, API e sicurezza restano come sono,
+  e `css/arcade.css` non si tocca. La decisione dell'8/12 ha un «Aggiornamento del 9/12» con il perché.
 - Issue #317. Le ore sono una ASSUNZIONE dell'assistente AI: Firas le conferma.
 - La grafica e le regole della variante F le ha decise il team, e Firas le ha confermate il 7/12 (`docs/decisioni/2026-12-07-grafica-della-pagina-pubblica.md`): marchio magenta `#FF2E93`, «vetro liquido» sopra tre macchie di colore, mappa dei padiglioni in prospettiva, solo tema scuro. Si rifinisce, non si ridisegna.
 - Cosa c'è già e come è stato provato: `docs/lavoro-svolto/M9/prove-di-grafica.md` (M9 - T23) e `docs/lavoro-svolto/M9/pagina-pubblica.md` (M9 - T24: tabella dei casi, schermate a 360, 768 e 1280 px). Non provati finora: telefono vero (lo prova M9 - T25), Safari e Firefox, lettore di schermo.

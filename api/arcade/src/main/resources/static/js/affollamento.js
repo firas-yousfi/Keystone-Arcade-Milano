@@ -1,6 +1,7 @@
-// La pagina pubblica dell'affollamento (index.html, M9 - T24): la variante F di M9 - T23 con i dati veri. Chiama
-// GET /api/affollamento (M9 - T22) all'apertura e poi ogni minuto, e disegna stato, avviso, «Dove andare ora», la mappa
-// con i tre pulsanti e il dettaglio. Viene da mockup/sito/variante-f.js senza la barra delle prove e i dati d'esempio.
+// La pagina pubblica dell'affollamento (index.html, M9 - T24, con l'aspetto del prototipo di Alessio da M9 - T27). Chiama
+// GET /api/affollamento (M9 - T22) all'apertura e poi ogni minuto, e disegna stato, avviso, «Dove
+// andare ora», la mappa 3D degli stand, le schede dei tre padiglioni e il dettaglio. Del prototipo non prende orologio,
+// curva simulata, profili finti né easter egg: livelli e ora sono sempre quelli della risposta.
 //
 // La pagina è pubblica: nessuna risposta, nemmeno un 401, manda alla pagina di accesso (AccessoTest lo controlla). Di
 // api.js si usano solo chiama, che non cambia mai pagina, e messaggioDi.
@@ -14,17 +15,21 @@ const VECCHI_DOPO_MS = 15 * 60_000;
 
 // I livelli come nella decisione del 7/12 (docs/decisioni/2026-12-07-livelli-di-affollamento.md), con le parole della
 // variante F: «Pieno» è soglia_superata dell'API e «soglia superata» del cruscotto. Mai solo il colore: c'è sempre il
-// testo. «ordine» sceglie dove andare, «alto» è l'altezza del blocco nella mappa.
+// testo. «ordine» sceglie dove andare; colore e altezza degli stand nella mappa li dà affollamento.css dal livello.
 const LIVELLI = {
-  regolare: { segno: '●', testo: 'Regolare', breve: 'regolare', ordine: 0, alto: 7,
+  regolare: { segno: '●', testo: 'Regolare', breve: 'regolare', ordine: 0,
     consiglio: 'Si gira bene: è il momento giusto per andarci.' },
-  affollato: { segno: '▲', testo: 'Affollato', breve: 'affollato', ordine: 1, alto: 15,
+  affollato: { segno: '▲', testo: 'Affollato', breve: 'affollato', ordine: 1,
     consiglio: 'C\'è gente, ma si gira.' },
-  soglia_superata: { segno: '!', testo: 'Pieno', breve: 'pieno', ordine: 2, alto: 26,
+  soglia_superata: { segno: '!', testo: 'Pieno', breve: 'pieno', ordine: 2,
     consiglio: 'Molto pieno: meglio passare più tardi.' },
-  non_disponibile: { segno: '', testo: 'Livello non disponibile', breve: 'non disponibile', ordine: 9, alto: 0,
+  non_disponibile: { segno: '', testo: 'Livello non disponibile', breve: 'non disponibile', ordine: 9,
     consiglio: 'Per questo padiglione il dato non c\'è: vale quello che vedi sul posto.' },
 };
+
+// La mappa: quante file di dieci stand ha ogni padiglione, come nel prototipo. È solo un disegno: il numero e la
+// posizione non sono quelli degli stand veri, e la pagina non mostra nessun dato degli stand.
+const FILE_DI_STAND = { P1: 5, P2: 4, P3: 4 };
 
 const elemento = (id) => document.getElementById(id);
 const livelloDi = (p) => (p.livello in LIVELLI ? p.livello : 'non_disponibile');
@@ -61,12 +66,38 @@ function conSegno(livello, testo) {
   return nodo;
 }
 
-// Le ombre a strati che fanno sembrare il blocco alto: una per ogni «em» di altezza (1em scala con la mappa).
-function ombra(alto) {
-  const strati = [];
-  for (let i = 1; i <= alto; i++) strati.push(`${i}em ${i}em 0 var(--ombra)`);
-  strati.push('0 0 30em var(--ombra)');
-  return alto > 0 ? strati.join(', ') : 'none';
+// La mappa 3D si costruisce una volta sola (o quando cambiano i padiglioni della risposta): un padiglione con il suo
+// pavimento, la sua scatola di vetro (tetto e quattro pareti, come nel prototipo) e i suoi stand, ognuno con tre facce. Le altezze cambiano un po' da uno stand all'altro con una sequenza
+// fissa, uguale per tutti; ad ogni aggiornamento cambia solo il livello del padiglione (data-livello), e il CSS fa il
+// resto. Un clic su un padiglione lo sceglie, come il suo pulsante.
+let codiciMappa = '';
+function costruisciMappa(padiglioni) {
+  const codici = padiglioni.map((p) => p.padiglione).join(' ');
+  if (codici === codiciMappa) return;
+  codiciMappa = codici;
+  let seme = 77;
+  const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+  let indice = 0;
+  elemento('quartiere').replaceChildren(...padiglioni.map((p) => {
+    const pad = crea('div', undefined, 'pad');
+    pad.dataset.pad = p.padiglione;
+    const piano = crea('div', undefined, 'piano');
+    const scatola = crea('div', undefined, 'scatola');
+    for (const parete of ['tetto', 'davanti', 'dietro', 'destra', 'sinistra']) scatola.append(crea('i', undefined, parete));
+    piano.append(scatola);
+    for (let k = 0; k < (FILE_DI_STAND[p.padiglione] ?? 4) * 10; k++) {
+      const stand = crea('div', undefined, 'st');
+      stand.style.setProperty('--r', caso().toFixed(3));
+      stand.style.setProperty('--i', indice++);
+      const cubo = crea('div', undefined, 'cubo');
+      cubo.append(crea('i', undefined, 't'), crea('i', undefined, 'f'), crea('i', undefined, 'r'));
+      stand.append(cubo);
+      piano.append(stand);
+    }
+    pad.append(crea('span', p.padiglione, 'nome'), piano);
+    pad.addEventListener('click', () => scegli(p.padiglione));
+    return pad;
+  }));
 }
 
 // Dove andare ora: i padiglioni con il livello più basso fra quelli che ne hanno uno, e quelli pieni da evitare.
@@ -74,11 +105,11 @@ function ombra(alto) {
 function doveAndare(padiglioni) {
   const conLivello = padiglioni.filter((p) => livelloDi(p) !== 'non_disponibile');
   if (conLivello.length === 0) {
-    return { nome: 'Nessun consiglio', sotto: '', frase: 'Adesso non abbiamo il livello dei padiglioni.' };
+    return { nome: 'Nessun consiglio', livello: null, sotto: '', frase: 'Adesso non abbiamo il livello dei padiglioni.' };
   }
   const minimo = Math.min(...conLivello.map((p) => LIVELLI[livelloDi(p)].ordine));
   if (minimo === LIVELLI.soglia_superata.ordine) {
-    return { nome: 'Tutti pieni', sotto: '', frase: 'Tutti i padiglioni sono pieni: meglio passare più tardi.' };
+    return { nome: 'Tutti pieni', livello: 'soglia_superata', sotto: '', frase: 'Tutti i padiglioni sono pieni: meglio passare più tardi.' };
   }
   const migliori = conLivello.filter((p) => LIVELLI[livelloDi(p)].ordine === minimo);
   const pieni = conLivello.filter((p) => livelloDi(p) === 'soglia_superata').map(numero);
@@ -87,6 +118,7 @@ function doveAndare(padiglioni) {
   if (pieni.length > 1) frase += ` I Padiglioni ${elenco(pieni)} sono pieni: passaci più tardi.`;
   return {
     nome: migliori.length === 1 ? `Padiglione ${numero(migliori[0])}` : `Padiglioni ${elenco(migliori.map(numero))}`,
+    livello: livelloDi(migliori[0]),
     sotto: migliori.map((p) => p.nome).join(' · '),
     frase,
   };
@@ -101,32 +133,48 @@ function scegli(codice) {
   disegnaPadiglioni();
 }
 
-// La mappa (solo per gli occhi), i tre pulsanti e il dettaglio del padiglione scelto.
+// La mappa (solo per gli occhi), le schede dei padiglioni (i pulsanti per scegliere) e il dettaglio del padiglione scelto.
 function disegnaPadiglioni() {
   const padiglioni = dati.per_padiglione;
   if (!padiglioni.some((p) => p.padiglione === scelto)) scelto = padiglioni[0]?.padiglione ?? null;
   if (scelto === null) return;
 
-  elemento('piano').replaceChildren(...padiglioni.map((p) => {
-    const blocco = crea('div', undefined, p.padiglione === scelto ? 'blocco scelto' : 'blocco');
-    blocco.dataset.pad = p.padiglione;
-    blocco.dataset.livello = livelloDi(p);
-    blocco.style.boxShadow = ombra(LIVELLI[livelloDi(p)].alto);
-    blocco.addEventListener('click', () => scegli(p.padiglione));
-    return blocco;
-  }));
+  costruisciMappa(padiglioni);
+  for (const pad of elemento('quartiere').children) {
+    const p = padiglioni.find((x) => x.padiglione === pad.dataset.pad);
+    pad.dataset.livello = livelloDi(p);
+    pad.classList.toggle('scelto', p.padiglione === scelto);
+  }
 
-  elemento('scegli').replaceChildren(...padiglioni.map((p) => {
-    const pulsante = crea('button');
-    pulsante.type = 'button';
+  // Ogni scheda, come nel prototipo: il codice grande e «Padiglione n», il nome, la pillola del livello con il segno, la
+  // frase del livello e le tacche (solo per gli occhi).
+  // Le schede si creano una volta sola e poi si aggiornano: ricrearle a ogni scelta toglierebbe il focus a chi usa la
+  // tastiera.
+  const contenitore = elemento('scegli');
+  if ([...contenitore.children].map((b) => b.dataset.pad).join(' ') !== padiglioni.map((p) => p.padiglione).join(' ')) {
+    contenitore.replaceChildren(...padiglioni.map((p) => {
+      const pulsante = crea('button');
+      pulsante.type = 'button';
+      pulsante.dataset.pad = p.padiglione;
+      const tacche = crea('span', undefined, 'tacche');
+      tacche.setAttribute('aria-hidden', 'true');
+      tacche.append(crea('i'), crea('i'), crea('i'));
+      const testa = crea('span', undefined, 'testa');
+      testa.append(crea('span', p.padiglione, 'codice'), crea('span', `Padiglione ${numero(p)}`, 'numero'));
+      pulsante.append(testa, crea('span', undefined, 'nome-pad'), crea('span', undefined, 'pillola'),
+        crea('span', undefined, 'frase'), tacche);
+      pulsante.addEventListener('click', () => scegli(p.padiglione));
+      return pulsante;
+    }));
+  }
+  for (const pulsante of contenitore.children) {
+    const p = padiglioni.find((x) => x.padiglione === pulsante.dataset.pad);
     pulsante.dataset.livello = livelloDi(p);
     pulsante.setAttribute('aria-pressed', String(p.padiglione === scelto));
-    const breve = crea('span', undefined, 'breve');
-    breve.append(conSegno(livelloDi(p), LIVELLI[livelloDi(p)].breve));
-    pulsante.append(crea('span', p.padiglione, 'codice'), breve);
-    pulsante.addEventListener('click', () => scegli(p.padiglione));
-    return pulsante;
-  }));
+    pulsante.querySelector('.nome-pad').textContent = p.nome;
+    pulsante.querySelector('.pillola').replaceChildren(conSegno(livelloDi(p), LIVELLI[livelloDi(p)].breve));
+    pulsante.querySelector('.frase').textContent = LIVELLI[livelloDi(p)].consiglio;
+  }
 
   const p = padiglioni.find((x) => x.padiglione === scelto);
   const livello = elemento('dettaglio-livello');
@@ -162,6 +210,12 @@ function mostraDati(corpo) {
   elemento('dove-nome').textContent = dove.nome;
   elemento('dove-sotto').textContent = dove.sotto;
   elemento('dove-sotto').hidden = dove.sotto === '';
+  const doveLivello = elemento('dove-livello');
+  doveLivello.hidden = dove.livello === null;
+  if (dove.livello) {
+    doveLivello.dataset.livello = dove.livello;
+    doveLivello.replaceChildren(conSegno(dove.livello, LIVELLI[dove.livello].testo));
+  }
   elemento('dove-frase').textContent = dove.frase;
   disegnaPadiglioni();
 }

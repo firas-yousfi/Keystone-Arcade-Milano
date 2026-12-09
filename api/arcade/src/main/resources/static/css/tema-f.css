@@ -1,80 +1,127 @@
-/* Il tema F delle pagine interne (M9 - T28): accesso, Gestione, portale, cruscotto e scansione prendono la grafica
-   della home pubblica (variante F, mockup/sito/variante-f.html). Decisione: docs/decisioni/2026-12-07-tema-f-per-le-pagine-interne.md.
+/* Il tema delle pagine interne: accesso, Gestione, portale, cruscotto e scansione. M9 - T28 l'ha fatto con la variante F
+   (docs/decisioni/2026-12-07-tema-f-per-le-pagine-interne.md); M9 - T27 le ha rese coerenti con la home nuova.
 
-   Come funziona: ogni pagina interna carica questo file per ULTIMO, dopo arcade.css e dopo il suo CSS (cruscotto.css,
-   gestione.css, scansione.css). Qui si ridefiniscono le variabili di quei file con i colori di F: le regole restano
-   quelle di arcade.css, che non si modifica. Un :root senza media vince sia sul tema chiaro sia su quello scuro dei file
-   caricati prima, quindi le pagine sono sempre scure.
+   Come funziona: ogni pagina interna carica arcade.css, il suo CSS (cruscotto.css, gestione.css, scansione.css), poi
+   comune.css e per ultimo questo file. Le parti uguali a quelle della home (colori, caratteri, sfondo, testata, logo,
+   schede in vetro, pulsanti, pillole dei livelli, focus) sono in comune.css. Qui ci sono solo:
+   - le variabili di arcade.css e dei CSS delle pagine, riportate a quelle di comune.css (un solo posto per ogni colore);
+   - gli adattamenti delle pagine interne: disposizione della testata, titoli e numeri, campi dei moduli, tabelle,
+     grafici, cruscotto, portale e scansione.
+   arcade.css non si modifica: un :root senza media qui vince sia sul suo tema chiaro sia su quello scuro.
 
-   Regole del tema: niente animazioni, niente macchie, niente sfocature dietro le superfici, niente caratteri da internet. Ogni testo
-   ha un contrasto di almeno 4,5:1 sul suo fondo: si controlla con `node contrasto-tema-f.mjs` dalla cartella api/arcade.
-   Le sezioni qui sotto sono il posto dove mettere mano per rifinire (M9 - T29). */
+   Regole: niente animazioni, niente sfocature, niente caratteri o immagini da fuori (i caratteri sono in comune.css).
+   Ogni testo ha un contrasto di almeno 4,5:1 sul suo fondo: si controlla con `node contrasto-tema-f.mjs` dalla cartella
+   api/arcade, e sulla pagina vera con la misura sui pixel (docs/lavoro-svolto/M9/rifinitura-frontend.md). */
 
 /* ── Variabili ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: dark;
-
-  /* fondo e superfici: il fondo di F e il suo «vetro» reso pieno, senza sfocatura */
-  --bg: #0D0720;
-  --surface: #1C1238;
-  --soft: #2A1F4A;
-  --line: #7A6E9E;
-
-  /* testo */
-  --ink: #F6F0FF;
-  --muted: #C9BEE3;
-
-  /* accento e allarme: il magenta del marchio di F e il colore «pieno» dei livelli */
-  --accent: #FF2E93;
-  --accent-strong: #FF7DBE;
-  --on-accent: #0D0720;
-  --crit: #FF6A4D;
-
-  /* caratteri: quelli di sistema, come la home pubblica */
-  --f-disp: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --f-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-
-  /* cruscotto (cruscotto.css): i tre padiglioni con i colori delle macchie di F, schiariti per il fondo scuro */
-  --p1: #18C8FF;
-  --p2: #FF7DBE;
-  --p3: #A98BFF;
-
-  /* stati (cruscotto.css e scansione.css): i livelli «regolare» e «affollato» di F; il testo sopra il rosso è scuro */
-  --ok: #34E0A1;
-  --warn: #FFC83D;
-  --su-stato: #0D0720;
-
-  /* il riflesso in alto del vetro di F, solo come ombra interna */
-  --riflesso: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --bg: var(--fondo);
+  --surface: var(--vetro-coprente);
+  --soft: var(--superficie-tenue);
+  --line: var(--bordo-campo);
+  --ink: var(--testo);
+  --muted: var(--testo-tenue);
+  --accent: var(--marchio);
+  --accent-strong: var(--link);
+  --on-accent: var(--fondo);
+  --crit: var(--pieno);
+  --ok: var(--regolare);
+  --warn: var(--affollato);
+  --su-stato: var(--fondo);
+  /* Testo in Chakra Petch, titoli e numeri grandi in Orbitron, come nella home. */
+  --f-disp: var(--f-titoli);
+  --f-body: var(--f-testo);
 }
 
-/* ── Fondo e superfici ─────────────────────────────────────────────────────────────────────────────────────────── */
-.panel, .kp, .numeri, .pad { box-shadow: var(--riflesso); }
+/* ── Testata ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Fondo, riga sotto e logo sono in comune.css. Qui l'altezza, quella della home (64 px); il contenuto della testata
+   resta allineato a quello della pagina (900 px, 1080 nella Gestione, tutta la larghezza nel cruscotto), come nella
+   home, dove testata e pagina sono larghe 1240. */
+.barra-in { min-height: 64px; padding: 10px 0; }
+body.cruscotto .testata { min-height: 64px; }
+.marchio { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+/* Nel cruscotto il nome della pagina è più grande (cruscotto.css): sui telefoni scende un poco, così resta accanto al logo. */
+@media (max-width: 419.98px) { .testata .marchio span:not(.logo) { font-size: 15px; } }
 
 /* ── Testo ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
-/* Titoli, note e numeri prendono già --ink e --muted da arcade.css: qui c'è solo quello che le variabili non bastano a dire. */
+h1, h2 { font-weight: 900; letter-spacing: .01em; }
+h3 { font-family: var(--f-body); font-weight: 700; }
 
-/* ── Moduli e pulsanti ─────────────────────────────────────────────────────────────────────────────────────────── */
-/* .btn resta chiaro con il testo scuro (--ink e --surface): il magenta con il testo bianco sarebbe sotto 4,5:1. */
-input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+/* ── Riquadri ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Il vetro è in comune.css. I numeri in riga (portale e cruscotto) hanno le divisioni sottili dentro la scheda. */
+.panel { padding: var(--spazio); }
+.kp, .numeri { gap: 0; }
+.kp > div, .numeri > div { background: transparent; box-shadow: -1px 0 0 var(--linea), 0 -1px 0 var(--linea); }
+.errore { border-radius: var(--raggio-interno); background: var(--vetro-coprente); }
+.fatto { background: var(--superficie-tenue); border-color: var(--linea); border-radius: var(--raggio-interno); }
+.nessun-dato { border: 1px dashed var(--linea-forte); border-radius: var(--raggio); background: var(--scuro); }
 
-/* Il pulsante «Scegli file» dei moduli di caricamento (Gestione): prende lo stile degli altri pulsanti del tema, non il grigio del browser. */
-input[type="file"] { max-width: 100%; }
-input[type="file"]::file-selector-button { font: 600 14px var(--f-body); color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; margin-right: 12px; cursor: pointer; }
+/* ── Moduli ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Campi e giorno tutti uguali: fondo scuro pieno, bordo che si vede (3:1), raggio delle cose interne, 44 px. Il :where
+   tiene la regola leggera come «input» di arcade.css: le misure delle pagine (il campo grande della scansione, quelli
+   piccoli nelle tabelle) restano le loro. */
+input:where(:not([type="checkbox"]):not([type="radio"]):not([type="file"])), select, textarea {
+  min-height: 44px; padding: 8px 14px; border: 1px solid var(--bordo-campo); border-radius: var(--raggio-interno);
+  background: var(--vetro-coprente); color: var(--testo); font-family: var(--f-testo); }
+input::placeholder { color: var(--testo-tenue); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--marchio); }
+td input:where(:not([type="checkbox"]):not([type="radio"]):not([type="file"])), td select { min-height: 36px; }
+/* «Scegli file» della Gestione: la pillola dei pulsanti (comune.css), qui perché è un pezzo del campo. */
+input[type="file"] { max-width: 100%; padding: 4px; border: 1px solid var(--bordo-campo); border-radius: var(--raggio-interno);
+  background: var(--vetro-coprente); }
+/* Il campo di ricerca dei contratti: abbastanza largo per il suo suggerimento («contratto, stand o azienda»). */
+input[type="search"] { width: 17em; max-width: 100%; }
+input[type="file"]::file-selector-button { min-height: 44px; margin-right: 12px; padding: 0 16px; border-radius: var(--pillola);
+  border: 1px solid var(--linea-forte); background: var(--vetro-chiaro); color: var(--testo); font: 700 14px var(--f-testo);
+  cursor: pointer; }
 
 /* ── Tabelle ───────────────────────────────────────────────────────────────────────────────────────────────────── */
-/* Le tabelle della Gestione usano --line e --muted: niente da aggiungere per ora. */
+/* Su un fondo scuro pieno, così il testo piccolo resta sopra 4,5:1 qualunque cosa ci sia dietro. */
+/* position: relative tiene dentro lo scorrimento della tabella anche le etichette per i lettori di schermo (.solo-lettore,
+   assolute): senza, a 320 px allungavano la pagina di lato. */
+.tabella { position: relative; background: var(--vetro-coprente); border: 1px solid var(--linea); border-radius: var(--raggio-interno); }
+th, td { border-bottom-color: var(--linea); }
+
+/* ── Gestione ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Le schede sono pillole (comune.css): quella aperta è piena. */
+.schede { gap: 8px; border-bottom: 0; }
+.edizione { border-color: var(--linea); border-radius: var(--raggio-interno); background: var(--scuro); }
 
 /* ── Cruscotto ─────────────────────────────────────────────────────────────────────────────────────────────────── */
-/* Gli stati hanno sempre la parola («● regolare», «▲ affollato», «! soglia superata») e ogni padiglione il suo riquadro
-   con il nome: il colore non è mai l'unica informazione. */
+/* «Dati reali / Simulati»: due pillole (comune.css), quella scelta piena. Il focus sta fuori, come per gli altri pulsanti. */
+.seg { gap: 8px; border: 0; border-radius: 0; overflow: visible; }
+.seg input:focus-visible + span { outline: 3px solid var(--bianco); outline-offset: 3px; }
+/* I padiglioni sono schede in vetro (comune.css); quello oltre la soglia ha il bordo e l'alone rossi. Gli stati sono le
+   pillole piene dei livelli (comune.css), sempre con la parola. */
+body.cruscotto .pad[data-stato=soglia] { border: 2px solid var(--pieno); box-shadow: var(--ombra-scheda), 0 0 26px -6px var(--pieno); }
+.barra-capienza { background: var(--tacca-spenta); }
+.barra-capienza i { box-shadow: 0 0 12px var(--regolare); }
+.pad[data-stato=affollato] .barra-capienza i { box-shadow: 0 0 12px var(--affollato); }
+.pad[data-stato=soglia] .barra-capienza i { box-shadow: 0 0 12px var(--pieno); }
+.soglia { border-radius: var(--raggio-interno); }
+/* I numeri sono in Orbitron, più largo del carattere di prima: un numero non va mai a capo; sul telefono i numeri in
+   testa vanno uno per riga e la percentuale del padiglione scende sotto il numero se non c'è posto. */
+.numeri dd, .pad-numero b, .quota > b { white-space: nowrap; overflow-wrap: normal; }
+.pad-numero { flex-wrap: wrap; }
+@media (max-width: 599.98px) {
+  .numeri { grid-template-columns: minmax(0, 1fr); }
+  .numeri dd { font-size: clamp(30px, 11vw, 44px); }
+  .pad-numero b { font-size: clamp(36px, 13vw, 48px); }
+}
+.grafico .griglia { stroke: var(--linea-forte); }
+
+/* ── Portale ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+/* Le barre delle visite: il gradiente magenta → azzurro della testata; le colonne delle ore in magenta. */
+.giorni .t { background: var(--tacca-spenta); border-radius: var(--pillola); }
+.giorni .t i { background: linear-gradient(90deg, var(--marchio), var(--p1)); border-radius: var(--pillola); }
+.ore i { background: var(--marchio); box-shadow: 0 0 10px -2px var(--marchio); }
 
 /* ── Scansione ─────────────────────────────────────────────────────────────────────────────────────────────────── */
-/* Il riquadro della fotocamera resta nero (#000 in scansione.css): è l'immagine, non la pagina. */
-
-/* ── Focus ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
-/* Bianco e spesso 3 px su tutto, come nella home pubblica. */
-:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
-/* Le scelte «Dati reali / Simulati» del cruscotto: il bordo sta dentro il pulsante (il gruppo taglia quello che esce);
-   l'anello scuro sotto il bianco lo fa vedere anche sulla scelta attiva, che è chiara. */
-.seg input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--bg); }
+/* L'esito è una scheda in vetro (comune.css) con la striscia a sinistra del suo colore, e il titolo a parole. Il riquadro
+   della fotocamera resta nero: è l'immagine, non la pagina. */
+.esito { border-left: 6px solid var(--testo-tenue); }
+.esito.registrata { border-color: var(--regolare); }
+.esito.rifiutata { border-color: var(--pieno); }
+.inquadratura { border-radius: var(--raggio-interno); }
+.scansione .btn.grande { min-height: 52px; font-size: 17px; }
