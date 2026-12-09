@@ -284,7 +284,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Il README non parla più della sandbox ITS e rimanda a `trasloco.md` (fatto con M9 - T2); restano: scrivere che date e listino 2027 sono provvisori e il limite delle uscite, e farlo leggere a una persona che non conosce il progetto (resto di M8 - T9).
 - [x] **M9 - T21** Decisione: livelli di affollamento · Vincenzo (BID) prepara, decide il team · 1 h · entro 7/12 · fatto il 7/12
   - Cosa fare: Preparare per il team una sola definizione dei livelli regolare, affollato e soglia superata per pagina pubblica, app e cruscotto, con le opzioni (livello in `GET /api/presenze`, solo nella chiamata pubblica, 70% nel database) e la raccomandazione; poi decide il team.
-- [ ] **M9 - T18** Speech della presentazione finale · Vincenzo (BID) · 3 h · entro 8/12 · **decide Firas: i relatori (tre o quattro)**
+- [x] **M9 - T18** Speech della presentazione finale · Vincenzo (BID) · 3 h · entro 8/12 · **decide Firas: i relatori (tre o quattro)** · fatto il 9/12
   - Cosa fare: Scrivere lo speech dell'11/12 per i relatori scelti da Firas, parte per parte, con i tempi misurati e le risposte alle domande probabili.
 - [ ] **M9 - T19** Istruzioni per avviare e far vedere la demo finale · Alessio (BID) · 3 h · entro 9/12
   - Cosa fare: Scrivere come si avvia la demo dell'11/12 e cosa si apre in ogni parte, con i dati controllati dopo il 4/12, le password nuove e il piano B.
