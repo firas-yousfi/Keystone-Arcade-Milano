@@ -304,7 +304,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Rifinire `css/tema-f.css` (e se serve i CSS delle pagine) perché le cinque pagine interne siano belle e leggibili da 320 a 1440 px, coerenti con la home pubblica; solo l'aspetto, nessuna funzione cambia; contrasto, focus e bersagli controllati.
 - [x] **M9 - T30** Link all'app commerciale dalla Gestione · Vincenzo (BID) · 1 h · entro 9/12 · fatto il 9/12
   - Cosa fare: Nella testata della Gestione, accanto a «Esci», un pulsante a pillola che apre l'app commerciale con la planimetria 3D in una nuova scheda; poi ripubblicare l'API su Azure (eccezione al congelamento concessa da Firas il 9/12).
-- [ ] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12 · ore 11:00
+- [x] **M9 - T25** Pubblicazione e prova online della pagina pubblica · Vincenzo (BID) · 1 h · entro 9/12 · ore 11:00 · fatto il 9/12
   - Cosa fare: Costruire il pacchetto con tutti i test verdi, farlo pubblicare su Azure da chi ha l'accesso col sì di Firas, provare online (anche da un telefono vero) che senza accesso si vede solo il reale di oggi e avvisare Alessio e Andrea Comin.
 - [x] **M9 - T26** Home e affollamento nell'app · Andrea Asselle (BAD) · 4 h · entro 8/12 · ore 20:00 · fatto l'8/12
   - Cosa fare: Nell'app, una Home con i pulsanti per ruolo e una schermata «Affollamento» con gli stessi livelli della pagina pubblica, aggiornata al massimo una volta al minuto; poi avvisare Andrea Comin per l'esportazione.
