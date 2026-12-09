@@ -10,7 +10,7 @@
 | **Entro** | martedì 8/12, sera (M9 - T25 costruisce il pacchetto mercoledì 9/12 e deve partire entro le 11:00) |
 | **Ramo** | `m9-t27-rifinitura-del-frontend-della-pagina-pubblica` |
 | **Dipende da** | M9 - T23, M9 - T24 |
-| **Sblocca** | M9 - T25, M9 - T4 |
+| **Sblocca** | M9 - T25, M9 - T31, M9 - T4 |
 
 ## Obiettivo
 
