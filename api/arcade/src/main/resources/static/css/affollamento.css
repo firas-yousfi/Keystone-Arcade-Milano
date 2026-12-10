@@ -220,6 +220,11 @@ h1 em, .area-riservata h2 em { font-style: normal; color: var(--link); }
 /* L'area riservata: Gestione, Portale e Cruscotto. «Accedi» sta solo in testata. */
 .area-riservata { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 .area-riservata h2 { font: 900 clamp(24px, 5vw, 38px)/1.1 var(--f-titoli); }
+/* Sul computer questo titolo finisce sopra un disegno di sfondo (M9 - T32): il fondo scuro lo tiene leggibile. */
+@media (min-width: 761px) {
+  .area-riservata h2 { width: fit-content; margin: -4px 0 -4px -14px; padding: 4px 14px; border-radius: var(--raggio-interno);
+    background: var(--testata); }
+}
 .area-riservata ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
 .area-riservata a { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; height: 100%; min-height: 64px;
   padding: var(--spazio); color: var(--testo); text-decoration: none; transition: transform .3s, border-color .3s; }
