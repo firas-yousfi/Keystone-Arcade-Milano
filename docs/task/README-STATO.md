@@ -312,7 +312,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Rifinire solo con CSS la grafica e gli effetti della home pubblica e delle pagine interne (`css/comune.css`, `css/affollamento.css`, `css/tema-f.css`): scrollbar, ombre e bordi dei riquadri, effetti al passaggio del mouse, pulsanti, titoli, ingresso della home. Il movimento (animazioni e transizioni) solo nella home, in `affollamento.css`: nelle pagine interne i due test e le decisioni del 7/12 e dell'8/12 lo vietano. Nessuna funzione cambia, JavaScript e API non si toccano; contrasto, focus e `prefers-reduced-motion` restano rispettati; controllo da 320 a 1440 px. A task finita, il messaggio già pronto nella scheda va ad Andrea Asselle o ad Andrea Comin, che pubblicano su Azure solo col sì di Firas (M9 - T30 è già fatta).
 - [x] **M9 - T32** Disegni di sfondo nel sito · Firas (BID) · 2 h · entro 10/12 · **decide Firas: l'eccezione al congelamento di Azure per pubblicare** (data il 10/12) · fatto il 10/12
   - Cosa fare: Mettere dietro le pagine del sito i disegni di personaggi, una coppia per schermata, senza cambiare nessuna funzione; poi pubblicare il pacchetto su Azure.
-- [ ] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12
+- [x] **M9 - T4** Raccolta M9 · Firas (BID) · 1 h · entro 10/12 · fatto il 10/12
   - Cosa fare: Scrivere il riepilogo di M9 e produrre `docs/lavoro-svolto/M9/README-M9.docx`, il documento Word per il cliente.
 - [ ] **M9 - T3** Prova dopo il trasloco · Andrea Comin (BAD) · 3 h · entro 9/12 · **scartata il 2/12: non si fa** (nessun trasloco: il controllo dei numeri è in M9 - T2)
   - Cosa fare: Provare che app, flussi, connector, report e pagine web funzionano nell'installazione di M9 - T2, con gli stessi numeri di prima.

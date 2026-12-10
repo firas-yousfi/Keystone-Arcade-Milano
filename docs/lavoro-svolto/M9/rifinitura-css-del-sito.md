@@ -35,6 +35,7 @@ Non ho provato: le schermate «prima» e «dopo» (non fatte), le larghezze di 3
 - La mappa 3D della home non ha animazioni nuove, per non farla sfarfallare.
 - Nessun colore di testo nuovo: le coppie di contrasto non sono cambiate e contrasto-tema-f.mjs non è stato toccato.
 
+<!-- solo team -->
 ## Cosa resta aperto
 
 - Le schermate prima e dopo non ci sono.
@@ -57,9 +58,10 @@ Firas ha deciso che la pull request la univo io e ha dato il sì alla pubblicazi
 
 Il 10/12 Alessio ha riferito che il jar è stato pubblicato su Azure da chi ha l'accesso, col sì di Firas. Il deploy e i suoi controlli (dimensione, SHA-256, pagine online) li ha fatti chi pubblica: qui non li ripeto e non li ho ricontrollati. Nessuna password, chiave o indirizzo è scritto in questo file.
 
+<!-- fine solo team -->
 ## Chiusura (10/12, Firas Yousfi)
 
-**Online davvero dalle 16:25 del 10/12.** Nel pomeriggio, confrontando i file, su Azure c'erano ancora i tre fogli di stile di prima di questa task. Sono saliti con il pacchetto di M9 - T32, che li contiene (SHA-256 `21bbf3e2…a5495e`); dopo la pubblicazione i file online coincidono con quelli del pacchetto.
+**Online<!-- solo team --> davvero<!-- fine solo team --> dalle 16:25 del 10/12.**<!-- solo team --> Nel pomeriggio, confrontando i file, su Azure c'erano ancora i tre fogli di stile di prima di questa task. Sono saliti con il pacchetto di M9 - T32, che li contiene (SHA-256 `21bbf3e2…a5495e`); dopo la pubblicazione i file online coincidono con quelli del pacchetto.<!-- fine solo team -->
 
 I controlli che qui sopra risultavano non fatti, sul pacchetto pubblicato avviato in locale, in Firefox, con utenti di prova poi cancellati (5 utenti prima e 5 dopo):
 

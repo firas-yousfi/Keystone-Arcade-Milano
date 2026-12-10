@@ -33,9 +33,11 @@ Non ho provato: la larghezza di 320 px, lo zoom al 200%, un telefono vero.
 
 ## Il pacchetto consegnato il 10/12
 
-Costruito con `bash prova.sh clean package` (405 test, BUILD SUCCESS) da `main` più le modifiche di questa task, **non
-ancora nel repository** (scelta di Firas): `arcade-0.0.1-SNAPSHOT.jar`, 29.910.670 byte, SHA-256
+<!-- solo team -->
+Costruito con `bash prova.sh clean package` (405 test, BUILD SUCCESS) da `main` più le modifiche di questa task, allora
+non ancora nel repository (scelta di Firas; sono in `main` dal 10/12, pull request #355): `arcade-0.0.1-SNAPSHOT.jar`, 29.910.670 byte, SHA-256
 `21bbf3e2d1e3dfdb0f63e69141e478a84e3ae32957523331d62e4f3c97a5495e`.
+<!-- fine solo team -->
 
 Provato avviando il solo jar sul database locale: pagine pubbliche `200`, dati chiusi senza accesso (`401`), ogni ruolo
 vede solo il suo (`403` sul resto), e presenze, visite dello stand, utenti e listino dell'API uguali a quelli del
@@ -43,8 +45,8 @@ database.
 
 ## La pubblicazione su Azure
 
-- **Chi e quando:** Firas Yousfi, dalla Cloud Shell con `az webapp deploy --type jar`, il 10/12 alle 16:25 (15:25 UTC).
-  Prima del comando la dimensione e lo SHA-256 del file caricato coincidevano con quelli sopra.
+- **Chi e quando:** Firas Yousfi,<!-- solo team --> dalla Cloud Shell con `az webapp deploy --type jar`,<!-- fine solo team --> il 10/12 alle 16:25 (15:25 UTC).<!-- solo team -->
+  Prima del comando la dimensione e lo SHA-256 del file caricato coincidevano con quelli sopra.<!-- fine solo team -->
 - **Esito:** `RuntimeSuccessful`, 1 istanza. Database, impostazioni e chiavi non toccati.
 - **Controlli online, senza accesso:** i 46 file delle pagine sono identici a quelli del jar; pagine e disegni `200`;
   `/api/io`, `/api/presenze`, `/web/sessione` e `/web/gestione/utenti` `401`; `/api/affollamento` risponde «Nessun
@@ -53,6 +55,7 @@ database.
 ## Cosa resta aperto
 
 - Nel cruscotto i disegni si vedono poco: i riquadri occupano tutta la larghezza.
+<!-- solo team -->
 - I diritti sui personaggi (vedi la decisione).
-- Le modifiche non sono ancora in `main`: un pacchetto costruito da `main` toglierebbe i disegni dal sito.
+<!-- fine solo team -->
 - Online, con un accesso vero: Gestione, portale e cruscotto.
