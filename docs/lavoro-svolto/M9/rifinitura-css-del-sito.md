@@ -51,3 +51,8 @@ Dopo l'unione della pull request #350 (commit di merge 0c607b3) ho costruito il 
 | SHA-256 | 866e2d57e1b42ee0c3dcc7a250545bc2db24ddfb840cf9d186729563697117b6 |
 
 Firas ha deciso che la pull request la univo io e ha dato il sì alla pubblicazione su Azure, con l'eccezione al congelamento solo per questo jar. Il messaggio per la pubblicazione è stato mandato il 9/12 a chi ha l'accesso ad Azure; l'esito del deploy lo scrive chi pubblica. Le schermate prima e dopo non servono (Firas, 9/12).
+
+
+## Pubblicazione su Azure
+
+Il 10/12 Alessio ha riferito che il jar è stato pubblicato su Azure da chi ha l'accesso, col sì di Firas. Il deploy e i suoi controlli (dimensione, SHA-256, pagine online) li ha fatti chi pubblica: qui non li ripeto e non li ho ricontrollati. Nessuna password, chiave o indirizzo è scritto in questo file.
