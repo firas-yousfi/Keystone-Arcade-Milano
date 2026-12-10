@@ -216,6 +216,7 @@ Tra gli indirizzi disponibili nell'ambiente locale:
 
 | Pagina | Percorso |
 |---|---|
+| Affollamento dei padiglioni, pubblica | `/` |
 | Accesso | `/accedi.html` |
 | Gestione | `/gestione.html` |
 | Portale espositore | `/portale.html` |
@@ -263,6 +264,7 @@ La verifica dei risultati confronta le informazioni mostrate dalle interfacce co
 Per eseguire la riconciliazione, dalla cartella `db/`, con Docker avviato e il file `.env` configurato, usare Bash:
 
 ```bash
+set -a; . ./.env; set +a
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U "$DB_AMMINISTRATORE" -d "$DB_NOME" -f - < prove/riconciliazione.sql
 ```
 
@@ -304,13 +306,14 @@ Il sistema viene consegnato a Factory Studios l'11 dicembre 2026. Dopo la conseg
 
 L'ambiente Power Platform Developer condiviso è utilizzato per lo sviluppo e le prove. Dal 15 dicembre 2026 le app e i flussi ospitati in tale ambiente non saranno più raggiungibili; la sua successiva eliminazione è prevista dal 15 gennaio 2027.
 
-L'API e il database restano su Azure. La gestione e il pagamento delle risorse dopo la consegna dovranno essere concordati con Factory Studios; eventuali trasferimenti nel tenant del cliente saranno valutati separatamente.
+L'API e il database restano su Azure. Dopo la consegna li paga e li gestisce Factory Studios; come avviene il passaggio dall'abbonamento attuale si concorda con il cliente (`docs/decisioni/2026-12-08-azure-pc-della-presentazione-e-righe-del-cruscotto.md`). Eventuali trasferimenti nel tenant del cliente saranno valutati separatamente.
 
 Il pacchetto di consegna comprende:
 - soluzione Power Platform esportata;
 - API;
 - database con le relative migrazioni;
 - adattatori;
+- report Power BI;
 - istruzioni per ricostruire e utilizzare il sistema.
 
 ## Licenze e costi
@@ -330,7 +333,7 @@ La scelta delle licenze e la titolarità dei costi devono essere confermate prim
 ## Limiti noti e aspetti da completare
 
 - L'ambiente Power Platform Developer utilizzato per lo sviluppo non è un ambiente di produzione permanente.
-- La continuità dell'hosting Azure dopo la consegna deve essere concordata con Factory Studios.
+- Il passaggio di Azure dall'abbonamento Azure for Students a Factory Studios, che dopo la consegna lo paga e lo gestisce, è ancora da concordare.
 - La chiave condivisa utilizzata per l'integrazione del connettore è meno sicura di un sistema basato su credenziali personali.
 - La permanenza media dei visitatori pari a quattro ore è una stima dichiarata e non una misurazione individuale certificata.
 - Il cliente ha riferito al SAL 2 (4 dicembre 2026) che il QR del biglietto viene letto sia all'entrata sia all'uscita, ma i dati delle uscite non sono stati messi a disposizione del team e il sistema non le usa: ogni lettura valida conta come ingresso e le persone presenti restano una stima con permanenza di quattro ore. Con i dati delle uscite la presenza potrebbe diventare una misura (ingressi meno uscite: opzione B in `docs/decisioni/2026-11-08-presenze-permanenza-capienze.md`).

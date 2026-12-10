@@ -2,17 +2,17 @@
 
 Autore: Firas Yousfi (team Keystone) · 10/12/2026 · task M9 - T4
 
-L'11/12 consegniamo il sistema funzionante; dopo lo valuta e decide Factory Studios. Il pacchetto è il repository: soluzione Power Platform, API, database, caricamenti, simulatore e report Power BI (`trasloco.md`). API e database stanno nell'abbonamento Azure for Students di Albert Buche Spinu; dopo la consegna li paga e li gestisce il cliente. **Dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili.**
+L'11/12 consegniamo il sistema funzionante; dopo lo valuta e decide Factory Studios. Il pacchetto è il repository: soluzione Power Platform, API, database, caricamenti, simulatore e report Power BI (`trasloco.md`). API e database stanno nell'abbonamento Azure for Students di Albert Buche Spinu; dopo la consegna li paga e li gestisce il cliente. **Dal 15/12 app e flussi dell'ambiente Developer non sono raggiungibili.** Dove un capitolo dice altro, vale questa pagina.
 
 **Fatto**
 
-- **Dopo il SAL 2:** app e flusso corretti, contratti di prova tolti, report aggiornato, numeri confrontati, password e chiavi cambiate, isolamento e minori controllati, README aggiornato, presentazione finale preparata.
-- **Sito e app:** affollamento sulla pagina pubblica e nell'app, grafica nuova delle pagine interne, collegamento all'app commerciale, rifinitura (M9 - T31) e disegni di sfondo (M9 - T32). Sito online dal 10/12 alle 16:25; 405 prove automatiche, nessuna fallita.
+- **Sistema:** app e flusso corretti, contratti di prova tolti, report aggiornato, numeri confrontati, chiavi e password cambiate (non quella dell'API verso il database), isolamento e minori controllati, README aggiornato, presentazione preparata.
+- **Sito e app:** affollamento sulla pagina pubblica e nell'app, grafica nuova delle pagine interne, collegamento all'app commerciale, rifinitura (M9 - T31) e disegni di sfondo (M9 - T32). Questa versione è online dal 10/12 alle 16:25; 405 prove automatiche, nessuna fallita.
 - **Non fatte:** M9 - T3, scartata il 2/12; M9 - T10, scartata il 7/12.
 
 **Numeri, 2024 e 2025:** visitatori unici 41.434 e 49.441; presenze 45.670 e 54.619; saturazione 66,11% e 70,84%; ricavo per m² 159,15 e 170,79 €; picco di presenze stimate 15.859 e 19.243.
 
-**Domande del 4/12** (`esito-sal2.md`): codici dei biglietti 2026, date e listino 2027 restano **provvisori**; sulle uscite il sistema non cambia (Firas, 7/12).
+**Domande del 4/12** (`esito-sal2.md`): su codici dei biglietti 2026, date e listino 2027 non c'è risposta, restano **provvisori**; il QR letto anche in uscita, detto a voce, non cambia il sistema senza i dati (Firas, 7/12).
 
 **Decisioni** (`docs/decisioni/`): `2026-12-02-raccolta-m8.md`, `2026-12-07-livelli-di-affollamento.md`, `2026-12-07-grafica-della-pagina-pubblica.md`, `2026-12-07-tema-f-per-le-pagine-interne.md`, `2026-12-08-azure-pc-della-presentazione-e-righe-del-cruscotto.md`, `2026-12-10-disegni-di-sfondo.md`.
 
