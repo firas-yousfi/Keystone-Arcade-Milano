@@ -1,6 +1,6 @@
 # M9 - T6 · Controlli di isolamento e minori rimasti
 
-Autore: Alessio Bonina (BID), con l'assistente AI. Data: 9/12/2026. Ramo: `m9-t6-controlli-di-isolamento-e-minori-rimasti`.
+Autore: Alessio Bonina (BID). Data: 9/12/2026. Ramo: `m9-t6-controlli-di-isolamento-e-minori-rimasti`.
 
 Il documento chiude i controlli che la prova «dopo» di M8 (`docs/lavoro-svolto/M8/prova-dopo.md`) aveva lasciato non verificati. I quattro controlli sono fatti: tre il 9/12 e il quarto, la prelazione dall'app, il 10/12 con Babacar.
 
