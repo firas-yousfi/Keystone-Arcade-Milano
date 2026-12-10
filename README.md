@@ -98,6 +98,22 @@ La collaborazione tra i gruppi riguarda in particolare il modello dei dati, la d
 
 Le procedure seguenti sono destinate allo sviluppo e alle prove. Non devono essere considerate istruzioni per la messa in produzione.
 
+### Cosa serve e come si scarica
+
+- Git. Su Windows tutti i comandi di questa pagina si danno da **Git Bash**, che si installa con Git.
+- Docker Desktop, avviato.
+- Node.js 20.12 o successivo.
+- Solo per le app e per il report: un ambiente Power Platform e Power BI Desktop.
+
+Il repository è privato: serve un account GitHub che vi abbia accesso.
+
+```bash
+git clone https://github.com/firas-yousfi/Keystone-Arcade-Milano.git
+cd Keystone-Arcade-Milano
+```
+
+I passi da 1 a 6 si fanno in ordine.
+
 ### 1. Database
 
 Requisiti: PostgreSQL tramite Docker e ambiente Bash.
@@ -142,51 +158,43 @@ L'applicazione utilizza il database e rende disponibili le operazioni tramite AP
 http://localhost:8080
 ```
 
-Per interrompere l'applicazione usare `Ctrl+C`.
+La prima volta scarica Java e le librerie, quindi ci mette di più. All'avvio scrive due chiavi: quella dei varchi serve al simulatore (passo 6). Lasciare aperto questo terminale e continuare in un secondo.
+
+Per interrompere l'applicazione usare `Ctrl+C`. Se il browser non mantiene l'accesso su `http://localhost`, avviare con `ARCADE_COOKIE_SICURO=false bash avvia.sh`.
+
+I test dell'API si lanciano dalla stessa cartella con `bash prova.sh`: usano un database di prova a parte.
 
 Le chiavi e le credenziali devono essere configurate nell'ambiente e non inserite nei file del repository.
 
 Istruzioni: `api/arcade/LEGGIMI.md`.
 
-### 3. Adattatori e simulatore
+### 3. Caricamento dei dati
 
-Requisiti: Node.js 20.12 o successivo.
-
-Dalla cartella `caricamento/`, installare le dipendenze:
+Il database appena creato è vuoto. Dalla cartella `caricamento/`, in quest'ordine, perché ogni caricamento usa quello che hanno scritto i precedenti:
 
 ```bash
 npm ci
+npm run biglietteria
+npm run tornelli
+npm run commerciale
+npm run visite
+npm run contatti
+node edizione-2027/carica.mjs
 ```
 
-Con database e API avviati, è possibile eseguire il simulatore:
-
-```bash
-npm run simulatore -- --giorno=2025-12-20 --velocita=5 --da=13:00 --a=13:30
-```
-
-Il simulatore richiede che nel database siano già stati caricati i dati dei tornelli e delle visite del 2025. Il comando è un esempio per le prove e simula ingressi e visite nell'intervallo indicato. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
-
-Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
-
-Configurazione dell'ambiente:
-
-| Variabile | Funzione |
-|---|---|
-| `ARCADE_API_URL` | Indirizzo dell'API; se assente viene utilizzato `http://localhost:8080`. |
-| `ARCADE_CHIAVE_VARCHI` | Chiave richiesta per inviare gli ingressi all'API. |
-| `DB_HOST` | Indirizzo del server PostgreSQL. |
-| `DB_NOME` | Nome del database. |
-| `DB_AMMINISTRATORE` | Utente amministratore del database. |
-| `DB_PASSWORD_AMMINISTRATORE` | Password dell'amministratore del database. |
-| `DB_SSL` | Abilita la connessione SSL; su Azure impostare `true`. |
-
-Le chiavi e le password devono essere configurate nell'ambiente e non inserite nei file del repository.
+I file di partenza sono quelli di `dati/originali/`, che non vengono modificati. Ogni adattatore ha il suo `LEGGIMI.md`.
 
 ### 4. Utenti e dati dimostrativi
 
-Il progetto mette a disposizione uno script per creare e rimuovere i dati inventati per le dimostrazioni.
+Il primo amministratore si crea dalla cartella `api/arcade/`:
 
-Dalla cartella `caricamento/`:
+```bash
+bash crea-utente.sh admin@esempio.test "Amministratore" amministratore
+```
+
+Il comando scrive una password temporanea, visibile solo in quel momento: si entra da `http://localhost:8080/accedi.html` e se ne sceglie una propria. Gli altri utenti si aggiungono dalla pagina Gestione.
+
+Per creare i dati inventati delle dimostrazioni, con i loro utenti, dalla cartella `caricamento/`:
 
 ```bash
 npm run demo
@@ -225,7 +233,34 @@ Tra gli indirizzi disponibili nell'ambiente locale:
 
 Per utilizzarle, avviare prima l'API.
 
-### 6. Power Apps e flussi
+### 6. Simulatore
+
+Simula ingressi e visite di una giornata. Con API accesa e dati caricati, dalla cartella `caricamento/`, mettendo al posto del segnaposto la chiave dei varchi scritta da `avvia.sh`:
+
+```bash
+export ARCADE_CHIAVE_VARCHI=chiave-dei-varchi
+npm run simulatore -- --giorno=2025-12-20 --velocita=5 --da=13:00 --a=13:30
+```
+
+`--velocita` può essere 1, 2 o 5: a 5 i trenta minuti dell'esempio durano sei minuti. Non avviare simulazioni su ambienti utilizzati per l'evento senza autorizzazione.
+
+Istruzioni: `caricamento/simulatore/LEGGIMI.md`.
+
+Configurazione dell'ambiente:
+
+| Variabile | Funzione |
+|---|---|
+| `ARCADE_API_URL` | Indirizzo dell'API; se assente viene utilizzato `http://localhost:8080`. |
+| `ARCADE_CHIAVE_VARCHI` | Chiave richiesta per inviare gli ingressi all'API. |
+| `DB_HOST` | Indirizzo del server PostgreSQL. |
+| `DB_NOME` | Nome del database. |
+| `DB_AMMINISTRATORE` | Utente amministratore del database. |
+| `DB_PASSWORD_AMMINISTRATORE` | Password dell'amministratore del database. |
+| `DB_SSL` | Abilita la connessione SSL; su Azure impostare `true`. |
+
+Le chiavi e le password devono essere configurate nell'ambiente e non inserite nei file del repository.
+
+### 7. Power Apps e flussi
 
 L'applicazione gestionale e i flussi fanno parte della soluzione Power Platform presente in `power-platform/ARCADE/`.
 
@@ -240,7 +275,9 @@ Questi elementi non si avviano con un comando locale: vengono gestiti nell'ambie
 
 Il connettore personalizzato è documentato in `power-platform/connettore/`.
 
-### 7. Report Power BI
+I passi per importare la soluzione in un ambiente nuovo e rifare le connessioni sono in `docs/lavoro-svolto/M9/trasloco.md`, sezione 4.5: non sono mai stati eseguiti in un ambiente pulito.
+
+### 8. Report Power BI
 
 Il report è disponibile in:
 
@@ -254,6 +291,8 @@ Per consultarlo o aggiornarlo:
 2. Configurare le connessioni e le credenziali richieste dall'ambiente.
 3. Eseguire l'aggiornamento dei dati.
 4. Verificare gli indicatori e le pagine del report.
+
+Il report è collegato al database di Azure (`docs/lavoro-svolto/M6/collegamento-power-bi.md`). Per usarlo sul database locale si cambia l'origine dati in Power BI Desktop: server `localhost`, database `arcade`, utente `ruolo_analisi` e password `DB_PASSWORD_ANALISI` di `db/.env` (passaggio non provato).
 
 L'aggiornamento dipende dalla disponibilità del database e delle relative credenziali. Il file PBIX nel repository non garantisce da solo la disponibilità di un report pubblicato o condiviso.
 

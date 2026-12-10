@@ -17,6 +17,10 @@
 Mettere dietro le pagine del sito i disegni di personaggi scelti da Firas, senza cambiare nessuna funzione. Scelta,
 pagine e rischi: `docs/decisioni/2026-12-10-disegni-di-sfondo.md`.
 
+## Contesto
+
+- Issue #357.
+
 ## Cosa produrre
 
 - Le immagini in `api/arcade/src/main/resources/static/immagini/disegni/`.
