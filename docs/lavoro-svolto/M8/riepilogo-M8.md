@@ -26,6 +26,5 @@ M8 ha provato le tre fasi della fiera sul sistema pubblicato e ha preparato la d
 - La forma dei codici dei biglietti 2026 (`T` e cifre) è da confermare dal cliente.
 - I messaggi dei flussi partono dall'account di una persona del team e possono finire in Spam: serve un account di servizio.
 - Il blocco dopo 5 password sbagliate sta in memoria.
-- Confronto dal vivo incompleto: report in timeout; «Tre edizioni» con 3 stand, 76 m², 1,6% invece di 2, 28, 0,6% (contratti di prova da togliere).
 
-**Cosa resta.** Prima del 4/12: togliere i contratti di prova, aggiornare il report (M9 - T7 e T11), presentazione e istruzioni della demo (M8 - T13). In M9: confronto dei numeri, correzioni all'app, controlli di isolamento, README, pacchetto di consegna dell'11/12 e cambio di password e chiavi. Dopo l'11/12 decide Factory Studios; dal 15/12 app e flussi del Developer non sono più raggiungibili.
+**Cosa resta** (aggiornato il 10/12). Quello che passava a M9 è fatto: contratti di prova tolti, report aggiornato, numeri confrontati, app corretta, isolamento controllato, README aggiornato, password e chiavi cambiate (documento di M9). Dopo la consegna dell'11/12 decide Factory Studios; dal 15/12 app e flussi del Developer non sono più raggiungibili.

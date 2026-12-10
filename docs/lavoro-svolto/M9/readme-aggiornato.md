@@ -20,7 +20,7 @@ La prima versione di questo documento diceva che il testo sulle letture QR in us
 
 Eseguiti il 7/12 sul README di questo ramo:
 - `grep -c -i sandbox README.md`: 0; `grep -c trasloco.md README.md`: 1.
-- Nessuna corrispondenza per `claude`, `anthropic`, `password *[:=]`; nessun indirizzo email e nessun indirizzo diverso da `http://localhost:8080`.
+- Nessuna corrispondenza per il nome dello strumento di assistenza e del suo produttore, né per `password *[:=]`; nessun indirizzo email e nessun indirizzo diverso da `http://localhost:8080`.
 - Tutti i file e le cartelle citati esistono (script `db/applica.sh`, `db/da-zero.sh`, `api/arcade/avvia.sh`, i `LEGGIMI.md`, le cinque pagine web, `power-bi/arcade-direzione.pbix`, `power-platform/ARCADE` e `connettore`, `trasloco.md`); `caricamento/package.json` ha gli script `simulatore` e `demo` e richiede Node 20.12; l'API usa Java 25 Temurin nel container Docker.
 - Le date e il listino 2027 scritti nel README sono quelli di `esito-sal2.md`.
 
