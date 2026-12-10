@@ -14,6 +14,17 @@ main { max-width: 1080px; }
   .chi .btn { flex: none; }
 }
 
+/* I disegni di sfondo (M9 - T32): ogni scheda ha la sua coppia. Si vede quella della sezione aperta, senza toccare lo
+   script; con loading="lazy" le altre non vengono nemmeno scaricate. Le linguette non scelte hanno il fondo pieno,
+   perché dietro ci passa un disegno. */
+.disegno[data-scheda] { display: none; }
+body:has(#listino:not([hidden])) .disegno[data-scheda="listino"],
+body:has(#utenti:not([hidden])) .disegno[data-scheda="utenti"],
+body:has(#contratti:not([hidden])) .disegno[data-scheda="contratti"],
+body:has(#indirizzi:not([hidden])) .disegno[data-scheda="indirizzi"],
+body:has(#date:not([hidden])) .disegno[data-scheda="date"] { display: block; }
+.schede .scheda:not([aria-current="page"]) { background: var(--vetro-coprente); }
+
 .schede { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
 .scheda { font: 600 14px var(--f-body); background: transparent; color: var(--muted); border: 0;
   border-bottom: 3px solid transparent; padding: 8px 12px; cursor: pointer; }

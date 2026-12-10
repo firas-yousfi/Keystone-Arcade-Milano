@@ -82,6 +82,10 @@
   --riga-testata: linear-gradient(90deg, transparent, var(--marchio) 30%, var(--p1) 70%, transparent);
   --bagliore-riga: 0 0 12px rgba(255, 46, 147, 0.55);
   --scuro: rgba(13, 7, 32, 0.6);
+  /* I disegni di sfondo (M9 - T32): il velo ai lati e il contorno scuro attorno ai tratti. */
+  --velo-forte: rgba(8, 3, 20, 0.7);
+  --velo-medio: rgba(8, 3, 20, 0.45);
+  --contorno-disegni: rgba(8, 3, 20, 0.95);
   --consiglio: linear-gradient(135deg, rgba(214, 30, 124, 0.74), rgba(110, 50, 230, 0.68));
   --fondo-mappa: radial-gradient(ellipse at 50% 15%, rgba(122, 60, 255, 0.3), transparent 65%),
     linear-gradient(160deg, #221545, #120a2b);
@@ -249,3 +253,36 @@ box-shadow: var(--ombra-scheda), var(--riflesso), 0 0 44px -20px rgba(122, 60, 2
 .pulsante[aria-pressed="true"]:hover, .btn[aria-pressed="true"]:hover { border-color: var(--marchio); }
 .pulsante:active, .btn:active, .scheda:active { transform: scale(0.97); }
 .btn[disabled]:hover, .btn[disabled]:active { box-shadow: none; transform: none; }
+
+/* ── I disegni di sfondo (M9 - T32) ────────────────────────────────────────────────────────────────────────────── */
+/* Le immagini stanno nell'HTML, dentro .fondo (aria-hidden, alt vuoto): sono solo decorazione e restano ferme. Qui c'è
+   come si vedono, uguale in tutte le pagine; quali due disegni mostra una pagina lo dice il suo HTML.
+   Perché: docs/decisioni/2026-12-10-disegni-di-sfondo.md */
+
+/* Un velo scuro ai lati stacca i disegni dalle macchie di colore. */
+.velo { position: absolute; inset: 0; background: linear-gradient(90deg, var(--velo-forte), var(--velo-medio) 19%,
+  transparent 38%, transparent 62%, var(--velo-medio) 81%, var(--velo-forte)); }
+
+/* Prima il telefono: piccoli, in basso e tenui, perché finiscono dietro i testi. --forza alleggerisce quelli molto pieni
+   di colore (.carico). La maschera li sfuma verso il centro della pagina; --lato è il bordo da cui partono. */
+.disegno { position: absolute; bottom: 0; width: 62vw; height: auto; max-height: 90vh; object-fit: contain;
+  object-position: center bottom; --presenza: 0.3; --lato: 6%; opacity: calc(var(--presenza) * var(--forza, 1));
+  filter: drop-shadow(0 0 2px var(--contorno-disegni)) drop-shadow(0 0 8px var(--velo-forte));
+  mask-image: radial-gradient(ellipse 97% 104% at var(--lato) 52%, var(--nero) 62%, transparent 100%); }
+.disegno.sx { left: -2vw; }
+.disegno.dx { right: -2vw; --lato: 94%; }
+.disegno.carico { --forza: 0.92; }
+
+/* Sul computer vanno dalla testata (64 px) al fondo della finestra: se non ci stanno in larghezza si tagliano ai lati.
+   Più la finestra è larga, meno finiscono dietro il contenuto e più possono essere pieni. */
+@media (min-width: 761px) {
+  .disegno { top: 64px; bottom: auto; width: auto; max-width: 36vw; height: calc(100% - 46px); max-height: none;
+    object-fit: cover; object-position: 50% top; --presenza: 0.6; }
+  .disegno.sx { left: -1vw; }
+  .disegno.dx { right: -1vw; }
+  .disegno.jiraiya { object-position: 46% top; }
+  /* È un primo piano: a tutta altezza risultava troppo grande. */
+  .disegno.itachi { top: auto; bottom: 0; width: min(33vw, 68vh); max-width: none; height: auto; }
+}
+@media (min-width: 1401px) { .disegno { --presenza: 0.8; } }
+@media (min-width: 1751px) { .disegno { --presenza: 0.93; } }

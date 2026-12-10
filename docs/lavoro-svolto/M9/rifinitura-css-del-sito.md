@@ -56,3 +56,18 @@ Firas ha deciso che la pull request la univo io e ha dato il sì alla pubblicazi
 ## Pubblicazione su Azure
 
 Il 10/12 Alessio ha riferito che il jar è stato pubblicato su Azure da chi ha l'accesso, col sì di Firas. Il deploy e i suoi controlli (dimensione, SHA-256, pagine online) li ha fatti chi pubblica: qui non li ripeto e non li ho ricontrollati. Nessuna password, chiave o indirizzo è scritto in questo file.
+
+## Chiusura (10/12, Firas Yousfi)
+
+**Online davvero dalle 16:25 del 10/12.** Nel pomeriggio, confrontando i file, su Azure c'erano ancora i tre fogli di stile di prima di questa task. Sono saliti con il pacchetto di M9 - T32, che li contiene (SHA-256 `21bbf3e2…a5495e`); dopo la pubblicazione i file online coincidono con quelli del pacchetto.
+
+I controlli che qui sopra risultavano non fatti, sul pacchetto pubblicato avviato in locale, in Firefox, con utenti di prova poi cancellati (5 utenti prima e 5 dopo):
+
+| Controllo | Esito |
+|---|---|
+| 360 px, 1440 px e zoom al 200% (provato come finestra di 640 px), dieci schermate | nessuno scorrimento di lato; nessun testo tagliato (sotto i 600 px il testo di «Ferma animazioni» è nascosto apposta) |
+| 768 e 1024 px (provati con M9 - T32) | nessuno scorrimento di lato |
+| Focus con il tasto Tab, dieci schermate | 109 elementi raggiunti, tutti con il bordo visibile |
+| Bersagli minimi | uno sotto i 24 px: la spunta «Data confermata» della Gestione, alta 20 px |
+
+Resta quella spunta: c'è dal 26/11, non è di questa task, attorno ha spazio libero e non si è ripubblicato per correggerla a ridosso della demo.
