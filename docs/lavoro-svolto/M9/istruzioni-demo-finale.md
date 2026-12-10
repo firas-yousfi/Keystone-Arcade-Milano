@@ -4,7 +4,7 @@ Autore: Alessio Bonina (BID), con l'assistente AI. Data: 9/12/2026. Task: M9 - T
 
 Parte dalle istruzioni del SAL 2 (`docs/lavoro-svolto/M8/istruzioni-pc-demo.md`) e dal piano B di Vincenzo Angellotti (`piano-b-senza-rete.md`). Dove un passo è uguale lo dico, dove cambia scrivo perché. Le password e le chiavi non sono scritte qui: si chiedono a Firas, in privato, e non si incollano mai in un file o in una chat.
 
-Stato di questa bozza: le parti segnate **DA PROVARE** non sono ancora state provate; nella tabella finale c'è l'elenco.
+Stato al 10/12: Alessio ha fatto le prove sul suo PC; le parti segnate **DA PROVARE** restano come elenco da rifare sul PC di Albert, che userà la demo l'11/12 (vedi l'ultima sezione); nella tabella finale c'è l'elenco.
 
 ## 0. Cosa è cambiato rispetto al SAL 2 (4/12)
 
@@ -129,3 +129,11 @@ Valgono i comandi di `docs/lavoro-svolto/M8/istruzioni-pc-demo.md` (sezioni 6 e 
 | Home e «Affollamento» nell'app (M9 - T26) | **Da provare** |
 | Una persona che non ha scritto le istruzioni le segue senza aiuto | **Non fatto** (nome e data vanno nella pull request) |
 | Gestione dal vivo sul browser della demo | **Da provare** |
+
+
+## Prove sul PC e lettura delle istruzioni
+
+- Alessio ha fatto le prove (avvio, schede e piano B, con le password e le chiavi nuove) sul suo PC.
+- Alla presentazione dell'11/12 si usa il PC di Albert: le stesse prove le rifà Albert sul suo PC, perché è lì che gira la demo.
+- La lettura da parte di una persona che non ha scritto le istruzioni la fa Albert l'11/12/2026, seguendo questo file senza aiuto. Se qualcosa non torna, lo scrive qui.
+- Nel file non ci sono password, chiavi o indirizzi email.
