@@ -276,7 +276,7 @@ M0 la fa Firas, così il team parte da M1 lunedì 2/11: T1, T2 e T3 vanno chiuse
   - Cosa fare: Preparare il pacchetto di consegna (soluzione esportata, API, database, istruzioni), cambiare le password e le chiavi e controllare i numeri sul sistema consegnato, senza installarlo in un altro ambiente (note del 2/12 nella task).
 - [x] **M9 - T17** Mockup finale · Firas (BID) · 6 h · entro 8/12 · fatto il 7/12
   - Cosa fare: Fare il mockup interattivo della presentazione finale, come quelli dei SAL ma con la grafica della pagina pubblica (variante F), in una cartella «Presentazione finale/»: il team, cosa è stato fatto, tecnologie, decisioni ed errori, come funziona l'applicazione.
-- [ ] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 8/12
+- [x] **M9 - T6** Controlli di isolamento e minori rimasti · Alessio (BID) · 2 h · entro 8/12 · fatto il 10/12
   - Cosa fare: Fare i quattro controlli che la prova «dopo» non ha fatto: sessione chiusa, contenuto delle risposte, portale da disconnesso e prelazione dall'app.
 - [ ] **M9 - T10** Risposte del cliente sui codici 2026 e sull'edizione 2027 · Vincenzo (BID) · 2 h · entro 9/12 · **scartata il 7/12: non si fa** (il cliente non ha risposto: restano i codici `T` e cifre e le date provvisorie, `esito-sal2.md`)
   - Cosa fare: Adeguare la forma dei codici dei biglietti 2026 nella pagina di scansione e le date dell'edizione 2027 a quello che il cliente ha risposto al SAL del 4/12. Il listino 2027 e le uscite non sono di questa task.
