@@ -420,3 +420,22 @@ Fatta da Andrea Asselle dall'ambiente `ARCADE-dev`, dopo che l'app con le modifi
 **Cosa resta aperto.** Il confronto del primo passo non era «solo T26» per il ritardo dei sorgenti: va riferito a Firas. In `docs/lavoro-svolto/M9/trasloco.md` restano frasi sulla dipendenza da `PlanimetriaV3` (sezione 10 e paragrafo «Dipendenza da chiarire nell'esportazione Power Platform») che ora sono superate.
 
 **Confronto fra le versioni di PAC (2.14.1 contro 2.15.1, 8/12).** La 2.15.1 è stata installata con `dotnet tool install --tool-path` in una cartella temporanea, senza installazioni globali. Lo stesso `ARCADE.zip` della quarta esportazione, estratto con la 2.15.1, dà gli stessi 57 file, uguali byte per byte (compreso il `.msapp`) a quelli estratti con la 2.14.1. Una nuova esportazione con la 2.15.1, estratta in una cartella a parte, differisce dal repository solo nei due `workflowName` di `key_arcadebackoffice_310e8.meta.xml`. Con questi dati la versione di PAC non cambia il risultato.
+
+### Esportazione del 14 dicembre 2026, vigilia della sospensione di `ARCADE-dev`
+
+Fatta da Andrea Asselle con l'assistente AI, perché il 15/12 l'ambiente Developer viene sospeso (`docs/lavoro-svolto/M9/decisione-dove-vive-la-soluzione-dopo-il-15-12.md`). Strumento: PAC CLI **`2.14.1`**, quella già installata sul PC. L'accesso è stato rifatto con `pac auth create --environment b3056cae-63e4-e944-95ec-bdf6ac38e255` perché la verifica a più fattori era scaduta (errore `AADSTS50078`); `pac org who` ha confermato `ARCADE-dev` prima di esportare.
+
+**Come.** Comandi delle sezioni 6, 7 e 8, con `pac` al posto di `dotnet tool run pac --`. L'esportazione e la prima estrazione sono state fatte **in una cartella temporanea fuori dal repository**, per vedere le differenze con `git diff --no-index power-platform/ARCADE <cartella estratta>` prima di toccare il ramo. Poi, sul ramo, la stessa `ARCADE.zip` è stata estratta in `power-platform/ARCADE` e il `.msapp` in `CanvasApps-sorgenti` (il `.msapr` intermedio è stato tolto).
+
+| Cosa si è visto | Dettaglio |
+|---|---|
+| File cambiati | 8, nessuno aggiunto o tolto: `ContrattiScreen.pa.yaml`, `PagamentiScreen.pa.yaml`, `ApprovazioneScreen.pa.yaml`, `key_arcadebackoffice_310e8_DocumentUri.msapp`, `key_arcadebackoffice_310e8.meta.xml`, `key_arcadebackoffice_310e8_AdditionalUris0_identity.json`, `Other/Solution.xml`, `Other/Customizations.xml` |
+| Modifiche vere all'app | `AppVersion` dal 2026-12-08T18:27:39Z al 2026-12-09T18:33:29Z. In `Contratti` c'è il filtro «Edizione» (`drpContrEdizione`) e l'elenco carica anche l'edizione `EdizioneRinnovo` (2027); in `Pagamenti` l'elenco delle edizioni è `[EdizioneRinnovo, Edizione, 2025, 2024]` e la sola lettura vale per le edizioni prima di `Edizione`; in `Approvazione sconti` le richieste si leggono anche per `EdizioneRinnovo`; l'intestazione dice «Edizioni 2026 · 2027» |
+| Riferimenti dinamici | In `meta.xml` solo i due `workflowName` (oltre ad `AppVersion`); in `Solution.xml` e `Customizations.xml` solo il numero di versione del servizio (`9.2.26111.159` → `9.2.26112.164`); `identity.json` e `.msapp` cambiano a ogni pubblicazione |
+| Invariati | `Workflows/`, `Controls/`, `Entities/`, `Connectors/`, `environmentvariabledefinitions/` e gli altri file del sorgente dell'app |
+
+**Controlli della sezione 10.** JSON: tutti validi. XML: i 3 modificati sono ben formati. Ricerca di password, chiavi e token nei file estratti: nessuna corrispondenza. `git diff --check`: nessun errore di spazi, solo l'avviso di Git sulla conversione dei fine riga (LF in CRLF) per i tre YAML. Nessun `ARCADE.zip` né `.msapr` in Git. In `Solution.xml` `MissingDependencies` è vuota e i `RootComponents` di tipo controllo sono `PlanimetriaV1` e `PlanimetriaV5`.
+
+**Confronto con l'app in esecuzione.** Aperta in sola esecuzione, l'app mostra ciò che dice il sorgente: «Edizioni 2026 · 2027» in Contratti, Pagamenti e Approvazione sconti, il filtro «Edizione» in Contratti, le edizioni 2027, 2026, 2025 e 2024 in Pagamenti.
+
+**Cosa resta aperto.** L'importazione in un ambiente pulito non è provata (scelta del 2/12). Una copia dello ZIP e 20 schermate (app e ambiente) sono state salvate fuori dal repository sul PC di Andrea Asselle: contengono nomi ed email inventati ma trattati come dati personali. I sorgenti del controllo `PlanimetriaV5` non sono nel repository.

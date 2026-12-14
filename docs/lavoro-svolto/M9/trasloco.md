@@ -1,8 +1,8 @@
 # Consegna e ricostruzione di ARCADE Milano
 
 **Task:** M9-T2
-**Data:** 6 dicembre 2026, aggiornato l'8 dicembre 2026
-**Stato:** l'ultima esportazione della soluzione è fatta (8/12, sezione 8). I passi da zero sono nella sezione 4.5 e non sono stati eseguiti in un ambiente pulito.
+**Data:** 6 dicembre 2026, aggiornato il 14 dicembre 2026
+**Stato:** l'ultima esportazione della soluzione è del 14/12, il giorno prima della sospensione di `ARCADE-dev` (sezione 8). I passi da zero sono nella sezione 4.5 e non sono stati eseguiti in un ambiente pulito.
 
 ## 1. Scopo e decisione sul trasferimento
 
@@ -169,6 +169,7 @@ Prima di dichiarare completata la consegna devono essere completati e documentat
 - [x] Ultimo export della soluzione Power Platform verificato con PAC CLI (`ARCADE-dev`).
 - [x] Prova di ripetibilità dell'export con due esportazioni consecutive (nessuna differenza nei sorgenti applicativi; variano solo i riferimenti dinamici generati dall'export).
 - [x] Ultima esportazione dopo M9 - T26 e ripetizione del test di modifica minima in Power Apps Studio con ripristino: fatta l'8/12 da Andrea Asselle (PAC 2.14.1). Due esportazioni di fila uguali salvo i due `workflowName`; la modifica di prova è arrivata in `AnomalieScreen.pa.yaml`; dopo il ripristino nessun testo di prova nel sorgente; la planimetria si vede, 132 stand, e funziona anche il 3D. In `Solution.xml` la dipendenza da `PlanimetriaV3` non c'è più (`docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`, sezione 16).
+- [x] Esportazione del 14/12, il giorno prima della sospensione di `ARCADE-dev`, fatta da Andrea Asselle con l'assistente AI (PAC 2.14.1). Rispetto a quella dell'8/12 cambiano solo l'app e i riferimenti dinamici: da `Contratti`, `Pagamenti` e `Approvazione sconti` l'app legge e mostra anche l'edizione 2027 (`EdizioneRinnovo`). `Workflows/`, `Controls/`, `Entities/`, il connettore e le variabili d'ambiente sono identici. `MissingDependencies` è vuota (`docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`, sezione 16).
 - [x] Test funzionale del connettore 1.3.0 su tutte le 12 operazioni: le 7 letture il 6/12; le 5 scritture ripetute l'8/12 con la chiave nuova e a database pulito, con i dati usati e gli esiti scritti (`docs/lavoro-svolto/M3/connettore-prove.md`).
 - [x] Verifica del preventivo di controllo P1-A07: arredo base, allaccio 6 kW, sconto 10%, imponibile 30.704,40 €. Fatta il 7/12 da Andrea Asselle con lo stand libero: preventivo `C2026-9003`, 30.704,40 €, poi tolto (`docs/lavoro-svolto/M9/pulizia-e-prova-di-controllo-7-12.md`).
 - [x] Verifica dei valori di controllo su Power BI, cruscotto e portale. L'8/12, dopo la pulizia e «Aggiorna», Power BI mostra «Contratti 2026» con 2 stand, 28 m² e 0,6% e tutti gli indicatori 2024 e 2025 della pagina «Confronto» uguali ai valori attesi (Andrea Asselle). Cruscotto: picchi 15.859 (21/12/2024) e 19.243 (20/12/2025) alle 13:30, uguali alla riconciliazione; i totali annuali non ci sono (`docs/lavoro-svolto/M9/confronto-dei-numeri.md`, correzione dell'8/12). Portale di `P1-A12`: 1.005 visite. Costo per contatto e rinnovi non sono stati riletti uno per uno: Andrea Asselle dice che la pagina «Confronto» ha tutti i valori attesi.
@@ -192,7 +193,7 @@ Le attività che dipendono da altri membri del team o da autorizzazioni non devo
 
 ## 10. Stato della consegna e limiti noti
 
-L'ultima esportazione della soluzione è fatta (8/12, sezione 8). I passi per rifare tutto da zero sono nella sezione 4.5; nessuno è stato eseguito in un ambiente pulito.
+L'ultima esportazione della soluzione è del 14/12 (sezione 8); quella dell'8/12 non aveva le modifiche dell'app fatte il 9/12. I passi per rifare tutto da zero sono nella sezione 4.5; nessuno è stato eseguito in un ambiente pulito.
 
 **Limiti noti**
 
@@ -219,3 +220,15 @@ Nell'ultima esportazione (8/12, `docs/lavoro-svolto/M3/procedura-soluzione-in-gi
 **Ancora da fare.** Il collegamento di Power BI dal PC della presentazione lo copre la guida di M9 - T19 per chi porta il PC. Azure lo paga e lo gestisce il cliente (decisione dell'8/12). L'importazione della soluzione in un ambiente pulito non è provata (scelta del 2/12).
 
 Non è stata effettuata alcuna installazione in un altro ambiente, in coerenza con la decisione del 2/12. Le verifiche non eseguite sono dichiarate nei limiti noti della sezione 10.
+
+## Aggiornamento del 14 dicembre 2026 (vigilia della sospensione di `ARCADE-dev`)
+
+**Perché.** Il 15/12 l'ambiente Developer viene sospeso (sezione 5). Nel portale l'app risultava cambiata dopo l'esportazione dell'8/12: il confronto con il repository l'ha confermato (`AppVersion` dal 2026-12-08T18:27:39Z al 2026-12-09T18:33:29Z).
+
+**Cosa è stato fatto.** Andrea Asselle, con l'assistente AI, ha esportato la soluzione `ARCADE` con PAC 2.14.1 e l'ha estratta nel repository con i comandi della procedura (`docs/lavoro-svolto/M3/procedura-soluzione-in-git.md`, sezione 16). Sono cambiati 8 file: le schermate `ContrattiScreen`, `PagamentiScreen` e `ApprovazioneScreen` (filtro per edizione in Contratti, Pagamenti con 2027 e 2026, richieste di approvazione anche del 2027), il `.msapp` e i riferimenti dinamici (`meta.xml`, `identity.json`, `Solution.xml` e `Customizations.xml` con il numero di versione del servizio). I flussi non sono cambiati. Il confronto con l'app in esecuzione l'ha confermato: intestazione «Edizioni 2026 · 2027», filtro «Edizione» in Contratti, elenco 2027, 2026, 2025, 2024 in Pagamenti.
+
+**Fuori dal repository.** Una copia dello ZIP della soluzione e 20 schermate dell'app e dell'ambiente stanno sul PC di Andrea Asselle: contengono nomi ed email inventati ma trattati come dati personali, quindi non vanno nel repository né in documenti per il cliente.
+
+**Stato dei flussi a quella data (dal portale).** «Approvazione sconti» e «Campagna di rinnovo» accesi; «Scadenze e solleciti» e «Allerta soglia padiglione» spenti, come al passo 6 della sezione 4.5. I proprietari dei flussi sono nel portale e non nell'esportazione.
+
+**Non fatto.** Nessuna importazione in un altro ambiente. I sorgenti del controllo `PlanimetriaV5` non sono nel repository, che contiene solo il pacchetto già costruito (`Controls/key_Keystone.PlanimetriaV5/bundle.js`): chi dovesse modificare il 3D deve ripartire da lì o dai sorgenti di chi l'ha scritto.
