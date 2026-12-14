@@ -18,6 +18,10 @@ Screens:
         IfError(
             ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto)),
             Notify("Non è stato possibile leggere le richieste. Riprova tra poco.", NotificationType.Error)
+        );
+        IfError(
+            Collect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: EdizioneRinnovo}), sconto_pct > SogliaSconto)),
+            Blank()
         )
     Children:
       - rectApprSb:
@@ -645,7 +649,7 @@ Screens:
             RadiusTopLeft: =12
             RadiusTopRight: =12
             Text: =""
-            Width: =190
+            Width: =250
             X: =244
             Y: =8
       - icoApprEdizione:
@@ -675,8 +679,8 @@ Screens:
             PaddingTop: =0
             Size: =14
             TabIndex: =0
-            Text: ="Edizione " & Edizione
-            Width: =144
+            Text: ="Edizioni " & Edizione & " · " & EdizioneRinnovo
+            Width: =204
             X: =284
             Y: =8
       - rectApprRuoloProva:
@@ -1561,6 +1565,7 @@ Screens:
                       )},
                       If(Not(IsBlank(r)),
                           ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto));
+                          IfError(Collect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: EdizioneRinnovo}), sconto_pct > SogliaSconto)), Blank());
                           ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
                           UpdateContext({ctxEsito: {id_contratto: numero, esito: scelta, stato: r.stato, codice_stand: stand}});
                           Reset(txtApprCommento)
@@ -1607,6 +1612,7 @@ Screens:
                       )},
                       If(Not(IsBlank(r)),
                           ClearCollect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione}), sconto_pct > SogliaSconto));
+                          IfError(Collect(colApprovazioni, Filter(ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: EdizioneRinnovo}), sconto_pct > SogliaSconto)), Blank());
                           ClearCollect(colStand, ARCADEMilanoAPI.elencoStand(EmailUtente, {edizione: Edizione}));
                           UpdateContext({ctxEsito: {id_contratto: numero, esito: scelta, stato: r.stato, codice_stand: stand}});
                           Reset(txtApprCommento)

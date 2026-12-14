@@ -16,6 +16,10 @@ Screens:
         IfError(
             ClearCollect(colContratti, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: Edizione})),
             Notify("Non è stato possibile leggere i contratti. Riprova tra poco.", NotificationType.Error)
+        );
+        IfError(
+            Collect(colContratti, ARCADEMilanoAPI.elencoContratti(EmailUtente, {edizione: EdizioneRinnovo})),
+            Blank()
         )
     Children:
       - rectContrSb:
@@ -643,7 +647,7 @@ Screens:
             RadiusTopLeft: =12
             RadiusTopRight: =12
             Text: =""
-            Width: =190
+            Width: =250
             X: =244
             Y: =8
       - icoContrEdizione:
@@ -673,8 +677,8 @@ Screens:
             PaddingTop: =0
             Size: =14
             TabIndex: =0
-            Text: ="Edizione " & Edizione
-            Width: =144
+            Text: ="Edizioni " & Edizione & " · " & EdizioneRinnovo
+            Width: =204
             X: =284
             Y: =8
       - rectContrRuoloProva:
@@ -873,6 +877,20 @@ Screens:
             Width: =52
             X: =schContrElenco.X + 16
             Y: =124
+      - lblContrEdizEtichetta:
+          Control: Label@2.5.1
+          Properties:
+            Color: =ColTestoSec
+            FocusedBorderColor: =ColFocus
+            FocusedBorderThickness: =1
+            FontWeight: =FontWeight.Semibold
+            Height: =36
+            Size: =11
+            TabIndex: =0
+            Text: ="Edizione"
+            Width: =68
+            X: =schContrElenco.X + 308
+            Y: =124
       - lblContrConta:
           Control: Label@2.5.1
           Properties:
@@ -884,9 +902,9 @@ Screens:
             Live: =Live.Polite
             Size: =12
             TabIndex: =0
-            Text: =galContrElenco.AllItemsCount & If(galContrElenco.AllItemsCount = 1, " contratto 2026", " contratti 2026")
-            Width: =200
-            X: =schContrElenco.X + schContrElenco.Width - 16 - 200
+            Text: =galContrElenco.AllItemsCount & If(galContrElenco.AllItemsCount = 1, " contratto", " contratti")
+            Width: =110
+            X: =schContrElenco.X + schContrElenco.Width - 16 - 110
             Y: =124
       - lblContrIntContratto:
           Control: Label@2.5.1
@@ -974,13 +992,17 @@ Screens:
           Control: Gallery@2.15.0
           Variant: Vertical
           Properties:
-            AccessibleLabel: ="Contratti 2026"
+            AccessibleLabel: ="Elenco dei contratti"
             FocusedBorderColor: =ColFocus
             FocusedBorderThickness: =1
             Height: =schContrElenco.Height - 91
             Items: |-
               =SortByColumns(
-                  Filter(colContratti, IsBlank(drpContrStato.Selected) Or drpContrStato.Selected.Value = "Tutti" Or stato = drpContrStato.Selected.Value),
+                  Filter(
+                      colContratti,
+                      (IsBlank(drpContrStato.Selected) Or drpContrStato.Selected.Value = "Tutti" Or stato = drpContrStato.Selected.Value)
+                          And (IsBlank(drpContrEdizione.Selected) Or drpContrEdizione.Selected.Value = "Tutti" Or Text(edizione, "0") = drpContrEdizione.Selected.Value)
+                  ),
                   "id_contratto",
                   SortOrder.Descending
               )
@@ -1093,6 +1115,20 @@ Screens:
             Items: =["Tutti", "in approvazione", "da firmare", "firmato", "acconto pagato", "saldato", "annullato", "disdetto"]
             Width: =220
             X: =schContrElenco.X + 72
+            Y: =124
+      - drpContrEdizione:
+          Control: ModernDropdown@1.0.3
+          Properties:
+            AccessibleLabel: ="Filtra i contratti per edizione"
+            Appearance: =Appearance.Outline
+            BasePaletteColor: =ColAccento
+            Default: |-
+              ={Value: "Tutti"}
+            Height: =36
+            ItemDisplayText: =ThisItem.Value
+            Items: =["Tutti", Text(Edizione, "0"), Text(EdizioneRinnovo, "0")]
+            Width: =110
+            X: =schContrElenco.X + 380
             Y: =124
       - schContrDettaglio:
           Control: Classic/Button@2.2.0
