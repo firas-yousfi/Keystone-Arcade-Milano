@@ -438,4 +438,4 @@ Fatta da Andrea Asselle con l'assistente AI, perché il 15/12 l'ambiente Develop
 
 **Confronto con l'app in esecuzione.** Aperta in sola esecuzione, l'app mostra ciò che dice il sorgente: «Edizioni 2026 · 2027» in Contratti, Pagamenti e Approvazione sconti, il filtro «Edizione» in Contratti, le edizioni 2027, 2026, 2025 e 2024 in Pagamenti.
 
-**Cosa resta aperto.** L'importazione in un ambiente pulito non è provata (scelta del 2/12). Una copia dello ZIP e 20 schermate (app e ambiente) sono state salvate fuori dal repository sul PC di Andrea Asselle: contengono nomi ed email inventati ma trattati come dati personali. I sorgenti del controllo `PlanimetriaV5` non sono nel repository.
+**Cosa resta aperto.** L'importazione in un ambiente pulito non è provata (scelta del 2/12). Lo ZIP è stato salvato solo sul PC di Andrea Asselle. Le schermate dell'app e dell'ambiente (35 immagini, con una banda nera sull'email e sui nomi veri) sono in `docs/lavoro-svolto/M9/immagini/` e descritte in `docs/lavoro-svolto/M9/schermate-app-14-12.md`. I sorgenti del controllo `PlanimetriaV5` non sono nel repository.
